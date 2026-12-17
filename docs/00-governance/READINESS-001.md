@@ -13,6 +13,8 @@ changelog:
   - 0.1.0 | 2026-12-17 | 首次评估
 ---
 
+> 注：本文保留 1.0.0 冻结时的历史快照；最新验收进度以 docs/execution/state.json、NFR-STATUS-001.md、SOLUTION-001.md 为准。
+
 # READINESS-001 AI 自主开发 / 自主验证条件评估（1.0.0 已冻结）
 
 > 基线：智善心理在线 v2.0 文档 `spec_version 1.0.0`，2026-12-17 冻结。依据：full-chain-dev-docs 严格档自检 + 机器校验。
