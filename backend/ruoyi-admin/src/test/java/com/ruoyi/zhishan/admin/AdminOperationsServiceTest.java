@@ -14,4 +14,6 @@ class AdminOperationsServiceTest {
   @Test void tc067_largeRefundNeedsDifferentReviewer() { var s=new AdminOperationsService(); assertEquals("待复核",s.submitRefund("r2","cs",60000)); assertFalse(s.reviewRefund("r2","cs",true)); assertTrue(s.reviewRefund("r2","risk",true)); assertEquals("已生效",s.refund("r2").state()); assertEquals(1,s.refundLedgerCount()); }
   @Test void tc068_reviewerRejectClosesWithoutChannelRefund() { var s=new AdminOperationsService(); s.submitRefund("r3","cs",60000); assertTrue(s.reviewRefund("r3","risk",false)); assertEquals("已关闭",s.refund("r3").state()); assertEquals(0,s.refundLedgerCount()); }
   @Test void tc069_refundCallbackIdempotent() { var s=new AdminOperationsService(); s.submitRefund("r4","cs",10000); s.onRefundSuccess("r4"); s.onRefundSuccess("r4"); assertEquals(1,s.refundLedgerCount()); }
+
+  @Test void nfr211_idleThirtyMinutesExpiresSession() { var s=new AdminOperationsService(); assertTrue(s.login("correct",true)); assertTrue(s.isSessionActive()); s.idleForMinutes(29); assertTrue(s.isSessionActive()); s.idleForMinutes(1); assertFalse(s.isSessionActive()); }
 }

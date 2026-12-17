@@ -11,7 +11,7 @@ class SessionTimerServiceTest {
     @Test void tc017_fiveMinuteReminderThenAutoEndReadOnly() {
         var s = new SessionTimerService(); s.startService(); s.tick(2700);
         assertEquals(300, s.remainingSec()); assertTrue(s.isReminded()); assertTrue(s.systemMessages().contains("剩余 5 分钟"));
-        s.tick(300); assertEquals("待评价", s.state()); assertTrue(s.isReadOnly()); assertFalse(s.isMessageAllowed());
+        s.tick(304); assertEquals("服务中", s.state()); s.tick(1); assertEquals("待评价", s.state()); assertTrue(s.isReadOnly()); assertFalse(s.isMessageAllowed());
     }
     @Test void tc018_extraTimeAcceptedExtendsRemainingAndRecordsFee() {
         var s = new SessionTimerService(); s.startService(); s.tick(2400); s.requestExtra(15); s.acceptExtra(500);
@@ -26,4 +26,5 @@ class SessionTimerServiceTest {
         var s = new SessionTimerService(); s.startService(); s.endService();
         assertEquals("待评价", s.state()); assertTrue(s.isReadOnly()); assertTrue(s.isEvaluationAvailable()); assertFalse(s.isMessageAllowed());
     }
+    @Test void nfr234_graceIsFiveSecondsWithInjectedClock() { var s = new SessionTimerService(); s.startService(); s.tick(3000); assertEquals("服务中", s.state()); s.tick(4); assertEquals("服务中", s.state()); s.tick(1); assertEquals("待评价", s.state()); assertTrue(s.isReadOnly()); }
 }

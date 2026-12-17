@@ -10,6 +10,7 @@ public final class AdminOperationsService {
     public static final long DUAL_REVIEW_THRESHOLD_CENT = 50000L;
 
     private int loginFailures; private boolean locked; private int loginLogCount;
+    private boolean sessionActive; private int idleMinutes;
     private String reviewState = "审核中"; private int reviewLogs;
     private String userState = "正常"; private final List<String> audit = new ArrayList<>();
     private boolean canAcceptNew = true;
@@ -19,11 +20,13 @@ public final class AdminOperationsService {
     public boolean login(String password, boolean validCode) {
         if (locked) return false;
         if (!"correct".equals(password) || !validCode) { loginFailures++; if (loginFailures>=5) locked=true; return false; }
-        loginLogCount++; return true;
+        loginLogCount++; sessionActive=true; idleMinutes=0; return true;
     }
     public boolean isLocked() { return locked; }
     public String lockMessage() { return LOCKED_MSG; }
     public int loginLogCount() { return loginLogCount; }
+    public void idleForMinutes(int m) { idleMinutes += m; if (idleMinutes >= 30) sessionActive = false; }
+    public boolean isSessionActive() { return sessionActive; }
 
     public boolean hasMenu(String role, String menu) { return !("客服".equals(role) && "系统配置".equals(menu)); }
     public int accessConfigPublish(String role) { return "客服".equals(role) ? 403 : 200; }

@@ -57,4 +57,11 @@ class ZhishanAuthControllerTest {
             .andExpect(jsonPath("$.code").value("COMMON_RATE_LIMITED"))
             .andExpect(jsonPath("$.msg").value("操作过于频繁，请稍后再试"));
     }
+
+    @Test void nfr201_unagreedLoginRejectedWithNoToken() throws Exception {
+        mvc.perform(post("/api/v1/app/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"phone\":\"13800001234\",\"code\":\"123456\",\"agreed\":false}"))
+            .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("AUTH_AGREEMENT_REQUIRED"))
+            .andExpect(jsonPath("$.token").doesNotExist());
+    }
 }

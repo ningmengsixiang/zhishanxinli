@@ -11,6 +11,7 @@ public final class SessionTimerService {
 
     private String state = PENDING_CONSULT;
     private int remainingSec;
+    private int graceRemaining = 5;
     private boolean reminded;
     private boolean readOnly;
     private final List<String> systemMessages = new ArrayList<>();
@@ -24,9 +25,13 @@ public final class SessionTimerService {
 
     public void tick(int seconds) {
         if (!SERVING.equals(state)) return;
-        remainingSec -= seconds;
+        int used = Math.min(seconds, Math.max(remainingSec, 0));
+        remainingSec -= used; seconds -= used;
         if (remainingSec <= 300 && !reminded) { reminded = true; systemMessages.add(REMINDER); systemMessages.add(REMINDER); }
-        if (remainingSec <= 0) { state = PENDING_EVALUATE; readOnly = true; evaluationAvailable = true; }
+        if (remainingSec <= 0) {
+            graceRemaining -= seconds;
+            if (graceRemaining <= 0) { state = PENDING_EVALUATE; readOnly = true; evaluationAvailable = true; }
+        }
     }
 
     public void requestExtra(int minutes) { extra = new ExtraRequest(minutes, "PENDING"); }
