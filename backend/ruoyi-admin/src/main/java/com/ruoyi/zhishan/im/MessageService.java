@@ -13,7 +13,7 @@ public final class MessageService {
     private boolean readOnly;
 
     public void setReadOnly(boolean v) { readOnly = v; }
-    public String send(String content) {
+    public synchronized String send(String content) {
         if (readOnly) return READ_ONLY_MSG;
         messages.add(new Message(++seq, content, "已送达", false));
         return "";
