@@ -47,7 +47,8 @@
     "check_matrix_draft": "PASS 332 rows 0 warnings",
     "check_matrix_frozen_preflight": "PASS 332 rows 0 warnings (preflight only, not frozen)",
     "log": "docs/execution/l0-validation-2026-12-17.log",
-    "github_actions_docs_check": "success run 49998828480 (6b30b53)"
+    "github_actions_docs_check": "success run 49998828480 (6b30b53)",
+    "github_actions_latest": "acd1c32: docs-check success; m0-smoke success (2026-12-18 check)"
   },
   "git_commit": "8e0a984",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
@@ -65,5 +66,6 @@
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
   "evd_count": 122,
-  "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted"
+  "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
+  "github_actions_success_commit": "acd1c32"
 }
