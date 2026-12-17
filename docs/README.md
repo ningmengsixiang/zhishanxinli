@@ -36,6 +36,7 @@
 | [READINESS-001](00-governance/READINESS-001.md) | 就绪评估 |
 | [ROADMAP-001](00-governance/ROADMAP-001.md) · [RISK-001](00-governance/RISK-001.md) | 里程碑 / 风险 |
 | [SELFCHECK-001](00-governance/SELFCHECK-001.md) | 自检报告（A–G） |
+| [CLOSURE-PLAN-001](00-governance/CLOSURE-PLAN-001.md) | 未闭合项收口方案 |
 
 ### 01-requirements（需求与任务）
 
