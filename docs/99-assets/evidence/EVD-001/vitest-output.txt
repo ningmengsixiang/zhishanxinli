@@ -1,0 +1,1 @@
+Vitest 4.1.7 m0-baseline.test.ts: 1 file passed, 1 test passed (2026-12-17)
