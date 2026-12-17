@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B -pl ruoyi-admin -am -Dtest=M0BaselineTest,SmsCodeGuardTest,AuthFlowServiceTest,CounselorDirectoryTest -Dsurefire.failIfNoSpecifiedTests=false test
+      - run: mvn -B -pl ruoyi-admin -am -Dtest=M0BaselineTest,SmsCodeGuardTest,AuthFlowServiceTest,CounselorDirectoryTest,ConsultOrderServiceTest -Dsurefire.failIfNoSpecifiedTests=false test
   frontend:
     runs-on: ubuntu-latest
     defaults:
