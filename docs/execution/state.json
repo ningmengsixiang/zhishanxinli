@@ -65,5 +65,7 @@
     "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/49998828480"
   },
   "frozen_at": "2026-12-17",
-  "wp2_migration": "executed 2026-12-17: MySQL 8.0.46 temporary instance; 48 tables/490 columns; rollback+re-run OK; log docs/execution/wp2-migration-2026-12-17.log; type heuristic un-reviewed; PII not signed"
+  "wp2_migration": "executed 2026-12-17: MySQL 8.0.46 temporary instance; 48 tables/490 columns; rollback+re-run OK; log docs/execution/wp2-migration-2026-12-17.log; type heuristic un-reviewed; PII not signed",
+  "m0_status": "partial: repo+docs-check+ADR-001+env example done; app skeleton/test scaffold/app CI/EVD missing; M0 NOT passed",
+  "adr_001": "docs/02-design/ADR-001-technology-baseline.md"
 }

@@ -38,6 +38,7 @@
 | [SELFCHECK-001](00-governance/SELFCHECK-001.md) | 自检报告（A–G） |
 | [CLOSURE-PLAN-001](00-governance/CLOSURE-PLAN-001.md) | 未闭合项收口方案 |
 | [FREEZE-001](00-governance/FREEZE-001.md) | 1.0.0 冻结记录与用户确认 |
+| [M0-001](00-governance/M0-001.md) | M0 工程基线检查与进展 |
 
 ### 01-requirements（需求与任务）
 

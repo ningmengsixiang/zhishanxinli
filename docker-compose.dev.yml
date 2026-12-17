@@ -1,0 +1,16 @@
+# M0 本地依赖样例（未在本轮验证：Docker daemon 不可用）
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: zhishanxinli
+      MYSQL_USER: zhishan
+      MYSQL_PASSWORD: zhishan_dev_only
+    ports: ['3306:3306']
+    volumes: ['mysql_data:/var/lib/mysql','./docs/02-design/DATA-001-ddl.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro']
+  redis:
+    image: redis:7-alpine
+    ports: ['6379:6379']
+volumes:
+  mysql_data:
