@@ -1,0 +1,15 @@
+# macOS
+**/.DS_Store
+# editors
+*.swp
+.idea/
+.vscode/
+# JS / Python build
+node_modules/
+dist/
+__pycache__/
+*.pyc
+# local env / secrets
+.env
+.env.*
+!.env.example

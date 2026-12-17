@@ -1,0 +1,957 @@
+{
+ "doc_id": "DATA-001",
+ "schema_version": "schema-0.2.0-draft",
+ "spec_version": "0.2.0",
+ "status": "草稿",
+ "source": "docs/05_SDD_系统详细设计文档_V1.0.md §3.2",
+ "dialect": "MySQL 8 / InnoDB / utf8mb4",
+ "entity_count": 48,
+ "field_count": 490,
+ "entities": [
+  {
+   "table": "user",
+   "fields": [
+    "id",
+    "phone_cipher",
+    "phone_hash",
+    "nickname",
+    "avatar",
+    "gender",
+    "age_range",
+    "city",
+    "status",
+    "frozen_reason",
+    "privacy_version",
+    "agreed_at",
+    "last_login_at"
+   ],
+   "constraints": "`phone_hash` 唯一；`status` ACTIVE / FROZEN / CANCELED；冻结不可登录与新增交易"
+  },
+  {
+   "table": "user_login_log",
+   "fields": [
+    "id",
+    "user_id",
+    "phone_hash",
+    "login_type",
+    "ip",
+    "ua",
+    "result",
+    "reason"
+   ],
+   "constraints": "只追加；`user_id, created_at` 索引"
+  },
+  {
+   "table": "consent_record",
+   "fields": [
+    "id",
+    "user_id",
+    "doc_type",
+    "version",
+    "agreed_at",
+    "ip"
+   ],
+   "constraints": "`user_id, doc_type, version` 唯一"
+  },
+  {
+   "table": "counselor",
+   "fields": [
+    "id",
+    "user_id",
+    "name",
+    "avatar",
+    "gender",
+    "title_tags",
+    "specialties",
+    "tags",
+    "bio",
+    "city",
+    "district",
+    "years_exp",
+    "audit_badge_year",
+    "work_status",
+    "account_status",
+    "switch_consult",
+    "switch_listen",
+    "switch_dispatch",
+    "presale_enabled",
+    "rating",
+    "service_count"
+   ],
+   "constraints": "`user_id` 唯一；`account_status` ACTIVE / FROZEN / RESTRICTED；`work_status` ONLINE / BUSY / OFFLINE"
+  },
+  {
+   "table": "counselor_cert",
+   "fields": [
+    "id",
+    "counselor_id",
+    "type",
+    "status",
+    "payload",
+    "reject_reason",
+    "submitted_at",
+    "approved_at"
+   ],
+   "constraints": "`type` 见 AI 文档 3.2；`counselor_id, type` 索引"
+  },
+  {
+   "table": "counselor_profile_item",
+   "fields": [
+    "id",
+    "counselor_id",
+    "category",
+    "payload",
+    "audit_status",
+    "sort"
+   ],
+   "constraints": "专业信息 / 执业档案 / 受训 / 体验 / 督导 / 工作 / 相册统一条目；`category` 校验 payload"
+  },
+  {
+   "table": "counselor_special_rule",
+   "fields": [
+    "id",
+    "counselor_id",
+    "rule_type",
+    "title",
+    "content",
+    "enabled",
+    "min_sessions"
+   ],
+   "constraints": "平台规则只读；自定义规则可启停"
+  },
+  {
+   "table": "counselor_product",
+   "fields": [
+    "id",
+    "counselor_id",
+    "title",
+    "topic_tags",
+    "description",
+    "modes",
+    "duration_options",
+    "status",
+    "audit_status",
+    "updated_at"
+   ],
+   "constraints": "`modes` 为数组（mode + price_cent）；`status` DRAFT / PENDING_REVIEW / ON_SALE / OFF_SHELF / REJECTED"
+  },
+  {
+   "table": "listening_package",
+   "fields": [
+    "id",
+    "counselor_id",
+    "name",
+    "price_cent",
+    "duration_min",
+    "is_welfare",
+    "status"
+   ],
+   "constraints": "0 元公益包允许 `price_cent=0`"
+  },
+  {
+   "table": "schedule_slot",
+   "fields": [
+    "id",
+    "counselor_id",
+    "date",
+    "start_at",
+    "end_at",
+    "status",
+    "order_id",
+    "appointment_id",
+    "source"
+   ],
+   "constraints": "`status` AVAILABLE / LOCKED / BOOKED；同一咨询师不可重叠（应用事务 + 唯一冲突校验）"
+  },
+  {
+   "table": "service_order",
+   "fields": [
+    "id",
+    "order_no",
+    "type",
+    "user_id",
+    "counselor_id",
+    "product_id",
+    "package_id",
+    "service_mode",
+    "quantity",
+    "used_count",
+    "unit_price_cent",
+    "total_amount_cent",
+    "discount_cent",
+    "paid_amount_cent",
+    "status",
+    "sub_status",
+    "commission_rate_bp",
+    "counselor_income_cent",
+    "pay_channel",
+    "pay_expire_at",
+    "paid_at",
+    "confirmed_at",
+    "completed_at",
+    "cancel_reason",
+    "refund_status",
+    "version"
+   ],
+   "constraints": "`order_no` 唯一；`user_id, status`、`counselor_id, status` 索引；`version` 乐观锁"
+  },
+  {
+   "table": "order_snapshot",
+   "fields": [
+    "id",
+    "order_id",
+    "product_name",
+    "price_cent",
+    "duration_min",
+    "modes",
+    "commission_rate_bp",
+    "refund_rule",
+    "special_rules",
+    "appointment_json",
+    "sha256",
+    "created_at"
+   ],
+   "constraints": "`order_id` 唯一；不可变"
+  },
+  {
+   "table": "order_appointment",
+   "fields": [
+    "id",
+    "order_id",
+    "seq",
+    "slot_id",
+    "start_at",
+    "end_at",
+    "status"
+   ],
+   "constraints": "`order_id, seq` 唯一；有效预约对同一 `slot_id` 唯一（状态非 CANCELED）"
+  },
+  {
+   "table": "state_transition_log",
+   "fields": [
+    "id",
+    "entity_type",
+    "entity_id",
+    "from_state",
+    "to_state",
+    "actor_id",
+    "actor_role",
+    "reason",
+    "created_at"
+   ],
+   "constraints": "只追加；`entity_type, entity_id, created_at` 索引"
+  },
+  {
+   "table": "payment_record",
+   "fields": [
+    "id",
+    "payment_no",
+    "order_id",
+    "channel",
+    "amount_cent",
+    "status",
+    "channel_trade_no",
+    "paid_at",
+    "idempotency_key"
+   ],
+   "constraints": "`payment_no` 唯一；`channel_trade_no` 唯一；`idempotency_key` 唯一"
+  },
+  {
+   "table": "payment_callback_log",
+   "fields": [
+    "id",
+    "channel",
+    "callback_no",
+    "payload",
+    "verify_result",
+    "process_result",
+    "created_at"
+   ],
+   "constraints": "`channel, callback_no` 唯一；保留原始回调"
+  },
+  {
+   "table": "refund_order",
+   "fields": [
+    "id",
+    "refund_no",
+    "order_id",
+    "payment_id",
+    "amount_cent",
+    "refund_type",
+    "responsibility",
+    "reason_code",
+    "reason_text",
+    "status",
+    "review_stage",
+    "need_second_review",
+    "first_reviewer_id",
+    "second_reviewer_id",
+    "channel_refund_no",
+    "snapshot",
+    "created_at"
+   ],
+   "constraints": "`refund_no` 唯一；`order_id` 索引；`status` 见枚举；`review_stage` NONE / FIRST / SECOND / DONE"
+  },
+  {
+   "table": "dispatch_record",
+   "fields": [
+    "id",
+    "order_id",
+    "counselor_id",
+    "status",
+    "timeout_at",
+    "accepted_at",
+    "fail_reason"
+   ],
+   "constraints": "`order_id, status` 索引；唯一活跃派单 `(order_id, status=WAITING)` 由服务层 + 唯一键保障"
+  },
+  {
+   "table": "conversation",
+   "fields": [
+    "id",
+    "type",
+    "order_id",
+    "user_id",
+    "counselor_id",
+    "status",
+    "read_only",
+    "started_at",
+    "ended_at",
+    "end_reason",
+    "base_duration_sec",
+    "extra_duration_sec",
+    "version"
+   ],
+   "constraints": "`type` PRESALE / ORDER；ORDER 时 `order_id` 唯一；`status` OPEN / PENDING / SERVING / ENDED"
+  },
+  {
+   "table": "message",
+   "fields": [
+    "id",
+    "session_id",
+    "seq",
+    "sender_id",
+    "sender_role",
+    "type",
+    "content",
+    "client_msg_id",
+    "created_at",
+    "recalled_at",
+    "risk_flag"
+   ],
+   "constraints": "唯一 `(session_id, client_msg_id)`；唯一 `(session_id, seq)`；撤回保留原文并写 `recalled_at`"
+  },
+  {
+   "table": "message_read",
+   "fields": [
+    "id",
+    "session_id",
+    "user_id",
+    "last_read_seq",
+    "updated_at"
+   ],
+   "constraints": "唯一 `(session_id, user_id)`"
+  },
+  {
+   "table": "call_record",
+   "fields": [
+    "id",
+    "session_id",
+    "order_id",
+    "initiator_id",
+    "call_type",
+    "status",
+    "started_at",
+    "answered_at",
+    "ended_at",
+    "duration_sec",
+    "billable_sec"
+   ],
+   "constraints": "同一订单同一时刻仅允许一个 RINGING / ACCEPTED 通话（服务层锁 + 查询校验）"
+  },
+  {
+   "table": "extra_time_request",
+   "fields": [
+    "id",
+    "session_id",
+    "order_id",
+    "initiator_id",
+    "minutes",
+    "amount_cent",
+    "status",
+    "expires_at",
+    "responded_at"
+   ],
+   "constraints": "`status` PENDING / ACCEPTED / REJECTED / EXPIRED / CANCELED；同一订单同时仅一个 PENDING"
+  },
+  {
+   "table": "counseling_record",
+   "fields": [
+    "id",
+    "order_id",
+    "appointment_id",
+    "counselor_id",
+    "payload",
+    "submitted_at"
+   ],
+   "constraints": "每次预约一条；`order_id, appointment_id` 唯一"
+  },
+  {
+   "table": "evaluation",
+   "fields": [
+    "id",
+    "order_id",
+    "user_id",
+    "counselor_id",
+    "rating",
+    "tags",
+    "content",
+    "anonymous",
+    "reply_content",
+    "replied_at",
+    "created_at"
+   ],
+   "constraints": "`order_id` 唯一；rating 1–5；content ≤500 字；回复 ≤500 字且仅一次"
+  },
+  {
+   "table": "content_item",
+   "fields": [
+    "id",
+    "type",
+    "title",
+    "summary",
+    "cover_url",
+    "body_url",
+    "duration_min",
+    "category",
+    "status",
+    "sort",
+    "published_at"
+   ],
+   "constraints": "`type` ARTICLE / VIDEO / COURSE / MEDITATION；`status` DRAFT / PUBLISHED / OFFLINE"
+  },
+  {
+   "table": "home_slot",
+   "fields": [
+    "id",
+    "slot_code",
+    "title",
+    "image_url",
+    "link_type",
+    "link_value",
+    "start_at",
+    "end_at",
+    "status",
+    "sort"
+   ],
+   "constraints": "`slot_code, status` 索引；生效时间过滤"
+  },
+  {
+   "table": "assessment_definition",
+   "fields": [
+    "id",
+    "title",
+    "description",
+    "price_cent",
+    "question_count",
+    "status",
+    "disclaimer",
+    "result_template"
+   ],
+   "constraints": "`status` DRAFT / PUBLISHED / OFFLINE；下架不影响已支付订单"
+  },
+  {
+   "table": "assessment_question",
+   "fields": [
+    "id",
+    "assessment_id",
+    "seq",
+    "type",
+    "title",
+    "options",
+    "score_rule"
+   ],
+   "constraints": "`assessment_id, seq` 唯一"
+  },
+  {
+   "table": "assessment_order",
+   "fields": [
+    "id",
+    "order_id",
+    "user_id",
+    "assessment_id",
+    "status",
+    "answers",
+    "report",
+    "paid_at",
+    "submitted_at",
+    "progress"
+   ],
+   "constraints": "`order_id` 唯一；`status` PENDING_PAY / IN_PROGRESS / COMPLETED / CANCELED / REFUNDED"
+  },
+  {
+   "table": "wallet_account",
+   "fields": [
+    "id",
+    "counselor_id",
+    "platform_balance_cent",
+    "wechat_balance_cent",
+    "frozen_cent",
+    "version"
+   ],
+   "constraints": "`counselor_id` 唯一；CHECK 各项余额 ≥ 0；`version` 乐观锁"
+  },
+  {
+   "table": "wallet_transaction",
+   "fields": [
+    "id",
+    "account_id",
+    "biz_type",
+    "balance_type",
+    "amount_cent",
+    "balance_after_cent",
+    "order_id",
+    "idempotency_key",
+    "created_at"
+   ],
+   "constraints": "只追加；`idempotency_key` 唯一；`account_id, created_at` 索引"
+  },
+  {
+   "table": "withdrawal",
+   "fields": [
+    "id",
+    "counselor_id",
+    "account_id",
+    "amount_cent",
+    "fee_cent",
+    "actual_amount_cent",
+    "bank_info",
+    "status",
+    "review_stage",
+    "need_second_review",
+    "first_reviewer_id",
+    "second_reviewer_id",
+    "reject_reason",
+    "channel_txn_no",
+    "created_at",
+    "reviewed_at",
+    "paid_at"
+   ],
+   "constraints": "`status` PENDING / PAID / REJECTED / FAILED；`review_stage` FIRST / SECOND / DONE；`counselor_id, created_at` 索引"
+  },
+  {
+   "table": "bank_card",
+   "fields": [
+    "id",
+    "counselor_id",
+    "bank_name",
+    "branch_name",
+    "account_name_cipher",
+    "card_no_cipher",
+    "card_no_tail",
+    "is_default"
+   ],
+   "constraints": "同一咨询师默认卡唯一；敏感字段加密"
+  },
+  {
+   "table": "reconciliation_batch",
+   "fields": [
+    "id",
+    "batch_no",
+    "channel",
+    "biz_date",
+    "total_count",
+    "total_amount_cent",
+    "diff_count",
+    "status"
+   ],
+   "constraints": "`batch_no` 唯一；按日唯一 `(channel, biz_date)`"
+  },
+  {
+   "table": "reconciliation_diff",
+   "fields": [
+    "id",
+    "batch_id",
+    "ref_type",
+    "ref_no",
+    "expected_amount_cent",
+    "actual_amount_cent",
+    "diff_type",
+    "status"
+   ],
+   "constraints": "`batch_id` 索引；差异处理留痕"
+  },
+  {
+   "table": "review_task",
+   "fields": [
+    "id",
+    "task_no",
+    "biz_type",
+    "biz_id",
+    "submitter_id",
+    "status",
+    "assignee_admin_id",
+    "reason_code",
+    "reason_text",
+    "snapshot",
+    "reviewed_at",
+    "version"
+   ],
+   "constraints": "`task_no` 唯一；同一 `biz_type, biz_id` 仅允许一个 PENDING；`version` 乐观锁"
+  },
+  {
+   "table": "review_log",
+   "fields": [
+    "id",
+    "task_id",
+    "action",
+    "admin_id",
+    "reason_code",
+    "reason_text",
+    "before_snapshot",
+    "after_snapshot",
+    "trace_id",
+    "created_at"
+   ],
+   "constraints": "只追加"
+  },
+  {
+   "table": "complaint_ticket",
+   "fields": [
+    "id",
+    "ticket_no",
+    "user_id",
+    "source_type",
+    "order_id",
+    "session_id",
+    "type",
+    "title",
+    "content",
+    "attachments",
+    "status",
+    "handler_admin_id",
+    "conclusion",
+    "created_at"
+   ],
+   "constraints": "`ticket_no` 唯一；`status` OPEN / PROCESSING / RESOLVED / REJECTED / CLOSED"
+  },
+  {
+   "table": "ticket_event",
+   "fields": [
+    "id",
+    "ticket_id",
+    "action",
+    "operator_type",
+    "operator_id",
+    "content",
+    "attachments",
+    "created_at"
+   ],
+   "constraints": "只追加；工单时间线"
+  },
+  {
+   "table": "conversation_access_request",
+   "fields": [
+    "id",
+    "request_no",
+    "ticket_id",
+    "order_id",
+    "session_id",
+    "applicant_id",
+    "reason",
+    "scope",
+    "status",
+    "approver_id",
+    "approved_at",
+    "expires_at"
+   ],
+   "constraints": "`request_no` 唯一；`status` REQUESTED / APPROVED / REJECTED / EXPIRED / REVOKED"
+  },
+  {
+   "table": "conversation_access_log",
+   "fields": [
+    "id",
+    "request_id",
+    "admin_id",
+    "session_id",
+    "action",
+    "viewed_seq_from",
+    "viewed_seq_to",
+    "ip",
+    "ua",
+    "created_at"
+   ],
+   "constraints": "只追加；每次进入查看与翻页写日志"
+  },
+  {
+   "table": "config_item",
+   "fields": [
+    "id",
+    "config_key",
+    "config_group",
+    "config_name",
+    "value",
+    "value_type",
+    "need_review",
+    "current_version"
+   ],
+   "constraints": "`config_key` 唯一；当前生效值由已发布版本回写缓存"
+  },
+  {
+   "table": "config_version",
+   "fields": [
+    "id",
+    "config_key",
+    "version_no",
+    "value",
+    "status",
+    "approval_status",
+    "submitted_by",
+    "reviewed_by",
+    "published_by",
+    "published_at",
+    "change_reason",
+    "created_at"
+   ],
+   "constraints": "唯一 `(config_key, version_no)`；只追加历史"
+  },
+  {
+   "table": "admin_audit_log",
+   "fields": [
+    "id",
+    "admin_id",
+    "admin_name",
+    "role_codes",
+    "module",
+    "action",
+    "biz_type",
+    "biz_id",
+    "reason_code",
+    "reason_text",
+    "before_data",
+    "after_data",
+    "ip",
+    "ua",
+    "trace_id",
+    "result",
+    "created_at"
+   ],
+   "constraints": "只追加；`admin_id, created_at`、`biz_type, biz_id` 索引"
+  },
+  {
+   "table": "notification",
+   "fields": [
+    "id",
+    "user_id",
+    "user_type",
+    "type",
+    "title",
+    "body",
+    "ref_type",
+    "ref_id",
+    "read_at",
+    "created_at"
+   ],
+   "constraints": "`user_id, created_at` 索引"
+  },
+  {
+   "table": "file_object",
+   "fields": [
+    "id",
+    "object_key",
+    "mime",
+    "size",
+    "sha256",
+    "uploader_type",
+    "uploader_id",
+    "biz_type",
+    "biz_id",
+    "private_flag"
+   ],
+   "constraints": "`object_key` 唯一；私有对象仅签名访问"
+  },
+  {
+   "table": "outbox_event",
+   "fields": [
+    "id",
+    "event_id",
+    "event_type",
+    "aggregate_type",
+    "aggregate_id",
+    "payload",
+    "status",
+    "retry_count",
+    "next_retry_at",
+    "created_at"
+   ],
+   "constraints": "`event_id` 唯一；`status, next_retry_at` 索引"
+  }
+ ],
+ "pii": {
+  "status": "candidate-需安全/法务复核",
+  "basis": "SDD §3.2 字段名启发式，不是批准结论",
+  "direct_identifier": [
+   {
+    "table": "user",
+    "field": "phone_cipher"
+   },
+   {
+    "table": "user",
+    "field": "phone_hash"
+   },
+   {
+    "table": "user_login_log",
+    "field": "phone_hash"
+   },
+   {
+    "table": "counselor",
+    "field": "name"
+   },
+   {
+    "table": "bank_card",
+    "field": "account_name_cipher"
+   },
+   {
+    "table": "bank_card",
+    "field": "card_no_cipher"
+   },
+   {
+    "table": "bank_card",
+    "field": "card_no_tail"
+   },
+   {
+    "table": "withdrawal",
+    "field": "bank_info"
+   }
+  ],
+  "quasi_identifier": [
+   {
+    "table": "user",
+    "field": "nickname"
+   },
+   {
+    "table": "user",
+    "field": "avatar"
+   },
+   {
+    "table": "user",
+    "field": "gender"
+   },
+   {
+    "table": "user",
+    "field": "age_range"
+   },
+   {
+    "table": "user",
+    "field": "city"
+   },
+   {
+    "table": "counselor",
+    "field": "avatar"
+   },
+   {
+    "table": "counselor",
+    "field": "gender"
+   },
+   {
+    "table": "counselor",
+    "field": "city"
+   },
+   {
+    "table": "counselor",
+    "field": "district"
+   },
+   {
+    "table": "counselor",
+    "field": "bio"
+   },
+   {
+    "table": "user_login_log",
+    "field": "ip"
+   },
+   {
+    "table": "user_login_log",
+    "field": "ua"
+   },
+   {
+    "table": "conversation_access_log",
+    "field": "ip"
+   },
+   {
+    "table": "conversation_access_log",
+    "field": "ua"
+   },
+   {
+    "table": "admin_audit_log",
+    "field": "admin_name"
+   }
+  ],
+  "sensitive_content": [
+   {
+    "table": "counselor_cert",
+    "field": "payload"
+   },
+   {
+    "table": "counselor_profile_item",
+    "field": "payload"
+   },
+   {
+    "table": "counseling_record",
+    "field": "payload"
+   },
+   {
+    "table": "assessment_order",
+    "field": "answers"
+   },
+   {
+    "table": "assessment_order",
+    "field": "report"
+   },
+   {
+    "table": "message",
+    "field": "content"
+   },
+   {
+    "table": "evaluation",
+    "field": "content"
+   },
+   {
+    "table": "evaluation",
+    "field": "reply_content"
+   },
+   {
+    "table": "complaint_ticket",
+    "field": "content"
+   },
+   {
+    "table": "complaint_ticket",
+    "field": "attachments"
+   },
+   {
+    "table": "ticket_event",
+    "field": "content"
+   },
+   {
+    "table": "ticket_event",
+    "field": "attachments"
+   },
+   {
+    "table": "review_task",
+    "field": "snapshot"
+   },
+   {
+    "table": "review_log",
+    "field": "before_snapshot"
+   },
+   {
+    "table": "review_log",
+    "field": "after_snapshot"
+   },
+   {
+    "table": "order_snapshot",
+    "field": "appointment_json"
+   }
+  ],
+  "note": "加密/脱敏/访问审计须逐项确认；未知项不得按已识别处理"
+ }
+}

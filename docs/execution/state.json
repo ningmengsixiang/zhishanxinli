@@ -1,0 +1,57 @@
+{
+  "project_id": "zhishanxinli-v2",
+  "spec_version": "0.2.0",
+  "status": "草稿",
+  "updated_at": "2026-12-17",
+  "phase": "readiness",
+  "milestone": "准备",
+  "gates": {
+    "G1": "草稿通过",
+    "G2": "未通过（待用户确认冻结）",
+    "G3": "部分：字段级契约草稿；未评审/未冻结",
+    "G4": "结构预演通过，未冻结",
+    "G5": "N/A（无实现）",
+    "G6": "未开始（0 EVD）",
+    "G7": "未验证（CI workflow 已加，未 push / 未实跑）"
+  },
+  "counts": {
+    "REQ": 61,
+    "NFR": 34,
+    "US": 19,
+    "TK": 61,
+    "SC": 100,
+    "TC": 134,
+    "MATRIX_ROWS": 332,
+    "RESULT_PASS": 0,
+    "RESULT_UNEXECUTED": 332,
+    "EVD": 0,
+    "features": 39,
+    "API_IDS": 120,
+    "API_OPERATIONS": 127,
+    "ERROR_CODES": 31,
+    "API_ROWS_FILLED": 294,
+    "API_ROWS_BLANK": 38
+  },
+  "blockers": [
+    "CLAR-030 冻结未确认",
+    "GAP-001-13 API schema 评审",
+    "GAP-001-14 类型化 DDL / 迁移未执行",
+    "GAP-001-17 无应用代码 / 0 EVD",
+    "GAP-001-18 未冻结",
+    "GitHub 未认证 / 未 push"
+  ],
+  "next_action": [
+    "用户确认 CLAR-030 冻结候选（0.2.0→1.0.0）",
+    "用户追认 CLAR-029 / DCF-001 改号",
+    "G3：review 字段级 schema 与类型化 DDL",
+    "M0：git commit、CI 实跑、测试骨架",
+    "按 TK-001 开始业务任务并写 EVD"
+  ],
+  "validations": {
+    "verify_docs": "PASS 153",
+    "verify_selfdev": "PASS (0 error, 0 warning)",
+    "check_matrix_draft": "PASS 332 rows 0 warnings",
+    "check_matrix_frozen_preflight": "PASS 332 rows 0 warnings (preflight only, not frozen)",
+    "log": "docs/execution/l0-validation-2026-12-17.log"
+  }
+}

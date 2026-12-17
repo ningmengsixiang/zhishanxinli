@@ -1,0 +1,52 @@
+$ python3 docs/verify_docs.py
+PASS
+{
+  "checks": 153,
+  "prd_h1": 12,
+  "prd_whiteboards": 8,
+  "prd_tables": 16,
+  "ai_h1": 17,
+  "ai_whiteboards": 3,
+  "pdd_page_ids": 17,
+  "bdd_features": 26,
+  "bdd_scenarios": 85,
+  "tdd_mermaid": 2,
+  "sdd_mermaid": 4,
+  "sdd_ddl": 5
+}
+---
+$ python3 docs/verify_selfdev.py
+PASS
+{
+ "markdown_total": 42,
+ "yaml_ok": 39,
+ "reqs": 61,
+ "nfrs": 34,
+ "us": 19,
+ "tcs": 134,
+ "scs": 100,
+ "features": 39,
+ "api_operations": 127,
+ "api_ids": 120,
+ "matrix_rows": 332,
+ "result": {
+  "未执行": 332
+ },
+ "core": {
+  "是": 298,
+  "否": 34
+ },
+ "evidence_rows": 0,
+ "passed_rows": 0,
+ "api_rows_filled": 294,
+ "check_matrix_draft_exit": 0
+}
+---
+$ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 0.2.0
+
+通过：332 行，0 个警告
+---
+$ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 0.2.0
+
+通过：332 行，0 个警告
+--- END ---

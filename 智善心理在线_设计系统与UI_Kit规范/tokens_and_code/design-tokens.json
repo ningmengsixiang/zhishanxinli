@@ -1,0 +1,69 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "brand": "智善心理在线",
+    "baseWidthPt": 375,
+    "baseWidthRpx": 750
+  },
+  "color": {
+    "brand": {
+      "primary": { "$value": "#FF883D", "$type": "color" },
+      "primaryPressed": { "$value": "#E6732B", "$type": "color" },
+      "primaryDeep": { "$value": "#E3782E", "$type": "color" },
+      "primarySoft": { "$value": "#EA9460", "$type": "color" },
+      "gold": { "$value": "#E3B64A", "$type": "color" },
+      "tintBg": { "$value": "#FFF7F1", "$type": "color" },
+      "tintBorder": { "$value": "#FAB484", "$type": "color" }
+    },
+    "bg": {
+      "brandGradientStart": { "$value": "#FFE3CE", "$type": "color" },
+      "brandGradientMid": { "$value": "#FFEFE4", "$type": "color" },
+      "page": { "$value": "#FFFFFF", "$type": "color" },
+      "pageMuted": { "$value": "#FAFAFA", "$type": "color" },
+      "card": { "$value": "#FFFFFF", "$type": "color" },
+      "input": { "$value": "#F7F7F7", "$type": "color" },
+      "darkAction": { "$value": "#2B2B2B", "$type": "color" }
+    },
+    "text": {
+      "primary": { "$value": "#1E1F23", "$type": "color" },
+      "body": { "$value": "#333333", "$type": "color" },
+      "secondary": { "$value": "#666666", "$type": "color" },
+      "tertiary": { "$value": "#999999", "$type": "color" }
+    },
+    "border": {
+      "divider": { "$value": "#F0F0F0", "$type": "color" },
+      "card": { "$value": "#EEEEEE", "$type": "color" }
+    },
+    "semantic": {
+      "priceRed": { "$value": "#FF3444", "$type": "color" },
+      "success": { "$value": "#34C759", "$type": "color" },
+      "info": { "$value": "#4A90E2", "$type": "color" },
+      "warning": { "$value": "#FF9F43", "$type": "color" }
+    },
+    "bento": {
+      "consultStart": { "$value": "#FF6EB4", "$type": "color" },
+      "consultEnd": { "$value": "#FF9AD0", "$type": "color" },
+      "testStart": { "$value": "#7C6DFF", "$type": "color" },
+      "testEnd": { "$value": "#A79BFF", "$type": "color" },
+      "hotlineStart": { "$value": "#FFA238", "$type": "color" },
+      "hotlineEnd": { "$value": "#FFC36B", "$type": "color" },
+      "wikiStart": { "$value": "#52A6FF", "$type": "color" },
+      "wikiEnd": { "$value": "#8AC5FF", "$type": "color" }
+    }
+  },
+  "spacing": {
+    "xs": { "$value": "4pt", "$type": "dimension" },
+    "sm": { "$value": "8pt", "$type": "dimension" },
+    "md": { "$value": "12pt", "$type": "dimension" },
+    "lg": { "$value": "16pt", "$type": "dimension" },
+    "xl": { "$value": "20pt", "$type": "dimension" },
+    "xxl": { "$value": "24pt", "$type": "dimension" }
+  },
+  "radius": {
+    "xs": { "$value": "4pt", "$type": "dimension" },
+    "sm": { "$value": "8pt", "$type": "dimension" },
+    "md": { "$value": "12pt", "$type": "dimension" },
+    "lg": { "$value": "16pt", "$type": "dimension" },
+    "pill": { "$value": "9999pt", "$type": "dimension" }
+  }
+}
