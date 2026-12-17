@@ -67,5 +67,14 @@
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
   "evd_count": 122,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
-  "github_actions_success_commit": "acd1c32"
+  "github_actions_success_commit": "acd1c32",
+  "acceptance_snapshot": {
+    "date": "2026-12-18",
+    "verdict": "不通过（未满足验收条件）",
+    "passed": 315,
+    "unexecuted": 17,
+    "core_passed": 296,
+    "core_total": 298,
+    "document": "docs/04-delivery/ACCEPT-ROUND-001.md"
+  }
 }

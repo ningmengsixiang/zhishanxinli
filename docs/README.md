@@ -131,3 +131,5 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 0.1.0 | 2026-12-17 | 自开发文档体系首版：治理 13 份、REQ/NFR/US/TK、100 SC feature、134 TC、332 行矩阵、API-001 index-level、TEST/UI/DATA、交付模板、两个校验器。
 
 - [NFR-STATUS-001](03-quality/NFR-STATUS-001.md) — NFR-201–234 验证状态评审
+
+- [ACCEPT-ROUND-001](04-delivery/ACCEPT-ROUND-001.md) — 当前部分验收快照（不通过）
