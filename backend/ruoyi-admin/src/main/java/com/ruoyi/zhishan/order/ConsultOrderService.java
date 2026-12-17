@@ -52,4 +52,36 @@ public final class ConsultOrderService {
     public int timeoutTaskCount() { return timeoutTasks; }
     public boolean isSlotVisibleToUser(long slotId) { String s = slotState.get(slotId); return !("LOCKED".equals(s) || "BOOKED".equals(s)); }
     public List<Order> allOrders() { return List.copyOf(orders.values()); }
+
+    public static final String PENDING_CONSULT = "待咨询";
+    private final Set<String> refunds = new LinkedHashSet<>();
+    private boolean conversationCreated;
+    private int userNotices, counselorNotices, confirmTimeoutCancelled;
+
+    public synchronized boolean confirm(String orderId) {
+        var o = orders.get(orderId);
+        if (o == null || !PENDING_CONFIRM.equals(o.state())) return false;
+        orders.put(orderId, new Order(o.id(), o.slotId(), PENDING_CONSULT, o.priceCent(), o.commissionRateBp(), o.durationMin()));
+        conversationCreated = true; userNotices++; confirmTimeoutCancelled++;
+        return true;
+    }
+    public synchronized boolean reject(String orderId, String reason) {
+        var o = orders.get(orderId);
+        if (o == null || !PENDING_CONFIRM.equals(o.state()) || reason == null || reason.isBlank()) return false;
+        orders.put(orderId, new Order(o.id(), o.slotId(), CANCELED, o.priceCent(), o.commissionRateBp(), o.durationMin()));
+        refunds.add(orderId); slotState.remove(o.slotId()); userNotices++; counselorNotices++;
+        return true;
+    }
+    public synchronized void expireConfirm(String orderId) {
+        var o = orders.get(orderId);
+        if (o != null && PENDING_CONFIRM.equals(o.state())) {
+            orders.put(orderId, new Order(o.id(), o.slotId(), CANCELED, o.priceCent(), o.commissionRateBp(), o.durationMin()));
+            refunds.add(orderId); slotState.remove(o.slotId()); userNotices++; confirmTimeoutCancelled++;
+        }
+    }
+    public boolean hasRefund(String orderId) { return refunds.contains(orderId); }
+    public boolean isConversationCreated() { return conversationCreated; }
+    public int userNoticeCount() { return userNotices; }
+    public int counselorNoticeCount() { return counselorNotices; }
+    public int confirmTimeoutCancelledCount() { return confirmTimeoutCancelled; }
 }
