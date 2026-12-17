@@ -60,7 +60,7 @@ changelog:
 ## E. 版本、变更与门禁 — ❌ 未通过
 
 - 统一 spec_version 0.2.0（草稿），旧版号在 legacy_version；changelog 已写；previous 0.1.0 记录保留。
-- G2/G3/G4 未正式通过；G5–G7 未开始或未验证；CLAR-030 未确认；GitHub 未登录，未 push。
+- G2/G3/G4 未正式通过；G5–G7 未开始或未验证；CLAR-030 未确认；已通过 SSH 推送 GitHub main（4a2be5c）。
 - DCF-001 已按建议解决（待用户追认）；未新增 CR；未声称冻结。
 
 ## F. 交接与执行约定 — ✅
@@ -79,5 +79,5 @@ changelog:
 
 - **总体结论：不可声明「具备 AI 自主验收通过能力」；可交付为 0.2.0 文档草稿。**
 - 0.2.0 相比 0.1.0：WBS 缺口与 DCF-001、api_id 0→294、G3 字段级与数据清单、CI 模板已闭合/改善。
-- 仍阻断：CLAR-030 冻结、G3 schema 评审 / 类型化 DDL、0 条执行 / 0 EVD、无应用代码、GitHub 未认证未 push。
+- 仍阻断：CLAR-030 冻结、G3 schema 评审 / 类型化 DDL、0 条执行 / 0 EVD、无应用代码。
 - 建议：先行 M0（建 git、CI 实际跑、测试骨架）；用户确认冻结后再做业务任务。

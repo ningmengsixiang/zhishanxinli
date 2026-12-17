@@ -12,7 +12,7 @@
     "G4": "结构预演通过，未冻结",
     "G5": "N/A（无实现）",
     "G6": "未开始（0 EVD）",
-    "G7": "未验证（CI workflow 已加，未 push / 未实跑）"
+    "G7": "未验证（已 push main 4a2be5c；CI 未实跑）"
   },
   "counts": {
     "REQ": 61,
@@ -37,8 +37,7 @@
     "GAP-001-13 API schema 评审",
     "GAP-001-14 类型化 DDL / 迁移未执行",
     "GAP-001-17 无应用代码 / 0 EVD",
-    "GAP-001-18 未冻结",
-    "GitHub 未认证 / 未 push"
+    "GAP-001-18 未冻结"
   ],
   "next_action": [
     "用户确认 CLAR-030 冻结候选（0.2.0→1.0.0）",
@@ -56,5 +55,6 @@
   },
   "git_commit": "0a84132",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
-  "push_status": "blocked: gh / git credentials not configured"
+  "push_status": "pushed: origin/main = 4a2be5c",
+  "remote_sha": "4a2be5c75d22687801ac08320fef1005db57e781"
 }

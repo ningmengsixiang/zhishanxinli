@@ -16,7 +16,7 @@
 - 规模：61 REQ、34 NFR、19 US、61 TK、100 SC、134 TC、332 MATRIX 行、39 个 .feature、120 API ID / 127 operations、31 错误码。
 - 0.2.0 改善：WBS 61/61 有任务；T-90 冲突按建议改号 T-91；API 字段级草稿；DATA schema JSON（48 表 / 490 字段，PII 候选 39，迁移设计）；MATRIX.api_id 294/332；CI workflow、PR 模板、verify.sh。
 - 机器结果：verify_docs 153 项 PASS；verify_selfdev PASS；check_matrix（draft / frozen 预演）0 警告。
-- 仍需：用户冻结（CLAR-030）；G3 schema 评审 / 类型化 DDL；应用代码与 EVD（0）；GitHub 认证（未 push）。
+- 仍需：用户冻结（CLAR-030）；G3 schema 评审 / 类型化 DDL；应用代码与 EVD（0）。已 push main 4a2be5c。
 
 ## 2. 目录导航
 

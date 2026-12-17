@@ -11,7 +11,7 @@
 - MATRIX：api_id 回填 294/332；仍 332 未执行、0 EVD。
 - 仓库：.github/workflows/docs-check.yml、.github/pull_request_template.md、.github/CODEOWNERS、scripts/verify.sh。
 - 自检：verify_docs 153 PASS；verify_selfdev PASS；check_matrix draft/frozen 预演 PASS。
-- 未闭合：CLAR-030 冻结；G3 schema 评审 / 类型化 DDL；0 条执行 / 0 EVD；无应用代码；GitHub 未认证未 push。
+- 未闭合：CLAR-030 冻结；G3 schema 评审 / 类型化 DDL；0 条执行 / 0 EVD；无应用代码；已通过 SSH 推送 GitHub main（4a2be5c）。
 
 ## 0.1.0 — 2026-12-17 — 草稿（未冻结）
 

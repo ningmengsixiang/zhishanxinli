@@ -10,7 +10,8 @@
 - 未就绪：G2 冻结、G3 schema 评审/类型化 DDL、G4 冻结；G5–G7 无应用实现 / 0 EVD（CI 仅跑文档校验）。
 - 唯一可立即做的事：文档评审、L0 检查、无业务依赖的 M0 工程基线准备。
 - 0.2.0 已闭合：WBS 61/61、DCF-001 改号 T-91、API 字段级草稿、DATA schema / PII 候选 / 迁移、api_id 294/332、CI workflow / PR 模板。
-- 当前阻断：CLAR-030（冻结未确认）、GAP-001-13/14 的 schema 评审 / 类型化 DDL、GAP-001-17（无应用代码/无 EVD）、GitHub 未认证未 push。
+- 当前阻断：CLAR-030（冻结未确认）、GAP-001-13/14 的 schema 评审 / 类型化 DDL、GAP-001-17（无应用代码/无 EVD）。
+- 已通过 SSH 推送 GitHub main（4a2be5c）。
 
 ## 1. 开工前必读（按顺序）
 

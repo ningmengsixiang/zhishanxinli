@@ -17,7 +17,7 @@ changelog:
 
 - **已验证目标的定义链已成形**：REQ 61 → SC 100 → TC 134 → MATRIX 332 行；NFR 34 全部有阈值 + TC；frozen 规则预演 PASS。
 - **0.2.0 改善**：WBS 61/61 有任务；MATRIX.api_id 已回填 294/332（34 NFR 无接口、REQ-001/033 4 行无 API）；API-001 字段级草稿（127 ops / 120 API ID / 31 错误码 enum）；DATA 48 表 490 字段 JSON + PII 候选 39 + 迁移设计；CI docs-check 已定义。
-- **但仍不能打勾**：① G3 schema 由 io 摘要推导（未评审/未冻结）且 DATA 缺类型化 DDL；② 0 条执行、0 EVD、无应用代码；③ G2 未获用户冻结确认；④ GitHub 未认证、未 push。
+- **但仍不能打勾**：① G3 schema 由 io 摘要推导（未评审/未冻结）且 DATA 缺类型化 DDL；② 0 条执行、0 EVD、无应用代码；③ G2 未获用户冻结确认；④ 已通过 SSH 推送 GitHub main（4a2be5c）。
 - 建议结论：**文档级验证目标齐全度 = 结构齐全（待确认）；执行级验证目标齐全度 = 未开始。现阶段不得声称“可以自主验收通过”。**
 
 ## 1. 12 类验证目标（VGT）

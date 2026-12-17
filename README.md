@@ -11,7 +11,7 @@
 
 - **可以**：文档评审、L0 自检、准备 M0 工程基线（建仓 / CI / 测试骨架）。
 - **还不能**：放行业务实现，或宣称“已具备 AI 自主验收通过的能力”。
-- 仍缺：用户冻结（CLAR-030）；G3 schema 评审及类型化 DDL；真实代码与 EVD；GitHub 认证（未 push）。详见 READINESS-001。
+- 仍缺：用户冻结（CLAR-030）；G3 schema 评审及类型化 DDL；真实代码与 EVD。已推送 main 4a2be5c。详见 READINESS-001。
 
 ## 一键自检
 
