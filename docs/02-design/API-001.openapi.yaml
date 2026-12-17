@@ -50,7 +50,8 @@
   "x-error-code-aliases": {
    "AUTH_RATE_LIMITED": "COMMON_RATE_LIMITED"
   },
-  "x-contract-review": "WP-1 self-review 2026-12-17: openapi-spec-validator pass; pending architectural sign-off"
+  "x-contract-review": "WP-1 self-review 2026-12-17: openapi-spec-validator pass; pending architectural sign-off",
+  "x-api-review": "G3-API closure 2026-12-17: required + per-op error-code map; openapi-spec-validator pass"
  },
  "servers": [
   {
@@ -164,14 +165,30 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "phone",
+         "scene"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：phone, scene；出：expiresInSec"
     },
     "x-field-summary": "入：phone, scene；出：expiresInSec",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_ACCOUNT_FROZEN",
+     "AUTH_AGREEMENT_REQUIRED",
+     "AUTH_CODE_EXPIRED",
+     "AUTH_CODE_INVALID",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/auth/login/sms": {
@@ -238,14 +255,31 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "phone",
+         "code",
+         "deviceId"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：phone, code, deviceId；出：accessToken, user"
     },
     "x-field-summary": "入：phone, code, deviceId；出：accessToken, user",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_ACCOUNT_FROZEN",
+     "AUTH_AGREEMENT_REQUIRED",
+     "AUTH_CODE_EXPIRED",
+     "AUTH_CODE_INVALID",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/auth/login/wechat": {
@@ -306,14 +340,29 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "code"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：code；出：accessToken, user"
     },
     "x-field-summary": "入：code；出：accessToken, user",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_ACCOUNT_FROZEN",
+     "AUTH_AGREEMENT_REQUIRED",
+     "AUTH_CODE_EXPIRED",
+     "AUTH_CODE_INVALID",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/auth/login/miniapp-phone": {
@@ -377,14 +426,30 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "code",
+         "phoneCode"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：code, phoneCode；出：accessToken, user"
     },
     "x-field-summary": "入：code, phoneCode；出：accessToken, user",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_ACCOUNT_FROZEN",
+     "AUTH_AGREEMENT_REQUIRED",
+     "AUTH_CODE_EXPIRED",
+     "AUTH_CODE_INVALID",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/auth/logout": {
@@ -431,14 +496,27 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "当前 token 失效"
     },
     "x-field-summary": "当前 token 失效",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_ACCOUNT_FROZEN",
+     "AUTH_AGREEMENT_REQUIRED",
+     "AUTH_CODE_EXPIRED",
+     "AUTH_CODE_INVALID",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/users/me": {
@@ -479,7 +557,14 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "昵称、头像、性别、年龄段、城市",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "patch": {
     "operationId": "patchUsersMe",
@@ -524,14 +609,23 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "昵称、头像、性别、年龄段、城市"
     },
     "x-field-summary": "昵称、头像、性别、年龄段、城市",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/users/me/cancel": {
@@ -578,14 +672,23 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "二次确认凭证；状态置 CANCELED"
     },
     "x-field-summary": "二次确认凭证；状态置 CANCELED",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_ACCOUNT_CANCELED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselors": {
@@ -636,6 +739,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -703,6 +812,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -770,6 +885,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -829,7 +950,13 @@
      }
     ],
     "x-field-summary": "服务经验、各 tab 数据、可约摘要、评价摘要",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselors/{id}/follow": {
@@ -886,14 +1013,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "当前用户与目标咨询师"
     },
     "x-field-summary": "当前用户与目标咨询师",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "delete": {
     "operationId": "deleteCounselorsFollow",
@@ -942,7 +1077,13 @@
      }
     ],
     "x-field-summary": "当前用户与目标咨询师",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselors/{id}/slots": {
@@ -1017,7 +1158,13 @@
      }
     ],
     "x-field-summary": "from, to；仅返回 AVAILABLE",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselors/{id}/products": {
@@ -1068,7 +1215,15 @@
      }
     ],
     "x-field-summary": "标题、标签、价格、方式、时长",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/products/{id}": {
@@ -1119,7 +1274,15 @@
      }
     ],
     "x-field-summary": "说明、价格、方式、注意事项",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselors/{id}/presale-session": {
@@ -1182,14 +1345,23 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "出：conversationId；受 presale_enabled 与每日条数限制"
     },
     "x-field-summary": "出：conversationId；受 presale_enabled 与每日条数限制",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/consult-orders": {
@@ -1265,14 +1437,35 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "productId",
+         "serviceMode",
+         "quantity",
+         "appointmentSlotId",
+         "consultationPerson",
+         "questionDesc"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：productId, serviceMode, quantity, appointmentSlotId, consultationPerson, questionDesc；出：orderId, payExpireAt"
     },
     "x-field-summary": "入：productId, serviceMode, quantity, appointmentSlotId, consultationPerson, questionDesc；出：orderId, payExpireAt",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/orders/{id}/pay": {
@@ -1343,14 +1536,30 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "channel"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：channel；出：payParams, expireAt"
     },
     "x-field-summary": "入：channel；出：payParams, expireAt",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/orders": {
@@ -1417,6 +1626,18 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -1468,7 +1689,19 @@
      }
     ],
     "x-field-summary": "订单、预约、会话入口、评价、咨询记录",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/orders/{id}/cancel": {
@@ -1530,14 +1763,30 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：reason；按状态与 24 小时规则判定"
     },
     "x-field-summary": "入：reason；按状态与 24 小时规则判定",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/consult-orders/{id}/confirm": {
@@ -1594,14 +1843,28 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "仅待确认；确认后建会话"
     },
     "x-field-summary": "仅待确认；确认后建会话",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/consult-orders/{id}/reject": {
@@ -1666,14 +1929,31 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "reasonCode",
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：reasonCode, reason；触发退款与释放时段"
     },
     "x-field-summary": "入：reasonCode, reason；触发退款与释放时段",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/consult-orders/{id}/appointments": {
@@ -1741,14 +2021,30 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "slotId"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：slotId；出：appointment"
     },
     "x-field-summary": "入：slotId；出：appointment",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/consult-orders/{id}/records": {
@@ -1813,14 +2109,31 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "appointmentId",
+         "payload"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：appointmentId, payload；满足条件时订单转待评价"
     },
     "x-field-summary": "入：appointmentId, payload；满足条件时订单转待评价",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/orders/{id}/records": {
@@ -1871,7 +2184,19 @@
      }
     ],
     "x-field-summary": "仅订单双方",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/orders/{id}/evaluation": {
@@ -1928,14 +2253,28 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "rating, tags, content, anonymous"
     },
     "x-field-summary": "rating, tags, content, anonymous",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/evaluations/{id}/reply": {
@@ -1992,14 +2331,28 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "content ≤500 字，仅一次"
     },
     "x-field-summary": "content ≤500 字，仅一次",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselors/{id}/evaluations": {
@@ -2058,7 +2411,19 @@
      }
     ],
     "x-field-summary": "cursor",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_PAY_EXPIRED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/listening/counselors": {
@@ -2141,6 +2506,15 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -2192,7 +2566,16 @@
      }
     ],
     "x-field-summary": "评价、简介、资质、服务包",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/listening-orders": {
@@ -2247,14 +2630,28 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "packageId",
+         "serviceMode"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：packageId, serviceMode；0 元包直接进入待服务"
     },
     "x-field-summary": "入：packageId, serviceMode；0 元包直接进入待服务",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/dispatch-records": {
@@ -2313,6 +2710,15 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -2370,14 +2776,25 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "仅 WAITING 且未超时；建会话并开始计时"
     },
     "x-field-summary": "仅 WAITING 且未超时；建会话并开始计时",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_PRODUCT_UNAVAILABLE",
+     "ORDER_SLOT_UNAVAILABLE",
+     "ORDER_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/sessions": {
@@ -2436,6 +2853,16 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -2527,7 +2954,17 @@
      }
     ],
     "x-field-summary": "status, readOnly, remainingSec, peer, order 摘要",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/sessions/{id}/messages": {
@@ -2602,7 +3039,17 @@
      }
     ],
     "x-field-summary": "cursor, limit；按 seq 排序",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "post": {
     "operationId": "createSessionsMessages",
@@ -2657,14 +3104,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "clientMsgId, type, content；幂等"
     },
     "x-field-summary": "clientMsgId, type, content；幂等",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/messages/{id}/recall": {
@@ -2721,14 +3180,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "仅发送后 2 分钟内且为文本 / 图片 / 语音"
     },
     "x-field-summary": "仅发送后 2 分钟内且为文本 / 图片 / 语音",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/sessions/{id}/read": {
@@ -2785,14 +3256,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "lastSeq"
     },
     "x-field-summary": "lastSeq",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/sessions/{id}/calls": {
@@ -2858,14 +3341,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "callType；出：callId, rtcToken"
     },
     "x-field-summary": "callType；出：callId, rtcToken",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "get": {
     "operationId": "getSessionsCalls",
@@ -2922,7 +3417,17 @@
      }
     ],
     "x-field-summary": "cursor",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/hangup": {
@@ -2969,14 +3474,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "按通话状态机校验"
     },
     "x-field-summary": "按通话状态机校验",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/sessions/{id}/extra-time": {
@@ -3033,14 +3550,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "minutes ∈ {15, 30}"
     },
     "x-field-summary": "minutes ∈ {15, 30}",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/extra-time/{id}/respond": {
@@ -3097,14 +3626,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "accept: true / false"
     },
     "x-field-summary": "accept: true / false",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/sessions/{id}/end": {
@@ -3161,14 +3702,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "咨询订单仅咨询师；倾听订单双方均可"
     },
     "x-field-summary": "咨询订单仅咨询师；倾听订单双方均可",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/sessions/{id}/complaints": {
@@ -3225,14 +3778,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "reason, evidence；P1"
     },
     "x-field-summary": "reason, evidence；P1",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "CALL_OUTSIDE_SERVICE",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "EXTRA_TIME_STATE_CONFLICT",
+     "MESSAGE_RECALL_EXPIRED",
+     "SESSION_READ_ONLY",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/workbench": {
@@ -3273,7 +3838,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "咨询数据、今日预计收益、待办计数",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/work-status": {
@@ -3320,14 +3891,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "workStatus, switchConsult, switchListen, switchDispatch"
     },
     "x-field-summary": "workStatus, switchConsult, switchListen, switchDispatch",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/chat-settings": {
@@ -3374,14 +3953,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "presaleEnabled, messageNotify"
     },
     "x-field-summary": "presaleEnabled, messageNotify",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/schedule": {
@@ -3432,6 +4019,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -3473,7 +4066,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "单日或批量；重叠校验",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "post": {
     "operationId": "createCounselorSlots",
@@ -3518,14 +4117,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "单日或批量；重叠校验"
     },
     "x-field-summary": "单日或批量；重叠校验",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "delete": {
     "operationId": "deleteCounselorSlots",
@@ -3564,7 +4171,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "单日或批量；重叠校验",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/agreements": {
@@ -3605,7 +4218,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "平台约定开关、自拟约定",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "put": {
     "operationId": "updateCounselorAgreements",
@@ -3650,14 +4269,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "平台约定开关、自拟约定"
     },
     "x-field-summary": "平台约定开关、自拟约定",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/certifications": {
@@ -3716,6 +4343,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    },
    "post": {
@@ -3761,14 +4394,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "type, payload"
     },
     "x-field-summary": "type, payload",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/profile": {
@@ -3827,6 +4468,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    },
    "patch": {
@@ -3872,14 +4519,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "category, payload"
     },
     "x-field-summary": "category, payload",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/albums": {
@@ -3920,7 +4575,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "图片与封面",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "post": {
     "operationId": "createCounselorAlbums",
@@ -3965,14 +4626,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "图片与封面"
     },
     "x-field-summary": "图片与封面",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "delete": {
     "operationId": "deleteCounselorAlbums",
@@ -4011,7 +4680,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "图片与封面",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/products": {
@@ -4062,6 +4737,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    },
    "post": {
@@ -4107,14 +4788,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "modes、时长价格、上架 / 下架"
     },
     "x-field-summary": "modes、时长价格、上架 / 下架",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    },
    "patch": {
     "operationId": "patchCounselorProducts",
@@ -4159,14 +4848,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "modes、时长价格、上架 / 下架"
     },
     "x-field-summary": "modes、时长价格、上架 / 下架",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/counselor/visitors": {
@@ -4207,7 +4904,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "检索、标签、历史；P1",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/wallet": {
@@ -4248,7 +4951,17 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "两个余额、冻结金额",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/wallet/withdrawals": {
@@ -4295,14 +5008,26 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "amountCent, bankInfo"
     },
     "x-field-summary": "amountCent, bankInfo",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    },
    "get": {
     "operationId": "getWalletWithdrawals",
@@ -4351,6 +5076,16 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -4410,6 +5145,16 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -4469,6 +5214,12 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
     ]
    }
   },
@@ -4525,14 +5276,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "type, file；出：fileId, url"
     },
     "x-field-summary": "type, file；出：fileId, url",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/assessments": {
@@ -4573,7 +5332,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "P1",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/assessments/{id}": {
@@ -4624,7 +5389,13 @@
      }
     ],
     "x-field-summary": "P1",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/assessment-orders": {
@@ -4679,14 +5450,25 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "assessmentId",
+         "channel"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：assessmentId, channel"
     },
     "x-field-summary": "入：assessmentId, channel",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/assessment-orders/{id}/submit": {
@@ -4743,14 +5525,22 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "answers"
     },
     "x-field-summary": "answers",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/meditations": {
@@ -4791,7 +5581,13 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "P1",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/payments/callback/{channel}": {
@@ -4848,14 +5644,25 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "验签、按交易号幂等"
     },
     "x-field-summary": "验签、按交易号幂等",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "ORDER_IDEMPOTENT_REPLAY",
+     "ORDER_STATE_CONFLICT",
+     "PAYMENT_VERIFY_FAILED",
+     "SYSTEM_INTERNAL_ERROR"
+    ]
    }
   },
   "/admin/auth/login": {
@@ -4925,14 +5732,38 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "loginName",
+         "password",
+         "captcha"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：loginName, password, captcha；出：adminToken, admin, menus；连续失败 5 次锁定"
     },
     "x-field-summary": "入：loginName, password, captcha；出：adminToken, admin, menus；连续失败 5 次锁定",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/auth/logout": {
@@ -4994,14 +5825,34 @@
        "schema": {
         "type": "object",
         "additionalProperties": true,
-        "description": "字段摘要见 x-field-summary（SDD/原始接口表）"
+        "description": "字段摘要见 x-field-summary（SDD/原始接口表）",
+        "required": [],
+        "x-required-basis": "无结构化字段（源 io 摘要未列字段名）"
        }
       }
      },
      "description": "出：admin, roleCodes, permissions, dataScope"
     },
     "x-field-summary": "出：admin, roleCodes, permissions, dataScope",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/auth/me": {
@@ -5057,7 +5908,25 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "出：admin, roleCodes, permissions, dataScope",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/dashboard": {
@@ -5107,7 +5976,25 @@
     },
     "x-evidence": "待契约测试（TC）",
     "x-field-summary": "出：todos[], overview{}",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/users": {
@@ -5191,6 +6078,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -5260,7 +6165,25 @@
      }
     ],
     "x-field-summary": "出：user, orders, assessments, evaluations, loginLogs",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/users/{id}/status": {
@@ -5340,14 +6263,40 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "action",
+         "FREEZE",
+         "UNFREEZE",
+         "reasonCode",
+         "reasonNote"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：action FREEZE / UNFREEZE, reasonCode, reasonNote；出：status"
     },
     "x-field-summary": "入：action FREEZE / UNFREEZE, reasonCode, reasonNote；出：status",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/counselors": {
@@ -5429,6 +6378,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -5519,7 +6486,25 @@
      }
     ],
     "x-field-summary": "入：certType, accountStatus, page；出：items, total, detail tabs",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/counselors/{id}/restrict": {
@@ -5593,14 +6578,38 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "action",
+         "reasonCode",
+         "reasonNote"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：action, reasonCode, reasonNote；出：accountStatus"
     },
     "x-field-summary": "入：action, reasonCode, reasonNote；出：accountStatus",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/reviews": {
@@ -5679,6 +6688,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -5745,7 +6772,25 @@
      }
     ],
     "x-field-summary": "出：review, snapshot, signedUrls, history",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/reviews/{id}/decision": {
@@ -5825,14 +6870,40 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "decision",
+         "APPROVE",
+         "REJECT",
+         "reasonCode",
+         "note"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：decision APPROVE / REJECT, reasonCode, note；出：status；驳回说明 ≥ 10 字"
     },
     "x-field-summary": "入：decision APPROVE / REJECT, reasonCode, note；出：status；驳回说明 ≥ 10 字",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/products/{id}/force-off-shelf": {
@@ -5906,14 +6977,37 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "reasonCode",
+         "note"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：reasonCode, note；出：status OFF_SHELF；已有订单不受影响"
     },
     "x-field-summary": "入：reasonCode, note；出：status OFF_SHELF；已有订单不受影响",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/home-slots": {
@@ -6010,6 +7104,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -6093,14 +7205,41 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "title",
+         "payload",
+         "sort",
+         "status",
+         "startAt",
+         "endAt"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：title, payload, sort, status, startAt, endAt；出：slot"
     },
     "x-field-summary": "入：title, payload, sort, status, startAt, endAt；出：slot",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/contents": {
@@ -6197,6 +7336,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -6280,14 +7437,41 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "type",
+         "status",
+         "action",
+         "PUBLISH",
+         "OFFLINE",
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：type, status, action PUBLISH / OFFLINE, reason；出：status"
     },
     "x-field-summary": "入：type, status, action PUBLISH / OFFLINE, reason；出：status",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/assessments": {
@@ -6352,6 +7536,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -6423,14 +7625,37 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "action",
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：action, reason；出：status；详情含免责声明标识"
     },
     "x-field-summary": "入：action, reason；出：status；详情含免责声明标识",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/orders": {
@@ -6531,6 +7756,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -6640,7 +7883,25 @@
      }
     ],
     "x-field-summary": "入：orderNo, type, status, phoneSuffix, page；出：order, payment, records, evaluation, timeline",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/refunds": {
@@ -6719,14 +7980,41 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "orderId",
+         "responsibility",
+         "refundType",
+         "amountCent",
+         "reason",
+         "attachments"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：orderId, responsibility, refundType, amountCent, reason, attachments；出：refundId, status PENDING_REVIEW"
     },
     "x-field-summary": "入：orderId, responsibility, refundType, amountCent, reason, attachments；出：refundId, status PENDING_REVIEW",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/refunds/{id}/review": {
@@ -6800,14 +8088,38 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "decision",
+         "reasonCode",
+         "note"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：decision, reasonCode, note；出：status；同人复核 409"
     },
     "x-field-summary": "入：decision, reasonCode, note；出：status；同人复核 409",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/dispatch-records": {
@@ -6891,6 +8203,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -6972,6 +8302,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -7049,14 +8397,39 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "action",
+         "conclusion",
+         "note",
+         "reply"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：action, conclusion, note, reply；出：ticket"
     },
     "x-field-summary": "入：action, conclusion, note, reply；出：ticket",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/conversation-access": {
@@ -7132,14 +8505,40 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "ticketId",
+         "orderId",
+         "reason",
+         "scope",
+         "timeRange"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：ticketId, orderId, reason, scope, timeRange；出：requestId, status REQUESTED"
     },
     "x-field-summary": "入：ticketId, orderId, reason, scope, timeRange；出：requestId, status REQUESTED",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/conversation-access/{id}/review": {
@@ -7213,14 +8612,37 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "decision",
+         "note"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：decision, note；出：status, expiresAt；需 RISK 或 SUPER_ADMIN"
     },
     "x-field-summary": "入：decision, note；出：status, expiresAt；需 RISK 或 SUPER_ADMIN",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/conversations/{id}/messages": {
@@ -7288,7 +8710,25 @@
      }
     ],
     "x-field-summary": "入：requestId；出：messages, watermarkToken；每次查看写 access log",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/withdrawals": {
@@ -7367,6 +8807,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -7454,7 +8912,25 @@
      }
     ],
     "x-field-summary": "入：status, timeRange, page；出：items, total, detail",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/withdrawals/{id}/review": {
@@ -7528,14 +9004,38 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "decision",
+         "reasonCode",
+         "note"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：decision, reasonCode, note；出：status；达阈值需第二审核人"
     },
     "x-field-summary": "入：decision, reasonCode, note；出：status；达阈值需第二审核人",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/finance/reconciliation": {
@@ -7603,6 +9103,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -7667,14 +9185,38 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "reportType",
+         "filters",
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：reportType, filters, reason；出：exportTaskId；带水印并写审计日志"
     },
     "x-field-summary": "入：reportType, filters, reason；出：exportTaskId；带水印并写审计日志",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/configs": {
@@ -7742,6 +9284,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -7816,14 +9376,37 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "value",
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：value, reason；出：config, versionDraft；需 SUPER_ADMIN 或 OPERATOR"
     },
     "x-field-summary": "入：value, reason；出：config, versionDraft；需 SUPER_ADMIN 或 OPERATOR",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/configs/{id}/publish": {
@@ -7897,14 +9480,38 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "versionId",
+         "decision",
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：versionId, decision, reason；出：version；涉资金 / 计时 / 留存需双人复核"
     },
     "x-field-summary": "入：versionId, decision, reason；出：version；涉资金 / 计时 / 留存需双人复核",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/configs/{id}/rollback": {
@@ -7978,14 +9585,38 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "versionId",
+         "decision",
+         "reason"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：versionId, decision, reason；出：version；涉资金 / 计时 / 留存需双人复核"
     },
     "x-field-summary": "入：versionId, decision, reason；出：version；涉资金 / 计时 / 留存需双人复核",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/audit-logs": {
@@ -8077,6 +9708,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    }
   },
@@ -8158,6 +9807,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    },
    "post": {
@@ -8223,14 +9890,39 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "loginName",
+         "name",
+         "roleIds",
+         "action"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：loginName, name, roleIds, action；出：admin；仅 SUPER_ADMIN"
     },
     "x-field-summary": "入：loginName, name, roleIds, action；出：admin；仅 SUPER_ADMIN",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/admins/{id}/status": {
@@ -8307,14 +9999,39 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "loginName",
+         "name",
+         "roleIds",
+         "action"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：loginName, name, roleIds, action；出：admin；仅 SUPER_ADMIN"
     },
     "x-field-summary": "入：loginName, name, roleIds, action；出：admin；仅 SUPER_ADMIN",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/roles": {
@@ -8395,6 +10112,24 @@
        "type": "string"
       }
      }
+    ],
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
     ]
    },
    "post": {
@@ -8460,14 +10195,39 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "code",
+         "name",
+         "permissionCodes",
+         "dataScope"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：code, name, permissionCodes, dataScope；出：role；系统角色不可删除"
     },
     "x-field-summary": "入：code, name, permissionCodes, dataScope；出：role；系统角色不可删除",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   },
   "/admin/roles/{id}/permissions": {
@@ -8544,14 +10304,39 @@
          }
         },
         "additionalProperties": true,
-        "x-schema-basis": "derived-from-io-summary"
+        "x-schema-basis": "derived-from-io-summary",
+        "required": [
+         "code",
+         "name",
+         "permissionCodes",
+         "dataScope"
+        ],
+        "x-required-basis": "all io摘要入参字段作为候选必填，待架构确认"
        }
       }
      },
      "description": "入：code, name, permissionCodes, dataScope；出：role；系统角色不可删除"
     },
     "x-field-summary": "入：code, name, permissionCodes, dataScope；出：role；系统角色不可删除",
-    "x-schema-status": "draft-derived from source io summary; not frozen"
+    "x-schema-status": "draft-derived from source io summary; not frozen",
+    "x-error-codes": [
+     "ACCESS_EXPIRED",
+     "ACCESS_NOT_APPROVED",
+     "AUTH_FORBIDDEN",
+     "COMMON_PARAM_INVALID",
+     "COMMON_RATE_LIMITED",
+     "CONFIG_APPROVAL_REQUIRED",
+     "CONFIG_VERSION_CONFLICT",
+     "ORDER_AMOUNT_MISMATCH",
+     "ORDER_STATE_CONFLICT",
+     "REFUND_SAME_REVIEWER",
+     "REFUND_STATE_CONFLICT",
+     "REVIEW_REASON_REQUIRED",
+     "REVIEW_STATE_CONFLICT",
+     "SYSTEM_INTERNAL_ERROR",
+     "WALLET_INSUFFICIENT",
+     "WALLET_SAME_REVIEWER"
+    ]
    }
   }
  },
