@@ -2,7 +2,7 @@
 project_id: zhishanxinli-v2
 doc_id: BDD-001
 doc_type: BDD
-spec_version: 1.0.0
+spec_version: 1.1.0
 status: 已冻结
 frozen_at: 2026-12-17
 owner: 产品 / 测试

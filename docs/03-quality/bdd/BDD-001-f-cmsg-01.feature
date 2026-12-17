@@ -1,5 +1,5 @@
 # doc_id: BDD-001
-# spec_version: 1.0.0
+# spec_version: 1.1.0
 # status: 已冻结
 # language: zh-CN
 # source: PRD 缺口补全（2026-12-17），原 03_BDD V1.0 无对应场景

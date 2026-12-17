@@ -1,5 +1,5 @@
 # doc_id: BDD-001
-# spec_version: 1.0.0
+# spec_version: 1.1.0
 # status: 已冻结
 # language: zh-CN
 # legacy_feature: F-ADM-02

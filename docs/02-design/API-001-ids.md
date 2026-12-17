@@ -2,7 +2,7 @@
 project_id: zhishanxinli-v2
 doc_id: API-001-IDS
 doc_type: API-ID-REGISTER
-spec_version: 1.0.0
+spec_version: 1.1.0
 status: 已冻结
 frozen_at: 2026-12-17
 owner: 架构 / 测试

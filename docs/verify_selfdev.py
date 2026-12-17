@@ -9,7 +9,7 @@ import csv, json, os, re, sys, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
-BASE_VERSION = '1.0.0'
+BASE_VERSION = '1.1.0'
 REQUIRED = [
  '00-governance/PROFILE-001.md','00-governance/PACKAGE-001.md','00-governance/STANDARDS-001.md',
  '00-governance/INV-001.md','00-governance/GAP-001.md','00-governance/MIG-001.md','00-governance/IDREG-001.md',
@@ -47,7 +47,7 @@ for root,dirs,files in os.walk(DOCS):
         miss=[k for k in ['project_id','doc_id','doc_type','spec_version','status','owner','updated_at','changelog'] if (k+':') not in fm]
         if miss: err('YAML 头缺字段 '+','.join(miss)+': '+os.path.relpath(p,ROOT)); continue
         m=re.search(r'^spec_version:\s*(\S+)',fm,re.M)
-        if m and m.group(1)!=BASE_VERSION: err('spec_version 不是 1.0.0: '+os.path.relpath(p,ROOT)+' '+m.group(1))
+        if m and m.group(1)!=BASE_VERSION: err('spec_version 不是 1.1.0: '+os.path.relpath(p,ROOT)+' '+m.group(1))
         fm_ok+=1
 stats['markdown_total']=md_count; stats['yaml_ok']=fm_ok
 
@@ -109,7 +109,7 @@ for i,r in enumerate(rows,2):
         for c in ('evd_id','executor','executed_at'):
             if not r.get(c): err('结果=%s 缺 %s 第%d行'%(r['result'],c,i))
     if r['result'] in ('失败','阻塞','不适用') and not r['failure_reason']: err('结果=%s 缺 failure_reason 第%d行'%(r['result'],i))
-    if r['spec_version']!=BASE_VERSION: err('矩阵行版本不为 1.0.0 第%d行'%i)
+    if r['spec_version']!=BASE_VERSION: err('矩阵行版本不为 1.1.0 第%d行'%i)
 
 # coverage
 cur=[r for r in rows if r['spec_version']==BASE_VERSION]

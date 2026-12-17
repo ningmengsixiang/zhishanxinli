@@ -1,5 +1,11 @@
 # CHANGELOG · 自开发文档体系
 
+## 1.1.0 — 2026-12-17 — CR-001（MINOR）
+
+- WP-1：API ErrorCode 31→30；AUTH_RATE_LIMITED→deprecated alias COMMON_RATE_LIMITED；新增 API-001-review；LEGACY-TC-MAP-001（57 条 superseded）。
+- OpenAPI 3.1 validator 通过（127 ops / 120 API ID / 30 error codes）。
+- CR-001 记录，spec_version 1.0.0→1.1.0；无验收语义变更。
+
 ## 1.0.0 — 2026-12-17 — 已冻结
 
 - 用户 2026-12-17 对 CLOSURE-PLAN-001 §1 回复「全部按建议」：0.2.0 → 1.0.0 冻结，frozen_at 2026-12-17。
