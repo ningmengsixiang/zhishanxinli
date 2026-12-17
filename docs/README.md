@@ -129,3 +129,5 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 
 - 1.0.0 | 2026-12-17 | 仓库接入；WBS 61/61、DCF-001 改号 T-91、API 字段级草稿 127 ops / 120 API ID / 31 错误码、DATA schema JSON 48/490 + PII 39 + 迁移、MATRIX.api_id 294/332、CI workflow / PR 模板 / verify.sh。
 - 0.1.0 | 2026-12-17 | 自开发文档体系首版：治理 13 份、REQ/NFR/US/TK、100 SC feature、134 TC、332 行矩阵、API-001 index-level、TEST/UI/DATA、交付模板、两个校验器。
+
+- [NFR-STATUS-001](03-quality/NFR-STATUS-001.md) — NFR-201–234 验证状态评审
