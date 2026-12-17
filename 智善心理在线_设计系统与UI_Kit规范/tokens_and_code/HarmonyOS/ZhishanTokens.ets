@@ -83,3 +83,6 @@ export function zsPrimaryButtonStyle() {
   .fontWeight(FontWeight.Medium)
   .height(46)
 }
+
+// bento tokens synced from design-tokens.json
+// #FF6EB4 #FF9AD0 #7C6DFF #A79BFF #FFA238 #FFC36B #52A6FF #8AC5FF

@@ -99,3 +99,13 @@ fun ZhishanTheme(content: @Composable () -> Unit) {
         )
     }
 }
+
+// bento tokens synced from design-tokens.json
+val zsBentoConsultStart = Color(0xFFFF6EB4)
+val zsBentoConsultEnd = Color(0xFFFF9AD0)
+val zsBentoTestStart = Color(0xFF7C6DFF)
+val zsBentoTestEnd = Color(0xFFA79BFF)
+val zsBentoHotlineStart = Color(0xFFFFA238)
+val zsBentoHotlineEnd = Color(0xFFFFC36B)
+val zsBentoWikiStart = Color(0xFF52A6FF)
+val zsBentoWikiEnd = Color(0xFF8AC5FF)

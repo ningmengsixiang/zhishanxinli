@@ -301,3 +301,14 @@ private struct ZSScaleButtonStyle: ButtonStyle {
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 }
+
+public extension Color {
+  static let zsBentoConsultStart = Color(hex: 0xFF6EB4)
+  static let zsBentoConsultEnd = Color(hex: 0xFF9AD0)
+  static let zsBentoTestStart = Color(hex: 0xFF7C6DFF)
+  static let zsBentoTestEnd = Color(hex: 0xFFA79BFF)
+  static let zsBentoHotlineStart = Color(hex: 0xFFFFA238)
+  static let zsBentoHotlineEnd = Color(hex: 0xFFFFC36B)
+  static let zsBentoWikiStart = Color(hex: 0xFF52A6FF)
+  static let zsBentoWikiEnd = Color(hex: 0xFF8AC5FF)
+}
