@@ -40,7 +40,7 @@ changelog:
 | MATRIX.api_id | 0 / 332 | 294 / 332（34 NFR 无接口 + REQ-001/033 4 行无 API） |
 | DATA | 只有索引 | DATA-001-schema.json 48 表/490 字段；PII 候选 39；迁移/回滚/验证查询草案 |
 | 错误码 | 未核对 | ERROR-CODES-001：SDD §11 29 token + SDD §5 引用的 2 码 = 31 枚举；2 个待确认 |
-| CI / 仓库 | 无 | .github/workflows/docs-check.yml、PR 模板、CODEOWNERS、scripts/verify.sh；已 push main 4a2be5c；未真正在 GitHub CI 跑 |
+| CI / 仓库 | 无 | .github/workflows/docs-check.yml、PR 模板、CODEOWNERS、scripts/verify.sh；已 push main；GitHub Actions docs-check 已跑通（run 49998828480 success） |
 
 ## 2. 门禁评估（full-chain-dev-docs G1–G7）
 
@@ -52,7 +52,7 @@ changelog:
 | G4 验收就绪 | ⚠️ | ⚠️ 结构就绪、未冻结 | 61 REQ 全有 SC/TC/US/core 行、61/61 有 WBS 任务；frozen 预演 PASS（332 行 0 警告）；未冻结 |
 | G5 对照 | N/A | N/A | 无实现、DIFF-001 未执行 |
 | G6 验收 | N/A | N/A | result=未执行 332/332，EVD 0 |
-| G7 提交 | ❌ | ⚠️ 未验证 | CI/PR 模板已落；本地 commit 0a84132 已建；已 push main 4a2be5c；CI 未实跑 |
+| G7 提交 | ❌ | ⚠️ 未验证 | CI/PR 模板已落；本地 commit 0a84132 已建；已 push main；GitHub Actions docs-check 已跑通（run 49998828480 success）；G7 其他条件仍未验证 |
 
 ## 3. 「AI 自己开发」条件逐项判定
 
