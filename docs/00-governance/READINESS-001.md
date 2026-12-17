@@ -24,7 +24,7 @@ changelog:
 **仍不能进入全量开发或以“自主验收通过”自居的 4 个前置：**
 1. **用户冻结**：CLAR-030 未确认；当前是 0.2.0 草稿。
 2. **G3 契约仍不是可冻结契约**：字段 schema 由 io 摘要推导，字段类型 / 必填 / 每个 operation 的错误码映射未评审；DATA 只给字段清单没有 SQL 类型化 DDL；迁移未执行。
-3. **执行证据仍为 0**：无应用代码、无 commit（本地 git 未建）、npm/pnpm 测试脚本未落地；MATRIX 332 行全 `未执行`、0 EVD。
+3. **执行证据仍为 0**：无应用代码；本地 git commit 0a84132 已建（未 push）；npm/pnpm 测试脚本未落地；MATRIX 332 行全 `未执行`、0 EVD。
 4. **GitHub 推送无凭据**：仓库已查到（public empty，main），本机未登录 gh，无法 push。
 
 **可以现在做**：文档评审；L0 自检（verify_docs + verify_selfdev + check_matrix 预演）；无业务依赖的 M0 工程基线：建 git 仓库 / 落地 CI 与测试骨架。**不要在 G2 / G3 / G4 冻结前放行业务实现或写“通过”。**
@@ -52,7 +52,7 @@ changelog:
 | G4 验收就绪 | ⚠️ | ⚠️ 结构就绪、未冻结 | 61 REQ 全有 SC/TC/US/core 行、61/61 有 WBS 任务；frozen 预演 PASS（332 行 0 警告）；未冻结 |
 | G5 对照 | N/A | N/A | 无实现、DIFF-001 未执行 |
 | G6 验收 | N/A | N/A | result=未执行 332/332，EVD 0 |
-| G7 提交 | ❌ | ⚠️ 未验证 | CI/PR 模板已落；无 commit/push、未实跑 |
+| G7 提交 | ❌ | ⚠️ 未验证 | CI/PR 模板已落；本地 commit 0a84132 已建；未 push、未实跑 |
 
 ## 3. 「AI 自己开发」条件逐项判定
 

@@ -69,4 +69,4 @@ changelog:
 
 ## 7. 校验状态
 
-本轮只有 `verify_docs.py` 可运行；`verify_selfdev.py` 由本批新增。commitlint / CI / PR 模板未落地（无 git 仓库）。
+0.2.0：verify_docs / verify_selfdev / check_matrix 可运行；PR 模板、docs-check workflow、verify.sh 已落；本地 commit 0a84132；commitlint / 应用 CI 未实跑。

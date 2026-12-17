@@ -53,5 +53,8 @@
     "check_matrix_draft": "PASS 332 rows 0 warnings",
     "check_matrix_frozen_preflight": "PASS 332 rows 0 warnings (preflight only, not frozen)",
     "log": "docs/execution/l0-validation-2026-12-17.log"
-  }
+  },
+  "git_commit": "0a84132",
+  "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
+  "push_status": "blocked: gh / git credentials not configured"
 }

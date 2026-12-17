@@ -16,7 +16,7 @@ changelog:
 
 - 阶段：文档就绪评估完成；spec_version 0.2.0 草稿（未冻结）。
 - 本轮交付：自开发文档体系首版（治理、需求编号、SC/TC/MATRIX、契约索引、交付模板、校验器）。
-- 未完成 / 阻塞：G2–G4 未正式通过、G5–G7 未开始；0 EVD；无 git/CI/应用代码。
+- 未完成 / 阻塞：G2–G4 未正式通过、G5–G7 未开始；0 EVD；本地 commit 0a84132（未 push）；CI 仅 docs-check；无应用代码。
 - 最紧急：用户确认 CLAR-030 冻结候选 → 处理 CLAR-029（T-90 改号）→ 补 8 个 REQ 的 WBS 任务 → 补 G3（API schema / DATA）。
 
 ## 下一步给下一位（AI 或人）
