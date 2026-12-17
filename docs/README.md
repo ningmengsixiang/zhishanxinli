@@ -1,22 +1,22 @@
 # 智善心理在线 v2.0 自开发文档体系 · 索引
 
-> 当前版本：`spec_version 0.2.0`（草稿，未冻结）｜更新：2026-12-17｜依据：full-chain-dev-docs + 6 份源文档
-> **状态提示：这是可评审的草稿，不是已冻结基线。未获用户确认前，不得开始业务实现，不得宣称验收通过。**
+> 当前版本：`spec_version 1.0.0`（**已冻结**，2026-12-17）｜依据：full-chain-dev-docs + 6 份源文档
+> **状态：用户 2026-12-17「全部按建议」确认，1.0.0 冻结。G1/G2/G4 通过；G3 未通过（WP-1/WP-2）；0 EVD。冻结后修改须走 CR。**
 
 ## 0. 先读这 4 份（5 分钟）
 
 1. [READINESS-001 就绪评估](00-governance/READINESS-001.md) — 现在能不能 AI 自开发 / 自验证。
 2. [VERIFY-001 验证目标齐全性](03-quality/VERIFY-001-verification-goals.md) — 12 类验证目标、齐全性逐项判定。
-3. [GAP-001 差距清单](00-governance/GAP-001.md) — 缺口、门禁 before/after、0.2.0 闭合记录。
+3. [GAP-001 差距清单](00-governance/GAP-001.md) — 缺口、门禁 before/after、1.0.0 闭合记录。
 4. [SELFCHECK-001 自检](00-governance/SELFCHECK-001.md) — 最终机器结果与严格档结论。
 
-## 1. 一句话状态（0.2.0）
+## 1. 一句话状态（1.0.0）
 
-- G1 文档包 ✅ 草稿；G2 基线 / G3 契约 / G4 验收就绪 ⚠️ 未正式通过；G5 对照 / G6 验收 / G7 提交 未开始或未验证。
+- G1 文档包 ✅；G2 基线 ✅ 1.0.0 已冻结；G4 验收就绪 ✅（文档级）；G3 契约 ⚠️ 未通过；G5 对照 / G6 验收 / G7 提交 未开始或未验证。
 - 规模：61 REQ、34 NFR、19 US、61 TK、100 SC、134 TC、332 MATRIX 行、39 个 .feature、120 API ID / 127 operations、31 错误码。
-- 0.2.0 改善：WBS 61/61 有任务；T-90 冲突按建议改号 T-91；API 字段级草稿；DATA schema JSON（48 表 / 490 字段，PII 候选 39，迁移设计）；MATRIX.api_id 294/332；CI workflow、PR 模板、verify.sh。
-- 机器结果：verify_docs 153 项 PASS；verify_selfdev PASS；check_matrix（draft / frozen 预演）0 警告。
-- 仍需：用户冻结（CLAR-030）；G3 schema 评审 / 类型化 DDL；应用代码与 EVD（0）。已 push main 4a2be5c。
+- 1.0.0 改善：WBS 61/61 有任务；T-90 冲突按建议改号 T-91；API 字段级草稿；DATA schema JSON（48 表 / 490 字段，PII 候选 39，迁移设计）；MATRIX.api_id 294/332；CI workflow、PR 模板、verify.sh。
+- 机器结果：verify_docs 153 项 PASS；verify_selfdev PASS；check_matrix（frozen 1.0.0）332 行 0 警告。
+- 仍需：G3 schema 评审 / 类型化 DDL；应用代码与 EVD（0）。CLAR-001–035 全部已确认。
 
 ## 2. 目录导航
 
@@ -30,13 +30,14 @@
 | [STANDARDS-001](00-governance/STANDARDS-001.md) | 适用规范与官方出处 |
 | [CLAR-REG-001](00-governance/CLAR-REG-001.md) | 35 条澄清（28 假设 + 7 未决） |
 | [INV-001](00-governance/INV-001.md) | 存量盘点 |
-| [GAP-001](00-governance/GAP-001.md) | 缺口清单 + 0.2.0 闭合 |
+| [GAP-001](00-governance/GAP-001.md) | 缺口清单 + 1.0.0 闭合 |
 | [MIG-001](00-governance/MIG-001.md) | 迁移计划 |
 | [IDREG-001](00-governance/IDREG-001.md) | 编号登记、旧 ID 映射、DCF-001 |
 | [READINESS-001](00-governance/READINESS-001.md) | 就绪评估 |
 | [ROADMAP-001](00-governance/ROADMAP-001.md) · [RISK-001](00-governance/RISK-001.md) | 里程碑 / 风险 |
 | [SELFCHECK-001](00-governance/SELFCHECK-001.md) | 自检报告（A–G） |
 | [CLOSURE-PLAN-001](00-governance/CLOSURE-PLAN-001.md) | 未闭合项收口方案 |
+| [FREEZE-001](00-governance/FREEZE-001.md) | 1.0.0 冻结记录与用户确认 |
 
 ### 01-requirements（需求与任务）
 
@@ -109,19 +110,19 @@
 ```bash
 python3 docs/verify_docs.py                       # 153 项旧文档结构检查
 python3 docs/verify_selfdev.py                    # 自开发体系：ID、覆盖、矩阵、事实
-python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 0.2.0
-python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 0.2.0  # 规则预演，不代表冻结
+python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 1.0.0
+python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 1.0.0  # 规则预演，不代表冻结
 ./scripts/verify.sh                               # 以上全部 + py_compile
 ```
 
 ## 5. 使用方式与规则
 
 - 给 AI 的指令入口：[AGENTS.md](../AGENTS.md)（根目录）；日常决策看 [CONST-001](00-governance/CONST-001.md) 与 [IDREG-001](00-governance/IDREG-001.md)。
-- 所有新文档 `spec_version: 0.2.0`、`status: 草稿`；原 PDD/BDD/TDD/SDD 文内的 V1.0/V2.0/V3.0 保留为 `legacy_version`。
+- 所有新文档 `spec_version: 1.0.0`、`status: 草稿`；原 PDD/BDD/TDD/SDD 文内的 V1.0/V2.0/V3.0 保留为 `legacy_version`。
 - 冻结前必须用户明确确认（CLAR-030）；解冻/升版见 IDREG-001、SUBMIT-001、MIG-001。
 - 已知缺口与未闭环项全部在 GAP-001、VERIFY-001、READINESS-001 有记录；不要把它们当已通过。
 
 ## 6. 变更记录
 
-- 0.2.0 | 2026-12-17 | 仓库接入；WBS 61/61、DCF-001 改号 T-91、API 字段级草稿 127 ops / 120 API ID / 31 错误码、DATA schema JSON 48/490 + PII 39 + 迁移、MATRIX.api_id 294/332、CI workflow / PR 模板 / verify.sh。
+- 1.0.0 | 2026-12-17 | 仓库接入；WBS 61/61、DCF-001 改号 T-91、API 字段级草稿 127 ops / 120 API ID / 31 错误码、DATA schema JSON 48/490 + PII 39 + 迁移、MATRIX.api_id 294/332、CI workflow / PR 模板 / verify.sh。
 - 0.1.0 | 2026-12-17 | 自开发文档体系首版：治理 13 份、REQ/NFR/US/TK、100 SC feature、134 TC、332 行矩阵、API-001 index-level、TEST/UI/DATA、交付模板、两个校验器。

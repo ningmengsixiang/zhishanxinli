@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: API-001-IDS
 doc_type: API-ID-REGISTER
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 架构 / 测试
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 从 API-001 导出 127 operation 的 x-api-id 清单（供 check_matrix 定义发现）
 ---
 

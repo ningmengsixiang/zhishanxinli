@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: VERIFY-001
 doc_type: VERIFY-GOALS
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 测试负责人
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 回答“各项验证目标是否齐全”：列 12 类验证目标、逐项齐全性判定、计数快照与未闭合项
 ---
@@ -16,7 +18,7 @@ changelog:
 ## 0. 一句话结论
 
 - **已验证目标的定义链已成形**：REQ 61 → SC 100 → TC 134 → MATRIX 332 行；NFR 34 全部有阈值 + TC；frozen 规则预演 PASS。
-- **0.2.0 改善**：WBS 61/61 有任务；MATRIX.api_id 已回填 294/332（34 NFR 无接口、REQ-001/033 4 行无 API）；API-001 字段级草稿（127 ops / 120 API ID / 31 错误码 enum）；DATA 48 表 490 字段 JSON + PII 候选 39 + 迁移设计；CI docs-check 已定义。
+- **1.0.0 改善**：WBS 61/61 有任务；MATRIX.api_id 已回填 294/332（34 NFR 无接口、REQ-001/033 4 行无 API）；API-001 字段级草稿（127 ops / 120 API ID / 31 错误码 enum）；DATA 48 表 490 字段 JSON + PII 候选 39 + 迁移设计；CI docs-check 已定义。
 - **但仍不能打勾**：① G3 schema 由 io 摘要推导（未评审/未冻结）且 DATA 缺类型化 DDL；② 0 条执行、0 EVD、无应用代码；③ G2 未获用户冻结确认；④ 已通过 SSH 推送 GitHub main（4a2be5c）。
 - 建议结论：**文档级验证目标齐全度 = 结构齐全（待确认）；执行级验证目标齐全度 = 未开始。现阶段不得声称“可以自主验收通过”。**
 
@@ -37,7 +39,7 @@ changelog:
 | VGT-11 | 执行与证据 | 每条通过/失败有 EVD、executor、executed_at；可复现；G5–G7 | 当前 result=未执行 332/332；EVD 0 | ❌ 未开始（无应用代码，CI 仅 L0） |
 | VGT-12 | 文档一致性门禁 | 版本一致、无悬挂、结构自检、文档变更留痕 | verify_docs 153 PASS；verify_selfdev；check_matrix | ✅ L0 可运行；其他层未接线 |
 
-## 2. 计数快照（0.2.0 草稿，2026-12-17）
+## 2. 计数快照（1.0.0 草稿，2026-12-17）
 
 | 指标 | 数量 |
 | --- | ---: |
@@ -53,7 +55,7 @@ changelog:
 | 原始 BDD Feature / Scenario | 26 / 85 |
 | 新规范化 feature 文件 | 39（26 原 + 13 新） |
 | 原始 legacy TC | 57（不入新矩阵） |
-| WBS 任务 → TK（0.2.0） | 61（53 原 + 3 业务新增 + 5 T-91 专项；含 3 T-90 E2E 专项） |
+| WBS 任务 → TK（1.0.0） | 61（53 原 + 3 业务新增 + 5 T-91 专项；含 3 T-90 E2E 专项） |
 | REQ 有 WBS 任务 | 61 / 61 |
 | MATRIX.api_id 已回填 | 294 / 332（34 NFR + 4 REQ-001/033 行无 API） |
 | API 错误码 enum | 31（SDD §11 的 29 + §5 引用的 2） |
@@ -78,8 +80,8 @@ changelog:
 | 10 | 每个 SC 有可执行测试或明确手工路径 | ⚠️ 仅定义 | Gherkin + TC 已写；无 test runner / 环境 |
 | 11 | 每条通过/失败有 EVD、executor、executed_at | ❌ | 0 执行，result 全未执行 |
 | 12 | 基线冻结（用户确认） | ❌ | status=草稿；CLAR-030 未决 |
-| 13 | 版本一致（文档/矩阵同 spec_version） | ✅（草稿） | 0.2.0，YAML 头与矩阵行一致 |
-| 14 | 无悬挂 ID（frozen 规则） | ✅ 预演 | `check_matrix.py --stage frozen --version 0.2.0` → 通过：332 行 0 警告 |
+| 13 | 版本一致（文档/矩阵同 spec_version） | ✅（草稿） | 1.0.0，YAML 头与矩阵行一致 |
+| 14 | 无悬挂 ID（frozen 规则） | ✅ 预演 | `check_matrix.py --stage frozen --version 1.0.0` → 通过：332 行 0 警告 |
 | 15 | 每个 REQ 有 WBS 任务 | ✅ | 61 / 61（GAP-001-11 已闭合） |
 
 ## 4. 未闭合项（必须阻断“齐全”声明）
@@ -98,8 +100,8 @@ changelog:
 ```bash
 python3 docs/verify_docs.py
 python3 docs/verify_selfdev.py
-python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 0.2.0
-python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 0.2.0   # 仅规则预演，不代表已冻结
+python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 1.0.0
+python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 1.0.0   # 仅规则预演，不代表已冻结
 ```
 
 说明：前两条只依赖 Python 标准库，可在当前环境立即运行；frozen 预演通过 ≠ 用户已冻结；必须 user-confirm CLAR-030 后才能改状态为已冻结、升 1.0.0。

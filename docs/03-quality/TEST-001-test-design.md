@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: TEST-001
 doc_type: TDD-TEST-DESIGN
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 测试负责人
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 建立测试设计：L0–L5 分层、阈值、数据与证据、与 BDD 的分工
 ---
@@ -56,6 +58,6 @@ changelog:
 
 ## 6. 当前阻断（不得跳过）
 
-- 无应用代码、无测试脚本 / 测试数据 / 运行环境：L1–L5 无法执行；0.2.0 已加 docs-check CI 与 scripts/verify.sh（仅 L0）。
+- 无应用代码、无测试脚本 / 测试数据 / 运行环境：L1–L5 无法执行；1.0.0 已加 docs-check CI 与 scripts/verify.sh（仅 L0）。
 - API 契约已为字段级草稿（API-001，127 ops / 31 错误码 enum），但未作类型/必填评审、无冻结；L2 仍无法开始。
 - 用户未确认冻结与 CLAR；G2–G4 未正式通过。

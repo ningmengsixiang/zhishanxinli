@@ -2,24 +2,26 @@
 project_id: zhishanxinli-v2
 doc_id: CLOSURE-PLAN-001
 doc_type: CLOSURE-PLAN
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 针对 0.2.0 未闭合项给出可执行方案：决策、G3 收口、M0→M8 验证闭环与优先级
 ---
 
 # CLOSURE-PLAN-001 未闭合项收口方案
 
-> 对应基线：spec_version 0.2.0（草稿）；依据：READINESS-001（0.2.0）、GAP-001 §4、VERIFY-001 §4、CLAR-REG-001。
+> 对应基线：spec_version 1.0.0（草稿）；依据：READINESS-001（1.0.0）、GAP-001 §4、VERIFY-001 §4、CLAR-REG-001。
 > 原则：不伪造证据，不把推导草稿写成已评审契约；先做可验证的最小闭环。
 
 ## 0. 尚未闭合项一览（按依赖排序）
 
 | 编号 | 未闭合项 | 当前状态 | 为什么卡住 | 方案 |
 | --- | --- | --- | --- | --- |
-| U-01 | G2 用户冻结（CLAR-030） | 0.2.0 草稿；未确认 | 只能用户明确确认；AI 不得自动冻结 | 用户一次回复确认 → 升 1.0.0 并冻结（WP-0） |
+| U-01 | G2 用户冻结（CLAR-030） | 1.0.0 草稿；未确认 | 只能用户明确确认；AI 不得自动冻结 | 用户一次回复确认 → 升 1.0.0 并冻结（WP-0） |
 | U-02 | G3-API 契约评审 | 字段级草稿；io 摘要推导；31 错误码 enum | 字段类型/必填/逐接口错误码未评审；2 个错误码重叠 | WP-1：API 评审 + schema 契约测试 + 错误码定稿 |
 | U-03 | G3-DATA 类型化 schema / 迁移 | 48 表 490 字段 JSON；PII 候选 39；迁移未执行 | SDD 3.2 无 SQL 类型；未连数据库；PII 未法务确认 | WP-2：补类型化 DDL → 测试库执行 → 验证查询 → PII 确认 |
 | U-04 | 0 条执行 / 0 EVD / 无应用代码（G5–G7） | MATRIX 332 行全未执行 | 尚未建应用工程、测试环境与用例实现 | WP-3：M0 工程基线 → 垂直切片 → 逐条 EVD → 回填 MATRIX → ACCEPT |
@@ -30,12 +32,12 @@ changelog:
 | U-09 | GAP-001-24 两个错误码语义重叠 | AUTH_RATE_LIMITED vs COMMON_RATE_LIMITED | SDD §5 与 §11 两处写法不同 | 保留 §11 的 COMMON_RATE_LIMITED；AUTH_RATE_LIMITED 标 deprecated 别名，后端统一签发前者（WP-1） |
 | U-10 | GAP-001-08 旧 57 条 legacy TC 未闭环 | 57 条 legacy 只作参考 | 43 条未被 BDD 引用；6 条未被任务引用 | 在 docs/03-quality/LEGACY-TC-MAP-001.md 给旧 TC 建 → SC/TC 的弃用或映射表；不进入新 MATRIX tc_id（WP-1，P1） |
 | U-11 | 4 行 api_id 为空 | 294/332 已填；REQ-001 3 行 + REQ-033 1 行 | 设计/反馈类任务没有 API | 确认 4 行为 N/A 并在 MATRIX-001 列说明；34 NFR 行本来无 api_id；不强行编造（WP-1） |
-| U-12 | CLAR-035 表述过期 | 仍写“API-001 仅为索引级” | 0.2.0 已升字段级草稿 | 改写为“是否接受字段级草稿作为冻结候选”（WP-0） |
+| U-12 | CLAR-035 表述过期 | 仍写“API-001 仅为索引级” | 1.0.0 已升字段级草稿 | 改写为“是否接受字段级草稿作为冻结候选”（WP-0） |
 
 ## 1. 先给用户的 1 次确认（最省事的入口）
 
 建议你一次回复以下 6 项（默认值都已写好在括号里，可直接说“全部按建议”）：
-1. **CLAR-030**：是否把 spec_version 0.2.0 冻结为 1.0.0（并发布 tag）？
+1. **CLAR-030**：是否把 spec_version 1.0.0 冻结为 1.0.0（并发布 tag）？
 2. **CLAR-029**：追认 T-91-01–05 改号（默认：追认）。
 3. **CLAR-033/034**：接受 15 个补全 SC 与 @req 语义映射（默认：接受）。
 4. **CLAR-031**：采用 TDD §8 的 P95/容量为验收阈值，压测后可走 CR 修订（默认：采用）。
@@ -48,7 +50,7 @@ changelog:
 
 ### WP-0 冻结与决策回写（0.5–1 天，主要等用户确认）
 - 输入：用户对 §1 的回复。
-- 步骤：① 把 CLAR-029/030/031/032/033/034/035 状态 / 写回状态更新；② spec_version 全量 0.2.0→1.0.0、status→已冻结、写入冻结日期；③ 重跑 verify_docs / verify_selfdev / check_matrix --stage frozen --version 1.0.0；④ 打 git tag v1.0.0-docs，push。
+- 步骤：① 把 CLAR-029/030/031/032/033/034/035 状态 / 写回状态更新；② spec_version 全量 1.0.0→1.0.0、status→已冻结、写入冻结日期；③ 重跑 verify_docs / verify_selfdev / check_matrix --stage frozen --version 1.0.0；④ 打 git tag v1.0.0-docs，push。
 - 出口：G2 通过（用户确认 + 冻结记录）；G4 冻结；变更从此刻起走 CR。
 - 产出：变更后的 README / IDREG / SELFCHECK / GAP / CHANGELOG / version tag。
 
@@ -121,4 +123,4 @@ changelog:
 
 ## 7. 下一步（给用户）
 
-只需要回复一句：**“全部按建议，确认冻结 0.2.0”**（或逐项选择）。之后按 WP-0 → WP-1/WP-2 → WP-3 执行，第一步是把 0.2.0 冻结为 1.0.0 并打 tag。
+只需要回复一句：**“全部按建议，确认冻结 1.0.0”**（或逐项选择）。之后按 WP-0 → WP-1/WP-2 → WP-3 执行，第一步是把 1.0.0 冻结为 1.0.0 并打 tag。

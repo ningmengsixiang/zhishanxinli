@@ -13,7 +13,7 @@
 evd_id: EVD-001
 tc_id: TC-001
 sc_id: SC-001
-spec_version: 0.2.0
+spec_version: 1.0.0
 commit: <full commit sha>
 environment: <device / browser / API base>
 executed_at: <ISO 8601>

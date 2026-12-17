@@ -1,6 +1,6 @@
 # 智善心理在线 v2.0 · AI 自开发文档体系
 
-> 当前状态：`spec_version 0.2.0`（草稿，待用户确认冻结）｜2026-12-17
+> 当前状态：`spec_version 1.0.0`（**已冻结**）｜2026-12-17
 > **先读：[docs/README.md](docs/README.md) 与 [docs/00-governance/READINESS-001.md](docs/00-governance/READINESS-001.md)。**
 
 ## 这是什么
@@ -9,16 +9,16 @@
 
 ## 现在能做什么（直接回答）
 
-- **可以**：文档评审、L0 自检、准备 M0 工程基线（建仓 / CI / 测试骨架）。
-- **还不能**：放行业务实现，或宣称“已具备 AI 自主验收通过的能力”。
-- 仍缺：用户冻结（CLAR-030）；G3 schema 评审及类型化 DDL；真实代码与 EVD。已推送 main 4a2be5c。详见 READINESS-001。
+- **可以**：按已冻结 1.0.0 基线做 M0 工程基线（工程骨架 / CI / 测试骨架）、L0 自检。
+- **还不能**：G3 未通过前放行业务实现，或宣称“已具备 AI 自主验收通过的能力”。
+- 仍缺：G3 schema 评审及类型化 DDL；真实代码与 EVD（0）。CLAR-001–035 已全部确认。详见 READINESS-001。
 
 ## 一键自检
 
 ```bash
 python3 docs/verify_docs.py
 python3 docs/verify_selfdev.py
-python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 0.2.0
+python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 1.0.0
 ./scripts/verify.sh
 ```
 
@@ -44,5 +44,5 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 
 ## 主版本记录
 
-- 0.2.0 | 2026-12-17 | WBS 61/61、DCF-001 改号 T-91、API 字段级草稿、DATA schema/PII/迁移、api_id 回填 294/332、CI / PR 模板
+- 1.0.0 | 2026-12-17 | WBS 61/61、DCF-001 改号 T-91、API 字段级草稿、DATA schema/PII/迁移、api_id 回填 294/332、CI / PR 模板
 - 0.1.0 | 2026-12-17 | 首次建立完整自开发文档体系（草稿，待确认）

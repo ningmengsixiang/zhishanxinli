@@ -23,6 +23,6 @@ jobs:
       - name: Self-development documentation system check
         run: python3 docs/verify_selfdev.py
       - name: Acceptance matrix — draft rules
-        run: python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 0.2.0
+        run: python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 1.0.0
       - name: Acceptance matrix — frozen-rule preflight (not a freeze)
-        run: python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 0.2.0
+        run: python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 1.0.0

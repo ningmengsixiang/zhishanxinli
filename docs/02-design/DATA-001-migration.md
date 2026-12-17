@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: DATA-001-MIG
 doc_type: DATA-MIGRATION
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 架构 / 数据
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 初始迁移与回滚步骤、验证查询、保留/回填原则（设计，未执行）
 ---
 
@@ -16,7 +18,7 @@ changelog:
 
 ## 1. 基线
 
-- 源版本：空库（新项目无历史 schema）。目标：schema-0.2.0-draft，48 张表（DATA-001-schema.json）。
+- 源版本：空库（新项目无历史 schema）。目标：schema-1.0.0-draft，48 张表（DATA-001-schema.json）。
 - 源：SDD §3.1 通用约定、§3.2 表字典、§3.3 的 5 段关键 DDL；DDL / 菜单 / 字典必须进入 `sql/base` 与 `sql/full` 主脚本。
 - 前置：M0 工程基线就绪；建表 DDL 经架构评审；备份验证；变更冻结。
 

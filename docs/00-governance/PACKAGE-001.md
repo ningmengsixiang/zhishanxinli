@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: PACKAGE-001
 doc_type: PACKAGE
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 按 full-chain-dev-docs 23 类目录判定文档包：必出 9 类、画像触发 6 类、建议项；沿用既有文档并给出映射
 ---

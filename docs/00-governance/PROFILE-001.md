@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: PROFILE-001
 doc_type: PROFILE
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 首次建立项目画像（据 PRD V2.0 / PDD / TDD / SDD / BDD / AI 主文档 V3.0 与设计系统）
 ---
@@ -40,4 +42,4 @@ changelog:
 
 - PRD 第 12 章有 28 项待确认，已转录为 CLAR-001–CLAR-028。
 - 本轮审阅新识别 5 项待确认：CLAR-029–CLAR-033（编号冲突、baseline 冻结、NFR 基线、无障碍目标、补场景验收）。
-- 0.2.0 已按 DCF-001 建议改号 T-91-01–05；@PRD-4.9 / 14 个 @TC 引用问题在新 .feature 中修复（旧源稿保留）。详见 GAP-001。
+- 1.0.0 已按 DCF-001 建议改号 T-91-01–05；@PRD-4.9 / 14 个 @TC 引用问题在新 .feature 中修复（旧源稿保留）。详见 GAP-001。

@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: ROADMAP-001
 doc_type: ROADMAP
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 按 AI 主文档 §8.2 与 §5.3 里程碑建立路线图
 ---
@@ -15,7 +17,7 @@ changelog:
 
 | 阶段 | 目标 | 进入 / 退出条件 | 状态 |
 | --- | --- | --- | --- |
-| 准备（本批） | 自开发文档体系 v0.2.0：治理、编号、验证目标、矩阵 | 出口：用户确认 CLAR 与冻结候选；G1 文档包 | ✅ 草稿已交，未冻结 |
+| 准备（本批） | 自开发文档体系 v1.0.0：治理、编号、验证目标、矩阵 | 出口：用户确认 CLAR 与冻结候选；G1 文档包 | ✅ 草稿已交，未冻结 |
 | M0 工程基线 | 仓库、环境、CI、verify 命令、ADR-001 | G0：verify 命令可跑通；CI 绿；ADR-001 确认 | ⛔ 未开始 |
 | M1 账号与商品排期 | 登录认证、工作台、商品、排期、售前私聊 | G1（AI §8.2）：TC-AUTH/TC-USER/TC-COUNSELOR/TC-WB/TC-CATALOG/TC-PRODUCT/TC-SLOT/TC-PRESALE 全过 | ⛔ 未开始 |
 | M2 咨询订单 | 下单支付、确认拒单、取消退款、多次预约 | G2：TC-ORD-01–06 全过；INV-08 通过 | ⛔ 未开始 |

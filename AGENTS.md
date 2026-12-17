@@ -4,13 +4,13 @@
 
 ## 0. 当前基线状态（每次工作前先看）
 
-- `spec_version: 0.2.0`，`status: 草稿`，**未获用户确认冻结**。
+- `spec_version: 1.0.0`，`status: 已冻结`（2026-12-17，用户「全部按建议」）。
 - 当前不要开始业务实现，也不得宣称“验收通过 / 已具备自主验收条件”。
-- 已就绪：G1 文档包（草稿）；L0 文档自检可运行；WBS 任务与 0.2.0 契约字段级草稿。
-- 未就绪：G2 冻结、G3 schema 评审/类型化 DDL、G4 冻结；G5–G7 无应用实现 / 0 EVD（CI 仅跑文档校验）。
+- 已就绪：G1 文档包；G2 基线冻结（1.0.0）；G4 验收就绪（文档级）；L0 文档自检可运行。
+- 未就绪：G3 契约（schema 类型/必填评审、类型化 DDL）；G5–G7 无应用实现 / 0 EVD。
 - 唯一可立即做的事：文档评审、L0 检查、无业务依赖的 M0 工程基线准备。
-- 0.2.0 已闭合：WBS 61/61、DCF-001 改号 T-91、API 字段级草稿、DATA schema / PII 候选 / 迁移、api_id 294/332、CI workflow / PR 模板。
-- 当前阻断：CLAR-030（冻结未确认）、GAP-001-13/14 的 schema 评审 / 类型化 DDL、GAP-001-17（无应用代码/无 EVD）。
+- 1.0.0 已闭合：WBS 61/61、DCF-001 改号 T-91、API 字段级草稿、DATA schema / PII 候选 / 迁移、api_id 294/332、CI workflow / PR 模板。
+- 当前阻断：GAP-001-13/14 的 schema 评审 / 类型化 DDL；GAP-001-17（无应用代码/无 EVD）。
 - 已通过 SSH 推送 GitHub main（4a2be5c）。
 
 ## 1. 开工前必读（按顺序）
@@ -27,7 +27,7 @@
 - 未冻结时的内容权威：业务规则 = PRD V2.0；视觉 = PDD + 设计系统；行为 = `docs/03-quality/bdd/*.feature`；技术 = TDD/SDD；执行 = RUNBOOK-001。
 - 冻结后的定位优先级（full-chain-dev-docs）：用户确认的冻结基线 > BDD 场景 > 接口契约 > DATA schema > SDD > PDD/UI > PRD 正文。
 - 发生冲突时：**停止实现** → 在 `docs/execution/decisions.md` 登记 DCF → 回到权威文档确认 → 升版本（经用户）→ 再改实现。禁止在代码里私自覆盖或“选一个能用”。
-- 已知未决：CLAR-030–035；DCF-001 已在 0.2.0 按建议改号 T-91-01–05（待用户追认）。
+- CLAR-001–035 已按用户 2026-12-17「全部按建议」全部确认；DCF-001 改号 T-91-01–05 已确认。
 
 ## 3. 四段自主闭环的“最少上下文包”
 
@@ -44,16 +44,16 @@
 - 每个实现任务必须绑定：REQ/NFR → SC → TC → 任务（TK / 原 T-）；缺 ID、版本不符、缺验收命令 → 停下来澄清。
 - 禁止编造 ID / 字段 / 错误码 / 证据；禁止用自然语言标题替代 ID。
 - 版本规则：所有基线文档共用 `spec_version`；矩阵行记录所属版本；工作产物不参与统一版本检查；升版必须写 changelog。
-- 当前 `0.2.0` 草稿，不要自称已冻结；不得自动冻结、不得自动升 MAJOR。
+- 当前 `1.0.0` 已冻结（2026-12-17）；冻结后任何修改必须走 CR（CR-001 起）并升版，不得静默改基线。
 
 ## 5. 门禁（G1–G7，full-chain-dev-docs）
 
 | 门禁 | 通过条件 | 当前 |
 | --- | --- | --- |
 | G1 文档包 | 清单确认、规范表有出处、无未分类文档 | 草稿通过 |
-| G2 基线 | PRD/约束冻结确认；澄清已评审；版本记录 | 未通过 |
+| G2 基线 | PRD/约束冻结确认；澄清已评审；版本记录 | 通过（1.0.0 已冻结） |
 | G3 契约 | 接口/数据冻结、与场景一致、SDD 完成 | 未通过 |
-| G4 验收就绪 | MATRIX 冻结；每个 REQ ≥1 核心 SC；TC 先于代码 | 未冻结 |
+| G4 验收就绪 | MATRIX 冻结；每个 REQ ≥1 核心 SC；TC 先于代码 | 通过（文档级） |
 | G5 对照 | DIFF-001 P0 清零；P1 清零或用户书面批准 | N/A |
 | G6 验收 | 核心场景全绿；EVD 可复现 | 未开始（0 EVD） |
 | G7 提交 | 版本一致；CI 通过；PR 模板完整；未触发禁止合并 | 未开始 |
@@ -85,7 +85,7 @@
 ```bash
 python3 docs/verify_docs.py
 python3 docs/verify_selfdev.py
-python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 0.2.0
+python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 1.0.0
 ```
 若结果是 FAIL 或仍有 P0 缺口，不得声称完成。
 
@@ -94,6 +94,6 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 0.1.0 | 2026-12-17 | 初版：与 0.1.0 自开发文档体系一同建立（草稿，未冻结）
 
 
-## 11. 0.2.0 变更
+## 11. 1.0.0 变更
 
-- spec_version 0.2.0 草稿；WBS 61/61；DCF-001 → T-91；API-001 字段级草稿；DATA-001-schema.json 与 PII/迁移；MATRIX.api_id 294/332；.github CI / PR 模板 / scripts/verify.sh。
+- spec_version 1.0.0 草稿；WBS 61/61；DCF-001 → T-91；API-001 字段级草稿；DATA-001-schema.json 与 PII/迁移；MATRIX.api_id 294/332；.github CI / PR 模板 / scripts/verify.sh。

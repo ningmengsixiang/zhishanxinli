@@ -1,6 +1,6 @@
 # doc_id: BDD-001
-# spec_version: 0.2.0
-# status: 草稿
+# spec_version: 1.0.0
+# status: 已冻结
 # language: zh-CN
 # legacy_feature: F-CSL-03
 @req-031

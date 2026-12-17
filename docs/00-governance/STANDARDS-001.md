@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: STANDARDS-001
 doc_type: STANDARDS
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 架构 / 测试
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 首次绑定适用规范，仅保留可给出官方出处的条目；内部规范单列
 ---
@@ -46,5 +48,5 @@ changelog:
 | --- | --- | --- |
 | `python3 docs/verify_docs.py` | ✅ 153 项 PASS | 原有 6 份文档结构检查，不等于追溯校验 |
 | `python3 docs/verify_selfdev.py` | ✅（本批新增） | YAML 头、REQ/SC/TC/US/NFR 引用、矩阵基本规则、计数 |
-| `python3 docs/03-quality/tools/check_matrix.py … --stage frozen --version 0.2.0` | ✅ 通过（预演，不是冻结） | 官方矩阵校验器；当前所有行 result=未执行 |
+| `python3 docs/03-quality/tools/check_matrix.py … --stage frozen --version 1.0.0` | ✅ 通过（预演，不是冻结） | 官方矩阵校验器；当前所有行 result=未执行 |
 | OpenAPI validator / Gherkin parser / commitlint / 覆盖率 / 安全扫描 | ❌ 未安装 / 未接 CI | 属实现阶段 M0 的必修项（见 GAP-001） |

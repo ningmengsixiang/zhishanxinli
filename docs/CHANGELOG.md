@@ -1,5 +1,13 @@
 # CHANGELOG · 自开发文档体系
 
+## 1.0.0 — 2026-12-17 — 已冻结
+
+- 用户 2026-12-17 对 CLOSURE-PLAN-001 §1 回复「全部按建议」：0.2.0 → 1.0.0 冻结，frozen_at 2026-12-17。
+- CLAR-001–035 全部已确认 / 已写回；CLAR-029 追认 T-91 改号；CLAR-031 采用 TDD §8 阈值；CLAR-032 采用 WCAG 2.2 AA。
+- 全量 md / .feature / MATRIX.csv / API-001 的 spec_version 统一为 1.0.0；status=已冻结；冻结后修改走 CR。
+- 校验：verify_docs 153 PASS；verify_selfdev PASS；check_matrix frozen 332 行 0 警告。
+- 仍未通过：G3（WP-1/WP-2）、G6（0 EVD）、G5/G7。
+
 ## 0.2.0 — 2026-12-17 — 草稿（未冻结）
 
 第二轮：接入 GitHub 仓库、补齐缺口、关闭可闭合项。

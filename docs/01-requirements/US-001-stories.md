@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: US-001
 doc_type: US-REGISTER
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 产品
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 回写 WBS 闭合后的任务关联（61/61 REQ 有任务）
   - 0.1.0 | 2026-12-17 | 新增 19 条用户故事，覆盖全部 61 个 REQ；建立 US→REQ→SC→TC 链
 ---

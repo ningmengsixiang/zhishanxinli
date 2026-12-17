@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: SUBMIT-001
 doc_type: SUBMIT
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 技术管理
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 首次建立提交规范（Conventional Commits、PR 必填、CI、默认只开 PR 不自动合并）
 ---
@@ -17,8 +19,8 @@ changelog:
 
 - 开发分支命名：`feat/REQ-008-order-pay`、`fix/REQ-010-slot-lock`、`docs/MATRIX-001`；禁止直接推 main。
 - 提交格式（Conventional Commits 1.0.0）：`<type>(<scope>): <summary>`。type ∈ feat / fix / docs / test / refactor / perf / chore / build / ci / revert；scope 例：user、order、im、admin、payment、docs、test。
-- 提交正文必须写：`Refs: REQ-008, SC-009, TC-009`（可多个）；涉及不变量写 `INV-xx`；写 `spec_version: 0.2.0`。
-- 示例：`feat(order): 创建咨询订单并锁定时段`，正文 `Refs: REQ-008, SC-009, TC-009; spec_version: 0.2.0`。
+- 提交正文必须写：`Refs: REQ-008, SC-009, TC-009`（可多个）；涉及不变量写 `INV-xx`；写 `spec_version: 1.0.0`。
+- 示例：`feat(order): 创建咨询订单并锁定时段`，正文 `Refs: REQ-008, SC-009, TC-009; spec_version: 1.0.0`。
 - 任务提交必须关联 TK（或原 T- id，但 T-90-01~03 冲突 ID 不得使用，见 DCF-001）。
 
 ## 2. PR / MR 必填字段
@@ -69,4 +71,4 @@ changelog:
 
 ## 7. 校验状态
 
-0.2.0：verify_docs / verify_selfdev / check_matrix 可运行；PR 模板、docs-check workflow、verify.sh 已落；本地 commit 0a84132；commitlint / 应用 CI 未实跑。
+1.0.0：verify_docs / verify_selfdev / check_matrix 可运行；PR 模板、docs-check workflow、verify.sh 已落；本地 commit 0a84132；commitlint / 应用 CI 未实跑。

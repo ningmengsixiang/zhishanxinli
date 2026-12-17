@@ -2,11 +2,13 @@
 project_id: zhishanxinli-v2
 doc_id: ERROR-CODES-001
 doc_type: ERROR-CODE-REGISTER
-spec_version: 0.2.0
-status: 草稿
+spec_version: 1.0.0
+status: 已冻结
+frozen_at: 2026-12-17
 owner: 架构 / 测试
 updated_at: 2026-12-17
 changelog:
+  - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 从 SDD §11 抽取 29 个错误码并补 SDD §5 引用但 §11 缺失的 2 个；同步 API-001 ErrorCode enum
 ---
 

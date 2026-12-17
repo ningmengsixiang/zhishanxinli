@@ -1,15 +1,15 @@
 {
   "project_id": "zhishanxinli-v2",
-  "spec_version": "0.2.0",
-  "status": "草稿",
+  "spec_version": "1.0.0",
+  "status": "已冻结",
   "updated_at": "2026-12-17",
   "phase": "readiness",
   "milestone": "准备",
   "gates": {
     "G1": "草稿通过",
-    "G2": "未通过（待用户确认冻结）",
+    "G2": "已通过：用户 2026-12-17 确认全部建议，spec_version 1.0.0",
     "G3": "部分：字段级契约草稿；未评审/未冻结",
-    "G4": "结构预演通过，未冻结",
+    "G4": "已通过（文档级）：MATRIX 1.0.0 冻结，frozen 预演通过",
     "G5": "N/A（无实现）",
     "G6": "未开始（0 EVD）",
     "G7": "未验证（已 push main 4a2be5c；CI 未实跑）"
@@ -63,5 +63,6 @@
     "conclusion": "success",
     "head_sha": "6b30b53298b8f93d2936d3c593958c677cabb9c3",
     "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/49998828480"
-  }
+  },
+  "frozen_at": "2026-12-17"
 }

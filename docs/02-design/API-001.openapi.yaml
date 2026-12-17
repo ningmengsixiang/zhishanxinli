@@ -2,11 +2,11 @@
  "openapi": "3.1.0",
  "info": {
   "title": "智善心理在线 v2.0 接口契约（字段级草稿）",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "由 AI 主文档 V3.0 第 4.2 节接口清单 100 行生成 127 operations；字段级 schema 由 io 摘要机械推导，仍需评审；错误码枚举来自 SDD §11。不是已冻结契约。",
   "x-doc-id": "API-001",
-  "x-spec-version": "0.2.0",
-  "x-status": "草稿",
+  "x-spec-version": "1.0.0",
+  "x-status": "已冻结",
   "x-source": "PRD/智善心理在线v2.0_AI开发自验证自开发文档.xml §4.2",
   "x-completeness": "field-index-draft: 127 operations, 120 api ids; error codes 29",
   "x-error-codes": [
@@ -46,7 +46,8 @@
   "x-error-code-notes": [
    "AUTH_RATE_LIMITED 与 COMMON_RATE_LIMITED 语义重叠，待合并（GAP-001-24）",
    "AUTH_ACCOUNT_CANCELED 来自 SDD §5.1 失败码，§11 未列，已补入枚举"
-  ]
+  ],
+  "x-frozen-at": "2026-12-17"
  },
  "servers": [
   {
