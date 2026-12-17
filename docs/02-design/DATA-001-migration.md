@@ -60,3 +60,11 @@ SELECT index_name, table_name FROM information_schema.statistics
 
 - 未连数据库、未生成类型化 DDL、未执行迁移；**不得**声称迁移或回滚通过。
 - 需要 M0 建仓库后：填具体 DDL → 在测试库执行 → 保存命令 / 输出 / 执行人 / EVD。
+
+## 7. WP-2 执行结果（2026-12-17）
+
+- 已在临时 MySQL 8.0.46 实例执行 `DATA-001-ddl.sql`（48 CREATE TABLE / 490 字段），`information_schema` 复核：48 表、490 列、0 个 conversation_id 列。
+- 4 个关键唯一索引建立：payment_record.uq_payment_idem、payment_callback_log.uq_callback、message.uq_session_seq、wallet_transaction.uq_wallet_idem。
+- 回滚演练：DROP DATABASE → 0 表 → 重新执行 DDL → 48 表成功。
+- 完整日志：docs/execution/wp2-migration-2026-12-17.log。
+- 限制：类型是字段名启发式推导（机械初稿），未经人类评审；无外键；PII 39 条未获安全/法务确认；本演练不等于生产迁移验收通过。

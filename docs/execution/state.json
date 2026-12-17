@@ -64,5 +64,6 @@
     "head_sha": "6b30b53298b8f93d2936d3c593958c677cabb9c3",
     "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/49998828480"
   },
-  "frozen_at": "2026-12-17"
+  "frozen_at": "2026-12-17",
+  "wp2_migration": "executed 2026-12-17: MySQL 8.0.46 temporary instance; 48 tables/490 columns; rollback+re-run OK; log docs/execution/wp2-migration-2026-12-17.log; type heuristic un-reviewed; PII not signed"
 }

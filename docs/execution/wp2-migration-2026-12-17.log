@@ -1,0 +1,23 @@
+# WP-2 migration drill · 2026-12-17
+mysql: 8.0.46 temporary instance @ /tmp/zsx_mysql.sock
+
+$ mysql ... < docs/02-design/DATA-001-ddl.sql
+EXEC_EXIT:0  (after fixing channel type: TEXT→VARCHAR(64) due unique index)
+tables
+48
+columns
+490
+conversation_id_columns
+0
+
+$ unique secondary indexes (non_unique=0, not PRIMARY):
+TABLE_NAME	INDEX_NAME
+payment_record	uq_payment_idem
+payment_callback_log	uq_callback
+message	uq_session_seq
+wallet_transaction	uq_wallet_idem
+
+ROLLBACK: DROP DATABASE zsx_test → verify 0 tables → re-run DDL → 48 tables
+0
+48
+END
