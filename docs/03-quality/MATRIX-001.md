@@ -30,7 +30,7 @@ changelog:
 | 场景定义 | docs/03-quality/bdd/*.feature |
 | 需求定义 | docs/01-requirements/REQ-001-requirements-register.md；NFR-001-nonfunctional-requirements.md |
 | 生成日期 | 2026-12-17 |
-| result 分布 | 未执行 332；通过 0；失败 0；阻塞 0；不适用 0 |
+| result 分布 | 未执行 331；通过 1（TC-001）；失败 0；阻塞 0；不适用 0 |
 | core 分布 | 是 298；否 34 |
 | priority 分布 | P0 278；P1 54 |
 
