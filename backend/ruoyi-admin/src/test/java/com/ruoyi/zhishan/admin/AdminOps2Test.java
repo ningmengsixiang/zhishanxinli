@@ -16,4 +16,6 @@ class AdminOps2Test {
   @Test void tc080_draftNotEffective() { var s=new AdminOps2Service(); s.saveDraft(20); assertEquals(15,s.effectiveTimeout()); }
   @Test void tc081_dashboardByPermission() { var s=new AdminOps2Service(); s.grantDashboard("财务","财务指标"); assertEquals(List.of("财务指标"),s.viewDashboard("财务")); }
   @Test void tc082_exportRequiresReasonAndWatermark() { var s=new AdminOps2Service(); assertEquals("必须填写导出原因",s.exportWithReason("fin","")); assertTrue(s.exportWithReason("fin","审计").contains("水印")); assertEquals(1,s.exportAudits.size()); }
+
+  @Test void nfr214_access24hValidityReadOnlyAndLog() { assertEquals(24,AdminOps2Service.ACCESS_VALID_HOURS); var s=new AdminOps2Service(); s.submitAccess(); assertTrue(s.approveAccess()); var v=s.viewAccess(false); assertTrue((Boolean)v.get("readOnly")); assertFalse((Boolean)v.get("canDownload")); assertFalse((Boolean)s.viewAccess(true).get("allowed")); }
 }

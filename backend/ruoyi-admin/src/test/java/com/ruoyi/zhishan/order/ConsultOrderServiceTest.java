@@ -39,4 +39,6 @@ class ConsultOrderServiceTest {
         assertEquals("SUCCESS", s.payCallback(c.order().id()));
         assertEquals("待确认", s.order(c.order().id()).state()); assertEquals(1, s.ledgerCount());
     }
+
+    @Test void nfr216_payCallbackSignatureAndIdempotency() { var s=new ConsultOrderService(); var c=s.createOrder(41001L,50,20000L,2000); assertEquals("INVALID_SIGNATURE",s.payCallback(c.order().id(),false)); assertEquals("待付款",s.order(c.order().id()).state()); assertEquals("SUCCESS",s.payCallback(c.order().id(),true)); assertEquals("SUCCESS",s.payCallback(c.order().id(),true)); assertEquals(1,s.ledgerCount()); }
 }

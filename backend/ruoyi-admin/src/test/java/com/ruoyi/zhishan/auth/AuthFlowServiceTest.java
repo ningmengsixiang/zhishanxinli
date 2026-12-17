@@ -42,4 +42,6 @@ class AuthFlowServiceTest {
         assertFalse(s.isValidToken(login.token()));
         assertFalse(s.login("13800001234", "123456").success());
     }
+
+    @Test void nfr206_cancelInvalidatesOldTokenAnonymizesAndLogs() { var s = new AuthFlowService(); s.issueCode("13800001234", "123456"); var l = s.login("13800001234", "123456"); assertEquals("", s.requestCancel("13800001234")); assertFalse(s.isValidToken(l.token())); assertTrue(s.isAnonymized("13800001234")); assertEquals(1, s.cancellationLogCount("13800001234")); assertFalse(s.login("13800001234", "123456").success()); }
 }

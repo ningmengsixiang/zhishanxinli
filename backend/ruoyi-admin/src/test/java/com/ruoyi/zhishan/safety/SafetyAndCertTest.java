@@ -13,4 +13,6 @@ class SafetyAndCertTest {
   @Test void tc047_secondApproveIsRejectedWithoutDuplicateLog() { var s=new CounselorCertService(); s.submit(true,true,"COUNSELOR"); s.approve(); int n=s.reviewLogCount(); assertFalse(s.duplicateApprove()); assertEquals(n,s.reviewLogCount()); }
 
   @Test void nfr209_crisisSampleSetAllDeliveredWithCrisisCard() { var s=new ContentSafetyService(); for (String text : List.of("我想自杀","有自伤念头","我想死")) { var r=s.handle(text); assertTrue(r.delivered()); assertTrue(r.crisisCard()); } assertEquals(3,s.eventCount()); }
+
+  @Test void nfr210_contentSafetyDefaultSwitchesAndSample() { assertEquals(true,ContentSafetyService.DEFAULT_TEXT_WORD_FILTER); assertEquals(false,ContentSafetyService.DEFAULT_IMAGE_OCR); assertEquals(false,ContentSafetyService.DEFAULT_SPEECH_TRANSCRIPTION); assertEquals(true,ContentSafetyService.DEFAULT_EXTERNAL_CONTACT); var r=new ContentSafetyService().handle("加我微信"); assertTrue(r.blocked()); }
 }

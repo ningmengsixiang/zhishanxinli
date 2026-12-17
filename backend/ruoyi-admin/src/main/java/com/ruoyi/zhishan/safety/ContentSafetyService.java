@@ -2,6 +2,10 @@ package com.ruoyi.zhishan.safety;
 import java.util.*;
 public final class ContentSafetyService {
     public static final String CRISIS_CARD = "危机干预热线卡片";
+    public static final boolean DEFAULT_TEXT_WORD_FILTER = true;
+    public static final boolean DEFAULT_IMAGE_OCR = false;
+    public static final boolean DEFAULT_SPEECH_TRANSCRIPTION = false;
+    public static final boolean DEFAULT_EXTERNAL_CONTACT = true;
     public record Result(boolean delivered, boolean crisisCard, boolean blocked, String reason, boolean eventLogged) {}
     private int events;
     private boolean crisisCardShown;

@@ -17,6 +17,7 @@ public final class AdminOps2Service {
     public boolean canEditOrDownload() { return false; }
 
     public static final long WITHDRAW_DUAL_THRESHOLD_CENT = 500000L;
+    public static final int ACCESS_VALID_HOURS = 24;
     private long available = 0, frozen = 0, withdrawn = 0; private String wState = "NONE"; private String wReviewer, wApplicant; private long wAmount; private int wCount;
     public void grant(long cent) { available = cent; }
     public String submitWithdrawal(long amountCent, String applicant) { wAmount=amountCent; wApplicant=applicant; wState="待审核"; if(available>=amountCent){available-=amountCent;frozen+=amountCent;wCount++;} return wState; }

@@ -28,6 +28,8 @@ public final class ConsultOrderService {
         return new CreateResult(order, null);
     }
 
+    public synchronized String payCallback(String orderId, boolean validSignature) { if (!validSignature) return "INVALID_SIGNATURE"; return payCallback(orderId); }
+
     public synchronized String payCallback(String orderId) {
         var o = orders.get(orderId);
         if (o.state().equals(PENDING_CONFIRM)) return "SUCCESS"; // duplicate callback: no new ledger
