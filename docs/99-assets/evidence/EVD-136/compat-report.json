@@ -1,0 +1,49 @@
+{
+  "tool": "Playwright compatibility/viewport scan",
+  "rows": [
+    {
+      "browser": "Chrome",
+      "version": "159.0.8154.108",
+      "viewport": "1280x800",
+      "screens": 4,
+      "passed": true
+    },
+    {
+      "browser": "Chrome",
+      "version": "159.0.8154.108",
+      "viewport": "1366x768",
+      "screens": 4,
+      "passed": true
+    },
+    {
+      "browser": "Chrome",
+      "version": "159.0.8154.108",
+      "viewport": "390x844",
+      "screens": 4,
+      "passed": true
+    },
+    {
+      "browser": "Chromium",
+      "version": "151.0.7922.34",
+      "viewport": "1280x800",
+      "screens": 4,
+      "passed": true
+    },
+    {
+      "browser": "Chromium",
+      "version": "151.0.7922.34",
+      "viewport": "1366x768",
+      "screens": 4,
+      "passed": true
+    },
+    {
+      "browser": "Chromium",
+      "version": "151.0.7922.34",
+      "viewport": "390x844",
+      "screens": 4,
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "result": "pass"
+}

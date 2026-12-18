@@ -1,0 +1,2 @@
+.zs-fixed-bottom { padding-bottom: calc(16rpx + env(safe-area-inset-bottom)); }
+.zs-capsule-reserve { padding-right: calc(16rpx + 87px + 8px); }
