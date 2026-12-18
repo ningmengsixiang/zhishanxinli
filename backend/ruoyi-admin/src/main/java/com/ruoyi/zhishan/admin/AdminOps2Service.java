@@ -48,5 +48,6 @@ public final class AdminOps2Service {
     public List<String> viewDashboard(String role) { return dashboards.getOrDefault(role,List.of()); }
     public String exportDashboard(String admin, String reason) { if (reason==null||reason.isBlank()) return "必须填写导出原因"; return "导出文件-水印-"+admin+"-2026-12-17"; }
     public List<String> exportAudits = new ArrayList<>();
+    public java.util.concurrent.CompletableFuture<String> exportAsync(String admin) { return java.util.concurrent.CompletableFuture.supplyAsync(() -> "导出文件-水印-"+admin); }
     public String exportWithReason(String admin, String reason) { if (reason==null||reason.isBlank()) return "必须填写导出原因"; exportAudits.add(admin+"|"+reason); return "导出文件-水印-"+admin+"-2026-12-17"; }
 }
