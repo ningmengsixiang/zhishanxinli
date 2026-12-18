@@ -22,6 +22,12 @@ const fallbackNotFoundRoute: RouteRecordRaw = {
 
 /** 基本路由，这些路由是必须存在的 */
 const coreRoutes: RouteRecordRaw[] = [
+  {
+    path: '/zhishan-design-preview',
+    name: 'ZhishanDesignPreview',
+    component: () => import('#/views/zhishan/DesignPreview.vue'),
+    meta: { hideInMenu: true, hideInTab: true, title: '智善心理设计验收页' },
+  },
   /**
    * 根路由
    * 使用基础布局，作为所有页面的父级容器，子级就不必配置BasicLayout。

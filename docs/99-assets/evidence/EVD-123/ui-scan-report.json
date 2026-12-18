@@ -1,0 +1,29 @@
+{
+  "tool": "playwright",
+  "chromium": "cached chrome-for-testing",
+  "screens": [
+    {
+      "screen": "user-home",
+      "shot": "01-user-home"
+    },
+    {
+      "screen": "counselor-detail",
+      "shot": "02-counselor-detail"
+    },
+    {
+      "screen": "counselor-workbench",
+      "shot": "03-counselor-workbench"
+    },
+    {
+      "screen": "admin-workbench",
+      "shot": "04-admin-workbench"
+    }
+  ],
+  "checkedComputedValues": 928,
+  "colorViolations": [],
+  "colorViolationCount": 0,
+  "hardCodedFont": [],
+  "hardCodedRadius": [],
+  "pageErrors": [],
+  "result": "pass"
+}
