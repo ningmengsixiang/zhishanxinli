@@ -76,5 +76,6 @@
     "core_passed": 296,
     "core_total": 298,
     "document": "docs/04-delivery/ACCEPT-ROUND-001.md"
-  }
+  },
+  "blocked_recheck": "2026-12-18: frontend has only base-web template pages; no product UI pages; Playwright+chromium installed but no applicable page; still need page impl/真机/部署/压测. No new evidence."
 }
