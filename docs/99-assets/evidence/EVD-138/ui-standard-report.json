@@ -1,0 +1,9 @@
+{
+  "scope": "base-web/src/views 排除 _core（业务视图）",
+  "businessViewCount": 44,
+  "forbiddenVbenImports": [],
+  "vxeTableViews": 26,
+  "baseModalViews": 23,
+  "baseFormGridView": 18,
+  "result": "pass"
+}
