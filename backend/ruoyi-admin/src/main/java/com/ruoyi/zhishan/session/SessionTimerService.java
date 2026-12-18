@@ -56,7 +56,7 @@ public final class SessionTimerService {
     public boolean isReminded() { return reminded; }
     public List<String> systemMessages() { return List.copyOf(systemMessages); }
     public boolean isReadOnly() { return readOnly; }
-    public boolean isMessageAllowed() { return SERVING.equals(state) && !readOnly; }
+    public boolean isMessageAllowed() { return SERVING.equals(state); }
     public boolean isEvaluationAvailable() { return evaluationAvailable; }
     public ExtraRequest extra() { return extra; }
     public Long extraFee() { return extraFee; }

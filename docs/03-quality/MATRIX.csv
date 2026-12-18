@@ -325,7 +325,7 @@ NFR-025,,,,TC-225,P1,否,通过,EVD-136,1.1.0,agent-lead,2026-12-18,
 NFR-026,,,,TC-226,P1,否,通过,EVD-125,1.1.0,agent-lead,2026-12-18,
 NFR-027,,,,TC-227,P1,否,通过,EVD-124,1.1.0,agent-lead,2026-12-18,
 NFR-028,,,,TC-228,P1,否,通过,EVD-138,1.1.0,agent-lead,2026-12-18,
-NFR-029,,,,TC-229,P1,否,失败,EVD-139,1.1.0,agent-lead,2026-12-18,覆盖率未达标：状态机分支 251/374=67.11% <100%；缺 BDD Feature 集成路径与漏洞扫描
+NFR-029,,,,TC-229,P1,否,失败,EVD-140,1.1.0,agent-lead,2026-12-18,高危漏洞：pnpm audit --prod 5 critical + 101 high；仍未验证每 BDD Feature 集成路径
 NFR-030,,,,TC-230,P1,否,通过,EVD-132,1.1.0,agent-lead,2026-12-18,
 NFR-031,,,,TC-231,P1,否,通过,EVD-127,1.1.0,agent-lead,2026-12-18,
 NFR-032,,,,TC-232,P1,否,通过,EVD-118,1.1.0,agent-lead,2026-12-17,

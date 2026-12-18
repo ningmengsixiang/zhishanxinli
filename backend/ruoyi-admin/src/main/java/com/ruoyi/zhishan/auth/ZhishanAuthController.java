@@ -32,8 +32,8 @@ public class ZhishanAuthController {
                 "profileGuide", r.profileGuide(), "loginLogCount", flow.loginLogCount(phone)));
         if (AuthFlowService.BAD_CODE.equals(r.message())) return bad("AUTH_CODE_INVALID", r.message());
         if (AuthFlowService.RATE_LIMITED.equals(r.message())) return ResponseEntity.status(429).body(Map.of("code", "COMMON_RATE_LIMITED", "msg", r.message()));
-        if ("账号已注销".equals(r.message())) return ResponseEntity.status(403).body(Map.of("code", "AUTH_ACCOUNT_CANCELED", "msg", r.message()));
-        return bad("AUTH_FORBIDDEN", r.message());
+        String authCode = Map.of("账号已注销", "AUTH_ACCOUNT_CANCELED").getOrDefault(r.message(), "AUTH_FORBIDDEN");
+        return ResponseEntity.status(403).body(Map.of("code", authCode, "msg", r.message()));
     }
 
     private ResponseEntity<Map<String,Object>> bad(String code, String msg) {
