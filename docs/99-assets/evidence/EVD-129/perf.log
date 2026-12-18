@@ -1,0 +1,3 @@
+NFR217 p95 list=0.0284ms detail=0.0008ms create=0.0016ms
+NFR219 p95 send=0.0002ms list50=0.0010ms
+NFR218 p95 list=0.0003ms dashboard=0.0002ms exportAsync=0.0017ms
