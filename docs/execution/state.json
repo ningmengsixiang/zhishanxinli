@@ -11,7 +11,7 @@
     "G3": "文档级自审通过（2026-12-17，G3-CLOSURE-001）",
     "G4": "通过（文档级）",
     "G5": "未开始（DIFF-001 待填）",
-    "G6": "进行中：315/332 通过，17 未执行；证据以 L1/L2 为主，未正式通过",
+    "G6": "未通过：331/332 通过，1 失败（TC-229 覆盖率）",
     "G7": "未收口（已多次 push main；m0-smoke/docs-check 曾成功）"
   },
   "counts": {
@@ -23,23 +23,21 @@
     "TC": 134,
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 331,
-    "RESULT_UNEXECUTED": 1,
-    "EVD": 138,
+    "RESULT_UNEXECUTED": 0,
+    "EVD": 139,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
     "ERROR_CODES": 31,
     "API_ROWS_FILLED": 294,
-    "API_ROWS_BLANK": 38
+    "API_ROWS_BLANK": 38,
+    "RESULT_FAIL": 1
   },
   "blockers": [
-    "17 项未执行：TC-084、TC-085、TC-204、TC-217–222、TC-224–231",
-    "需要真实页面/真机/部署环境/压测；不得用领域单测代替"
+    "TC-229：状态机分支覆盖率 67.11% <100%；缺 BDD Feature 集成路径与高危漏洞扫描"
   ],
   "next_action": [
-    "补页面实现、真机验证、性能与部署测量",
-    "所有 332 行通过后填 DIFF-001 与 ACCEPT-001",
-    "G7 最终 CI/PR/复核"
+    "补 TC-229 分支测试与 Feature 集成路径/漏洞扫描，重跑覆盖率"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -65,7 +63,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 138,
+  "evd_count": 139,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {

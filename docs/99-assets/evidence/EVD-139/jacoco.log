@@ -1,0 +1,5 @@
+NFR217 p95 list=0.0158ms detail=0.0008ms create=0.0015ms
+NFR219 p95 send=0.0003ms list50=0.0016ms
+NFR218 p95 list=0.0003ms dashboard=0.0002ms exportAsync=0.0191ms
+NFR220 p95 counselor list(1000)=0.0222ms order detail=0.0001ms
+10:36:05.624 [main] INFO  o.h.v.i.util.Version - [<clinit>,18] - HV000001: Hibernate Validator 9.1.5.Final
