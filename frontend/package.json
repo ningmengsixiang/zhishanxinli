@@ -66,6 +66,7 @@
     "catalog": "pnpx codemod pnpm/catalog"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@changesets/changelog-github": "catalog:",
     "@changesets/cli": "catalog:",
     "@eslint-community/eslint-plugin-eslint-comments": "catalog:",
@@ -83,6 +84,7 @@
     "@vben/vsh": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
     "@vitejs/plugin-vue-jsx": "catalog:",
+    "axe-core": "^4.14.1",
     "cross-env": "catalog:",
     "cspell": "catalog:",
     "eslint-plugin-better-tailwindcss": "catalog:",

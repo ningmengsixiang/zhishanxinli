@@ -1,0 +1,87 @@
+{
+  "tool": "axe-core via @axe-core/playwright + custom Playwright checks",
+  "screens": [
+    "user-home",
+    "counselor-detail",
+    "counselor-workbench",
+    "admin-workbench"
+  ],
+  "axeViolations": 0,
+  "touchViolations": 0,
+  "scalingViolations": 0,
+  "keyboardFocus": [
+    {
+      "tag": "BUTTON",
+      "text": "咨询师详情",
+      "outline": "auto"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "咨询师工作台",
+      "outline": "auto"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "运营后台工作台",
+      "outline": "auto"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "立即预约",
+      "outline": "auto"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "恋爱情感",
+      "outline": "auto"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "婚姻家庭",
+      "outline": "auto"
+    }
+  ],
+  "nonColour": {
+    "hasSlaText": true,
+    "activeHasAria": true
+  },
+  "result": "pass",
+  "detail": [
+    {
+      "screen": "user-home",
+      "axeViolations": [],
+      "touchViolations": [],
+      "scale": {
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "screen": "counselor-detail",
+      "axeViolations": [],
+      "touchViolations": [],
+      "scale": {
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "screen": "counselor-workbench",
+      "axeViolations": [],
+      "touchViolations": [],
+      "scale": {
+        "overflow": false,
+        "clipped": []
+      }
+    },
+    {
+      "screen": "admin-workbench",
+      "axeViolations": [],
+      "touchViolations": [],
+      "scale": {
+        "overflow": false,
+        "clipped": []
+      }
+    }
+  ]
+}

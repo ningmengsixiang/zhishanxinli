@@ -43,8 +43,8 @@
   --zs-radius-md: 12pt;
   --zs-radius-lg: 16pt;
   --zs-radius-pill: 9999pt;
-  --zs-font-title: 20px;
-  --zs-font-h2: 16px;
-  --zs-font-body: 14px;
-  --zs-font-caption: 12px;
+  --zs-font-title: 1.25rem;
+  --zs-font-h2: 1rem;
+  --zs-font-body: 0.875rem;
+  --zs-font-caption: 0.75rem;
 }
