@@ -76,5 +76,6 @@
     "document": "docs/04-delivery/ACCEPT-ROUND-001.md"
   },
   "blocked_recheck": "2026-12-18: frontend has only base-web template pages; no product UI pages; Playwright+chromium installed but no applicable page; still need page impl/真机/部署/压测. No new evidence.",
-  "audit_remediation_attempt": "2026-12-18: pnpm audit --fix reduced to 25 high/1 critical but not zero with overrides; manual exact pins raised again; reverted to e8ca265. No dependency change committed."
+  "audit_remediation_attempt": "2026-12-18: pnpm audit --fix reduced to 25 high/1 critical but not zero with overrides; manual exact pins raised again; reverted to e8ca265. No dependency change committed.",
+  "audit_upgrade_attempt": "2026-12-19: pnpm up --latest -r reduced prod audit to 0 high/0 critical (11 moderate) after removing xlsx & overriding tar; but upgraded Vue compiler/dts tools broke design page compilation (Failed to resolve extends base type / No fs option). Compatibility patches insufficient; reverted to 751ce5f and reinstalled frozen lockfile."
 }
