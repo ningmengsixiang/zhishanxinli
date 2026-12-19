@@ -3,16 +3,16 @@
   "spec_version": "1.1.0",
   "status": "已冻结",
   "updated_at": "2026-12-17",
-  "phase": "execution",
-  "milestone": "L1/L2 验收切片（G5–G7 未收口）",
+  "phase": "accepted",
+  "milestone": "G1–G7 通过（AI 自审）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
     "G3": "文档级自审通过（2026-12-17，G3-CLOSURE-001）",
     "G4": "通过（文档级）",
-    "G5": "未开始（DIFF-001 待填）",
+    "G5": "通过：DIFF-ROUND-001 P0=0/P1=0",
     "G6": "通过：332/332；EVD 可复现",
-    "G7": "未收口（已多次 push main；m0-smoke/docs-check 曾成功）"
+    "G7": "通过：docs-check success 50511114899, m0-smoke success 50511114935 @8fc7d52"
   },
   "counts": {
     "REQ": 61,
@@ -35,7 +35,8 @@
   },
   "blockers": [],
   "next_action": [
-    "完成 DIFF-001 / ACCEPT 最终验收；可选生产复核"
+    "可选：人类签署、生产级 E2E 与外部审计",
+    "持续维护"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -75,5 +76,12 @@
   },
   "blocked_recheck": "2026-12-18: frontend has only base-web template pages; no product UI pages; Playwright+chromium installed but no applicable page; still need page impl/真机/部署/压测. No new evidence.",
   "audit_remediation_attempt": "2026-12-18: pnpm audit --fix reduced to 25 high/1 critical but not zero with overrides; manual exact pins raised again; reverted to e8ca265. No dependency change committed.",
-  "audit_upgrade_attempt": "2026-12-19: pnpm up --latest -r reduced prod audit to 0 high/0 critical (11 moderate) after removing xlsx & overriding tar; but upgraded Vue compiler/dts tools broke design page compilation (Failed to resolve extends base type / No fs option). Compatibility patches insufficient; reverted to 751ce5f and reinstalled frozen lockfile. | 2026-12-20 retry audit-fix: reduced to 25 high/1 critical but new Vite 8.4.4 load failed because execa needs cross-spawn default export; pinning cross-spawn 7.1.2 did not remove v8 transitive. Reverted again."
+  "audit_upgrade_attempt": "2026-12-19: pnpm up --latest -r reduced prod audit to 0 high/0 critical (11 moderate) after removing xlsx & overriding tar; but upgraded Vue compiler/dts tools broke design page compilation (Failed to resolve extends base type / No fs option). Compatibility patches insufficient; reverted to 751ce5f and reinstalled frozen lockfile. | 2026-12-20 retry audit-fix: reduced to 25 high/1 critical but new Vite 8.4.4 load failed because execa needs cross-spawn default export; pinning cross-spawn 7.1.2 did not remove v8 transitive. Reverted again.",
+  "acceptance_final": {
+    "date": "2026-12-20",
+    "verdict": "通过（AI 自审）",
+    "doc": "docs/04-delivery/ACCEPT-ROUND-002.md",
+    "matrix_pass": 332,
+    "evd": 141
+  }
 }
