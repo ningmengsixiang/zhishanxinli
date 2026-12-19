@@ -51,7 +51,6 @@
     "dayjs": "catalog:",
     "pinia": "catalog:",
     "vue": "catalog:",
-    "vue-router": "catalog:",
-    "xlsx": "catalog:"
+    "vue-router": "catalog:"
   }
 }

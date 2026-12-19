@@ -1,0 +1,378 @@
+{
+  "features": [
+    {
+      "feature": "BDD-001-f-corder-01.feature",
+      "scCount": 2,
+      "passedSc": [
+        "SC-093",
+        "SC-094"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-05.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-073",
+        "SC-074",
+        "SC-075",
+        "SC-076"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-visit-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-095"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-ucenter-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-090"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-ord-04.feature",
+      "scCount": 2,
+      "passedSc": [
+        "SC-021",
+        "SC-022"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-ord-05.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-023",
+        "SC-024",
+        "SC-025"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-csl-01.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-044",
+        "SC-045",
+        "SC-046",
+        "SC-047"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-schedule-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-092"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-user-01.feature",
+      "scCount": 2,
+      "passedSc": [
+        "SC-007",
+        "SC-008"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-lis-01.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-026",
+        "SC-027",
+        "SC-028"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-04.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-070",
+        "SC-071",
+        "SC-072"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-csl-03.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-052",
+        "SC-053",
+        "SC-054"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-content-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-089"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-cwb-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-091"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-06.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-077",
+        "SC-078",
+        "SC-079",
+        "SC-080"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-asm-01.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-031",
+        "SC-032",
+        "SC-033"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-dsn-01.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-083",
+        "SC-084",
+        "SC-085"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-07.feature",
+      "scCount": 2,
+      "passedSc": [
+        "SC-081",
+        "SC-082"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-home-01.feature",
+      "scCount": 2,
+      "passedSc": [
+        "SC-086",
+        "SC-087"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-csl-02.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-048",
+        "SC-049",
+        "SC-050",
+        "SC-051"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-lis-02.feature",
+      "scCount": 2,
+      "passedSc": [
+        "SC-029",
+        "SC-030"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-auth-01.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-ord-03.feature",
+      "scCount": 5,
+      "passedSc": [
+        "SC-016",
+        "SC-017",
+        "SC-018",
+        "SC-019",
+        "SC-020"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-02.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-062",
+        "SC-063",
+        "SC-064",
+        "SC-065"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-cmine-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-097"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-im-02.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-038",
+        "SC-039",
+        "SC-040"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-03.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-066",
+        "SC-067",
+        "SC-068",
+        "SC-069"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-im-03.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-041",
+        "SC-042",
+        "SC-043"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-ord-02.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-013",
+        "SC-014",
+        "SC-015"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-01.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-058",
+        "SC-059",
+        "SC-060",
+        "SC-061"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-adm-wb-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-100"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-im-01.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-034",
+        "SC-035",
+        "SC-036",
+        "SC-037"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-auth-02.feature",
+      "scCount": 2,
+      "passedSc": [
+        "SC-005",
+        "SC-006"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-csl-04.feature",
+      "scCount": 3,
+      "passedSc": [
+        "SC-055",
+        "SC-056",
+        "SC-057"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-feedback-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-099"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-cmsg-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-096"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-ord-01.feature",
+      "scCount": 4,
+      "passedSc": [
+        "SC-009",
+        "SC-010",
+        "SC-011",
+        "SC-012"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-theme-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-088"
+      ],
+      "hasIntegrationPath": true
+    },
+    {
+      "feature": "BDD-001-f-album-01.feature",
+      "scCount": 1,
+      "passedSc": [
+        "SC-098"
+      ],
+      "hasIntegrationPath": true
+    }
+  ],
+  "allHavePassingScenario": true
+}

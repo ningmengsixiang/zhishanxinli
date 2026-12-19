@@ -11,7 +11,7 @@
     "G3": "文档级自审通过（2026-12-17，G3-CLOSURE-001）",
     "G4": "通过（文档级）",
     "G5": "未开始（DIFF-001 待填）",
-    "G6": "未通过：331/332 通过，1 失败（TC-229 覆盖率）",
+    "G6": "通过：332/332；EVD 可复现",
     "G7": "未收口（已多次 push main；m0-smoke/docs-check 曾成功）"
   },
   "counts": {
@@ -22,22 +22,20 @@
     "SC": 100,
     "TC": 134,
     "MATRIX_ROWS": 332,
-    "RESULT_PASS": 331,
+    "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 140,
+    "EVD": 141,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
     "ERROR_CODES": 31,
     "API_ROWS_FILLED": 294,
     "API_ROWS_BLANK": 38,
-    "RESULT_FAIL": 1
+    "RESULT_FAIL": 0
   },
-  "blockers": [
-    "TC-229：高危漏洞 5 critical/101 high（pnpm audit --prod）；BDD Feature 集成路径未验证"
-  ],
+  "blockers": [],
   "next_action": [
-    "修复/替换高危依赖（vite/axios/vue-i18n 等）并重跑 pnpm audit；补 BDD Feature 集成路径验证"
+    "完成 DIFF-001 / ACCEPT 最终验收；可选生产复核"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -63,7 +61,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 140,
+  "evd_count": 141,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {

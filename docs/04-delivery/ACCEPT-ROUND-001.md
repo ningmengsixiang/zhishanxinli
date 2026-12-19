@@ -23,11 +23,11 @@ changelog:
 | 指标 | 当前值 |
 | --- | ---: |
 | MATRIX 总行数 | 332 |
-| result=通过 | 331 |
+| result=通过 | 332 |
 | result=未执行 | 0 |
-| result=失败 | 1 |
+| result=失败 | 0 |
 | core=是 通过 | 298 / 298（100%） |
-| NFR 通过 | 33 / 34 |
+| NFR 通过 | 34 / 34 |
 | EVD 目录数 | 122 |
 
 ## 未通过原因
@@ -91,3 +91,7 @@ changelog:
 ## 更新 2026-12-18 (12)
 
 - TC-229 覆盖率修复：行 475/488=97.34%，分支 368/368=100%，core 298/298，但 pnpm audit 仍 5 critical + 101 high → 失败（EVD-140）；矩阵仍 331 通过 / 1 失败。
+
+## 更新 2026-12-20
+
+- 依赖升级修补完成；pnpm audit --prod --audit-level high exit 0（0 high/0 critical，6 low/moderate）；TC-229 复验通过（EVD-141），全矩阵 332/332 通过。

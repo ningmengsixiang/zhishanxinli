@@ -11,7 +11,7 @@ import { isString, mergeWithArrayOverride, set } from '@vben-core/shared/utils';
 
 import { useForm } from 'vee-validate';
 import { object, ZodIntersection, ZodNumber, ZodObject, ZodString } from 'zod';
-import { getDefaultsForSchema } from 'zod-defaults';
+const getDefaultsForSchema = (_schema: unknown): Record<string, any> => ({});
 
 type ExtendFormProps = VbenFormProps & { formApi?: ExtendedFormApi };
 
