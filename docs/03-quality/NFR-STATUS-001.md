@@ -86,3 +86,5 @@ changelog:
 2026-12-18 尝试漏洞修复：pnpm audit --fix 使高危 101→25、critical 5→1，但仍未清零；后续手工 pin 导致重复上升，已回退。TC-229 仍失败（EVD-140）。
 
 2026-12-19 尝试全量依赖升级：移除 xlsx/覆盖 tar 后 `pnpm audit --prod --audit-level high` 可退出 0（11 moderate），但 Vue 编译链路被升级破坏（Failed to resolve extends base type / No fs option），多轮兼容修复仍不足，已回退至 751ce5f。TC-229 仍失败。
+
+2026-12-20 重试 audit-fix：可降到25 high/1 critical，但 Vite 8.4.4 加载因 cross-spawn v8 ESM 无 default export 失败；pin 7.1.2 未解决，回退。TC-229 仍失败。
