@@ -33,7 +33,7 @@ changelog:
 | 需求/场景/用例/矩阵可追溯 | 通过 | 61 REQ, 34 NFR, 100 SC, 134 TC, 332 行 |
 | 任务可委派 | 通过 | TK-001–061；工作项与代码 / EVD 可定位 |
 | 可执行验证链 | 通过 | Maven/JUnit 28 测试类，Playwright UI/a11y 扫描，JaCoCo，pnpm audit，verify.sh |
-| EVD 证据链 | 通过 | EVD-001 及 EVD-002–141；evidence 目录 141 个；全部 MATRIX 行有 evd_id/executor/executed_at |
+| EVD 证据链 | 通过 | EVD-001 及 EVD-002–142；evidence 目录 142 个；全部 MATRIX 行有 evd_id/executor/executed_at |
 | 可重复质量门 | 通过 | verify_docs/verify_selfdev PASS；check_matrix 332行0警告；103? 见下 |
 | 覆盖率 | 通过 | zhishan 行 475/488=97.34%；分支 368/368=100% |
 | 依赖安全 | 通过 | pnpm audit --prod --audit-level high 退出 0；0 high/0 critical；1 low/5 moderate |

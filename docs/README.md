@@ -13,7 +13,7 @@
 ## 1. 一句话状态（1.1.0，最终）
 
 - **G1 文档包 ✅、G2 基线 ✅、G3 契约 ✅（文档级自审）、G4 验收就绪 ✅、G5 对照 ✅、G6 验收 ✅（AI 自审）、G7 提交 ✅（docs-check + m0-smoke CI success @8fc7d52）。**
-- 规模：61 REQ、34 NFR、19 US、61 TK、100 SC、134 TC、**332/332 MATRIX 通过**、39 个 .feature、120 API ID / 127 operations、30 错误码、**141 EVD**。
+- 规模：61 REQ、34 NFR、19 US、61 TK、100 SC、134 TC、**332/332 MATRIX 通过**、39 个 .feature、120 API ID / 127 operations、30 错误码、**142 EVD**。
 - 测试：JUnit 28 个测试类 / 147 tests；JaCoCo zhishan 行 475/488=97.34%、分支 368/368=100%；UI token scan pass；axe a11y pass；`pnpm audit --prod --audit-level high` 0 high/0 critical（1 low + 5 moderate）。
 - 复核：`./scripts/verify.sh` 全部 PASS；`check_matrix frozen 1.1.0` 332 行 0 警告。
 - 历史快照：[READINESS-001](00-governance/READINESS-001.md)、[GAP-001](00-governance/GAP-001.md)、[SELFCHECK-001](00-governance/SELFCHECK-001.md) 只作 1.0.0 时期记录；以 READINESS-002、ACCEPT-ROUND-002 与 state.json 为准。

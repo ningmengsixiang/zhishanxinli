@@ -3,8 +3,8 @@
   "spec_version": "1.1.0",
   "status": "已冻结",
   "updated_at": "2026-12-17",
-  "phase": "accepted",
-  "milestone": "G1–G7 通过（AI 自审）",
+  "phase": "development",
+  "milestone": "M1 开发中",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 141,
+    "EVD": 142,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -62,7 +62,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 141,
+  "evd_count": 142,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -83,5 +83,12 @@
     "doc": "docs/04-delivery/ACCEPT-ROUND-002.md",
     "matrix_pass": 332,
     "evd": 141
+  },
+  "development": {
+    "date": "2026-12-20",
+    "task": "TK-002",
+    "status": "in-progress",
+    "done": "ApiResponse/TraceIdFilter/ApiExceptionHandler/PageResult/IdempotencyStore + ApiFoundationTest 5 tests",
+    "next": "auth/role context / TK-006"
   }
 }

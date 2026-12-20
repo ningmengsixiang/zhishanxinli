@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ArchivePolicyTest,AssessmentServiceTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,SafetyAndCertTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,ZhishanAuthControllerTest -Dsurefire.failIfNoSpecifiedTests=false test
+      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ApiFoundationTest,ArchivePolicyTest,AssessmentServiceTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,SafetyAndCertTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,ZhishanAuthControllerTest -Dsurefire.failIfNoSpecifiedTests=false test
   frontend:
     runs-on: ubuntu-latest
     defaults:

@@ -19,7 +19,7 @@ changelog:
 | --- | --- | --- | --- |
 | 准备（本批） | 自开发文档体系 v1.0.0：治理、编号、验证目标、矩阵 | 出口：用户确认 CLAR 与冻结候选；G1 文档包 | ✅ 草稿已交，未冻结 |
 | M0 工程基线 | 仓库、环境、CI、verify 命令、ADR-001 | G0：verify 命令可跑通；CI 绿；ADR-001 确认 | ⛔ 未开始 |
-| M1 账号与商品排期 | 登录认证、工作台、商品、排期、售前私聊 | G1（AI §8.2）：TC-AUTH/TC-USER/TC-COUNSELOR/TC-WB/TC-CATALOG/TC-PRODUCT/TC-SLOT/TC-PRESALE 全过 | ⛔ 未开始 |
+| M1 账号与商品排期 | 登录认证、工作台、商品、排期、售前私聊 | G1（AI §8.2）：TC-AUTH/TC-USER/TC-COUNSELOR/TC-WB/TC-CATALOG/TC-PRODUCT/TC-SLOT/TC-PRESALE 全过 | 进行中（2026-12-20 TK-002 公共底座第一批） |
 | M2 咨询订单 | 下单支付、确认拒单、取消退款、多次预约 | G2：TC-ORD-01–06 全过；INV-08 通过 | ⛔ 未开始 |
 | M3 会话与消息 | 会话、消息、撤回、未读、搜索限制、只读守卫 | G3：TC-IM-01–04 通过；INV-01/02/03/10 | ⛔ 未开始 |
 | M4 通话与履约 | 通话、计时、加时、结束、咨询记录、评价 | G4：TC-CALL/EXT/TIM/END/EVA 全过；INV-04/05/06/09/12 | ⛔ 未开始 |
