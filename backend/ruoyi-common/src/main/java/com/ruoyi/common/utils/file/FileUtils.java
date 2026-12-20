@@ -9,6 +9,8 @@ import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.io.FilenameUtils;
@@ -29,6 +31,18 @@ public class FileUtils
 {
     public static String FILENAME_PATTERN = "[a-zA-Z0-9_\\-\\|\\.\\u4e00-\\u9fa5]+";
 
+    /** Resolve a user-provided path only inside the configured upload/profile root. */
+    private static File checkedProfileFile(String filePath) throws IOException
+    {
+        Path root = Paths.get(RuoYiConfig.getProfile()).toAbsolutePath().normalize();
+        Path candidate = Paths.get(filePath).toAbsolutePath().normalize();
+        if (!candidate.startsWith(root))
+        {
+            throw new IOException("invalid file path");
+        }
+        return candidate.toFile();
+    }
+
     /**
      * 输出指定文件的byte数组
      * 
@@ -41,7 +55,7 @@ public class FileUtils
         FileInputStream fis = null;
         try
         {
-            File file = new File(filePath);
+            File file = checkedProfileFile(filePath);
             if (!file.exists())
             {
                 throw new FileNotFoundException(filePath);
@@ -123,14 +137,16 @@ public class FileUtils
      */
     public static boolean deleteFile(String filePath)
     {
-        boolean flag = false;
-        File file = new File(filePath);
-        // 路径为文件且不为空则进行删除
-        if (file.isFile() && file.exists())
+        try
         {
-            flag = file.delete();
+            File file = checkedProfileFile(filePath);
+            // 路径为文件且不为空则进行删除
+            return file.isFile() && file.exists() && file.delete();
         }
-        return flag;
+        catch (IOException e)
+        {
+            return false;
+        }
     }
 
     /**
