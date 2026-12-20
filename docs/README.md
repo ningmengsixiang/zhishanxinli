@@ -133,3 +133,5 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - [NFR-STATUS-001](03-quality/NFR-STATUS-001.md) — NFR-201–234 验证状态评审
 
 - [ACCEPT-ROUND-001](04-delivery/ACCEPT-ROUND-001.md) — 当前部分验收快照（不通过）
+
+- [GITHUB-QUALITY-REVIEW-001](04-delivery/GITHUB-QUALITY-REVIEW-001.md) — GitHub CodeQL/Dependabot/PR 审查与提交判断

@@ -90,5 +90,23 @@
     "status": "in-progress",
     "done": "ApiResponse/TraceIdFilter/ApiExceptionHandler/PageResult/IdempotencyStore + ApiFoundationTest 5 tests",
     "next": "auth/role context / TK-006"
+  },
+  "github_quality": {
+    "reviewed_at": "2026-12-20",
+    "head": "f76a1dc",
+    "code_scanning_open": 0,
+    "code_scanning_fixed": 12,
+    "code_scanning_dismissed": 1,
+    "dependabot_open_high": 0,
+    "dependabot_open_medium": 10,
+    "dependabot_open_low": 1,
+    "ci": "docs-check/m0-smoke success; CodeQL Push on main success",
+    "prs_merged": [
+      1,
+      2,
+      17
+    ],
+    "verdict": "可提交，带 10 medium + 1 low 残留风险",
+    "doc": "docs/04-delivery/GITHUB-QUALITY-REVIEW-001.md"
   }
 }
