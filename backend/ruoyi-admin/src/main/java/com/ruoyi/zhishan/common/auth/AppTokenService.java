@@ -13,8 +13,9 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * 移动端访问令牌（HMAC-SHA256 签名）：载荷 {@code uid|role|expEpochSec|jti}，默认 7 天有效，支持撤销。
+ * 移动端访问令牌（HMAC-SHA256 签名）：载荷 {@code uid|role|expEpochSec|jti|iatEpochSec}，默认 7 天有效，支持撤销。
  * 撤销存储可注入：默认内存实现（单测），S1 起生产装配 Redis（{@link RedisTokenRevocationStore}，多实例共享）。
+ * S3（API-USER-02 注销）：新增签发时刻 iat 与用户级失效水位校验——{@link #revokeAllForUser(long)} 后该用户所有已签发令牌立即失效。
  */
 public final class AppTokenService {
     private static final String HMAC_ALGORITHM = "HmacSHA256";
@@ -43,9 +44,10 @@ public final class AppTokenService {
     }
 
     public String issue(long userId, String role) {
-        long expEpochSec = clock.instant().plus(ttl).getEpochSecond();
+        long nowEpochSec = clock.instant().getEpochSecond();
+        long expEpochSec = nowEpochSec + ttl.getSeconds();
         String jti = UUID.randomUUID().toString().replace("-", "");
-        String payload = userId + SEPARATOR + role + SEPARATOR + expEpochSec + SEPARATOR + jti;
+        String payload = userId + SEPARATOR + role + SEPARATOR + expEpochSec + SEPARATOR + jti + SEPARATOR + nowEpochSec;
         String body = Base64.getUrlEncoder().withoutPadding()
                 .encodeToString(payload.getBytes(StandardCharsets.UTF_8));
         return body + "." + sign(body);
@@ -53,12 +55,14 @@ public final class AppTokenService {
 
     public Optional<AuthContext> verify(String token) {
         String[] fields = verifiedFields(token);
-        if (fields == null) return Optional.empty();
+        if (fields == null || fields.length != 5) return Optional.empty();
         try {
             long userId = Long.parseLong(fields[0]);
             long expEpochSec = Long.parseLong(fields[2]);
             String jti = fields[3];
+            long iatEpochSec = Long.parseLong(fields[4]);
             if (jti.isEmpty() || revocation.isRevoked(jti)) return Optional.empty();
+            if (iatEpochSec <= revocation.userRevokedBefore(userId)) return Optional.empty();
             if (!clock.instant().isBefore(Instant.ofEpochSecond(expEpochSec))) return Optional.empty();
             return Optional.of(new AuthContext(userId, fields[1], token));
         } catch (NumberFormatException e) {
@@ -69,7 +73,7 @@ public final class AppTokenService {
     /** 使 token 立即失效（退出登录）；幂等。仅对签名合法且未过期的 token 生效。 */
     public void revoke(String token) {
         String[] fields = verifiedFields(token);
-        if (fields == null) return;
+        if (fields == null || fields.length != 5) return;
         try {
             long expEpochSec = Long.parseLong(fields[2]);
             long remaining = expEpochSec - clock.instant().getEpochSecond();
@@ -79,9 +83,14 @@ public final class AppTokenService {
         }
     }
 
+    /** 用户级全量失效（注销账号）：此刻及之前签发的所有令牌立即失效；水位保留一个令牌有效期。 */
+    public void revokeAllForUser(long userId) {
+        revocation.revokeAllForUser(userId, clock.instant().getEpochSecond(), ttl.getSeconds());
+    }
+
     public long expiresInSeconds() { return ttl.getSeconds(); }
 
-    /** 校验签名并拆出 uid|role|exp|jti；非法返回 null。 */
+    /** 校验签名并拆出 uid|role|exp|jti|iat；非法返回 null。 */
     private String[] verifiedFields(String token) {
         if (token == null || token.isBlank()) return null;
         int dot = token.indexOf('.');
@@ -92,8 +101,7 @@ public final class AppTokenService {
                 signature.getBytes(StandardCharsets.UTF_8))) {
             return null;
         }
-        String[] fields = decode(body).split("\\" + SEPARATOR, -1);
-        return fields.length == 4 ? fields : null;
+        return decode(body).split("\\" + SEPARATOR, -1);
     }
 
     private static String decode(String body) {

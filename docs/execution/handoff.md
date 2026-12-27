@@ -6,7 +6,7 @@ spec_version: 1.1.0
 status: 已冻结
 frozen_at: 2026-12-17
 owner: 项目负责人
-updated_at: 2026-12-17
+updated_at: 2026-12-27
 changelog:
   - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
@@ -14,7 +14,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-27 · S2 地基完成）
+## 当前状态（2026-12-27 · S3 账号与咨询师完成）
+
+- 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认；已完成 PR #21、PR #22（S1 + S2，EVD-145/146）与 **S3 账号与咨询师**（TK-007/008/009/010，EVD-147）；下一步 **S4 商品与排期**（具体 TK 按计划 §4）。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 S3 提交；证据 EVD-147）。
+- S3 内容：`account/`（API-USER-01/02 个人资料 + 注销：未完成订单拦截、`account_cancel_log`、清除 `phone_cipher`、保留 `phone_hash`、用户级 token 失效水位 Redis `zhishan:token:user-revoked-before:<uid>`）；`counselor/`（API-COUNSELOR-06/07/08/12/13/14：六类认证 = 实名 + 5 类职业、身份证号 `idNumberCipher` AES-256-GCM、`review_task`/`review_log`、13 分类专业信息与执业档案、相册 `action` 复用 POST、工作台聚合 + 三开关 + 聊天设置）；`V2__zhishan_s3_account_counselor.sql`（5 张表 + `counselor.message_notify` 等列扩展）；令牌载荷 5 段（增 `iat`）。
+- 验证（EVD-147）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 48 类 259 tests 0 failures；L3 `AuthPersistenceIT` 1/1 + `S3PersistenceIT` 2/2；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**（DCF-004 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 下一步：**S4 商品与排期**（按计划 `docs/execution/plan-next-phase-2026-12-27.md` §2「S4 · 商品与排期（M1 收口）」推进；TK-003 状态机库可在对应模块任务中接入）。
+- 状态文件：docs/execution/state.json；任务卡：task-S3-account-counselor.md；证据：EVD-147。
+
+## 历史快照（2026-12-27 · S2 地基完成）
 
 - 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认；已完成 PR #21、PR #22（S1 持久化 + EVD-145 收尾）与 **S2 地基**（TK-003/004/005 + API 38 行空白豁免与错误码注册表闭环，EVD-146）；下一步 **S3 账号与咨询师**（TK-007 起）。
 - 分支：`feat/S1-persistence`（堆叠 PR #22 之上补 S2 提交；证据 EVD-146）。

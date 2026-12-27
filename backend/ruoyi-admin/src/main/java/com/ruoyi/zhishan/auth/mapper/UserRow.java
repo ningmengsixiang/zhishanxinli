@@ -3,21 +3,25 @@ package com.ruoyi.zhishan.auth.mapper;
 import com.ruoyi.zhishan.auth.AppUser;
 import java.time.Instant;
 
-/** user 表行对象（MyBatis 映射用）。 */
+/** user 表行对象（MyBatis 映射用；S3 起含 avatar / gender / age_range / city 资料列）。 */
 public class UserRow {
     private Long id;
     private String phoneCipher;
     private String phoneHash;
     private String wechatOpenId;
     private String nickname;
+    private String avatar;
+    private String gender;
+    private String ageRange;
+    private String city;
     private String status;
     private String privacyVersion;
     private Instant agreedAt;
     private Instant lastLoginAt;
 
     public AppUser toAppUser() {
-        return new AppUser(id == null ? 0 : id, phoneHash, phoneCipher, nickname, status, wechatOpenId,
-                privacyVersion, agreedAt, lastLoginAt);
+        return new AppUser(id == null ? 0 : id, phoneHash, phoneCipher, nickname, avatar, gender, ageRange, city,
+                status, wechatOpenId, privacyVersion, agreedAt, lastLoginAt);
     }
 
     public static UserRow fromAppUser(AppUser user) {
@@ -27,6 +31,10 @@ public class UserRow {
         row.phoneHash = user.phoneHash();
         row.wechatOpenId = user.wechatOpenId();
         row.nickname = user.nickname();
+        row.avatar = user.avatar();
+        row.gender = user.gender();
+        row.ageRange = user.ageRange();
+        row.city = user.city();
         row.status = user.status();
         row.privacyVersion = user.privacyVersion();
         row.agreedAt = user.agreedAt();
@@ -44,6 +52,14 @@ public class UserRow {
     public void setWechatOpenId(String wechatOpenId) { this.wechatOpenId = wechatOpenId; }
     public String getNickname() { return nickname; }
     public void setNickname(String nickname) { this.nickname = nickname; }
+    public String getAvatar() { return avatar; }
+    public void setAvatar(String avatar) { this.avatar = avatar; }
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
+    public String getAgeRange() { return ageRange; }
+    public void setAgeRange(String ageRange) { this.ageRange = ageRange; }
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
     public String getPrivacyVersion() { return privacyVersion; }

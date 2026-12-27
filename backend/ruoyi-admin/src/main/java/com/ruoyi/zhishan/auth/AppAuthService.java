@@ -87,8 +87,8 @@ public final class AppAuthService {
         AppUser existing = users.findByWechatOpenId(identity.openId()).orElse(null);
         boolean isNew = existing == null;
         AppUser user = isNew
-                ? users.save(new AppUser(0, null, null, "微信用户" + suffix(identity.openId()), AppUser.STATUS_ACTIVE,
-                        identity.openId(), versionOrDefault(privacyVersion), clock.instant(), null))
+                ? users.save(new AppUser(0, null, null, "微信用户" + suffix(identity.openId()), null, null, null, null,
+                        AppUser.STATUS_ACTIVE, identity.openId(), versionOrDefault(privacyVersion), clock.instant(), null))
                 : existing;
         recordConsent(user.id(), privacyVersion, ip);
         return completeLogin(user, LOGIN_TYPE_WECHAT, isNew, ip, userAgent);
@@ -128,7 +128,7 @@ public final class AppAuthService {
 
     private AppUser registerByPhone(String phone, String phoneHash, String privacyVersion, String ip) {
         AppUser saved = users.save(new AppUser(0, phoneHash, phoneCipher.encrypt(phone), "用户" + phone.substring(phone.length() - 4),
-                AppUser.STATUS_ACTIVE, null, versionOrDefault(privacyVersion), clock.instant(), null));
+                null, null, null, null, AppUser.STATUS_ACTIVE, null, versionOrDefault(privacyVersion), clock.instant(), null));
         recordConsent(saved.id(), privacyVersion, ip);
         return saved;
     }

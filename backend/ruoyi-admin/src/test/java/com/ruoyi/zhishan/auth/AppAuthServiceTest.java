@@ -159,7 +159,7 @@ class AppAuthServiceTest {
 
     @Test void frozenAndCanceledAccountsCannotLogin() {
         String hash = hasher.hash(PHONE);
-        users.save(new AppUser(0, hash, null, "用户1234", AppUser.STATUS_FROZEN, null, "2026-12", clock.instant(), null));
+        users.save(new AppUser(0, hash, null, "用户1234", null, null, null, null, AppUser.STATUS_FROZEN, null, "2026-12", clock.instant(), null));
         service.sendLoginCode(PHONE, true);
         ApiException frozen = assertThrows(ApiException.class,
                 () -> service.loginBySms(PHONE, code(), true, null, "127.0.0.1", "junit"));
@@ -167,7 +167,7 @@ class AppAuthServiceTest {
         assertEquals(403, frozen.httpStatus());
         assertEquals("账号已被限制，请联系客服", frozen.getMessage());
 
-        users.save(new AppUser(1001, hash, null, "用户1234", AppUser.STATUS_CANCELED, null, "2026-12", clock.instant(), null));
+        users.save(new AppUser(1001, hash, null, "用户1234", null, null, null, null, AppUser.STATUS_CANCELED, null, "2026-12", clock.instant(), null));
         clock.plusSeconds(61);
         service.sendLoginCode(PHONE, true);
         ApiException canceled = assertThrows(ApiException.class,

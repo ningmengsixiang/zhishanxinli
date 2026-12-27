@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 146,
+    "EVD": 147,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 146,
+  "evd_count": 147,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -144,7 +144,8 @@
   "dev_branch": "feat/S1-persistence",
   "dcf_resolved": {
     "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束",
-    "DCF-003": "2026-12-27 猛爷指示先解决遗留再推进下一个：按建议追认；V1__zhishan_m1_base.sql 为实库事实源，phone_cipher 写 AES-256-GCM 密文（EVD-145）"
+    "DCF-003": "2026-12-27 猛爷指示先解决遗留再推进下一个：按建议追认；V1__zhishan_m1_base.sql 为实库事实源，phone_cipher 写 AES-256-GCM 密文（EVD-145）",
+    "DCF-004": "2026-12-27 S3 实施中按建议记录并实施：V2 迁移为实库事实源（5 新表+列扩展）；认证口径=实名+5类职业=六类认证；注销保留 phone_hash 并启用用户级 token 失效水位；相册 POST action 复用；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -159,9 +160,10 @@
     "done_steps": [
       "PR(feat/REQ-002-auth-login)",
       "S1-persistence",
-      "S2-foundation"
+      "S2-foundation",
+      "S3-account-counselor"
     ],
-    "current_step": "S3-account-counselor"
+    "current_step": "S4-product-schedule"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
@@ -191,5 +193,44 @@
       "TK-005"
     ],
     "note": "既有业务切片中文状态常量未切换（S3/S4 对应模块任务处理）；state_transition_log 表已在 V1 建好，后续换 MyBatis 仓储。"
+  },
+  "s3_account_counselor": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-147",
+    "task_card": "docs/execution/task-S3-account-counselor.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V2__zhishan_s3_account_counselor.sql",
+    "tables_added": [
+      "counselor_profile_item",
+      "review_task",
+      "review_log",
+      "counselor_album",
+      "account_cancel_log"
+    ],
+    "columns_added": [
+      "counselor.message_notify",
+      "counselor_cert.reason_code/parent_id/notified/reviewed_at/created_at/updated_at",
+      "counselor_profile_item.reject_reason/reason_code/created_at/updated_at"
+    ],
+    "deliverables": [
+      "TK-007: GET/PATCH /api/v1/app/users/me, POST /api/v1/app/users/me/cancel (unfinished-order block, account_cancel_log, phone_hash kept / phone_cipher cleared, user-level token revocation watermark via Redis zhishan:token:user-revoked-before:<uid>)",
+      "TK-008: GET/POST /api/v1/app/counselor/certifications (6 types = REAL_NAME + 5 professional; idNumberCipher AES-256-GCM; review_task/review_log; approve/reject in service layer with optimistic lock)",
+      "TK-009: GET/PATCH /api/v1/app/counselor/profile (13 categories = 10 modules + 3 practice archive; completeness = modules*10; stats APPROVED only) + GET/POST/DELETE /api/v1/app/counselor/albums (action=add/sort/setCover/updateTitle; cover fallback; 403 on foreign album)",
+      "TK-010: GET /api/v1/app/counselor/workbench (switches-gated entries, accepting=ONLINE&&switch&&certified, metrics null, todayIncome from service_order Asia/Shanghai CONSULT excluding CANCELED/REFUNDED), PATCH /work-status, PATCH /chat-settings"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "48 classes / 259 tests / 0 failures / 0 errors (S3 adds 6 classes / 32 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V2/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-007",
+      "TK-008",
+      "TK-009",
+      "TK-010"
+    ],
+    "note": "管理员审核 HTTP 接口属后续 TK（approve/reject 已在 service 层实现并测试）；工作台 metrics 与平台服务时长依赖后续模块，返回 null/0 不伪造；冻结文档未改口径，差异记 DCF-004。"
   }
 }

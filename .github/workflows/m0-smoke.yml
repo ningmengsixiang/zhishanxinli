@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ApiFoundationTest,AppAuthServiceTest,ArchivePolicyTest,AssessmentServiceTest,AuthContextAndGuardTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,PhoneCipherTest,RuoyiJwtFilterIsolationTest,SafetyAndCertTest,DurationCalcTest,DeterministicSchedulerTest,EnumDictionaryTest,ErrorCodeContractTest,KeyedLockTest,MoneyCalcTest,StateMachineRegistryTest,StateMachineServiceTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,TokenRevocationStoreTest,ZhishanAuthControllerTest -Dsurefire.failIfNoSpecifiedTests=false test
+      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ApiFoundationTest,AppAuthServiceTest,ArchivePolicyTest,AssessmentServiceTest,AuthContextAndGuardTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,PhoneCipherTest,RuoyiJwtFilterIsolationTest,SafetyAndCertTest,DurationCalcTest,DeterministicSchedulerTest,EnumDictionaryTest,ErrorCodeContractTest,KeyedLockTest,MoneyCalcTest,StateMachineRegistryTest,StateMachineServiceTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,TokenRevocationStoreTest,ZhishanAuthControllerTest,AccountProfileServiceTest,CounselorCertificationServiceTest,CounselorProfileServiceTest,CounselorAlbumServiceTest,CounselorWorkbenchServiceTest,S3HttpControllersTest -Dsurefire.failIfNoSpecifiedTests=false test
   api-contract:
     runs-on: ubuntu-latest
     steps:
@@ -60,7 +60,7 @@ jobs:
           cache: maven
       - name: Load RuoYi base schema
         run: mysql -h127.0.0.1 -P3306 -uroot --default-character-set=utf8mb4 zhishanxinli < sql/base/ry_20261117.sql
-      - name: S1 persistence integration test (Flyway + MyBatis + Redis revocation)
+      - name: S1+S3 persistence integration tests (Flyway V1→V2 + MyBatis + Redis revocation)
         env:
           ZHISHAN_S1_IT: 'true'
           S1_IT_DB_URL: jdbc:mysql://127.0.0.1:3306/zhishanxinli?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
@@ -68,7 +68,7 @@ jobs:
           S1_IT_DB_PASSWORD: ''
           S1_IT_REDIS_HOST: 127.0.0.1
           S1_IT_REDIS_PORT: '6379'
-        run: mvn -B -pl ruoyi-admin -am -Dtest=AuthPersistenceIT -Dsurefire.failIfNoSpecifiedTests=false test
+        run: mvn -B -pl ruoyi-admin -am -Dtest=AuthPersistenceIT,S3PersistenceIT -Dsurefire.failIfNoSpecifiedTests=false test
   frontend:
     runs-on: ubuntu-latest
     defaults:

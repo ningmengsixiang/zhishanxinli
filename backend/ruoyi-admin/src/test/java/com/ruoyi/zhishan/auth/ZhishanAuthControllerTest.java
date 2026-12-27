@@ -197,7 +197,7 @@ class ZhishanAuthControllerTest {
 
     @Test void frozenAccountCannotLogin() throws Exception {
         String phone = "13800001234";
-        users.save(new AppUser(0, new PhoneHasher("test-pepper").hash(phone), null, "用户1234", AppUser.STATUS_FROZEN,
+        users.save(new AppUser(0, new PhoneHasher("test-pepper").hash(phone), null, "用户1234", null, null, null, null, AppUser.STATUS_FROZEN,
                 null, "2026-12", Instant.parse("2026-12-01T00:00:00Z"), null));
         sendCode(phone);
         String code = sms.lastCode(phone).orElseThrow();

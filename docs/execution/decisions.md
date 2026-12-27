@@ -71,3 +71,18 @@ changelog:
 | 状态 | **已确认（2026-12-27 猛爷指示「解决这些问题，然后把这个问题先解决完了之后再推行下一个」→ 按建议实施并追认）**；S1 收尾已同步完成 `phone_cipher` 加密落库（EVD-145） |
 | 负责人 | 技术负责人 |
 | 结论 | `V1__zhishan_m1_base.sql` 为实库事实源；`user.phone_cipher` 写入 AES-256-GCM 密文（`v1:` 前缀，密钥 `zhishan.pii.enc-key` / 环境变量 `PII_ENC_KEY`，本地未配置时用开发默认密钥并告警），检索仍走 `phone_hash`；`user_login_log.ua` 对应 Java `userAgent` |
+
+## DCF-004 · S3 账号与咨询师运行期表/列扩展与认证口径（2026-12-27，S3 实施中记录，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-004 |
+| 日期 | 2026-12-27 |
+| 类型 | data-schema-mismatch + contract-clarification |
+| 发现 | ① `counselor_profile_item`、`review_task`、`review_log` 在 DATA-001 DDL 有定义但 V1 未建，S3 需要实表；`counselor` 无 `message_notify` 列、`counselor_cert` 缺审核原因码/关联原申请/通知/审核时间列、`counselor_profile_item` 缺驳回原因与时间戳、无相册表与注销日志表（API-COUNSELOR-08/13/14、API-USER-02）；② PRD 5.1「六类认证」与 TK-008「5 类职业认证」表述口径差异；③ 注销后无「用户级 token 失效」机制（原 `AppTokenService` 仅 jti 黑名单，载荷 4 段）；④ 相册排序 / 改封面 / 改标题在 API-COUNSELOR-14 仅定义 `POST /albums` 与 `DELETE /albums`，无 PATCH 子资源 |
+| 证据 | docs/02-design/DATA-001-ddl.sql:48-100,547-577；docs/02-design/API-001.openapi.yaml（API-USER-02、API-COUNSELOR-06/07/08/12/13/14）；docs/01-requirements/TK-001-task-register.md:28-31；backend/ruoyi-admin/src/main/resources/db/migration/V1__zhishan_m1_base.sql |
+| 影响 | S3 持久化表结构、注销会话失效、认证类型枚举与相册接口复用方式 |
+| 建议 | ① 以 `V2__zhishan_s3_account_counselor.sql` 为实库事实源：ALTER `counselor` 增 `message_notify`、ALTER `counselor_cert` 补审核列与索引；按 DATA-001 定义新建 `counselor_profile_item`（含驳回列）、`review_task`、`review_log`；新建 `counselor_album`、`account_cancel_log`；冻结 DATA-001 不改，差异记本表；② 认证类型统一为「实名 `REAL_NAME` + 5 类职业（`PUBLIC_WELFARE`/`LISTENER`/`COUNSELOR`/`SUPERVISOR`/`PSYCHIATRIST`）= 六类认证」；③ 令牌载荷扩为 `uid|role|exp|jti|iat`，`TokenRevocationStore` 增用户级失效水位（Redis `zhishan:token:user-revoked-before:<uid>`，TTL=令牌有效期），注销时 `iat <= 水位` 的 token 立即失效（旧 4 段 token 需重登）；④ 相册排序 / 改封面 / 改标题复用 `POST /api/v1/app/counselor/albums`，由 body `action` 区分（`add` 默认 / `sort` / `setCover` / `updateTitle`），不新增 PATCH 路径；⑤ 咨询师与用户共用账号（token role 仍 `USER`），`/api/v1/app/counselor/**` 按 userId 懒建档 |
+| 状态 | **按建议实施并追认**（2026-12-27，猛爷指示「以 API-001 为唯一事实源，按计划顺序推进」）；S3 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | V2 迁移为 S3 实库事实源；认证口径 = 实名 + 5 类职业；注销保留 `phone_hash` 以拦住同手机号再登录（`AUTH_ACCOUNT_CANCELED`），清除 `phone_cipher`/`wechat_open_id`/头像，昵称置「已注销用户」，写 `account_cancel_log`；相册 `action` 复用 POST；EVD-147 |
