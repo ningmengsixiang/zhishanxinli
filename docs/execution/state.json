@@ -97,10 +97,23 @@
     "date": "2026-12-27",
     "branch": "feat/S1-persistence",
     "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V1__zhishan_m1_base.sql",
-    "tables": ["user", "user_login_log", "consent_record", "counselor", "counselor_cert", "counselor_product", "schedule_slot", "service_order", "state_transition_log"],
+    "tables": [
+      "user",
+      "user_login_log",
+      "consent_record",
+      "counselor",
+      "counselor_cert",
+      "counselor_product",
+      "schedule_slot",
+      "service_order",
+      "state_transition_log"
+    ],
     "live_verify": "18080 真实应用：Flyway baseline 0 + V1 success；HTTP traceId 非空；user/user_login_log/consent_record 落库；明文手机号 0 命中；Redis 撤销键带 TTL",
     "dev_deps": "./scripts/dev-deps.sh（MySQL 127.0.0.1:3307 / Redis 127.0.0.1:6380，数据目录 ~/.zhishanxinli-devdb）",
-    "evidence": "EVD-144"
+    "evidence": "EVD-144",
+    "commit": "9df22a9",
+    "pr": "https://github.com/ningmengsixiang/zhishanxinli/pull/22",
+    "pr_base": "feat/REQ-002-auth-login（堆叠在 PR #21 之上）"
   },
   "github_quality": {
     "reviewed_at": "2026-12-20",
@@ -120,7 +133,9 @@
     "verdict": "可提交，带 10 medium + 1 low 残留风险",
     "doc": "docs/04-delivery/GITHUB-QUALITY-REVIEW-001.md"
   },
-  "open_dcf": ["DCF-003"],
+  "open_dcf": [
+    "DCF-003"
+  ],
   "dcf_pending": {
     "DCF-003": "2026-12-27 实施时记录：DATA-001 DDL 与 SDD/API 认证字段口径不一致；Flyway V1 已按 SDD 最小对齐（不改冻结 DDL），待猛爷追认"
   },
@@ -143,5 +158,9 @@
       "S1-persistence"
     ],
     "current_step": "S2-foundation"
+  },
+  "prs_open": {
+    "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login）"
   }
 }
