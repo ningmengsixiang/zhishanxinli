@@ -1,6 +1,5 @@
 package com.ruoyi.zhishan.auth.mapper;
 
-import java.time.Instant;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
@@ -16,6 +15,7 @@ public interface AppUserMapper {
 
     @Select("SELECT * FROM `user` WHERE id = #{id}")
     @Results(id = "userRow", value = {
+            @Result(column = "phone_cipher", property = "phoneCipher"),
             @Result(column = "phone_hash", property = "phoneHash"),
             @Result(column = "wechat_open_id", property = "wechatOpenId"),
             @Result(column = "privacy_version", property = "privacyVersion"),
@@ -32,12 +32,13 @@ public interface AppUserMapper {
     @ResultMap("userRow")
     UserRow findByWechatOpenId(String openId);
 
-    @Insert("INSERT INTO `user` (phone_hash, wechat_open_id, nickname, status, privacy_version, agreed_at, last_login_at) "
-            + "VALUES (#{phoneHash}, #{wechatOpenId}, #{nickname}, #{status}, #{privacyVersion}, #{agreedAt}, #{lastLoginAt})")
+    @Insert("INSERT INTO `user` (phone_cipher, phone_hash, wechat_open_id, nickname, status, privacy_version, agreed_at, last_login_at) "
+            + "VALUES (#{phoneCipher}, #{phoneHash}, #{wechatOpenId}, #{nickname}, #{status}, #{privacyVersion}, #{agreedAt}, #{lastLoginAt})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(UserRow row);
 
-    @Update("UPDATE `user` SET nickname = #{nickname}, status = #{status}, privacy_version = #{privacyVersion}, "
-            + "agreed_at = #{agreedAt}, last_login_at = #{lastLoginAt}, wechat_open_id = #{wechatOpenId} WHERE id = #{id}")
+    @Update("UPDATE `user` SET phone_cipher = #{phoneCipher}, nickname = #{nickname}, status = #{status}, "
+            + "privacy_version = #{privacyVersion}, agreed_at = #{agreedAt}, last_login_at = #{lastLoginAt}, "
+            + "wechat_open_id = #{wechatOpenId} WHERE id = #{id}")
     int update(UserRow row);
 }

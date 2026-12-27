@@ -68,6 +68,6 @@ changelog:
 | 证据 | docs/02-design/DATA-001-ddl.sql（user / user_login_log / consent_record / counselor / counselor_cert / service_order）；docs/05_SDD_系统详细设计文档_V1.0.md:111-123 |
 | 影响 | S1 持久化写入（微信登录、登录日志、协议同意） |
 | 建议 | 以 SDD §3.2/§5.1 语义为准，Flyway `V1__zhishan_m1_base.sql` 在 DATA-001 DDL 基础上做最小对齐：user 增 `wechat_open_id` + 唯一键、`uk_user_phone_hash`；user_login_log 增 `created_at` + `idx_user_login_log_user_created`；consent_record.version 改 `VARCHAR(32)` + `uk_consent_user_doc_version`；补齐 counselor / counselor_cert / service_order / schedule_slot / counselor_product / state_transition_log 的唯一键与索引。冻结文档 DATA-001-ddl.sql 不改，差异记录在本表 |
-| 状态 | 按建议已实施（V1 迁移随 S1 落地）；待用户追认 |
+| 状态 | **已确认（2026-12-27 猛爷指示「解决这些问题，然后把这个问题先解决完了之后再推行下一个」→ 按建议实施并追认）**；S1 收尾已同步完成 `phone_cipher` 加密落库（EVD-145） |
 | 负责人 | 技术负责人 |
-| 结论 | `V1__zhishan_m1_base.sql` 为实库事实源；`user.phone_cipher` 暂不写入（PII 加密方案待评审，仍只写 phone_hash）；`user_login_log.ua` 对应 Java `userAgent` |
+| 结论 | `V1__zhishan_m1_base.sql` 为实库事实源；`user.phone_cipher` 写入 AES-256-GCM 密文（`v1:` 前缀，密钥 `zhishan.pii.enc-key` / 环境变量 `PII_ENC_KEY`，本地未配置时用开发默认密钥并告警），检索仍走 `phone_hash`；`user_login_log.ua` 对应 Java `userAgent` |

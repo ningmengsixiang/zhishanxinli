@@ -1,0 +1,7 @@
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ruoyi.zhishan.common.pii.PhoneCipherTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.ruoyi.zhishan.common.auth.RuoyiJwtFilterIsolationTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.ruoyi.zhishan.auth.AppAuthServiceTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.527 s -- in com.ruoyi.zhishan.auth.ZhishanAuthControllerTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.ruoyi.zhishan.common.auth.AuthContextAndGuardTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.555 s -- in com.ruoyi.zhishan.common.auth.TokenRevocationStoreTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.469 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT

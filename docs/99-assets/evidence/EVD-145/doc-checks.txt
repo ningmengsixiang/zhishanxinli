@@ -1,0 +1,8 @@
+--- verify_docs.py ---
+  "sdd_ddl": 5
+}
+--- verify_selfdev.py ---
+ "check_matrix_draft_exit": 0
+}
+--- check_matrix frozen 1.1.0 ---
+通过：332 行，0 个警告

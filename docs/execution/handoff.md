@@ -20,8 +20,10 @@ changelog:
 - 分支：`feat/S1-persistence`（从 `feat/REQ-002-auth-login` 切出，堆叠在 PR #21 之上）；证据 EVD-144。
 - S1 内容：Flyway `V1__zhishan_m1_base.sql`（9 表 + DCF-003 对齐）；`MybatisUserStore`/`MybatisLoginLogStore`/`MybatisConsentStore` 替换内存 store；`RedisTokenRevocationStore`（`zhishan:token:revoked:<jti>`，TTL=剩余有效期）；`TraceIdFilter` 注册到真实应用；`scripts/dev-deps.sh`（MySQL 3307 / Redis 6380）；CI 加 `s1-persistence-it` job。
 - 验证：全量后端 32 类 174 tests 0 failures；`AuthPersistenceIT` 1/1（真实 MySQL/Redis）；18080 真实启动 Flyway 自动迁移 + HTTP 链路 traceId 有值 + DB/Redis 核对通过。
-- 待猛爷追认：**DCF-003**（DATA-001 DDL 与 SDD/API 认证字段口径不一致；迁移已按 SDD 最小对齐，冻结 DDL 未改）。
+- 待猛爷追认：**无**（DCF-003 已于 2026-12-27 追认；`open_dcf=[]`）。
+- S1 收尾（EVD-145）：RuoYi JWT 过滤器与 `/api/v1/**` 隔离（日志噪声 0）；`user.phone_cipher` 改 AES-256-GCM 落库（`PhoneCipher`，密钥 `PII_ENC_KEY` / `zhishan.pii.enc-key`，未配置用开发默认并告警）；全量 34 类 182 tests；`AuthPersistenceIT` 1/1。
 - 本地依赖：`./scripts/dev-deps.sh start|init-db|status|stop`（3307 / 6380，数据目录 `~/.zhishanxinli-devdb`，不动本机 3306/6379）。18080 应用验证后已停。
+- 下一步：**S2 地基**（TK-003/004/005 + 补 38 行 API 空白 / 错误码逐 operation 映射）。
 - 状态文件：docs/execution/state.json；日志：dev-log-2026-12-27.md；任务卡：task-S1-persistence.md。
 
 ## 历史快照（2026-12-27 · TK-002/006 第一批完成时）

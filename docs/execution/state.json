@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 144,
+    "EVD": 145,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -62,7 +62,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 144,
+  "evd_count": 145,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -115,7 +115,9 @@
     "pr": "https://github.com/ningmengsixiang/zhishanxinli/pull/22",
     "pr_base": "feat/REQ-002-auth-login（堆叠在 PR #21 之上）",
     "ci": "docs pass / frontend pass / backend pass (4m7s) / s1-persistence-it pass (4m20s) @7b09aa0",
-    "ci_run": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52076878137"
+    "ci_run": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52076878137",
+    "followup": "EVD-145（2026-12-27）：DCF-003 追认；RuoYi JwtAuthenticationTokenFilter 对 /api/v1/** 与 TokenService 对非 JWT 静默跳过（日志噪声 0）；PhoneCipher AES-256-GCM 写入 user.phone_cipher；全量 34 类 182 tests；AuthPersistenceIT 1/1",
+    "evidence_followup": "EVD-145"
   },
   "github_quality": {
     "reviewed_at": "2026-12-20",
@@ -135,15 +137,11 @@
     "verdict": "可提交，带 10 medium + 1 low 残留风险",
     "doc": "docs/04-delivery/GITHUB-QUALITY-REVIEW-001.md"
   },
-  "open_dcf": [
-    "DCF-003"
-  ],
-  "dcf_pending": {
-    "DCF-003": "2026-12-27 实施时记录：DATA-001 DDL 与 SDD/API 认证字段口径不一致；Flyway V1 已按 SDD 最小对齐（不改冻结 DDL），待猛爷追认"
-  },
+  "open_dcf": [],
   "dev_branch": "feat/S1-persistence",
   "dcf_resolved": {
-    "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束"
+    "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束",
+    "DCF-003": "2026-12-27 猛爷指示先解决遗留再推进下一个：按建议追认；V1__zhishan_m1_base.sql 为实库事实源，phone_cipher 写 AES-256-GCM 密文（EVD-145）"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",

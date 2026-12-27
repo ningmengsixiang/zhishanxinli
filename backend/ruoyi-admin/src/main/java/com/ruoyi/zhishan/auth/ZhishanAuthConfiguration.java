@@ -8,6 +8,7 @@ import com.ruoyi.zhishan.common.auth.AppTokenService;
 import com.ruoyi.zhishan.common.auth.AuthContextFilter;
 import com.ruoyi.zhishan.common.auth.RedisTokenRevocationStore;
 import com.ruoyi.zhishan.common.auth.TokenRevocationStore;
+import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.UUID;
@@ -84,13 +85,25 @@ public class ZhishanAuthConfiguration {
         return new PhoneHasher(pepper);
     }
 
+    /** PII 加密（AES-256-GCM）：优先 zhishan.pii.enc-key / 环境变量 PII_ENC_KEY（32 字节 Base64）；未配置时用本地开发密钥并告警。 */
+    @Bean
+    public PhoneCipher phoneCipher(@Value("${zhishan.pii.enc-key:${PII_ENC_KEY:}}") String key) {
+        String effective = key;
+        if (effective == null || effective.isBlank()) {
+            effective = "zhishan-local-dev-pii-key";
+            log.warn("zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）");
+        }
+        return PhoneCipher.fromKeyText(effective);
+    }
+
     @Bean
     public AppAuthService appAuthService(SmsCodeService smsCodeService, UserStore userStore,
                                          LoginLogStore loginLogStore, ConsentStore consentStore,
                                          AppTokenService appTokenService, WechatAuthPort wechatAuthPort,
-                                         MiniappPhonePort miniappPhonePort, PhoneHasher phoneHasher) {
+                                         MiniappPhonePort miniappPhonePort, PhoneHasher phoneHasher,
+                                         PhoneCipher phoneCipher) {
         return new AppAuthService(smsCodeService, userStore, loginLogStore, consentStore, appTokenService,
-                wechatAuthPort, miniappPhonePort, phoneHasher, Clock.systemUTC());
+                wechatAuthPort, miniappPhonePort, phoneHasher, phoneCipher, Clock.systemUTC());
     }
 
     /** 真实应用注册 traceId 过滤器（须早于 AuthContextFilter 执行，便于 403 响应也带 traceId）。 */

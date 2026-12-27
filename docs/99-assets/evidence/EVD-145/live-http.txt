@@ -1,0 +1,16 @@
+## live app @ 127.0.0.1:18080 (MySQL 3307 / Redis 6380 / 显式 PII_ENC_KEY)
+
+### 1) POST /api/v1/app/auth/login/miniapp-phone  phoneCode=13800001235
+HTTP/1.1 200 
+X-Trace-Id: 38133bc2-fa7f-42e9-a145-19c234690ebf
+{"code": 0, "msg": "ok", "data": {"token": "NXxVU0VSfDE3OTg5NzMzOTR8...", "accessToken": "NXxVU0VSfDE3OTg5NzMzOTR8...", "expiresIn": 604800, "isNew": true, "home": true, "profileGuide": true, "loginLogCount": 1, "user": {"isNew": true, "id": 5, "nickname": "用户1235"}}, "traceId": "38133bc2-fa7f-42e9-a145-19c234690ebf"}
+
+### 2) POST /api/v1/app/auth/logout  (带 App Bearer token，验证 RuoYi JWT 过滤器不再报 ERROR)
+HTTP/1.1 200 
+X-Trace-Id: 03bcdbea-6431-4afa-94c9-6f3fa89dbdd2
+{"code":0,"msg":"ok","data":{"loggedOut":true},"traceId":"03bcdbea-6431-4afa-94c9-6f3fa89dbdd2"}
+
+### 3) 已撤销 token 再 POST /api/v1/app/auth/logout → 幂等返回 200 loggedOut=true（受保护路径的撤销拒绝由 AuthPersistenceIT probe 覆盖）
+HTTP/1.1 200 
+X-Trace-Id: 45a55bfa-8b2b-418d-b1b6-b30cf31a2a2f
+{"code":0,"msg":"ok","data":{"loggedOut":true},"traceId":"45a55bfa-8b2b-418d-b1b6-b30cf31a2a2f"}

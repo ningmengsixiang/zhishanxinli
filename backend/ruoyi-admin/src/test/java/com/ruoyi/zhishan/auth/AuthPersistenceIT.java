@@ -51,6 +51,7 @@ class AuthPersistenceIT {
     @Autowired DataSource dataSource;
     @Autowired StringRedisTemplate redis;
     @Autowired SmsSender smsSender;
+    @Autowired com.ruoyi.zhishan.common.pii.PhoneCipher phoneCipher;
 
     private final HttpClient http = HttpClient.newHttpClient();
 
@@ -107,11 +108,16 @@ class AuthPersistenceIT {
         assertTrue((Boolean) JsonPath.read(body, "$.data.isNew"));
         assertTrue((Boolean) JsonPath.read(body, "$.data.home"));
 
-        // 3) user 行：not null phone_hash 且非明文；昵称 = 用户+后4位
+        // 3) user 行：not null phone_hash 且非明文；phone_cipher 为 AES-256-GCM 密文（可解回原手机号）；昵称 = 用户+后4位
         Map<String, Object> userRow = jdbc.queryForMap(
-                "SELECT phone_hash, nickname, status, privacy_version FROM `user` WHERE id = ?", userId);
+                "SELECT phone_hash, phone_cipher, nickname, status, privacy_version FROM `user` WHERE id = ?", userId);
         assertNotNull(userRow.get("phone_hash"));
         assertNotEquals(phone, userRow.get("phone_hash"));
+        String storedCipher = (String) userRow.get("phone_cipher");
+        assertNotNull(storedCipher, "注册时必须写入 phone_cipher");
+        assertTrue(storedCipher.startsWith(com.ruoyi.zhishan.common.pii.PhoneCipher.PREFIX), storedCipher);
+        assertFalse(storedCipher.contains(phone), "phone_cipher 不得含明文手机号");
+        assertEquals(phone, phoneCipher.decrypt(storedCipher), "phone_cipher 必须能用应用密钥解回原手机号");
         assertEquals("用户" + phone.substring(phone.length() - 4), userRow.get("nickname"));
         assertEquals("ACTIVE", userRow.get("status"));
         assertEquals("2026-12", userRow.get("privacy_version"));

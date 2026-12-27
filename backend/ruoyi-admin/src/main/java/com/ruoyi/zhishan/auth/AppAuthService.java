@@ -3,13 +3,14 @@ package com.ruoyi.zhishan.auth;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.auth.AppTokenService;
 import com.ruoyi.zhishan.common.auth.AuthContext;
+import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Objects;
 
 /**
  * TK-006 移动端登录注册真实服务：验证码发码/登录（未注册手机号自动注册）、App 微信登录、
- * 小程序手机号授权登录、退出登录；登录日志只落 phone_hash，协议同意写 consent_record（内存适配器）。
+ * 小程序手机号授权登录、退出登录；登录日志只落 phone_hash，注册时把手机号以 AES-256-GCM 密文写入 user.phone_cipher，协议同意写 consent_record。
  */
 public final class AppAuthService {
     public static final String AGREEMENT_REQUIRED_MESSAGE = SmsCodeService.AGREEMENT_REQUIRED_MESSAGE;
@@ -34,11 +35,12 @@ public final class AppAuthService {
     private final WechatAuthPort wechat;
     private final MiniappPhonePort miniapp;
     private final PhoneHasher phones;
+    private final PhoneCipher phoneCipher;
     private final Clock clock;
 
     public AppAuthService(SmsCodeService smsCodes, UserStore users, LoginLogStore loginLogs, ConsentStore consents,
                           AppTokenService tokens, WechatAuthPort wechat, MiniappPhonePort miniapp,
-                          PhoneHasher phones, Clock clock) {
+                          PhoneHasher phones, PhoneCipher phoneCipher, Clock clock) {
         this.smsCodes = Objects.requireNonNull(smsCodes);
         this.users = Objects.requireNonNull(users);
         this.loginLogs = Objects.requireNonNull(loginLogs);
@@ -47,6 +49,7 @@ public final class AppAuthService {
         this.wechat = Objects.requireNonNull(wechat);
         this.miniapp = Objects.requireNonNull(miniapp);
         this.phones = Objects.requireNonNull(phones);
+        this.phoneCipher = Objects.requireNonNull(phoneCipher);
         this.clock = Objects.requireNonNull(clock);
     }
 
@@ -84,7 +87,7 @@ public final class AppAuthService {
         AppUser existing = users.findByWechatOpenId(identity.openId()).orElse(null);
         boolean isNew = existing == null;
         AppUser user = isNew
-                ? users.save(new AppUser(0, null, "微信用户" + suffix(identity.openId()), AppUser.STATUS_ACTIVE,
+                ? users.save(new AppUser(0, null, null, "微信用户" + suffix(identity.openId()), AppUser.STATUS_ACTIVE,
                         identity.openId(), versionOrDefault(privacyVersion), clock.instant(), null))
                 : existing;
         recordConsent(user.id(), privacyVersion, ip);
@@ -124,7 +127,7 @@ public final class AppAuthService {
     }
 
     private AppUser registerByPhone(String phone, String phoneHash, String privacyVersion, String ip) {
-        AppUser saved = users.save(new AppUser(0, phoneHash, "用户" + phone.substring(phone.length() - 4),
+        AppUser saved = users.save(new AppUser(0, phoneHash, phoneCipher.encrypt(phone), "用户" + phone.substring(phone.length() - 4),
                 AppUser.STATUS_ACTIVE, null, versionOrDefault(privacyVersion), clock.instant(), null));
         recordConsent(saved.id(), privacyVersion, ip);
         return saved;

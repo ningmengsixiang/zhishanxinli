@@ -6,6 +6,7 @@ import java.time.Instant;
 /** user 表行对象（MyBatis 映射用）。 */
 public class UserRow {
     private Long id;
+    private String phoneCipher;
     private String phoneHash;
     private String wechatOpenId;
     private String nickname;
@@ -15,13 +16,14 @@ public class UserRow {
     private Instant lastLoginAt;
 
     public AppUser toAppUser() {
-        return new AppUser(id == null ? 0 : id, phoneHash, nickname, status, wechatOpenId,
+        return new AppUser(id == null ? 0 : id, phoneHash, phoneCipher, nickname, status, wechatOpenId,
                 privacyVersion, agreedAt, lastLoginAt);
     }
 
     public static UserRow fromAppUser(AppUser user) {
         UserRow row = new UserRow();
         row.id = user.id() == 0 ? null : user.id();
+        row.phoneCipher = user.phoneCipher();
         row.phoneHash = user.phoneHash();
         row.wechatOpenId = user.wechatOpenId();
         row.nickname = user.nickname();
@@ -34,6 +36,8 @@ public class UserRow {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public String getPhoneCipher() { return phoneCipher; }
+    public void setPhoneCipher(String phoneCipher) { this.phoneCipher = phoneCipher; }
     public String getPhoneHash() { return phoneHash; }
     public void setPhoneHash(String phoneHash) { this.phoneHash = phoneHash; }
     public String getWechatOpenId() { return wechatOpenId; }
