@@ -1,0 +1,42 @@
+### flyway_schema_history
+installed_rank	version	description	script	installed_on	success
+1	0	<< Flyway Baseline >>	<< Flyway Baseline >>	2026-12-27 15:37:58	1
+2	1	zhishan m1 base	V1__zhishan_m1_base.sql	2026-12-27 15:37:58	1
+
+### 9 张首批表（Flyway 迁移）
+consent_record	6
+counselor	0
+counselor_cert	0
+counselor_product	0
+schedule_slot	0
+service_order	0
+state_transition_log	0
+user	3
+user_login_log	5
+
+### user
+id	phone_hash_16	wechat_open_id	nickname	status	privacy_version	agreed_at	last_login_at
+1	NULL	wx-openid-live-e2e-001	微信用户e001	ACTIVE	2026-12	2026-12-27 15:39:40.805	2026-12-27 15:39:40.899
+2	34c2bdaf5df21a12	NULL	用户8833	ACTIVE	2026-12	2026-12-27 15:41:07.123	2026-12-27 15:41:07.239
+3	NULL	wx-openid-live-e2e-002	微信用户e002	ACTIVE	2026-12	2026-12-27 15:42:16.354	2026-12-27 15:42:16.453
+
+### user_login_log
+id	user_id	phone_hash_16	login_type	ip	ua	result	reason	created_at
+1	1	NULL	WECHAT	127.0.0.1	zhishan-live-smoke/1.0	SUCCESS		2026-12-27 15:39:40.905
+2	0	15acd1264e24a033	SMS	127.0.0.1	curl/8.7.1	FAIL	AUTH_CODE_INVALID	2026-12-27 15:39:40.989
+3	2	34c2bdaf5df21a12	SMS	127.0.0.1	Java-http-client/25.0.2	SUCCESS		2026-12-27 15:41:07.242
+4	3	NULL	WECHAT	127.0.0.1	zhishan-live-smoke/1.0	SUCCESS		2026-12-27 15:42:16.458
+5	0	15acd1264e24a033	SMS	127.0.0.1	curl/8.7.1	FAIL	AUTH_CODE_INVALID	2026-12-27 15:42:16.548
+
+### consent_record
+id	user_id	doc_type	version	agreed_at	ip
+1	1	USER_AGREEMENT	2026-12	2026-12-27 15:39:40.895	127.0.0.1
+2	1	PRIVACY_POLICY	2026-12	2026-12-27 15:39:40.895	127.0.0.1
+3	2	USER_AGREEMENT	2026-12	2026-12-27 15:41:07.235	127.0.0.1
+4	2	PRIVACY_POLICY	2026-12	2026-12-27 15:41:07.235	127.0.0.1
+5	3	USER_AGREEMENT	2026-12	2026-12-27 15:42:16.449	127.0.0.1
+6	3	PRIVACY_POLICY	2026-12	2026-12-27 15:42:16.449	127.0.0.1
+
+### 明文手机号泄露检查（user / user_login_log / consent_record 全字段拼接）
+0
+0

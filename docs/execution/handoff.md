@@ -14,7 +14,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-27 最新）
+## 当前状态（2026-12-27 · S1 持久化基线完成）
+
+- 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认；已完成 PR #21（`feat/REQ-002-auth-login`：TK-002 第二批 + TK-006 第一批 + DCF-002 收口）与 **S1 持久化基线**；下一步 **S2 地基**（TK-003/004/005 + 补 38 行 API 空白 / 错误码逐 operation 映射）。
+- 分支：`feat/S1-persistence`（从 `feat/REQ-002-auth-login` 切出，堆叠在 PR #21 之上）；证据 EVD-144。
+- S1 内容：Flyway `V1__zhishan_m1_base.sql`（9 表 + DCF-003 对齐）；`MybatisUserStore`/`MybatisLoginLogStore`/`MybatisConsentStore` 替换内存 store；`RedisTokenRevocationStore`（`zhishan:token:revoked:<jti>`，TTL=剩余有效期）；`TraceIdFilter` 注册到真实应用；`scripts/dev-deps.sh`（MySQL 3307 / Redis 6380）；CI 加 `s1-persistence-it` job。
+- 验证：全量后端 32 类 174 tests 0 failures；`AuthPersistenceIT` 1/1（真实 MySQL/Redis）；18080 真实启动 Flyway 自动迁移 + HTTP 链路 traceId 有值 + DB/Redis 核对通过。
+- 待猛爷追认：**DCF-003**（DATA-001 DDL 与 SDD/API 认证字段口径不一致；迁移已按 SDD 最小对齐，冻结 DDL 未改）。
+- 本地依赖：`./scripts/dev-deps.sh start|init-db|status|stop`（3307 / 6380，数据目录 `~/.zhishanxinli-devdb`，不动本机 3306/6379）。18080 应用验证后已停。
+- 状态文件：docs/execution/state.json；日志：dev-log-2026-12-27.md；任务卡：task-S1-persistence.md。
+
+## 历史快照（2026-12-27 · TK-002/006 第一批完成时）
 
 - 开发中：M1（账号与商品排期）。TK-002 公共底座第二批已完成（鉴权与角色上下文、资源归属校验、`/api/v1/**` 过滤器与 Spring 装配、`SecurityConfig` 接入）；TK-006 第一批已完成（登录注册真实实现：API-AUTH-01..05，统一响应 + traceId，内存 store + Mock 短信/微信/小程序适配器）。
 - 证据：EVD-143（`ZhishanAuthControllerTest` 11 + `AppAuthServiceTest` 9 + `AuthContextAndGuardTest` 4 = 24 tests；全量后端 31 类 171 tests 0 failures）。

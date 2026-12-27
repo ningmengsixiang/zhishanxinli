@@ -1,0 +1,64 @@
+[INFO] Running com.ruoyi.zhishan.order.ConsultOrderConfirmTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.ruoyi.zhishan.order.ConsultOrderConfirmTest
+[INFO] Running com.ruoyi.zhishan.order.ConsultOrderServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.ruoyi.zhishan.order.ConsultOrderServiceTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrGovernanceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.ruoyi.zhishan.nfr.NfrGovernanceTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrPerfSmoke2Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.ruoyi.zhishan.nfr.NfrPerfSmoke2Test
+[INFO] Running com.ruoyi.zhishan.nfr.SecurityConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.nfr.SecurityConfigTest
+[INFO] Running com.ruoyi.zhishan.nfr.ObservabilityGuardTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.ruoyi.zhishan.nfr.ObservabilityGuardTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrBehaviorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.ruoyi.zhishan.nfr.NfrBehaviorTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrPerfSmokeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ruoyi.zhishan.nfr.NfrPerfSmokeTest
+[INFO] Running com.ruoyi.zhishan.nfr.SloCapacityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.nfr.SloCapacityTest
+[INFO] Running com.ruoyi.zhishan.nfr.CoverageClosureTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in com.ruoyi.zhishan.nfr.CoverageClosureTest
+[INFO] Running com.ruoyi.zhishan.archive.ArchivePolicyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.ruoyi.zhishan.archive.ArchivePolicyTest
+[INFO] Running com.ruoyi.zhishan.auth.ZhishanAuthControllerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.660 s -- in com.ruoyi.zhishan.auth.ZhishanAuthControllerTest
+[INFO] Running com.ruoyi.zhishan.auth.AppAuthServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.ruoyi.zhishan.auth.AppAuthServiceTest
+[INFO] Running com.ruoyi.zhishan.auth.AuthFlowServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.ruoyi.zhishan.auth.AuthFlowServiceTest
+[INFO] Running com.ruoyi.zhishan.auth.SmsCodeGuardTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.auth.SmsCodeGuardTest
+[INFO] Running com.ruoyi.zhishan.counselor.CounselorDirectoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.counselor.CounselorDirectoryTest
+[INFO] Running com.ruoyi.zhishan.admin.AdminOps2Test
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.ruoyi.zhishan.admin.AdminOps2Test
+[INFO] Running com.ruoyi.zhishan.admin.AdminOperationsServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.ruoyi.zhishan.admin.AdminOperationsServiceTest
+[INFO] Running com.ruoyi.zhishan.listen.ListenDispatchServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.listen.ListenDispatchServiceTest
+[INFO] Running com.ruoyi.zhishan.assessment.AssessmentServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.assessment.AssessmentServiceTest
+[INFO] Running com.ruoyi.zhishan.product.ScheduleProductWalletTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ruoyi.zhishan.product.ScheduleProductWalletTest
+[INFO] Running com.ruoyi.zhishan.safety.SafetyAndCertTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ruoyi.zhishan.safety.SafetyAndCertTest
+[INFO] Running com.ruoyi.zhishan.common.auth.TokenRevocationStoreTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.593 s -- in com.ruoyi.zhishan.common.auth.TokenRevocationStoreTest
+[INFO] Running com.ruoyi.zhishan.common.auth.AuthContextAndGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.ruoyi.zhishan.common.auth.AuthContextAndGuardTest
+[INFO] Running com.ruoyi.zhishan.common.ApiFoundationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.ruoyi.zhishan.common.ApiFoundationTest
+[INFO] Running com.ruoyi.zhishan.supplement.DesignTokenConsistencyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ruoyi.zhishan.supplement.DesignTokenConsistencyTest
+[INFO] Running com.ruoyi.zhishan.supplement.SupplementalViewsTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.ruoyi.zhishan.supplement.SupplementalViewsTest
+[INFO] Running com.ruoyi.zhishan.evaluation.CancelAndEvaluationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.evaluation.CancelAndEvaluationTest
+[INFO] Running com.ruoyi.zhishan.im.NfrWeakNetworkTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.im.NfrWeakNetworkTest
+[INFO] Running com.ruoyi.zhishan.im.MessageAndCallTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.im.MessageAndCallTest
+[INFO] Running com.ruoyi.zhishan.session.SessionTimerServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.session.SessionTimerServiceTest
+[INFO] Running com.ruoyi.m0.M0BaselineTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.m0.M0BaselineTest

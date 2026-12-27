@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 143,
+    "EVD": 144,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -62,7 +62,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 143,
+  "evd_count": 144,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -86,12 +86,21 @@
   },
   "development": {
     "date": "2026-12-27",
-    "task": "TK-002 (batch 2) + TK-006 (batch 1)",
-    "status": "in-progress",
-    "done": "TK-002 第二批：AuthContext/AuthContextHolder/AppTokenService/AuthContextFilter/AccessGuard + ZhishanAuthConfiguration + SecurityConfig /api/v1/** 接入；TK-006 第一批：SmsCodeService/AppUser/UserStore/LoginLogStore/ConsentStore/微信与小程序 Mock 适配器/AppAuthService，ZhishanAuthController 真实实现 API-AUTH-01..05（统一响应+traceId）",
-    "next": "业务模块接入 AccessGuard 资源归属校验；TK-007 资料/注销；真实短信/微信适配器与 MySQL/Redis 持久化；DCF-002 待用户确认",
-    "evidence": "EVD-143",
-    "tests": "ZhishanAuthControllerTest 11 + AppAuthServiceTest 9 + AuthContextAndGuardTest 4 = 24; full suite 171/171"
+    "task": "S1 持久化基线（TK-001 本地依赖与环境变量 / TK-002 令牌撤销 / TK-006 登录注册落库）",
+    "status": "completed",
+    "done": "Flyway V1 建 9 表（DCF-003 对齐）；MyBatisUserStore/MybatisLoginLogStore/MybatisConsentStore 替换内存 store；TokenRevocationStore 接口 + RedisTokenRevocationStore（zhishan:token:revoked:<jti>，TTL=剩余有效期）；TraceIdFilter 注册到真实应用；scripts/dev-deps.sh（MySQL 3307 / Redis 6380）；CI 加 s1-persistence-it",
+    "next": "S2 地基：TK-003/004/005 + 补 38 行 API 空白 / 错误码逐 operation 映射（GAP-001-24）",
+    "evidence": "EVD-144",
+    "tests": "TokenRevocationStoreTest 3 + AuthPersistenceIT 1（真实 MySQL/Redis）；full suite 32 类 174/174；EVD-144 全过"
+  },
+  "s1_persistence": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V1__zhishan_m1_base.sql",
+    "tables": ["user", "user_login_log", "consent_record", "counselor", "counselor_cert", "counselor_product", "schedule_slot", "service_order", "state_transition_log"],
+    "live_verify": "18080 真实应用：Flyway baseline 0 + V1 success；HTTP traceId 非空；user/user_login_log/consent_record 落库；明文手机号 0 命中；Redis 撤销键带 TTL",
+    "dev_deps": "./scripts/dev-deps.sh（MySQL 127.0.0.1:3307 / Redis 127.0.0.1:6380，数据目录 ~/.zhishanxinli-devdb）",
+    "evidence": "EVD-144"
   },
   "github_quality": {
     "reviewed_at": "2026-12-20",
@@ -111,8 +120,11 @@
     "verdict": "可提交，带 10 medium + 1 low 残留风险",
     "doc": "docs/04-delivery/GITHUB-QUALITY-REVIEW-001.md"
   },
-  "open_dcf": [],
-  "dev_branch": "feat/REQ-002-auth-login",
+  "open_dcf": ["DCF-003"],
+  "dcf_pending": {
+    "DCF-003": "2026-12-27 实施时记录：DATA-001 DDL 与 SDD/API 认证字段口径不一致；Flyway V1 已按 SDD 最小对齐（不改冻结 DDL），待猛爷追认"
+  },
+  "dev_branch": "feat/S1-persistence",
   "dcf_resolved": {
     "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束"
   },
@@ -125,6 +137,11 @@
       "S2-foundation",
       "S3-account-counselor",
       "S4-product-schedule"
-    ]
+    ],
+    "done_steps": [
+      "PR(feat/REQ-002-auth-login)",
+      "S1-persistence"
+    ],
+    "current_step": "S2-foundation"
   }
 }

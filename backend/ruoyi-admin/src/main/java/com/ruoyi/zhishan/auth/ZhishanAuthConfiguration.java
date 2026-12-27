@@ -1,7 +1,13 @@
 package com.ruoyi.zhishan.auth;
 
+import com.ruoyi.zhishan.auth.mapper.AppUserMapper;
+import com.ruoyi.zhishan.auth.mapper.ConsentRecordMapper;
+import com.ruoyi.zhishan.auth.mapper.UserLoginLogMapper;
+import com.ruoyi.zhishan.common.TraceIdFilter;
 import com.ruoyi.zhishan.common.auth.AppTokenService;
 import com.ruoyi.zhishan.common.auth.AuthContextFilter;
+import com.ruoyi.zhishan.common.auth.RedisTokenRevocationStore;
+import com.ruoyi.zhishan.common.auth.TokenRevocationStore;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.UUID;
@@ -12,23 +18,30 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
+import org.springframework.data.redis.core.StringRedisTemplate;
 
 /**
- * 智善移动端认证装配（M1）：App token、短信验证码、用户/登录日志/协议同意内存 store、
- * 微信/小程序 Mock 适配器与 /api/v1/** 鉴权过滤器。
+ * 智善移动端认证装配（M1）：App token（Redis 撤销黑名单）、短信验证码、
+ * 用户 / 登录日志 / 协议同意的 MyBatis 持久化实现、微信 / 小程序 Mock 适配器与 /api/v1/** 鉴权过滤器。
  */
 @Configuration
 public class ZhishanAuthConfiguration {
     private static final Logger log = LoggerFactory.getLogger(ZhishanAuthConfiguration.class);
 
     @Bean
-    public AppTokenService appTokenService(@Value("${token.secret:}") String secret) {
+    public TokenRevocationStore tokenRevocationStore(StringRedisTemplate stringRedisTemplate) {
+        return new RedisTokenRevocationStore(stringRedisTemplate);
+    }
+
+    @Bean
+    public AppTokenService appTokenService(@Value("${token.secret:}") String secret,
+                                           TokenRevocationStore tokenRevocationStore) {
         String effective = secret;
         if (effective == null || effective.length() < 16) {
             effective = UUID.randomUUID().toString();
             log.warn("token.secret 未配置或长度不足 16，已为本次进程生成临时签名密钥（重启后 token 失效）");
         }
-        return new AppTokenService(effective, Duration.ofDays(7), Clock.systemUTC());
+        return new AppTokenService(effective, Duration.ofDays(7), Clock.systemUTC(), tokenRevocationStore);
     }
 
     @Bean
@@ -42,18 +55,18 @@ public class ZhishanAuthConfiguration {
     }
 
     @Bean
-    public UserStore userStore() {
-        return new InMemoryUserStore();
+    public UserStore userStore(AppUserMapper appUserMapper) {
+        return new MybatisUserStore(appUserMapper);
     }
 
     @Bean
-    public LoginLogStore loginLogStore() {
-        return new InMemoryLoginLogStore();
+    public LoginLogStore loginLogStore(UserLoginLogMapper userLoginLogMapper) {
+        return new MybatisLoginLogStore(userLoginLogMapper);
     }
 
     @Bean
-    public ConsentStore consentStore() {
-        return new InMemoryConsentStore();
+    public ConsentStore consentStore(ConsentRecordMapper consentRecordMapper) {
+        return new MybatisConsentStore(consentRecordMapper);
     }
 
     @Bean
@@ -78,6 +91,16 @@ public class ZhishanAuthConfiguration {
                                          MiniappPhonePort miniappPhonePort, PhoneHasher phoneHasher) {
         return new AppAuthService(smsCodeService, userStore, loginLogStore, consentStore, appTokenService,
                 wechatAuthPort, miniappPhonePort, phoneHasher, Clock.systemUTC());
+    }
+
+    /** 真实应用注册 traceId 过滤器（须早于 AuthContextFilter 执行，便于 403 响应也带 traceId）。 */
+    @Bean
+    public FilterRegistrationBean<TraceIdFilter> traceIdFilter() {
+        FilterRegistrationBean<TraceIdFilter> registration = new FilterRegistrationBean<>(new TraceIdFilter());
+        registration.setName("zhishanTraceIdFilter");
+        registration.addUrlPatterns("/*");
+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        return registration;
     }
 
     @Bean

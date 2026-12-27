@@ -18,7 +18,46 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ApiFoundationTest,AppAuthServiceTest,ArchivePolicyTest,AssessmentServiceTest,AuthContextAndGuardTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,SafetyAndCertTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,ZhishanAuthControllerTest -Dsurefire.failIfNoSpecifiedTests=false test
+      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ApiFoundationTest,AppAuthServiceTest,ArchivePolicyTest,AssessmentServiceTest,AuthContextAndGuardTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,SafetyAndCertTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,TokenRevocationStoreTest,ZhishanAuthControllerTest -Dsurefire.failIfNoSpecifiedTests=false test
+  s1-persistence-it:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: zhishanxinli
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s --health-timeout=3s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Load RuoYi base schema
+        run: mysql -h127.0.0.1 -P3306 -uroot --default-character-set=utf8mb4 zhishanxinli < sql/base/ry_20261117.sql
+      - name: S1 persistence integration test (Flyway + MyBatis + Redis revocation)
+        env:
+          ZHISHAN_S1_IT: 'true'
+          S1_IT_DB_URL: jdbc:mysql://127.0.0.1:3306/zhishanxinli?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+          S1_IT_DB_USER: root
+          S1_IT_DB_PASSWORD: ''
+          S1_IT_REDIS_HOST: 127.0.0.1
+          S1_IT_REDIS_PORT: '6379'
+        run: mvn -B -pl ruoyi-admin -am -Dtest=AuthPersistenceIT -Dsurefire.failIfNoSpecifiedTests=false test
   frontend:
     runs-on: ubuntu-latest
     defaults:

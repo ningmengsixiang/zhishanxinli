@@ -1,0 +1,4 @@
+### Redis 撤销黑名单（127.0.0.1:6380 db0）
+zhishan:token:revoked:89c22d7482b445fa8d539305d053bc44 TTL=604629
+zhishan:token:revoked:5766fb2aefd24fc6bfa5b89dc9798640 TTL=604716
+zhishan:token:revoked:2d882155c323440b8ebb264cf14a07d4 TTL=604786

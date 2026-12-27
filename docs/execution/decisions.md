@@ -56,3 +56,18 @@ changelog:
 | 状态 | **已确认（2026-12-27 猛爷拍板）**：以 API-001 为唯一事实源；`/login/sms` 为唯一主路径，`/login` 标注 deprecated（`@Deprecated` + SDD 注记）仅保留兼容至 M2 结束；SDD §5.1 已加口径注记；不升冻结版本号，走 CR 记录（本表） |
 | 负责人 | 技术负责人 |
 | 结论 | 已收口：API-001 主路径 `/api/v1/app/auth/login/sms`；兼容别名 `/api/v1/app/auth/login`（deprecated，M2 结束移除）；响应 `data` 含 `token`/`accessToken`（同值）、`expiresIn`、`isNew`、`home`、`profileGuide`、`loginLogCount`、`user{id,nickname,isNew}` |
+
+## DCF-003 · DATA-001 DDL 与 SDD/API 认证字段口径不一致（2026-12-27，S1 实施中记录，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-003 |
+| 日期 | 2026-12-27 |
+| 类型 | data-schema-mismatch |
+| 发现 | ① `user` 表无 `wechat_open_id` 列（API-AUTH-03 App 微信登录无账号绑定字段）；② `user` 表 `phone_hash` 无唯一键（SDD §3.2 明确「phone_hash 唯一」）；③ `user_login_log` 无 `created_at` 列（SDD §3.2 要求索引 `user_id, created_at`）；④ `consent_record.version` 为 INT NOT NULL DEFAULT 0，而 SDD §5.1 `privacyVersion` 为字符串（如 `2026-12`），且无 (user_id,doc_type,version) 唯一键（SDD §3.2 要求）；⑤ `counselor.user_id`、`counselor_cert(counselor_id,type)`、`service_order.order_no` 等 SDD 约定唯一/索引在 DDL 中缺失 |
+| 证据 | docs/02-design/DATA-001-ddl.sql（user / user_login_log / consent_record / counselor / counselor_cert / service_order）；docs/05_SDD_系统详细设计文档_V1.0.md:111-123 |
+| 影响 | S1 持久化写入（微信登录、登录日志、协议同意） |
+| 建议 | 以 SDD §3.2/§5.1 语义为准，Flyway `V1__zhishan_m1_base.sql` 在 DATA-001 DDL 基础上做最小对齐：user 增 `wechat_open_id` + 唯一键、`uk_user_phone_hash`；user_login_log 增 `created_at` + `idx_user_login_log_user_created`；consent_record.version 改 `VARCHAR(32)` + `uk_consent_user_doc_version`；补齐 counselor / counselor_cert / service_order / schedule_slot / counselor_product / state_transition_log 的唯一键与索引。冻结文档 DATA-001-ddl.sql 不改，差异记录在本表 |
+| 状态 | 按建议已实施（V1 迁移随 S1 落地）；待用户追认 |
+| 负责人 | 技术负责人 |
+| 结论 | `V1__zhishan_m1_base.sql` 为实库事实源；`user.phone_cipher` 暂不写入（PII 加密方案待评审，仍只写 phone_hash）；`user_login_log.ua` 对应 Java `userAgent` |
