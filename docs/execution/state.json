@@ -113,7 +113,9 @@
     "evidence": "EVD-144",
     "commit": "9df22a9",
     "pr": "https://github.com/ningmengsixiang/zhishanxinli/pull/22",
-    "pr_base": "feat/REQ-002-auth-login（堆叠在 PR #21 之上）"
+    "pr_base": "feat/REQ-002-auth-login（堆叠在 PR #21 之上）",
+    "ci": "docs pass / frontend pass / backend pass (4m7s) / s1-persistence-it pass (4m20s) @7b09aa0",
+    "ci_run": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52076878137"
   },
   "github_quality": {
     "reviewed_at": "2026-12-20",
