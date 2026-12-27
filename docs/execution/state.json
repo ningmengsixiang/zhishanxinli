@@ -24,14 +24,17 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 145,
+    "EVD": 146,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
-    "ERROR_CODES": 31,
+    "ERROR_CODES": 30,
     "API_ROWS_FILLED": 294,
     "API_ROWS_BLANK": 38,
-    "RESULT_FAIL": 0
+    "RESULT_FAIL": 0,
+    "ERROR_CODE_ALIASES": 1,
+    "API_ROWS_WAIVED": 38,
+    "API_ROWS_UNRESOLVED": 0
   },
   "blockers": [],
   "next_action": [
@@ -62,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 145,
+  "evd_count": 146,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -155,12 +158,38 @@
     ],
     "done_steps": [
       "PR(feat/REQ-002-auth-login)",
-      "S1-persistence"
+      "S1-persistence",
+      "S2-foundation"
     ],
-    "current_step": "S2-foundation"
+    "current_step": "S3-account-counselor"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
     "22": "feat/S1-persistence（base feat/REQ-002-auth-login）"
+  },
+  "s2_foundation": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-146",
+    "deliverables": [
+      "TK-003: 27 enums (SDD §2), StateMachineRegistry 11 machines / 65 transitions, StateMachineService (idempotency + expectedVersion CAS + transition log, in-memory stores), MoneyCalc, DurationCalc",
+      "TK-004: MutableClock, DeterministicScheduler (8 SDD §7 jobs + coalescing + error isolation), ZhishanJobs, InMemoryKeyedLock",
+      "TK-005: scripts/verify-l1.sh|verify-l2.sh|verify-l3.sh|verify-all.sh, docs/03-quality/tools/check_api_contract.py, CI api-contract job",
+      "ErrorCode enum (30 codes aligned with API-001 info.x-error-codes, AUTH_RATE_LIMITED alias), ApiException(ErrorCode)",
+      "docs/03-quality/api-blank-waivers.json (38 rows: 3 UI + 1 no-api + 34 NFR) + docs/03-quality/API-BLANK-CLOSURE-001.md (GAP-001-13/24 closed)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "42 classes / 227 tests / 0 failures / 0 errors",
+      "l3": "AuthPersistenceIT 1/1",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 8 code literals / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-003",
+      "TK-004",
+      "TK-005"
+    ],
+    "note": "既有业务切片中文状态常量未切换（S3/S4 对应模块任务处理）；state_transition_log 表已在 V1 建好，后续换 MyBatis 仓储。"
   }
 }

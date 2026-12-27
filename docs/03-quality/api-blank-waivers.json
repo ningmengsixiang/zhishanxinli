@@ -1,0 +1,318 @@
+{
+  "doc": "API-BLANK-WAIVERS-001",
+  "version": "1.0.0",
+  "date": "2026-12-27",
+  "scope": "docs/03-quality/MATRIX.csv 中 api_id 为空的行（无接口可映射）；新增空白行必须在 check_api_contract.py 通过前显式登记豁免，否则 CI 失败",
+  "total": 38,
+  "summary": {
+    "UI_DESIGN_SYSTEM": 3,
+    "NO_API_IN_CONTRACT": 1,
+    "NFR_NO_API": 34
+  },
+  "waivers": [
+    {
+      "tc_id": "TC-083",
+      "req_id": "REQ-001",
+      "sc_id": "SC-083",
+      "api_id": "",
+      "category": "UI_DESIGN_SYSTEM",
+      "reason": "REQ-001 设计 token / 规范外色值 / 小程序胶囊安全区，属前端 UI 验收，无后端接口"
+    },
+    {
+      "tc_id": "TC-084",
+      "req_id": "REQ-001",
+      "sc_id": "SC-084",
+      "api_id": "",
+      "category": "UI_DESIGN_SYSTEM",
+      "reason": "REQ-001 设计 token / 规范外色值 / 小程序胶囊安全区，属前端 UI 验收，无后端接口"
+    },
+    {
+      "tc_id": "TC-085",
+      "req_id": "REQ-001",
+      "sc_id": "SC-085",
+      "api_id": "",
+      "category": "UI_DESIGN_SYSTEM",
+      "reason": "REQ-001 设计 token / 规范外色值 / 小程序胶囊安全区，属前端 UI 验收，无后端接口"
+    },
+    {
+      "tc_id": "TC-099",
+      "req_id": "REQ-033",
+      "sc_id": "SC-099",
+      "api_id": "",
+      "category": "NO_API_IN_CONTRACT",
+      "reason": "REQ-033 意见反馈与关于我们：PRD 要求反馈入口，但 API-001 未定义对应 operation；按无接口说明页/静态信息处理，若后续新增接口再补映射（GAP-001-13 记录）"
+    },
+    {
+      "tc_id": "TC-201",
+      "req_id": "NFR-001",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-202",
+      "req_id": "NFR-002",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-203",
+      "req_id": "NFR-003",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-204",
+      "req_id": "NFR-004",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-205",
+      "req_id": "NFR-005",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-206",
+      "req_id": "NFR-006",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-207",
+      "req_id": "NFR-007",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-208",
+      "req_id": "NFR-008",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-209",
+      "req_id": "NFR-009",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-210",
+      "req_id": "NFR-010",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-211",
+      "req_id": "NFR-011",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-212",
+      "req_id": "NFR-012",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-213",
+      "req_id": "NFR-013",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-214",
+      "req_id": "NFR-014",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-215",
+      "req_id": "NFR-015",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-216",
+      "req_id": "NFR-016",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-217",
+      "req_id": "NFR-017",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-218",
+      "req_id": "NFR-018",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-219",
+      "req_id": "NFR-019",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-220",
+      "req_id": "NFR-020",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-221",
+      "req_id": "NFR-021",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-222",
+      "req_id": "NFR-022",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-223",
+      "req_id": "NFR-023",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-224",
+      "req_id": "NFR-024",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-225",
+      "req_id": "NFR-025",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-226",
+      "req_id": "NFR-026",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-227",
+      "req_id": "NFR-027",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-228",
+      "req_id": "NFR-028",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-229",
+      "req_id": "NFR-029",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-230",
+      "req_id": "NFR-030",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-231",
+      "req_id": "NFR-031",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-232",
+      "req_id": "NFR-032",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-233",
+      "req_id": "NFR-033",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    },
+    {
+      "tc_id": "TC-234",
+      "req_id": "NFR-034",
+      "sc_id": "",
+      "api_id": "",
+      "category": "NFR_NO_API",
+      "reason": "NFR 非功能验收项，无对应业务接口，按可观测/静态扫描/性能证据验收"
+    }
+  ]
+}

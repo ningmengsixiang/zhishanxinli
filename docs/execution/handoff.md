@@ -14,7 +14,16 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-27 · S1 持久化基线完成）
+## 当前状态（2026-12-27 · S2 地基完成）
+
+- 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认；已完成 PR #21、PR #22（S1 持久化 + EVD-145 收尾）与 **S2 地基**（TK-003/004/005 + API 38 行空白豁免与错误码注册表闭环，EVD-146）；下一步 **S3 账号与咨询师**（TK-007 起）。
+- 分支：`feat/S1-persistence`（堆叠 PR #22 之上补 S2 提交；证据 EVD-146）。
+- S2 内容：`common/enums` 27 枚举；`common/statemachine`（11 台状态机 / 65 条迁移 + `StateMachineService` 幂等/CAS/日志 + 内存仓储）；`common/money`（`MoneyCalc`/`DurationCalc`）；`common/time/MutableClock` + `common/schedule`（`DeterministicScheduler` + `ZhishanJobs` 8 任务 + `InMemoryKeyedLock`）；`common/error/ErrorCode`（30 码 + 别名）；`scripts/verify-l1/l2/l3/all.sh`；`docs/03-quality/tools/check_api_contract.py` + `api-blank-waivers.json` + `API-BLANK-CLOSURE-001.md`（GAP-001-13/24 闭合）；CI 加 `api-contract` job 与 8 个测试类。
+- 验证（EVD-146）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 42 类 227 tests 0 failures；`AuthPersistenceIT` 1/1；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**。
+- 下一步：**S3 账号与咨询师**（资料/注销、咨询师入驻与审核、工作状态；并顺手把对应模块业务切到新状态机库）。
+
+## 历史快照（2026-12-27 · S1 持久化基线完成）
 
 - 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认；已完成 PR #21（`feat/REQ-002-auth-login`：TK-002 第二批 + TK-006 第一批 + DCF-002 收口）与 **S1 持久化基线**；下一步 **S2 地基**（TK-003/004/005 + 补 38 行 API 空白 / 错误码逐 operation 映射）。
 - 分支：`feat/S1-persistence`（从 `feat/REQ-002-auth-login` 切出，堆叠在 PR #21 之上）；证据 EVD-144。

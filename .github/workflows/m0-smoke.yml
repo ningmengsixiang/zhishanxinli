@@ -18,7 +18,18 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ApiFoundationTest,AppAuthServiceTest,ArchivePolicyTest,AssessmentServiceTest,AuthContextAndGuardTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,PhoneCipherTest,RuoyiJwtFilterIsolationTest,SafetyAndCertTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,TokenRevocationStoreTest,ZhishanAuthControllerTest -Dsurefire.failIfNoSpecifiedTests=false test
+      - run: mvn -B -pl ruoyi-admin -am -Dtest=AdminOperationsServiceTest,AdminOps2Test,ApiFoundationTest,AppAuthServiceTest,ArchivePolicyTest,AssessmentServiceTest,AuthContextAndGuardTest,AuthFlowServiceTest,CancelAndEvaluationTest,ConsultOrderConfirmTest,ConsultOrderServiceTest,CounselorDirectoryTest,CoverageClosureTest,DesignTokenConsistencyTest,ListenDispatchServiceTest,M0BaselineTest,MessageAndCallTest,NfrBehaviorTest,NfrGovernanceTest,NfrPerfSmoke2Test,NfrPerfSmokeTest,NfrWeakNetworkTest,ObservabilityGuardTest,PhoneCipherTest,RuoyiJwtFilterIsolationTest,SafetyAndCertTest,DurationCalcTest,DeterministicSchedulerTest,EnumDictionaryTest,ErrorCodeContractTest,KeyedLockTest,MoneyCalcTest,StateMachineRegistryTest,StateMachineServiceTest,ScheduleProductWalletTest,SecurityConfigTest,SessionTimerServiceTest,SloCapacityTest,SmsCodeGuardTest,SupplementalViewsTest,TokenRevocationStoreTest,ZhishanAuthControllerTest -Dsurefire.failIfNoSpecifiedTests=false test
+  api-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: API contract consistency (ErrorCode / API-001 / MATRIX waivers)
+        run: |
+          python3 -m py_compile docs/03-quality/tools/check_api_contract.py
+          python3 docs/03-quality/tools/check_api_contract.py
   s1-persistence-it:
     runs-on: ubuntu-latest
     defaults:
