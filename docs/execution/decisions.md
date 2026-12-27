@@ -86,3 +86,18 @@ changelog:
 | 状态 | **按建议实施并追认**（2026-12-27，猛爷指示「以 API-001 为唯一事实源，按计划顺序推进」）；S3 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | V2 迁移为 S3 实库事实源；认证口径 = 实名 + 5 类职业；注销保留 `phone_hash` 以拦住同手机号再登录（`AUTH_ACCOUNT_CANCELED`），清除 `phone_cipher`/`wechat_open_id`/头像，昵称置「已注销用户」，写 `account_cancel_log`；相册 `action` 复用 POST；EVD-147 |
+
+## DCF-005 · S4 商品与排期运行期表/列扩展与模块边界口径（2026-12-27，S4 实施中记录，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-005 |
+| 日期 | 2026-12-27 |
+| 类型 | data-schema-mismatch + contract-clarification |
+| 发现 | ① DATA-001 无 `counselor_follow`、`search_history`、`counselor_special_rule` 表，V1 未建 `conversation`/`message`；V1 的 `counselor_product` 缺 `category`/`min_duration_min`/`reject_reason`/`force_off_reason`/`sort_order`/`created_at`、`schedule_slot` 缺 `created_at`/`updated_at`（API-COUNSELOR-01..05/09/10/11/15、API-PRODUCT-01/02、API-PRESALE-01）；② `ERROR-CODES-001` 30 码无 `NOT_FOUND`，资源不存在用 `COMMON_PARAM_INVALID` 或业务码（不可约/商品不可用 `ORDER_SLOT_UNAVAILABLE`/`ORDER_PRODUCT_UNAVAILABLE`、只读会话 `SESSION_READ_ONLY`）；③ 商品审核 / 强制下架在 API-001 中 admin 路径为 `POST /admin/products/{id}/force-off-shelf`（admin 模块）；④ 日程卡片订单字段（topic/visitorNickname/serviceMode）与评价明细依赖订单 / 评价模块；⑤ 售前消息发送 HTTP 归 IM 模块 |
+| 证据 | docs/02-design/API-001.openapi.yaml（/counselors、/counselors/{id}、/counselors/{id}/follow、/counselors/{id}/slots、/counselors/{id}/products、/products/{id}、/counselor/schedule、/counselor/slots、/counselor/agreements、/counselor/products、/counselors/{id}/presale-session）；docs/01-requirements/PRD-V2.0（4.3.1–4.3.4、5.7、5.14、5.15、7.1–7.2）；backend/ruoyi-admin/src/main/resources/db/migration/V1__zhishan_m1_base.sql |
+| 影响 | S4 持久化表结构、商品状态机口径、日程/评价/售前模块边界 |
+| 建议 | ① 以 `V3__zhishan_s4_catalog_schedule.sql` 为实库事实源：ALTER `counselor_product` / `schedule_slot` 补列与索引；新建 `counselor_special_rule`、`counselor_follow`（uk user_id+counselor_id）、`search_history`、`conversation`、`message`（uq session_id+seq）；冻结 DATA-001 不改，差异记本表；② 商品生命周期：`DRAFT → PENDING_REVIEW → ON_SALE / OFF_SHELF / REJECTED`；`ON_SALE` 需先下架才能改；`RELIST` 重新走审核；提交上架需 `certState.canListProduct`；审核动作（approve/reject/forceOffShelf）在 service 层实现（`review_task` bizType `PRODUCT`、写 `review_log`），admin HTTP 属后续 TK；③ 售前每日每会话条数默认 20，可配 `zhishan.presale.daily-message-limit`（IT 用 3 验证）；④ 日程卡片 `topic`/`visitorNickname`/`serviceMode` 返回 null + note 待订单模块（M5）；`evaluationSummary.count=null` + note 待评价模块（M2）；⑤ 售前 `sendMessage` 为 service 层（HTTP 归 IM TK-022+）；⑥ 快捷标签 `NOW_AVAILABLE` = 2 小时内；热门搜索默认 8 词；`category` 入参用于困扰/擅长筛选；资源不存在用 `COMMON_PARAM_INVALID` / 业务码，不新增错误码 |
+| 状态 | **按建议实施**（2026-12-27，猛爷指示「以 API-001 为唯一事实源，按计划顺序推进」「全部开发完再汇报」）；S4 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | V3 迁移为 S4 实库事实源；商品审核/强制下架 service 层实现（HTTP 属 admin TK）；日程/评价占位字段返回 null + note；售前消息发送 HTTP 归 IM；EVD-148 |

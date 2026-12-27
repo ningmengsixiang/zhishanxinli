@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-17",
   "phase": "development",
-  "milestone": "M1 开发中",
+  "milestone": "M1 收口（S1→S4 完成，待推送/CI）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 147,
+    "EVD": 148,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 147,
+  "evd_count": 148,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -145,7 +145,8 @@
   "dcf_resolved": {
     "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束",
     "DCF-003": "2026-12-27 猛爷指示先解决遗留再推进下一个：按建议追认；V1__zhishan_m1_base.sql 为实库事实源，phone_cipher 写 AES-256-GCM 密文（EVD-145）",
-    "DCF-004": "2026-12-27 S3 实施中按建议记录并实施：V2 迁移为实库事实源（5 新表+列扩展）；认证口径=实名+5类职业=六类认证；注销保留 phone_hash 并启用用户级 token 失效水位；相册 POST action 复用；待猛爷复核"
+    "DCF-004": "2026-12-27 S3 实施中按建议记录并实施：V2 迁移为实库事实源（5 新表+列扩展）；认证口径=实名+5类职业=六类认证；注销保留 phone_hash 并启用用户级 token 失效水位；相册 POST action 复用；待猛爷复核",
+    "DCF-005": "2026-12-27 S4 实施中按建议记录并实施：V3 迁移为实库事实源（5 新表+2 表列扩展）；商品生命周期 DRAFT→PENDING_REVIEW→ON_SALE/OFF_SHELF/REJECTED 并需认证通过才可提交；审核/强制下架与售前消息发送为 service 层（HTTP 分别属 admin/IM TK）；日程卡片订单字段与评价明细 null+note；售前每日每会话限额默认 20 可配；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -161,9 +162,10 @@
       "PR(feat/REQ-002-auth-login)",
       "S1-persistence",
       "S2-foundation",
-      "S3-account-counselor"
+      "S3-account-counselor",
+      "S4-product-schedule"
     ],
-    "current_step": "S4-product-schedule"
+    "current_step": "done · M1 收口（S1→S4 全部完成）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
@@ -232,5 +234,45 @@
       "TK-010"
     ],
     "note": "管理员审核 HTTP 接口属后续 TK（approve/reject 已在 service 层实现并测试）；工作台 metrics 与平台服务时长依赖后续模块，返回 null/0 不伪造；冻结文档未改口径，差异记 DCF-004。"
+  },
+  "s4_catalog_schedule": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-148",
+    "task_card": "docs/execution/task-S4-catalog-schedule.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V3__zhishan_s4_catalog_schedule.sql",
+    "tables_added": [
+      "counselor_special_rule",
+      "counselor_follow",
+      "search_history",
+      "conversation",
+      "message"
+    ],
+    "columns_added": [
+      "counselor_product.category/min_duration_min/reject_reason/force_off_reason/sort_order/created_at",
+      "schedule_slot.created_at/updated_at"
+    ],
+    "deliverables": [
+      "TK-011: GET /counselors (filters + sortBy RECOMMEND/PRICE_ASC/PRICE_DESC/RATING_DESC/EXPERIENCE_DESC + quick tags NOW_AVAILABLE/TODAY_AVAILABLE/PSYCHIATRIST/OVERSEAS + cursor PAGE_SIZE=10), GET /search/counselors (search_history), GET /search/hot (DEFAULT_HOT 8), POST/DELETE /counselors/{id}/follow",
+      "TK-012: GET /counselors/{id} (serviceExperience, tabs PROFILE/SERVICES/EVALUATIONS/ALBUM, evaluationSummary.count=null+note, slotLabel summary, follow state)",
+      "TK-013: GET/POST/PATCH /counselor/products (action SAVE/SUBMIT/OFF_SHELF/RELIST; certState.canListProduct required), GET /counselors/{id}/products, GET /products/{id} (ORDER_PRODUCT_UNAVAILABLE); service-layer approve/reject/forceOffShelf with review_task/review_log",
+      "TK-014: GET /counselors/{id}/slots, GET/POST/DELETE /counselor/slots, GET /counselor/schedule?month= (MORNING/AFTERNOON/EVENING), GET/PUT /counselor/agreements (2 platform locked + custom <=10, minSessions)",
+      "TK-015: POST /counselors/{id}/presale-session (presaleEnabled gate, OPEN reuse), service-layer sendMessage (daily limit default 20 configurable zhishan.presale.daily-message-limit, seq increment)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "53 classes / 288 tests / 0 failures / 0 errors (S4 adds 5 classes / 29 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V3/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-011",
+      "TK-012",
+      "TK-013",
+      "TK-014",
+      "TK-015"
+    ],
+    "note": "M1 收口。admin 审核/强制下架 HTTP 属后续 TK（service 层已实现并测试）；日程卡片订单字段 null+note 待订单 M5；评价明细待 M2；售前发送 HTTP 归 IM TK-022+；冻结文档未改口径，差异记 DCF-005。"
   }
 }

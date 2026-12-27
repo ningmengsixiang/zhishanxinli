@@ -14,15 +14,15 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-27 · S3 账号与咨询师完成）
+## 当前状态（2026-12-27 · S4 商品与排期完成 · M1 收口）
 
-- 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认；已完成 PR #21、PR #22（S1 + S2，EVD-145/146）与 **S3 账号与咨询师**（TK-007/008/009/010，EVD-147）；下一步 **S4 商品与排期**（具体 TK 按计划 §4）。
-- 分支：`feat/S1-persistence`（在 PR #22 上追加 S3 提交；证据 EVD-147）。
-- S3 内容：`account/`（API-USER-01/02 个人资料 + 注销：未完成订单拦截、`account_cancel_log`、清除 `phone_cipher`、保留 `phone_hash`、用户级 token 失效水位 Redis `zhishan:token:user-revoked-before:<uid>`）；`counselor/`（API-COUNSELOR-06/07/08/12/13/14：六类认证 = 实名 + 5 类职业、身份证号 `idNumberCipher` AES-256-GCM、`review_task`/`review_log`、13 分类专业信息与执业档案、相册 `action` 复用 POST、工作台聚合 + 三开关 + 聊天设置）；`V2__zhishan_s3_account_counselor.sql`（5 张表 + `counselor.message_notify` 等列扩展）；令牌载荷 5 段（增 `iat`）。
-- 验证（EVD-147）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 48 类 259 tests 0 failures；L3 `AuthPersistenceIT` 1/1 + `S3PersistenceIT` 2/2；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
-- 待猛爷拍板：**无**（DCF-004 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
-- 下一步：**S4 商品与排期**（按计划 `docs/execution/plan-next-phase-2026-12-27.md` §2「S4 · 商品与排期（M1 收口）」推进；TK-003 状态机库可在对应模块任务中接入）。
-- 状态文件：docs/execution/state.json；任务卡：task-S3-account-counselor.md；证据：EVD-147。
+- 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认并**全部按序完成**：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（TK-007/008/009/010，EVD-147）、**S4 商品与排期**（TK-011/012/013/014/015，EVD-148）；M1「账号与商品排期」收口。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 S4 提交；证据 EVD-148）。
+- S4 内容：`catalog/`（TK-011/012 咨询师列表筛选/排序/快捷标签/cursor 分页、搜索脱敏 + `search_history`、热门搜索默认 8 词、关注/取关、详情 4 tab + 可约摘要 + 评价摘要占位；TK-013 咨询商品咨询师侧 CRUD + `action` SAVE/SUBMIT/OFF_SHELF/RELIST + 用户侧列表/详情 + 审核 `approve/reject/forceOffShelf` 写 `review_task`/`review_log`）；`schedule/`（TK-014 可约位单日/批量/删除校验、用户侧可约位、日程上午/下午/晚上分组、平台 2 条固定 + 自拟特殊约定 + `minSessions`）；`presale/`（TK-015 售前会话 `presale-session` + service 层 `sendMessage` 限额与 seq）；`V3__zhishan_s4_catalog_schedule.sql`（5 张新表 + 2 表列扩展）。
+- 验证（EVD-148）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 53 类 288 tests 0 failures；L3 `AuthPersistenceIT` 1/1 + `S3PersistenceIT` 2/2 + `S4PersistenceIT` 2/2；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**（DCF-005 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 下一步：计划 S1→S4 全部完成，M1 收口；M2 及以后（本方案不展开）：订单/支付/退款（TK-016–021）→ IM（TK-022–025）→ RTC（TK-026–027）→ 计时与加时（TK-028–029）；S4 遗留边界：admin 审核/强制下架 HTTP 接口、日程卡片订单字段（M5）、评价明细（M2）、售前消息发送 HTTP（IM TK-022+）。
+- 状态文件：docs/execution/state.json；任务卡：task-S4-catalog-schedule.md；证据：EVD-148。
 
 ## 历史快照（2026-12-27 · S2 地基完成）
 

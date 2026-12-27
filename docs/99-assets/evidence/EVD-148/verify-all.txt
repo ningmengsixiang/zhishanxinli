@@ -1,0 +1,13 @@
+# ./scripts/verify-all.sh（L0→L1→L2→L3）里程碑输出
+ALL_DOC_CHECKS_PASS
+[INFO] Tests run: 288, Failures: 0, Errors: 0, Skipped: 0
+L1_UNIT_PASS
+api_operations=127 api_ids=120 error_codes=30 error_codes_used=30 code_literals=8
+matrix_rows=332 api_rows_filled=294 api_rows_waived=38 waiver_categories={"NFR_NO_API": 34, "NO_API_IN_CONTRACT": 1, "UI_DESIGN_SYSTEM": 3}
+API_CONTRACT_PASS
+L2_CONTRACT_PASS
+MySQL: UP 127.0.0.1:3307
+Redis: UP 127.0.0.1:6380
+L3_INTEGRATION_PASS
+VERIFY_ALL_PASS
+EXIT=0
