@@ -14,6 +14,14 @@ changelog:
 ---
 # handoff.md · 交接
 
+## 当前状态（2026-12-27 最新）
+
+- 开发中：M1（账号与商品排期）。TK-002 公共底座第二批已完成（鉴权与角色上下文、资源归属校验、`/api/v1/**` 过滤器与 Spring 装配、`SecurityConfig` 接入）；TK-006 第一批已完成（登录注册真实实现：API-AUTH-01..05，统一响应 + traceId，内存 store + Mock 短信/微信/小程序适配器）。
+- 证据：EVD-143（`ZhishanAuthControllerTest` 11 + `AppAuthServiceTest` 9 + `AuthContextAndGuardTest` 4 = 24 tests；全量后端 31 类 171 tests 0 failures）。
+- 待确认：DCF-002（SDD §5.1 `/login` 与 API-001 `/login/sms` 路径/字段不一致；当前双路径 + 双字段名兼容，待用户确认后收口或走 CR）。
+- 下一步：业务模块接入 `AccessGuard` 资源归属校验；TK-007 资料/注销；真实短信/微信适配器与 MySQL/Redis 持久化；错误码逐 operation 映射（GAP-001-24）。
+- 状态文件：docs/execution/state.json；日志：dev-log-2026-12-27.md。
+
 ## 当前状态（2026-12-17 最新）
 
 - spec_version 1.1.0；1.0.0 已冻结；G1–G4 文档级通过（G3 为 AI 自审）。

@@ -86,9 +86,15 @@ class CoverageClosureTest {
     var g=new NfrGovernance.AuditLedger(); assertFalse(g.append(null,"r")); assertFalse(g.append("a",null));
     assertThrows(IllegalArgumentException.class, ()->new ObservabilityGuard().fire("NOT_A_RULE"));
     var t=new SessionTimerService(); t.startService(); t.requestExtra(15); t.acceptExtra(1); t.acceptExtra(1);
-    var ctl=new com.ruoyi.zhishan.auth.ZhishanAuthController(); var ff=ctl.getClass().getDeclaredField("flow"); ff.setAccessible(true); var flow=(AuthFlowService)ff.get(ctl);
-    flow.issueCode("13800001234","123456"); flow.login("13800001234","123456"); flow.requestCancel("13800001234");
-    var ar=ctl.login(java.util.Map.of("phone","13800001234","code","123456","agreed",true)); assertEquals(403,ar.getStatusCode().value());
+    var fixedClock=java.time.Clock.fixed(java.time.Instant.parse("2026-12-27T08:00:00Z"), java.time.ZoneOffset.UTC);
+    var sms=new com.ruoyi.zhishan.auth.MockSmsSender(); var users=new com.ruoyi.zhishan.auth.InMemoryUserStore();
+    var hasher=new com.ruoyi.zhishan.auth.PhoneHasher("test-pepper");
+    users.save(new com.ruoyi.zhishan.auth.AppUser(0,hasher.hash("13800001234"),"用户1234",com.ruoyi.zhishan.auth.AppUser.STATUS_CANCELED,null,"2026-12",fixedClock.instant(),null));
+    var authSvc=new com.ruoyi.zhishan.auth.AppAuthService(new com.ruoyi.zhishan.auth.SmsCodeService(sms,fixedClock),users,new com.ruoyi.zhishan.auth.InMemoryLoginLogStore(),new com.ruoyi.zhishan.auth.InMemoryConsentStore(),new com.ruoyi.zhishan.common.auth.AppTokenService("test-secret-1234567890",java.time.Duration.ofDays(7),fixedClock),new com.ruoyi.zhishan.auth.MockWechatAuthPort(),new com.ruoyi.zhishan.auth.MockMiniappPhonePort(),hasher,fixedClock);
+    var ctl=new com.ruoyi.zhishan.auth.ZhishanAuthController(authSvc);
+    authSvc.sendLoginCode("13800001234",true); String canceledCode=sms.lastCode("13800001234").orElseThrow();
+    var canceled=assertThrows(com.ruoyi.zhishan.common.ApiException.class,()->ctl.loginSms(java.util.Map.of("phone","13800001234","code",canceledCode,"agreed",true),new org.springframework.mock.web.MockHttpServletRequest()));
+    assertEquals("AUTH_ACCOUNT_CANCELED",canceled.errorCode());
     var e=new EvaluationService(); e.markPendingEvaluate("q"); assertEquals("评价内容不合法",e.submit("q",6,new ArrayList<>(),"ok")); assertEquals("评价内容不合法",e.submit("q",5,new ArrayList<>(),null)); assertEquals("评价内容不合法",e.submit("q",5,new ArrayList<>(),"x".repeat(501)));
     e.submit("q",5,new ArrayList<>(),"ok"); assertTrue(e.canReply("q")); assertEquals("回复内容不合法",e.reply("q",null)); assertEquals("回复内容不合法",e.reply("q","x".repeat(501))); assertEquals("",e.reply("q","ok")); assertFalse(e.canReply("q"));
     var b=new AdminOps2Service(); assertFalse(b.firstApprove("x")); b.grant(10000000); b.submitWithdrawal(600000,"u"); assertTrue(b.firstApprove("fin")); assertFalse(b.secondApprove("fin")); assertFalse(b.secondApprove("u")); assertTrue(b.secondApprove("risk"));

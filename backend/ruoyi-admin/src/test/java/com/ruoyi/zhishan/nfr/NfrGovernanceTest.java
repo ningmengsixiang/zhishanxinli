@@ -25,6 +25,12 @@ class NfrGovernanceTest {
     assertEquals(128,api.split("\\\"x-error-codes\\\"",-1).length-1);
     for(String c:List.of("AUTH_AGREEMENT_REQUIRED","AUTH_CODE_INVALID","COMMON_RATE_LIMITED","AUTH_ACCOUNT_CANCELED")) assertTrue(api.contains(c));
     String ctl=Files.readString(Path.of("src/main/java/com/ruoyi/zhishan/auth/ZhishanAuthController.java"));
-    assertTrue(ctl.contains("code") && ctl.contains("msg"));
+    String resp=Files.readString(Path.of("src/main/java/com/ruoyi/zhishan/common/ApiResponse.java"));
+    String auth=Files.readString(Path.of("src/main/java/com/ruoyi/zhishan/auth/AppAuthService.java"))
+        + Files.readString(Path.of("src/main/java/com/ruoyi/zhishan/auth/SmsCodeService.java"));
+    assertTrue(ctl.contains("ApiResponse"), "AuthController 使用统一响应包装");
+    assertTrue(resp.contains("code") && resp.contains("msg") && resp.contains("traceId"), "统一响应含 code/msg/traceId");
+    for(String c:List.of("AUTH_AGREEMENT_REQUIRED","AUTH_CODE_INVALID","AUTH_CODE_EXPIRED","COMMON_RATE_LIMITED","AUTH_ACCOUNT_CANCELED","AUTH_ACCOUNT_FROZEN"))
+      assertTrue(auth.contains(c), "认证错误码来自登记表: "+c);
   }
 }
