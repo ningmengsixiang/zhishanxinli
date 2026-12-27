@@ -39,13 +39,22 @@ public class ZhishanAuthController {
         return ApiResponse.ok(body, trace(http));
     }
 
-    /** API-AUTH-02 验证码登录；/login 为 SDD §5.1 旧路径别名（DCF-002）。 */
-    @PostMapping({"/login/sms", "/login"})
+    /** API-AUTH-02 验证码登录（唯一主路径，API-001 事实源）。 */
+    @PostMapping("/login/sms")
     public ApiResponse<Map<String, Object>> loginSms(@RequestBody Map<String, Object> req, HttpServletRequest http) {
         AppAuthService.LoginResult result = auth.loginBySms(
                 str(req.get("phone")), str(req.get("code")), Boolean.TRUE.equals(req.get("agreed")),
                 optional(req.get("privacyVersion")), clientIp(http), http.getHeader("User-Agent"));
         return ApiResponse.ok(loginBody(result), trace(http));
+    }
+
+    /**
+     * 已废弃：SDD §5.1 旧路径别名，仅保留兼容至 M2 结束（DCF-002，2026-12-27 用户确认以 API-001 为唯一事实源）。
+     */
+    @Deprecated
+    @PostMapping("/login")
+    public ApiResponse<Map<String, Object>> loginSmsLegacy(@RequestBody Map<String, Object> req, HttpServletRequest http) {
+        return loginSms(req, http);
     }
 
     /** API-AUTH-03 App 微信登录。 */
