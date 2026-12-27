@@ -1,9 +1,9 @@
 # S4 商品与排期新增测试（5 个 L1 类 29 tests）+ L3 集成测试（S4PersistenceIT 2 tests；AuthPersistenceIT 1 + S3PersistenceIT 2 回归）
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.142 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.638 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.ruoyi.zhishan.s4.CounselorCatalogServiceTest
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.ruoyi.zhishan.s4.CounselorProductServiceTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.118 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.555 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.ruoyi.zhishan.s4.CounselorCatalogServiceTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in com.ruoyi.zhishan.s4.CounselorProductServiceTest
 Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.ruoyi.zhishan.s4.PresaleChatServiceTest
 Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.ruoyi.zhishan.s4.S4HttpControllersTest
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.766 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.ruoyi.zhishan.s4.ScheduleServiceTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.796 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.ruoyi.zhishan.s4.ScheduleServiceTest

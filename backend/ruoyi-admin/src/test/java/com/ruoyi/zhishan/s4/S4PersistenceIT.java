@@ -20,7 +20,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.ZoneId;
@@ -357,7 +356,7 @@ class S4PersistenceIT {
 
         // TC-050：已被预约的时段不可选（BOOKED 不再出现在用户侧）
         Long bookedId = j.queryForObject("SELECT id FROM schedule_slot WHERE counselor_id = ? AND date = ? AND start_at = ?", Long.class,
-                cidA, base.toString(), Timestamp.valueOf(base.atTime(9, 0)));
+                cidA, base.toString(), base.atTime(9, 0));
         j.update("UPDATE schedule_slot SET status = 'BOOKED', order_id = 0 WHERE id = ?", bookedId);
         HttpResponse<String> slotsAfter = send("GET", "/api/v1/app/counselors/" + cidA + "/slots?from=" + base + "&to=" + base.plusDays(1), null, viewer.token());
         List<Map<String, Object>> availableSlots = JsonPath.read(slotsAfter.body(), "$.data.slots");
@@ -425,7 +424,7 @@ class S4PersistenceIT {
         assertEquals(3, ((Number) JsonPath.read(added.body(), "$.data.added")).intValue());
         // 将下午时段置为已预约（订单模块 M5 接入前，直接以 schedule_slot.status 构造）
         j.update("UPDATE schedule_slot SET status = 'BOOKED' WHERE counselor_id = ? AND date = ? AND start_at = ?",
-                counselorId, base.toString(), Timestamp.valueOf(base.atTime(14, 0)));
+                counselorId, base.toString(), base.atTime(14, 0));
 
         // TC-092：日程月历按上午 / 下午 / 晚上分组，卡片含时间段与状态
         HttpResponse<String> schedule = send("GET", "/api/v1/app/counselor/schedule?month=" + ym, null, counselor.token());
