@@ -41,3 +41,18 @@ changelog:
 
 - 用户 2026-12-17「继续完善全部不完整的」视为授权按建议推进 DCF-001；记录待追认。
 - TK 重排为 TK-001–061；REQ 全量 WBS 任务关联（61/61）已写下。
+
+## DCF-002 · 登录接口路径 SDD §5.1 与 API-001 不一致（2026-12-27 用户确认：以 API-001 为唯一事实源）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-002 |
+| 日期 | 2026-12-27 |
+| 类型 | contract-conflict |
+| 发现 | SDD §5.1 写 `POST /api/v1/app/auth/login`，响应 `token + expiresIn + user`；API-001 的 API-AUTH-02 为 `POST /auth/login/sms`，响应字段 `accessToken + user`；旧 L2 HTTP 切片（EVD-022–025，`ZhishanAuthController`）按 SDD 使用 `/login` |
+| 证据 | docs/05_SDD_系统详细设计文档_V1.0.md:352；docs/02-design/API-001.openapi.yaml:194；docs/02-design/API-001-ids.md:72 |
+| 影响 | API-AUTH-02 的路径与响应字段名；TK-006 真实实现；TC-002 的 HTTP 断言 |
+| 建议 | 以 API-001 为准：主路径 `/api/v1/app/auth/login/sms`，保留 `/api/v1/app/auth/login` 作为同一处理器的别名；响应 data 同时带 `token`、`accessToken`、`expiresIn`、`user` 等字段，兼容两处写法 |
+| 状态 | **已确认（2026-12-27 猛爷拍板）**：以 API-001 为唯一事实源；`/login/sms` 为唯一主路径，`/login` 标注 deprecated（`@Deprecated` + SDD 注记）仅保留兼容至 M2 结束；SDD §5.1 已加口径注记；不升冻结版本号，走 CR 记录（本表） |
+| 负责人 | 技术负责人 |
+| 结论 | 已收口：API-001 主路径 `/api/v1/app/auth/login/sms`；兼容别名 `/api/v1/app/auth/login`（deprecated，M2 结束移除）；响应 `data` 含 `token`/`accessToken`（同值）、`expiresIn`、`isNew`、`home`、`profileGuide`、`loginLogCount`、`user{id,nickname,isNew}` |

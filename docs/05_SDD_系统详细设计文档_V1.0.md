@@ -356,6 +356,8 @@ POST /api/v1/app/auth/login
 
 失败码：`AUTH_AGREEMENT_REQUIRED`、`AUTH_CODE_INVALID`、`AUTH_CODE_EXPIRED`、`AUTH_RATE_LIMITED`、`AUTH_ACCOUNT_FROZEN`、`AUTH_ACCOUNT_CANCELED`。
 
+> 注（DCF-002，2026-12-27 用户确认）：登录接口以 `docs/02-design/API-001.openapi.yaml` 为唯一事实源，主路径为 `POST /api/v1/app/auth/login/sms`；本节的 `/api/v1/app/auth/login` 为兼容别名（deprecated，保留至 M2 结束）。成功响应 `data` 同时返回 `token`/`accessToken`（同值）、`expiresIn`、`isNew`、`home`、`profileGuide`、`loginLogCount`、`user{id,nickname,isNew}`。
+
 ### 5.2 创建咨询订单与支付
 
 ```http

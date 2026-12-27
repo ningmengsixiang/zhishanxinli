@@ -1,0 +1,20 @@
+PASS
+{
+  "checks": 153,
+  "prd_h1": 12,
+  "prd_whiteboards": 8,
+  "prd_tables": 16,
+  "ai_h1": 17,
+  "ai_whiteboards": 3,
+  "pdd_page_ids": 17,
+  "bdd_features": 26,
+  "bdd_scenarios": 85,
+  "tdd_mermaid": 2,
+  "sdd_mermaid": 4,
+  "sdd_ddl": 5
+}
+PASS
+
+通过：332 行，0 个警告
+
+通过：332 行，0 个警告

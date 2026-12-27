@@ -1,0 +1,3 @@
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.876 s -- in com.ruoyi.zhishan.auth.ZhishanAuthControllerTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.ruoyi.zhishan.auth.AppAuthServiceTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.ruoyi.zhishan.common.auth.AuthContextAndGuardTest
