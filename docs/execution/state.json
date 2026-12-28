@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M11-TK050 运营数据看板与受控导出收口（S1→S4 + M2～M10 + TK-041~050 完成）",
+  "milestone": "M11-TK051 全链路 E2E 与不变量巡检收口（13 IT + INV-01~20 门禁接入 verify-all/CI）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 164,
+    "EVD": 168,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 167,
+  "evd_count": 168,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -165,7 +165,8 @@
     "DCF-021": "2026-12-28 TK-047 实施中按建议记录并实施：V15 新增 complaint_ticket/ticket_event/conversation_access_request/conversation_access_log；RISK 追加 ACCESS_APPLY；工单状态机 ACCEPT/RESOLVE/REJECT/CLOSE/REPLY，驳回必填结论+说明、结案写通知与 TICKET_ACTION 审计；调阅申请工单+订单+原因+scope(TEXT/IMAGE/VOICE/CALL)+timeRange(ALL/24H/7D/30D)，同工单+订单待审批 409；审批 ACCESS_REVIEW，申请人自审 403 AUTH_FORBIDDEN，批准 24h；查看仅申请人，scope/timeRange 过滤，撤回保留原文，IMAGE/VOICE 原始 URL 不下发（WATERMARK_ONLY 元信息），写 conversation_access_log 与 ACCESS_VIEW 审计，过期置 EXPIRED 并 410；不新增 op/错误码/审计枚举；待猛爷复核",
     "DCF-022": "2026-12-28 TK-048 实施中按建议记录并实施：V16 新增 reconciliation_batch/reconciliation_diff/export_task；RISK 追加 WITHDRAWAL_READ；提现列表补 minAmountCent/maxAmountCent；银行卡仅开户行+后4位（不含户名/手机号/密文）；审核驳回必填 reasonCode+note；双人复核阈值沿用 SDD/M7 默认 50000 分（比 PRD 500000 更严格，可配置调整），stage=SECOND 仅 SUPER_ADMIN 且非初审人（同人 403 WALLET_SAME_REVIEWER）；对账 channel ALL/WECHAT/ALIPAY、period 日/月（缺省上海今天），按日×渠道幂等懒生成批次，Mock 渠道账单=本地账，三类差异；导出 DASHBOARD/RECONCILIATION/REVIEW_STATS 分报表校验读权限，reason 必填、filters≤2000、5 次/分钟限流、水印头尾、10000 行截断、export_task + EXPORT 审计，同步返回 content；不新增 op/错误码/审计枚举；待猛爷复核",
     "DCF-023": "M11-TK049 系统配置：V17 新增 config_item/config_version 两表 + 28 项 9 分组基线种子 + 每项 V1 PUBLISHED/APPROVED；RISK 追加 CONFIG_READ/CONFIG_REVIEW（不授予 WRITE/PUBLISH）；GET /admin/configs 返回 config 快照 JSON 字符串 + versionDraft 最新草稿 id + groups/items/versions[] + couponPlaceholder（promotion.enabled=false 占位）；PUT 支持 configId/configKey、INT/BOOL/JSON/STRING 校验、reason 必填、行锁新增 DRAFT 版本不改线上值、草稿不写审计（原因落 change_reason）；publish 按 decision 分权（SUBMIT CONFIG_PUBLISH / APPROVE·REJECT CONFIG_REVIEW），need_review=1 且 admin.config.dual_review 非 false → 202 CONFIG_APPROVAL_REQUIRED 置 PENDING_REVIEW，同人复核 403 AUTH_FORBIDDEN，REJECT 不改线上值不写审计，发布写 CONFIG_PUBLISH 审计；rollback 仅回滚至历史 PUBLISHED 且非当前版本，当前版本置 ROLLED_BACK，以目标值生成新版本生效、历史保留，写 CONFIG_ROLLBACK 审计；状态沿用 ConfigStatus(DRAFT/PUBLISHED/ROLLED_BACK)；不新增 op/错误码/审计枚举；DCF-023 待猛爷复核",
-    "DCF-024": "M11-TK050 运营数据看板与受控导出：复用 API-ADMIN-03/27，无新迁移/op/错误码/审计枚举；GET /admin/dashboard 新增 range(TODAY/7D/30D/CUSTOM)/from/to/bizType/serviceMode/channel 参数与校验，保留旧 overview/todos 字段；新增 range/filters/metrics(比率 0..1、零分母 0.0)/boards(orders、counselors、listening、evaluationsComplaints、finance)/restrictedBoards/metricDefinitions；按最小权限裁剪（orders/listening→ORDER_READ、counselors→COUNSELOR_READ+Top10 需 ORDER_READ、评价子块→ORDER_READ/投诉子块→TICKET_READ、finance→RECONCILIATION_READ+收入佣金退款需 ORDER_READ、withdrawalSuccessRate→WITHDRAWAL_READ）；channel 暂按支付渠道 WECHAT/ALIPAY，PRD 客户端渠道 App/小程序当前无数据字段不伪造；DASHBOARD 导出与页面同源并追加经营指标/筛选范围/各看板 CSV 段，水印/原因/限流/截断/审计保持；DCF-024 待猛爷复核"
+    "DCF-024": "M11-TK050 运营数据看板与受控导出：复用 API-ADMIN-03/27，无新迁移/op/错误码/审计枚举；GET /admin/dashboard 新增 range(TODAY/7D/30D/CUSTOM)/from/to/bizType/serviceMode/channel 参数与校验，保留旧 overview/todos 字段；新增 range/filters/metrics(比率 0..1、零分母 0.0)/boards(orders、counselors、listening、evaluationsComplaints、finance)/restrictedBoards/metricDefinitions；按最小权限裁剪（orders/listening→ORDER_READ、counselors→COUNSELOR_READ+Top10 需 ORDER_READ、评价子块→ORDER_READ/投诉子块→TICKET_READ、finance→RECONCILIATION_READ+收入佣金退款需 ORDER_READ、withdrawalSuccessRate→WITHDRAWAL_READ）；channel 暂按支付渠道 WECHAT/ALIPAY，PRD 客户端渠道 App/小程序当前无数据字段不伪造；DASHBOARD 导出与页面同源并追加经营指标/筛选范围/各看板 CSV 段，水印/原因/限流/截断/审计保持；DCF-024 待猛爷复核",
+    "DCF-025": "2026-12-28 TK-051 按建议实施：INV-01~20 只读 SQL 巡检接入 verify-all L4 与 CI；口径校准（INV-10 咨询师 user_id 映射、INV-13 登录审计 admin_id 可空、INV-14 双人复核仅 need_second_review=1 终态不同人、INV-16 允许 CANCELED+refund_status=REFUNDED）；L3 IT 需干净库前置已写入 E2E-REGRESSION-001；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -201,7 +202,7 @@
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出"
+    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -770,14 +771,15 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK051 全链路 E2E 与不变量巡检",
+  "current_step": "M11-TK052 性能冒烟与安全自检",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
     "M11-TK047-tickets-access",
     "M11-TK048-finance-export",
     "M11-TK049-config",
-    "M11-TK050-dashboard-export"
+    "M11-TK050-dashboard-export",
+    "M11-TK051-e2e-invariants"
   ],
   "m11_catalog_content": {
     "task": "TK-045",
@@ -931,5 +933,33 @@
       "verify_all": "90 类 534 tests 0 failures; L3 13 IT 17 tests; 契约 127/120/30/294+38"
     },
     "dcf": "DCF-024"
+  },
+  "m11_e2e_invariants": {
+    "task": "TK-051",
+    "evd": "EVD-168",
+    "status": "completed",
+    "scope": [
+      "INV-01~INV-20",
+      "L3 13 IT 全链路回归",
+      "verify-all L4 接入",
+      "CI s1-persistence-it L4 步骤",
+      "E2E-REGRESSION-001 回归清单"
+    ],
+    "files": [
+      "scripts/verify-invariants.py",
+      "scripts/verify-l4.sh",
+      "scripts/verify-e2e.sh",
+      "scripts/verify-all.sh",
+      ".github/workflows/m0-smoke.yml",
+      "docs/03-quality/E2E-REGRESSION-001.md",
+      "docs/README.md"
+    ],
+    "tests": {
+      "invariants": "INV-01~20 20/20 PASS 0 违例",
+      "verify_all": "L0 PASS; L1 534 tests 0 failures; L2 127/120/30/294+38; L3 13 IT 17 tests; L4 20/20 PASS; VERIFY_ALL_PASS",
+      "e2e": "L3_INTEGRATION_PASS + L4_INVARIANTS_PASS + E2E_PASS (clean DB)"
+    },
+    "migration": "无（V17 保持最新）",
+    "dcf": "DCF-025"
   }
 }

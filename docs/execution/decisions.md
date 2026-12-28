@@ -395,3 +395,18 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报；DCF-013~023 均按建议实施）；TK-050 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 运营数据看板 14 项指标与五类专项看板按角色最小数据范围落地，DASHBOARD 导出与页面同源并带水印/原因/审计；不新增 op/迁移/固定枚举，channel 暂按支付渠道过滤并留客户端渠道缺口说明；EVD-167；下一步 TK-051 全链路 E2E 与不变量巡检 |
+
+## DCF-025 · M11-TK051 全链路 E2E 与不变量巡检（INV-01~INV-20 口径校准 / 干净库前置 / L4 门禁接入）（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-025 |
+| 日期 | 2026-12-28 |
+| 类型 | verification-scope + invariant-calibration |
+| 发现 | ① TEST-001 / VERIFY-001 VGT-06 已定义 INV-01~INV-20，但未接入自动化（原目标命令 `pnpm verify:invariants` 无对应脚本/根包）；② 原稿不变量为业务语义描述，直接落 SQL 需按实库数据事实校准：咨询师消息 `sender_id` 存 `counselor.user_id`（counselor.id=12 → user_id=26）；登录审计 `admin_audit_log.admin_id` 可为 NULL（`admin_name/action/target_type` 有值）；单审提现 `first_reviewer_id=second_reviewer_id`（id1/id3）为既有设计，双人复核仅 `need_second_review=1` 时要求不同人；配置 V1 种子 `submitted_by=reviewed_by=1`；取消/超时/拒单退款路径订单为 `status=CANCELED AND refund_status=REFUNDED`（订单 20/22/23/25）而非 `status=REFUNDED`；③ 既有 13 个 L3 IT 按干净库断言种子/精确计数（非幂等重跑），`verify-e2e.sh` 首跑未重置库触发 3 个既有 IT 计数断言失败；④ L4 不变量需在本地 verify-all 与 CI `s1-persistence-it` 同时生效 |
+| 证据 | docs/03-quality/TEST-001-test-design.md（L4 行：INV-01~20，`pnpm verify:invariants`）；docs/03-quality/VERIFY-001-verification-goals.md（VGT-06）；PRD XML §1.7 INV-01~20 原文；`scripts/verify-invariants.py`；`scripts/verify-l4.sh`；`scripts/verify-e2e.sh`；`scripts/verify-all.sh`；`.github/workflows/m0-smoke.yml`；`docs/03-quality/E2E-REGRESSION-001.md`；EVD-168 |
+| 影响 | 验证门禁与回归清单；不改 API/表结构/错误码/审计枚举/冻结文档；不影响 MATRIX 既有 332 行通过结论 |
+| 建议 | ① 新增 `scripts/verify-invariants.py` 以只读 SQL+结构约束巡检 INV-01~20（支持 `ZHISHAN_DB_*` 环境变量覆盖；0 违例 0 退出，违例 1，环境错误 2），并映射原稿 `pnpm verify:invariants` 目标为 `scripts/verify-l4.sh`；② 口径校准：INV-10 咨询师按 `counselor.user_id` 校验、用户按 `conversation.user_id`；INV-13 `admin_id` 允许 NULL 但 `admin_name/action/target_type` 必填；INV-14 双人复核仅对 `need_second_review=1` 且终态（提现 PAID/退款 REFUNDED）要求两名不同复核人，配置版本同人属种子不判违例；INV-16 允许 `status='REFUNDED' OR (status='CANCELED' AND refund_status='REFUNDED')`；③ 新增 `scripts/verify-e2e.sh`（L3 13 IT + L4，输出 `E2E_PASS`）与 `scripts/verify-l4.sh`；`scripts/verify-all.sh` 接入 L4（`--skip-l3` 同步跳过 L4 并显式打印）；CI `s1-persistence-it` 末尾追加 L4 步骤（3306/root/空密码/zhishanxinli）；④ 新增 `docs/03-quality/E2E-REGRESSION-001.md` 回归清单并登记 docs/README，写明 L3 干净库前置（重置库命令）与全量 TC 边界；⑤ 不新增/改 API op、迁移、固定错误码/审计枚举，不改冻结文档 |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报；DCF-013~024 均按建议实施）；TK-051 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 全链路 E2E 与不变量巡检落地：INV-01~20 20/20 PASS 0 违例接入 verify-all/CI；`verify-e2e.sh` 输出 E2E_PASS；回归清单与 EVD-168 落盘；下一步 TK-052 性能冒烟与安全自检 |

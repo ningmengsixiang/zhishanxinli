@@ -74,6 +74,7 @@
 | [TC-001 acceptance cases](03-quality/TC-001-acceptance-cases.md) | 134 条 TC（100 行为 + 34 NFR） |
 | [MATRIX-001](03-quality/MATRIX-001.md) · [MATRIX.csv](03-quality/MATRIX.csv) | 13 列矩阵：332 行，全未执行，api_id 294/332 |
 | [TEST-001](03-quality/TEST-001-test-design.md) | 测试设计 / L0–L5 / 阈值 |
+| [E2E-REGRESSION-001](03-quality/E2E-REGRESSION-001.md) | 全链路 E2E 与不变量回归清单（L3 13 IT + L4 INV-01~20，TK-051） |
 | [DIFF-001](03-quality/DIFF-001.md) | 对照缺口模板（未执行） |
 | `03-quality/bdd/*.feature` | 39 个 feature 文件，100 SC |
 | [03_BDD_行为驱动开发规范_V1.0.md](03_BDD_行为驱动开发规范_V1.0.md) | 原 BDD 源稿（保留；补头） |

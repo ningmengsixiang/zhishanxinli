@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK051 全链路 E2E 与不变量巡检（13 IT + INV-01~20 门禁接入 verify-all/CI，EVD-168）
   - 1.1.0 | 2026-12-28 | M11-TK050 运营数据看板、指标口径、权限数据范围与受控导出（API-ADMIN-03/27，EVD-167）
   - 1.1.0 | 2026-12-28 | M11-TK049 系统配置（分组/草稿/发布/双人复核/版本/回滚/优惠券占位/V17）完成（EVD-166）
   - 1.1.0 | 2026-12-28 | M11-TK048 提现审核、财务对账与受控导出（提现列表/详情/双人复核/对账批次/受控导出/V16）完成（EVD-165）
@@ -33,7 +34,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK050 运营数据看板与受控导出完成）
+## 当前状态（2026-12-28 · M11-TK051 全链路 E2E 与不变量巡检完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~051，EVD-145~168）完成；**下一步 TK-052 性能冒烟与安全自检 → TK-053~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-051 提交；证据 EVD-168）。
+- TK-051 内容：新增 `scripts/verify-invariants.py`（只读 SQL+结构约束巡检 INV-01~20，20 项逐条 PASS/FAIL 与违例 sample，0 违例退出 0 / 违例 1 / 环境错误 2，支持 `ZHISHAN_DB_HOST/PORT/USER/PASSWORD/NAME`、`ZHISHAN_MYSQL_BIN`，本地默认 127.0.0.1:3307/root/zhishanxinli，CI 3306/root/空密码）；新增 `scripts/verify-l4.sh`（L4 包装）与 `scripts/verify-e2e.sh`（L3 13 IT + L4 → `E2E_PASS`）；`scripts/verify-all.sh` 升级四层 L0→L1→L2→L3→L4（`--skip-l3` 同步打印 `L4_INVARIANTS_SKIPPED`）；CI `s1-persistence-it` job 末尾新增 `L4 invariants patrol (INV-01~INV-20, TK-051)` 步骤；新增回归清单 `docs/03-quality/E2E-REGRESSION-001.md`（13 个 IT 全链路回归表 + INV-01~20 巡检表 + 全量 TC 332 行口径与 TK-052/053/058~060 边界）并登记 `docs/README.md`；巡检口径按实库事实校准（INV-10 咨询师 sender_id=counselor.user_id；INV-13 登录审计 admin_id 可空；INV-14 双人复核仅 need_second_review=1 且终态校验不同人、单审 first=second_reviewer_id 为既有设计；INV-16 允许 `status='REFUNDED' OR (status='CANCELED' AND refund_status='REFUNDED')`）；既有 L3 IT 按干净库断言种子/计数（非幂等重跑），回归清单已写明重置库前置；无新迁移/op/错误码/审计枚举，冻结文档未改。
+- 验证（EVD-168）：干净库 `./scripts/verify-all.sh` rc=0 → `ALL_DOC_CHECKS_PASS` → 534 tests → `API_CONTRACT_PASS`（127/120/30/294+38）→ `L2_CONTRACT_PASS` → `L3_INTEGRATION_PASS`（13 IT 17 tests）→ `L4_INVARIANTS_PASS: 20/20 项 0 违例` → `VERIFY_ALL_PASS`；干净库 `./scripts/verify-e2e.sh` rc=0 → `L3_INTEGRATION_PASS` → `L4_INVARIANTS_PASS` → `E2E_PASS`；四道文档门禁 rc=0（MATRIX 332 行 0 警告）。
+- 待猛爷拍板：**无强制阻断**（DCF-013~025 已按建议实施待复核；DCF-025 记录 INV 巡检口径校准、干净库前置与 L4 门禁接入）。
+- 边界：仅验证脚本/CI 一步/回归清单与执行文档；不改业务代码/既有测试/表结构/契约；冻结文档未改（DCF-025）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-e2e-invariants.md；证据：EVD-168；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK050 运营数据看板与受控导出完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~050，EVD-145~167）完成；**下一步 TK-051 全链路 E2E 与不变量巡检 → 性能/安全/合规 TK-052~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-050 提交；证据 EVD-167）。
