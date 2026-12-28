@@ -1,6 +1,7 @@
 package com.ruoyi.zhishan.admin;
 
 import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
+import com.ruoyi.zhishan.admin.mapper.AdminCatalogMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
 import com.ruoyi.zhishan.catalog.CounselorProductService;
@@ -58,6 +59,15 @@ public class ZhishanAdminConfiguration {
         return new AdminReviewService(adminService, adminReviewMapper, certService, profileService, productService,
                 contentService, contentMapper, certMapper, profileMapper, productMapper, reviewMapper,
                 Clock.systemUTC());
+    }
+
+    @Bean
+    public AdminCatalogService adminCatalogService(AdminService adminService, ContentService contentService,
+                                                   CounselorProductService productService,
+                                                   ContentMapper contentMapper, ProductMapper productMapper,
+                                                   AdminCatalogMapper adminCatalogMapper) {
+        return new AdminCatalogService(adminService, contentService, productService, contentMapper, productMapper,
+                adminCatalogMapper, Clock.systemUTC());
     }
 
     @Bean

@@ -1,0 +1,2 @@
+# M11-TK045 新增测试（1 个 L1/L2 类 5 tests）+ L3 集成测试（AdminPersistenceIT 1 test 含商品/内容/测评管理断言；既有 12 个 IT 全量回归；2026-12-28）
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.ruoyi.zhishan.m11.AdminCatalogTest

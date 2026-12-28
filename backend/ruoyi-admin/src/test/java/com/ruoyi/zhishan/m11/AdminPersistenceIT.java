@@ -248,6 +248,77 @@ class AdminPersistenceIT {
         assertEquals(1, ((List<?>) JsonPath.read(contentAfter.body(), "$.data.history")).size());
         assertEquals("REJECTED", JsonPath.read(contentAfter.body(), "$.data.review.status"));
 
+        // 5b-5. 商品/内容/测评管理 API-ADMIN-12~15：强制下架、运营位、百科上下架、测评上下架
+        j().update("INSERT INTO counselor_product (counselor_id, category, title, status, audit_status, updated_at, created_at) "
+                + "VALUES (?, 'CONSULT', 'IT 强制下架商品', 'ON_SALE', 'APPROVED', NOW(3), NOW(3))", counselorId);
+        long itProductId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        HttpResponse<String> offShelf = send("POST", "/admin/products/" + itProductId + "/force-off-shelf",
+                body(Map.of("reasonCode", "COMPLIANCE", "note", "IT 强制下架")), token);
+        assertEquals(200, offShelf.statusCode(), offShelf.body());
+        assertEquals("OFF_SHELF", JsonPath.read(offShelf.body(), "$.data.status"));
+        assertEquals("OFF_SHELF", j().queryForObject("SELECT status FROM counselor_product WHERE id = ?", String.class, itProductId));
+        assertTrue(j().queryForObject("SELECT force_off_reason FROM counselor_product WHERE id = ?", String.class, itProductId).contains("IT 强制下架"));
+        assertEquals(409, send("POST", "/admin/products/" + itProductId + "/force-off-shelf",
+                body(Map.of("reasonCode", "X", "note", "重复下架")), token).statusCode());
+
+        long slotId = j().queryForObject("SELECT id FROM home_slot ORDER BY id DESC LIMIT 1", Long.class);
+        String slotTitleBefore = j().queryForObject("SELECT title FROM home_slot WHERE id = ?", String.class, slotId);
+        HttpResponse<String> slots = send("GET", "/admin/home-slots", null, token);
+        assertEquals(200, slots.statusCode(), slots.body());
+        assertTrue(((Number) JsonPath.read(slots.body(), "$.data.total")).intValue() >= 1);
+        HttpResponse<String> slotUpdate = send("PUT", "/admin/home-slots/" + slotId,
+                body(Map.of("title", "IT 运营位改名")), token);
+        assertEquals(200, slotUpdate.statusCode(), slotUpdate.body());
+        assertEquals("IT 运营位改名", j().queryForObject("SELECT title FROM home_slot WHERE id = ?", String.class, slotId));
+        assertTrue(send("GET", "/admin/audit-logs?action=CONTENT_STATUS", null, token).body().contains("HOME_SLOT_UPDATE"));
+        j().update("UPDATE home_slot SET title = ? WHERE id = ?", slotTitleBefore, slotId);
+
+        j().update("INSERT INTO content_item (type, title, summary, status, created_at, updated_at) "
+                + "VALUES ('ARTICLE', 'IT 上下架文章', '摘要', 'DRAFT', NOW(3), NOW(3))");
+        long itContentId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        HttpResponse<String> contentList = send("GET", "/admin/contents?type=ARTICLE&status=DRAFT", null, token);
+        assertEquals(200, contentList.statusCode(), contentList.body());
+        assertTrue(((List<?>) JsonPath.read(contentList.body(), "$.data.items")).stream()
+                .anyMatch(o -> ((Number) ((Map<?, ?>) o).get("contentId")).longValue() == itContentId), contentList.body());
+        HttpResponse<String> pubContent = send("POST", "/admin/contents/" + itContentId + "/status",
+                body(Map.of("action", "PUBLISH", "reason", "IT 发布")), token);
+        assertEquals(200, pubContent.statusCode(), pubContent.body());
+        assertEquals("PUBLISHED", JsonPath.read(pubContent.body(), "$.data.status"));
+        assertEquals("PUBLISHED", j().queryForObject("SELECT status FROM content_item WHERE id = ?", String.class, itContentId));
+        assertEquals(409, send("POST", "/admin/contents/" + itContentId + "/status",
+                body(Map.of("action", "PUBLISH")), token).statusCode());
+        HttpResponse<String> offContent = send("POST", "/admin/contents/" + itContentId + "/status",
+                body(Map.of("action", "OFFLINE", "reason", "IT 下架")), token);
+        assertEquals(200, offContent.statusCode(), offContent.body());
+        assertEquals("OFFLINE", j().queryForObject("SELECT status FROM content_item WHERE id = ?", String.class, itContentId));
+
+        j().update("INSERT INTO assessment_definition (title, description, price_cent, question_count, estimated_minutes, status, disclaimer, sort, created_at, updated_at) "
+                + "VALUES ('IT 测评定义', 'IT 描述', 0, 5, 5, 'DRAFT', '本测评不替代专业医疗诊断', 99, NOW(3), NOW(3))");
+        long itAssessmentId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        HttpResponse<String> assessList = send("GET", "/admin/assessments?status=DRAFT", null, token);
+        assertEquals(200, assessList.statusCode(), assessList.body());
+        assertTrue(((List<?>) JsonPath.read(assessList.body(), "$.data.items")).stream()
+                .anyMatch(o -> ((Number) ((Map<?, ?>) o).get("assessmentId")).longValue() == itAssessmentId), assessList.body());
+        assertEquals(409, send("POST", "/admin/assessments/" + itAssessmentId + "/status",
+                body(Map.of("action", "OFFLINE", "reason", "未发布不可下架")), token).statusCode());
+        HttpResponse<String> pubAssess = send("POST", "/admin/assessments/" + itAssessmentId + "/status",
+                body(Map.of("action", "PUBLISH")), token);
+        assertEquals(200, pubAssess.statusCode(), pubAssess.body());
+        assertEquals("PUBLISHED", j().queryForObject("SELECT status FROM assessment_definition WHERE id = ?", String.class, itAssessmentId));
+        assertTrue(send("GET", "/admin/audit-logs?action=CONTENT_STATUS", null, token).body().contains("ASSESSMENT_PUBLISH"));
+        assertEquals(400, send("POST", "/admin/assessments/" + itAssessmentId + "/status",
+                body(Map.of("action", "OFFLINE")), token).statusCode());
+        HttpResponse<String> offAssess = send("POST", "/admin/assessments/" + itAssessmentId + "/status",
+                body(Map.of("action", "OFFLINE", "reason", "IT 下架")), token);
+        assertEquals(200, offAssess.statusCode(), offAssess.body());
+        assertEquals("OFFLINE", j().queryForObject("SELECT status FROM assessment_definition WHERE id = ?", String.class, itAssessmentId));
+        assertEquals(403, send("POST", "/admin/assessments/" + itAssessmentId + "/status",
+                body(Map.of("action", "PUBLISH")), csToken).statusCode());
+        // 清理 IT 造数，避免影响其他 IT 对种子/计数与排序的断言
+        j().update("DELETE FROM content_item WHERE id = ?", itContentId);
+        j().update("DELETE FROM assessment_definition WHERE id = ?", itAssessmentId);
+        j().update("DELETE FROM counselor_product WHERE id = ?", itProductId);
+
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;
         assertEquals(200, send("POST", "/admin/admins", body(Map.of(

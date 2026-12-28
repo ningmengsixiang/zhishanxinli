@@ -304,3 +304,19 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-044 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 审核队列跨 5 类业务统一、详情与审核历史闭环、通过/驳回与内容处置落库；EVD-161；下一步 TK-045 商品内容测评管理 |
+
+
+## DCF-019 · M11-TK045 商品内容测评管理（API-ADMIN-12~15 权限/审计/字段口径）（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-019 |
+| 日期 | 2026-12-28 |
+| 类型 | contract-clarification + permission-scope |
+| 发现 | ① API-ADMIN-12/13/14/15 均 index-only-draft：强制下架仅摘要原因，home-slots 更新 body 为 payload 占位，contents/assessments 状态接口参数/返回/分页未定义；② V13 权限点无 PRODUCT_WRITE，仅有 CONTENT_READ/CONTENT_WRITE 与 ASSESSMENT_READ/ASSESSMENT_WRITE；③ AdminAuditAction 无 ASSESSMENT_* 独立动作，仅有 PRODUCT_FORCE_OFF/CONTENT_STATUS；④ 测评定义表状态为 DRAFT/PUBLISHED/OFFLINE，未定义上下架前置状态与下架是否需原因；⑤ 内容与测评无既有分页游标约定；⑥ 首页运营位 body 的 payload 字段未声明结构，既有 ContentService 使用 imageUrl/linkType/linkValue 字段 |
+| 证据 | docs/02-design/API-001.openapi.yaml（/admin/products/{id}/force-off-shelf、/admin/home-slots、/admin/home-slots/{id}、/admin/contents、/admin/contents/{id}/status、/admin/assessments、/admin/assessments/{id}/status）；PRD 6.4–6.8；TC-053/054/058/063/TC-ADMIN-01；V1/V3/V11/V12/V13 表与权限种子 |
+| 影响 | 管理端商品强制下架/运营位/百科/测评接口字段、权限点选择、审计 detail、状态迁移与冲突 |
+| 建议 | ① 不新增表/迁移/op/错误码：强制下架/运营位更新/内容上下架复用 CONTENT_READ/CONTENT_WRITE（OPERATOR、REVIEWER 具备，CS 仅 CONTENT_READ 写 403）；测评列表/上下架使用 ASSESSMENT_READ/ASSESSMENT_WRITE（V13 已含）；② API-ADMIN-12：`POST /admin/products/{id}/force-off-shelf`，reasonCode≤64、note≤255（超长 400「reasonCode/note 不能超过 N 字」），商品不存在 400「商品不存在」，缺原因 400 REVIEW_REASON_REQUIRED「请填写强制下架原因」，非 ON_SALE 409 REVIEW_STATE_CONFLICT；委托 `CounselorProductService.forceOffShelf`，写审计 PRODUCT_FORCE_OFF detail{productId,reasonCode,note,status}，返回 `{productId,status:"OFF_SHELF"}`；③ API-ADMIN-13：`GET /admin/home-slots?cursor=` 透传 `ContentService.adminListHomeSlots`；`PUT /admin/home-slots/{id}` 透传 `ContentService.adminUpdateHomeSlot`（body 的 payload 内容映射为既有 imageUrl/linkType/linkValue/title/status/sort/startAt/endAt），写审计 CONTENT_STATUS targetType HOME_SLOT detail{subAction:HOME_SLOT_UPDATE,slotId,title,status,sort,startAt,endAt}；④ API-ADMIN-14：`GET /admin/contents?type=&status=&cursor=` 透传 `ContentService.adminListContents`；`POST /admin/contents/{id}/status`：不存在 400「内容不存在」、action∈PUBLISH/OFFLINE 非法 400「action 不合法」、reason≤255；状态机 PUBLISH 仅非 PUBLISHED、OFFLINE 仅 PUBLISHED，否则 409 REVIEW_STATE_CONFLICT「内容状态不允许该操作」；委托 `ContentService.adminUpdateContentStatus`；写审计 CONTENT_STATUS targetType CONTENT detail{subAction:CONTENT_PUBLISH\|CONTENT_OFFLINE,contentId,before,status,reason}；返回 `{contentId,status}`；⑤ API-ADMIN-15：`GET /admin/assessments?status=&cursor=`：status∈DRAFT/PUBLISHED/OFFLINE/ALL 默认 ALL（非法 400「status 不合法」），cursor 为 `a:{offset}`（非法 400「cursor 不合法」），pageSize=20，返回 items[assessmentId,title,description,priceCent,priceYuan,questionCount,estimatedMinutes,status,disclaimer,hasDisclaimer,sort,createdAt,updatedAt]/total/hasMore/nextCursor；`POST /admin/assessments/{id}/status`：不存在 400「测评不存在」、action 非法 400「action 不合法」、OFFLINE 缺 reason 400 REVIEW_REASON_REQUIRED「请填写下架原因」、reason≤255；PUBLISH 仅非 PUBLISHED、OFFLINE 仅 PUBLISHED 否则 409 REVIEW_STATE_CONFLICT「测评状态不允许该操作」，乐观 WHERE status 更新；写审计 CONTENT_STATUS targetType ASSESSMENT detail{subAction:ASSESSMENT_PUBLISH\|ASSESSMENT_OFFLINE,assessmentId,before,status,reason}（复用 CONTENT_STATUS，不扩枚举）；⑥ 不改冻结契约；⑦ 测试：`AdminCatalogTest`(5) + `AdminPersistenceIT` 实库断言（造数结束清理）；`m0-smoke.yml` 登记 |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-045 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 商品强制下架/运营位/百科/测评四组管理接口对接既有业务服务并补齐状态机、分页、审计与权限；EVD-162；下一步 TK-046 订单退款派单 |

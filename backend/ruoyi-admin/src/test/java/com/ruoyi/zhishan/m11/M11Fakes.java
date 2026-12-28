@@ -2,7 +2,9 @@ package com.ruoyi.zhishan.m11;
 
 import com.ruoyi.zhishan.admin.AdminAppUserRow;
 import com.ruoyi.zhishan.admin.AdminReviewItem;
+import com.ruoyi.zhishan.admin.mapper.AdminCatalogMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
+import com.ruoyi.zhishan.assessment.AssessmentDefinitionRow;
 import com.ruoyi.zhishan.counselor.ReviewTaskRow;
 import com.ruoyi.zhishan.admin.AdminAuditLogRow;
 import com.ruoyi.zhishan.admin.AdminTodoRow;
@@ -347,6 +349,44 @@ public final class M11Fakes {
 
         @Override public List<Map<String, Object>> listHistory(String targetType, long bizId) {
             return history.getOrDefault(targetType + ":" + bizId, List.of());
+        }
+    }
+
+
+    // ---------------------------------------------------------------- TK-045 测评管理假 Mapper
+
+    public static final class AdminCatalogMapperFake implements AdminCatalogMapper {
+        public final Map<Long, AssessmentDefinitionRow> assessments = new LinkedHashMap<>();
+
+        @Override public List<AssessmentDefinitionRow> listAssessments(String status, int offset, int limit) {
+            List<AssessmentDefinitionRow> all = new ArrayList<>();
+            for (AssessmentDefinitionRow d : assessments.values()) {
+                if (status != null && !status.equals(d.getStatus())) continue;
+                all.add(d);
+            }
+            all.sort(Comparator.comparing(AssessmentDefinitionRow::getSort, Comparator.nullsLast(Comparator.naturalOrder()))
+                    .thenComparing(AssessmentDefinitionRow::getId));
+            int from = Math.min(offset, all.size());
+            int to = Math.min(from + limit, all.size());
+            return new ArrayList<>(all.subList(from, to));
+        }
+
+        @Override public int countAssessments(String status) {
+            int n = 0;
+            for (AssessmentDefinitionRow d : assessments.values()) if (status == null || status.equals(d.getStatus())) n++;
+            return n;
+        }
+
+        @Override public AssessmentDefinitionRow findAssessment(long id) {
+            return assessments.get(id);
+        }
+
+        @Override public int updateAssessmentStatus(long id, String status, String expected,
+                                                    LocalDateTime now) {
+            AssessmentDefinitionRow d = assessments.get(id);
+            if (d == null || !expected.equals(d.getStatus())) return 0;
+            d.setStatus(status); d.setUpdatedAt(now);
+            return 1;
         }
     }
 }

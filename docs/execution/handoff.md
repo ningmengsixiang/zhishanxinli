@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK045 商品内容测评管理（强制下架/首页运营位/百科上下架/测评上下架/审计）完成（EVD-162）
   - 1.1.0 | 2026-12-28 | M11-TK044 审核队列（统一队列/SLA/详情签名URL/审核决定/内容审核/审计）完成（EVD-161）
   - 1.1.0 | 2026-12-28 | M11-TK043 用户与咨询师管理（列表/详情/冻结解冻/限制接单/审计）完成（EVD-160）
   - 1.1.0 | 2026-12-28 | M11-TK042 管理工作台待办聚合/概览指标/权限裁剪完成（EVD-159）
@@ -27,7 +28,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK044 审核队列完成）
+## 当前状态（2026-12-28 · M11-TK045 商品内容测评管理完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041/042/043/044/045，EVD-145~162）完成；**下一步 TK-046 订单退款派单 → TK-047 工单会话调阅 → TK-048 提现对账 → TK-049 系统配置 → TK-050 看板导出 → E2E/合规 TK-051~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-045 提交；证据 EVD-162）。
+- TK-045 内容：`AdminCatalogController` API-ADMIN-12~15：`POST /admin/products/{id}/force-off-shelf`（CONTENT_WRITE，原因校验 + 复用 `CounselorProductService.forceOffShelf` + PRODUCT_FORCE_OFF 审计）；`GET /admin/home-slots`、`PUT /admin/home-slots/{id}`（CONTENT_READ/WRITE，复用 `ContentService` + HOME_SLOT_UPDATE 审计）；`GET /admin/contents`、`POST /admin/contents/{id}/status`（PUBLISH/OFFLINE 状态机 + CONTENT_STATUS 审计）；`GET /admin/assessments`（状态过滤/免责声明标识/cursor `a:{offset}`）、`POST /admin/assessments/{id}/status`（PUBLISH/OFFLINE，下架需原因，乐观锁 409 + CONTENT_STATUS 审计）；`AdminCatalogService`/`AdminCatalogMapper`。
+- 验证（EVD-162）：`VERIFY_ALL_PASS`；全量 85 类 510 tests；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无**（DCF-013~019 已按建议实施待复核）。
+- 边界：仅 API-ADMIN-12~15；不新增表/迁移/op/错误码；首页运营位 payload 映射既有字段、测评复用 CONTENT_STATUS 审计与 CONTENT_WRITE 权限口径；冻结文档未改（DCF-019）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-catalog-content.md；证据：EVD-162；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK044 审核队列完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041/042/043/044，EVD-145~161）完成；**下一步 TK-045 商品内容测评管理 → TK-046 订单退款派单 → TK-047 工单会话调阅 → TK-048 提现对账 → TK-049 系统配置 → TK-050 看板导出 → E2E/合规 TK-051~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-044 提交；证据 EVD-161）。
