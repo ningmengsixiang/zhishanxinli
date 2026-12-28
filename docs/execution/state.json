@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M11-TK042 管理工作台收口（S1→S4 + M2～M10 + TK-041/042 完成）",
+  "milestone": "M11-TK043 用户与咨询师管理收口（S1→S4 + M2～M10 + TK-041/042/043 完成）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 159,
+    "EVD": 160,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 159,
+  "evd_count": 160,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -157,7 +157,8 @@
     "DCF-013": "2026-12-28 M9 实施中按建议记录并实施：API-ASSESS-01/02/03 为 index-only-draft，字段与断点保存复用 submit 部分答案（不新增 op）；V11 迁移 assessment_definition/assessment_question/assessment_order + 预置 2 个演示测评（990/1990 分各 3 题）；本地直接支付受理 + 同用户同测评 IN_PROGRESS 复用；题目不下发 score；报告按 result_template 分级含免责声明与 12356/120·110 求助入口；未新增错误码；待猛爷复核",
     "DCF-014": "2026-12-28 M10 按建议记录并实施：API-CONTENT-01 GET /meditations 承载首页运营位+心理百科类型/分类分页（index-only-draft 字段口径）；V12 建 content_item/home_slot + 2 表 4 索引 + 预置 9 运营位与 13 内容；API-ADMIN-13/14 落 ContentService 服务层，admin HTTP/RBAC/审计归 TK-041~045；不新增错误码；待猛爷复核",
     "DCF-015": "2026-12-28 M11-TK041 按建议记录并实施：管理端 /admin/** 独立 AdminAuthFilter + AdminTokenService 独立 secret 8h；本地验证码 8888；V13 admin_role/admin_user/admin_audit_log/admin_login_log + 6 角色 + 初始超管 admin/Admin@123456；PBKDF2 120000 迭代；5 次错密锁 15 分钟；RBAC/审计/管理员/角色接口；不新增错误码；待猛爷复核",
-    "DCF-016": "2026-12-28 TK-042 实施中按建议记录并实施：API-ADMIN-03 按权限裁剪概览/待办/入口，SLA 48h/24h/24h/24h/24h/24h/24h/timeout_at，urgency OVERDUE/URGENT/NORMAL 置顶排序，可选 type/urgency 过滤，TICKET 计数 0 待 TK-047；待猛爷复核"
+    "DCF-016": "2026-12-28 TK-042 实施中按建议记录并实施：API-ADMIN-03 按权限裁剪概览/待办/入口，SLA 48h/24h/24h/24h/24h/24h/24h/timeout_at，urgency OVERDUE/URGENT/NORMAL 置顶排序，可选 type/urgency 过滤，TICKET 计数 0 待 TK-047；待猛爷复核",
+    "DCF-017": "2026-12-28 TK-043 实施中按建议记录并实施：API-ADMIN-04~08 脱敏 phoneMasked（不返回密文/哈希/明文）、用户/咨询师列表与详情、冻结解冻/限制接单状态迁移与审计（USER_WRITE 复用；USER_FREEZE/USER_UNFREEZE/COUNSELOR_RESTRICT）、RESTRICTED 不改既有订单、新下单拦截留订单域补强；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -185,13 +186,14 @@
       "M9-assessment",
       "M10-content",
       "M11-TK041-admin-foundation",
-      "M11-TK042-dashboard"
+      "M11-TK042-dashboard",
+      "M11-TK043-account-counselor"
     ],
-    "current_step": "TK-042 管理工作台完成（下一步 TK-043 用户与咨询师管理 → TK-044~050 → E2E/合规 TK-051~061）"
+    "current_step": "TK-043 用户与咨询师管理完成（下一步 TK-044 审核队列 → TK-045~050 → E2E/合规 TK-051~061）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + M9 在线测评 + M10 心理百科与首页运营位 + M11-TK041 管理端底座） + M11-TK042 管理工作台"
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + M9 在线测评 + M10 心理百科与首页运营位 + M11-TK041 管理端底座） + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -712,6 +714,30 @@
       "DASHBOARD_READ required; overview/todos/entries clipped by ORDER_READ/USER_READ/COUNSELOR_READ/REVIEW_READ/CONTENT_READ/TICKET_READ/WITHDRAWAL_READ/ACCESS_APPLY/CONFIG_READ",
       "SLA CERT 48h others 24h dispatch timeout_at; OVERDUE/URGENT/NORMAL",
       "TICKET=0 pending TK-047; no new migration/op/error code; frozen docs unchanged"
+    ]
+  },
+  "m11_account_counselor": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-160",
+    "task_card": "docs/execution/task-M11-account-counselor.md",
+    "apis": [
+      "API-ADMIN-04 GET /admin/users",
+      "API-ADMIN-05 GET /admin/users/{id}",
+      "API-ADMIN-06 POST /admin/users/{id}/status",
+      "API-ADMIN-07 GET /admin/counselors + GET /admin/counselors/{id}",
+      "API-ADMIN-08 POST /admin/counselors/{id}/restrict"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 83,
+      "tests_total": 500,
+      "failures": 0,
+      "l3": "13 IT / 17 tests",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294+38"
+    },
+    "boundaries": [
+      "phoneMasked only; reason required; state transitions 409; USER_WRITE reused for restrict; no new migration/op/error code; frozen docs unchanged"
     ]
   }
 }

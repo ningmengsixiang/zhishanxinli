@@ -1,6 +1,8 @@
 package com.ruoyi.zhishan.admin;
 
+import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
+import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import com.ruoyi.zhishan.admin.mapper.AdminMapper;
 import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,6 +28,12 @@ public class ZhishanAdminConfiguration {
     @Bean
     public AdminDashboardService adminDashboardService(AdminService adminService, AdminDashboardMapper adminDashboardMapper) {
         return new AdminDashboardService(adminService, adminDashboardMapper, Clock.systemUTC());
+    }
+
+    @Bean
+    public AdminAccountService adminAccountService(AdminService adminService, AdminAccountMapper adminAccountMapper,
+                                                   PhoneCipher phoneCipher) {
+        return new AdminAccountService(adminService, adminAccountMapper, phoneCipher, Clock.systemUTC());
     }
 
     @Bean

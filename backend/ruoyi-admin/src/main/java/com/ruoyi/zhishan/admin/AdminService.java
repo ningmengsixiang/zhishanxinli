@@ -277,6 +277,13 @@ public class AdminService {
         return ctx;
     }
 
+    /** 业务管理服务写管理端审计（记录当前登录管理员；TK-043 起复用）。 */
+    public void recordAudit(String action, String targetType, String targetId, String detail, String traceId) {
+        AdminContextHolder.AdminContext ctx = AdminContextHolder.require();
+        AdminUserRow admin = mapper.findAdminById(ctx.adminId());
+        audit(ctx.adminId(), admin == null ? "admin" : admin.getLoginName(), action, targetType, targetId, detail, traceId);
+    }
+
     /** 当前登录管理员是否具备某权限点（用于工作台按权限裁剪指标/待办/入口，TK-042）。 */
     public boolean hasPermission(String permission) {
         AdminContextHolder.AdminContext ctx = AdminContextHolder.require();

@@ -272,3 +272,19 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-042 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | API-ADMIN-03 工作台按权限裁剪概览/待办/入口，SLA 置顶标红与过滤闭环；TICKET 计数为 0 待 TK-047；EVD-159；下一步 TK-043 |
+
+
+## DCF-017 · M11-TK043 用户与咨询师管理（API-ADMIN-04~08 字段脱敏/权限复用/状态迁移口径）（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-017 |
+| 日期 | 2026-12-28 |
+| 类型 | contract-clarification + permission-scope |
+| 发现 | ① API-ADMIN-04/05/06/07/08 均 index-only-draft：入参/出参仅摘要，无 page 大小/脱敏口径/详情结构/tabs 列表；② 用户手机号仅存 phone_cipher（AES）与 phone_hash，phoneSuffix 无法走哈希检索；③ V13 角色权限无 COUNSELOR_WRITE，OPERATOR 仅有 USER_WRITE；④ 用户/咨询师状态迁移规则未定义；⑤ 用户无 created_at，注册时间取 user_login_log 最早记录；⑥ 咨询师详情 tabs 归集 7 块但无字段 schema；⑦ 限制接单需不影响进行中订单（TC-065），需明确状态语义 |
+| 证据 | docs/02-design/API-001.openapi.yaml（/admin/users、/admin/users/{id}、/admin/users/{id}/status、/admin/counselors、/admin/counselors/{id}、/admin/counselors/{id}/restrict）；PRD 6.3/6.4；docs/03-quality/TC-001-acceptance-cases.md TC-064/TC-065；V2/V3/V4/V7/V9 表；V13 权限种子 |
+| 影响 | 用户/咨询师管理接口字段、脱敏与筛选、状态迁移、权限点、审计 detail |
+| 建议 | ① 不新增 API op/表/错误码：`GET /admin/users`（USER_READ）：keyword 模糊 nickname/id/city（≤64）、phoneSuffix 4-11 位数字（解密后匹配，非法 400「phoneSuffix 不合法」）、status∈ACTIVE·FROZEN（非法 400「status 不合法」）、page 正整数默认 1（非法 400「page 不合法」），PAGE_SIZE=20，返回 items/total/page/pageSize/hasMore；item 仅返回 phoneMasked（3+****+后4），永不返回 phoneCipher/phoneHash/明文；② `GET /admin/users/{id}`（USER_READ）：不存在 400「用户不存在」；返回 user + orders{total,items≤20}/assessments{total,items≤20}/evaluations{total,items≤20}/loginLogs≤20（registeredAt 取 user_login_log 最早记录）；③ `POST /admin/users/{id}/status`（USER_WRITE）：action∈FREEZE·UNFREEZE（非法 400「action 不合法」）、reasonCode≤64/reasonNote≤255 必填（缺失 400「reasonCode/reasonNote 不能为空」、超长 400「不能超过 N 字」）；FREEZE 仅 ACTIVE→FROZEN 写 frozen_reason=`reasonCode:reasonNote`，UNFREEZE 仅 FROZEN→ACTIVE 清空；非法迁移 409 REVIEW_STATE_CONFLICT「用户状态不允许该操作」；审计 USER_FREEZE/USER_UNFREEZE detail{reasonCode,reasonNote,before,after}；④ `GET /admin/counselors`（COUNSELOR_READ）：certType∈六类认证（APPROVED 过滤，非法 400「certType 不合法」）、accountStatus∈ACTIVE·RESTRICTED·FROZEN（非法 400「accountStatus 不合法」）、page，PAGE_SIZE=20；item 返回 counselorId/userId/name/avatar/gender/ageRange/city/yearsExp/education/bio/rating/serviceCount/workStatus/accountStatus/certs[{type,status}]（每类最新一条）；`GET /admin/counselors/{id}` 不存在 400「咨询师不存在」；返回 counselor + tabs=[BASIC,CERT,PROFILE,PRODUCT,ORDER,EVALUATION,WALLET] + certs（不含 payload 敏感资料）+ profileItems（不含 payload）+ products + orders{total,items≤20}+ evaluations{total,averageRating,items≤20}+ wallet；⑤ `POST /admin/counselors/{id}/restrict`：复用 USER_WRITE（V13 无 COUNSELOR_WRITE；OPERATOR/USER_WRITE 可操作，CS 无 USER_WRITE 403），action∈RESTRICT·UNRESTRICT·FREEZE·UNFREEZE（非法 400「action 不合法」）、reasonCode/reasonNote 必填；迁移 ACTIVE→RESTRICTED→ACTIVE、ACTIVE/RESTRICTED→FROZEN→ACTIVE，非法 409 REVIEW_STATE_CONFLICT「咨询师账号状态不允许该操作」；审计 COUNSELOR_RESTRICT detail{subAction,reasonCode,reasonNote,before,after}；⑥ 状态语义：RESTRICTED 不修改既有订单数据（进行中订单可继续履约结算），FROZEN 由 CounselorAccountService 阻断咨询师端访问；新订单/派单对 RESTRICTED 的前置拦截由订单/派单域后续切片读取该状态补强；⑦ 不改冻结契约；⑧ 测试：`AdminAccountTest`(5) + `AdminPersistenceIT` 真实库断言；`m0-smoke.yml` 登记 |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-043 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 用户/咨询师管理五组接口脱敏、详情、状态处置与审计闭环；EVD-160；下一步 TK-044 审核队列 |

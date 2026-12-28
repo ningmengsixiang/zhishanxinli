@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK043 用户与咨询师管理（列表/详情/冻结解冻/限制接单/审计）完成（EVD-160）
   - 1.1.0 | 2026-12-28 | M11-TK042 管理工作台待办聚合/概览指标/权限裁剪完成（EVD-159）
   - 1.1.0 | 2026-12-28 | M11-TK041 管理端账号/角色/RBAC/登录安全/审计底座完成（EVD-158）
   - 1.1.0 | 2026-12-28 | M10 心理百科与首页运营位完成（TK-040，EVD-157）
@@ -25,7 +26,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK042 管理工作台完成）
+## 当前状态（2026-12-28 · M11-TK043 用户与咨询师管理完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041/042/043，EVD-145~160）完成；**下一步 TK-044 审核队列 → TK-045~050（商品内容测评/订单退款派单/工单调阅/提现对账/系统配置/看板导出）→ E2E/合规 TK-051~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-043 提交；证据 EVD-160）。
+- TK-043 内容：`AdminAccountController` API-ADMIN-04~08：`GET /admin/users`（脱敏 phoneMasked、keyword/phoneSuffix/status/page）、`GET /admin/users/{id}`（订单/测评/评价/登录日志）、`POST /admin/users/{id}/status`（FREEZE/UNFREEZE + 原因 + 审计）；`GET /admin/counselors`（certType/accountStatus/page + certs 摘要）、`GET /admin/counselors/{id}`（7 tabs + 钱包）、`POST /admin/counselors/{id}/restrict`（RESTRICT/UNRESTRICT/FREEZE/UNFREEZE + COUNSELOR_RESTRICT 审计）；`AdminAccountService`/`AdminAccountMapper`/`AdminAppUserRow`；`AdminService.recordAudit`。
+- 验证（EVD-160）：`VERIFY_ALL_PASS`；全量 83 类 500 tests；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无**（DCF-013~017 已按建议实施待复核）。
+- 边界：仅 API-ADMIN-04~08；RESTRICTED 新订单/派单前置拦截留订单域补强；不新增表/op/错误码；冻结文档未改（DCF-017）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-account-counselor.md；证据：EVD-160；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK042 管理工作台完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041 管理端底座 + **M11-TK042 管理工作台**，EVD-145~159）完成；**下一步 TK-043 用户与咨询师管理 → TK-044~050（审核队列/商品内容测评/订单退款派单/工单调阅/提现对账/系统配置/看板导出）→ E2E/合规 TK-051~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-042 提交；证据 EVD-159）。

@@ -147,6 +147,58 @@ class AdminPersistenceIT {
         assertEquals(200, send("GET", "/admin/dashboard?type=CONTENT&urgency=NORMAL", null, token).statusCode());
         assertEquals(400, send("GET", "/admin/dashboard?type=BAD", null, token).statusCode());
 
+        // 5b-2. 用户管理 API-ADMIN-04/05/06（TK-043）：真实 user + 审计 + 状态落库
+        j().update("INSERT INTO `user` (phone_hash, nickname, gender, city, status, privacy_version) VALUES (?, ?, 'FEMALE', '济宁', 'ACTIVE', '1.0')",
+                "it-hash-" + suffix, "IT用户" + suffix);
+        long appUserId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        HttpResponse<String> users = send("GET", "/admin/users?keyword=IT用户" + suffix, null, token);
+        assertEquals(200, users.statusCode(), users.body());
+        assertEquals(1, ((Number) JsonPath.read(users.body(), "$.data.total")).intValue(), users.body());
+        assertEquals(appUserId, ((Number) JsonPath.read(users.body(), "$.data.items[0].userId")).longValue());
+        assertFalse(users.body().contains("phoneCipher"));
+        HttpResponse<String> userDetail = send("GET", "/admin/users/" + appUserId, null, token);
+        assertEquals(200, userDetail.statusCode(), userDetail.body());
+        assertTrue(((Map<?, ?>) JsonPath.read(userDetail.body(), "$.data.orders")).containsKey("total"));
+        assertTrue(((List<?>) JsonPath.read(userDetail.body(), "$.data.loginLogs")).isEmpty());
+        assertEquals(200, send("POST", "/admin/users/" + appUserId + "/status", body(Map.of(
+                "action", "FREEZE", "reasonCode", "FRAUD", "reasonNote", "IT 冻结")), token).statusCode());
+        assertEquals("FROZEN", j().queryForObject("SELECT status FROM `user` WHERE id = ?", String.class, appUserId));
+        assertEquals("FRAUD:IT 冻结", j().queryForObject("SELECT frozen_reason FROM `user` WHERE id = ?", String.class, appUserId));
+        assertTrue(send("GET", "/admin/audit-logs?action=USER_FREEZE", null, token).body().contains("IT 冻结"));
+        assertEquals(200, send("POST", "/admin/users/" + appUserId + "/status", body(Map.of(
+                "action", "UNFREEZE", "reasonCode", "APPEAL", "reasonNote", "IT 解冻")), token).statusCode());
+        assertEquals("ACTIVE", j().queryForObject("SELECT status FROM `user` WHERE id = ?", String.class, appUserId));
+        // CS 可查用户列表但无 USER_WRITE，冻结 403（TC-ADMIN-01 / RBAC）
+        assertEquals(200, send("GET", "/admin/users", null, csToken).statusCode());
+        assertEquals(403, send("POST", "/admin/users/" + appUserId + "/status", body(Map.of(
+                "action", "FREEZE", "reasonCode", "X", "reasonNote", "Y")), csToken).statusCode());
+
+        // 5b-3. 咨询师管理 API-ADMIN-07/08：列表/详情 tabs/限制接单落库/审计
+        j().update("INSERT INTO counselor (user_id, name, city, work_status, account_status, switch_consult, switch_listen, switch_dispatch, presale_enabled, message_notify) "
+                + "VALUES (?, ?, '济宁', 'OFFLINE', 'ACTIVE', 'false', 'false', 'false', 'true', 'true')", appUserId, "IT咨询师" + suffix);
+        long counselorId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO counselor_cert (counselor_id, type, status, notified) VALUES (?, 'REAL_NAME', 'APPROVED', 1)", counselorId);
+        j().update("INSERT INTO wallet_account (counselor_id, platform_balance_cent, wechat_balance_cent, frozen_cent) VALUES (?, 1000, 0, 0)", counselorId);
+        HttpResponse<String> counselors = send("GET", "/admin/counselors?certType=REAL_NAME&accountStatus=ACTIVE", null, token);
+        assertEquals(200, counselors.statusCode(), counselors.body());
+        assertTrue(((List<?>) JsonPath.read(counselors.body(), "$.data.items")).stream()
+                .anyMatch(o -> ((Number) ((Map<?, ?>) o).get("counselorId")).longValue() == counselorId), counselors.body());
+        HttpResponse<String> counselorDetail = send("GET", "/admin/counselors/" + counselorId, null, token);
+        assertEquals(200, counselorDetail.statusCode(), counselorDetail.body());
+        assertEquals(7, ((List<?>) JsonPath.read(counselorDetail.body(), "$.data.tabs")).size());
+        assertTrue(((List<?>) JsonPath.read(counselorDetail.body(), "$.data.certs")).size() >= 1);
+        assertEquals(1000, ((Number) JsonPath.read(counselorDetail.body(), "$.data.wallet.platformBalanceCent")).intValue());
+        assertEquals(200, send("POST", "/admin/counselors/" + counselorId + "/restrict", body(Map.of(
+                "action", "RESTRICT", "reasonCode", "QUALITY", "reasonNote", "IT 限单")), token).statusCode());
+        assertEquals("RESTRICTED", j().queryForObject("SELECT account_status FROM counselor WHERE id = ?", String.class, counselorId));
+        String restrictAudit = send("GET", "/admin/audit-logs?action=COUNSELOR_RESTRICT", null, token).body();
+        assertTrue(((String) JsonPath.read(restrictAudit, "$.data.items[0].detail")).contains("\"subAction\":\"RESTRICT\""), restrictAudit);
+        assertEquals(200, send("POST", "/admin/counselors/" + counselorId + "/restrict", body(Map.of(
+                "action", "UNRESTRICT", "reasonCode", "APPEAL", "reasonNote", "IT 解除")), token).statusCode());
+        assertEquals("ACTIVE", j().queryForObject("SELECT account_status FROM counselor WHERE id = ?", String.class, counselorId));
+        assertEquals(403, send("POST", "/admin/counselors/" + counselorId + "/restrict", body(Map.of(
+                "action", "RESTRICT", "reasonCode", "X", "reasonNote", "Y")), csToken).statusCode());
+
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;
         assertEquals(200, send("POST", "/admin/admins", body(Map.of(

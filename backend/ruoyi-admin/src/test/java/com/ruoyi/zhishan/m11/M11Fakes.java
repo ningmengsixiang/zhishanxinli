@@ -1,11 +1,14 @@
 package com.ruoyi.zhishan.m11;
 
+import com.ruoyi.zhishan.admin.AdminAppUserRow;
 import com.ruoyi.zhishan.admin.AdminAuditLogRow;
 import com.ruoyi.zhishan.admin.AdminTodoRow;
 import com.ruoyi.zhishan.admin.AdminRoleRow;
 import com.ruoyi.zhishan.admin.AdminUserRow;
+import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminMapper;
+import com.ruoyi.zhishan.counselor.CounselorRow;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -206,5 +209,86 @@ public final class M11Fakes {
         @Override public List<AdminTodoRow> listPendingWithdrawals(int limit) { return withdrawals; }
         @Override public List<AdminTodoRow> listPendingRefunds(int limit) { return refunds; }
         @Override public List<AdminTodoRow> listAbnormalDispatches(LocalDateTime now, int limit) { return dispatches; }
+    }
+
+    /** TK-043 用户/咨询师管理 Mapper 假实现：内存用户、咨询师、详情列表。 */
+    public static final class AdminAccountMapperFake implements AdminAccountMapper {
+        public final List<AdminAppUserRow> users = new ArrayList<>();
+        public final Map<Long, List<Map<String, Object>>> userOrders = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> userAssessments = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> userEvaluations = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> userLogs = new LinkedHashMap<>();
+        public final List<CounselorRow> counselors = new ArrayList<>();
+        public final Map<Long, List<Map<String, Object>>> certBriefs = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> certs = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> profileItems = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> products = new LinkedHashMap<>();
+        public final Map<Long, Integer> counselorOrderCounts = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> counselorOrders = new LinkedHashMap<>();
+        public final Map<Long, Integer> evaluationCounts = new LinkedHashMap<>();
+        public final Map<Long, Double> avgRatings = new LinkedHashMap<>();
+        public final Map<Long, List<Map<String, Object>>> counselorEvaluations = new LinkedHashMap<>();
+        public final Map<Long, Map<String, Object>> wallets = new LinkedHashMap<>();
+
+        @Override public List<AdminAppUserRow> listUsers(String keyword, String status) {
+            List<AdminAppUserRow> out = new ArrayList<>();
+            for (AdminAppUserRow u : users) {
+                if (status != null && !status.equals(u.getStatus())) continue;
+                if (keyword != null && (u.getNickname() == null || !u.getNickname().contains(keyword))
+                        && (u.getCity() == null || !u.getCity().contains(keyword))
+                        && !String.valueOf(u.getId()).contains(keyword)) continue;
+                out.add(u);
+            }
+            return out;
+        }
+        @Override public AdminAppUserRow findUserById(long id) {
+            return users.stream().filter(u -> u.getId() == id).findFirst().orElse(null);
+        }
+        @Override public int updateUserStatus(long id, String status, String frozenReason) {
+            AdminAppUserRow u = findUserById(id);
+            if (u == null) return 0;
+            u.setStatus(status); u.setFrozenReason(frozenReason);
+            return 1;
+        }
+        @Override public List<Map<String, Object>> listOrdersByUser(long userId) { return userOrders.getOrDefault(userId, List.of()); }
+        @Override public int countOrdersByUser(long userId) { return userOrders.getOrDefault(userId, List.of()).size(); }
+        @Override public List<Map<String, Object>> listAssessmentsByUser(long userId) { return userAssessments.getOrDefault(userId, List.of()); }
+        @Override public int countAssessmentsByUser(long userId) { return userAssessments.getOrDefault(userId, List.of()).size(); }
+        @Override public List<Map<String, Object>> listEvaluationsByUser(long userId) { return userEvaluations.getOrDefault(userId, List.of()); }
+        @Override public int countEvaluationsByUser(long userId) { return userEvaluations.getOrDefault(userId, List.of()).size(); }
+        @Override public List<Map<String, Object>> listLoginLogsByUser(long userId) { return userLogs.getOrDefault(userId, List.of()); }
+        @Override public List<CounselorRow> listCounselors(String certType, String accountStatus, int offset, int limit) {
+            List<CounselorRow> filtered = new ArrayList<>();
+            for (CounselorRow c : counselors) {
+                if (accountStatus != null && !accountStatus.equals(c.getAccountStatus())) continue;
+                if (certType != null && certBriefs.getOrDefault(c.getId(), List.of()).stream()
+                        .noneMatch(m -> certType.equals(m.get("type")) && "APPROVED".equals(m.get("status")))) continue;
+                filtered.add(c);
+            }
+            if (offset >= filtered.size()) return List.of();
+            return new ArrayList<>(filtered.subList(offset, Math.min(filtered.size(), offset + limit)));
+        }
+        @Override public int countCounselors(String certType, String accountStatus) {
+            return listCounselors(certType, accountStatus, 0, 1000).size();
+        }
+        @Override public CounselorRow findCounselorById(long id) {
+            return counselors.stream().filter(c -> c.getId() == id).findFirst().orElse(null);
+        }
+        @Override public int updateCounselorStatus(long id, String status) {
+            CounselorRow c = findCounselorById(id);
+            if (c == null) return 0;
+            c.setAccountStatus(status);
+            return 1;
+        }
+        @Override public List<Map<String, Object>> listCertBrief(long counselorId) { return certBriefs.getOrDefault(counselorId, List.of()); }
+        @Override public List<Map<String, Object>> listCerts(long counselorId) { return certs.getOrDefault(counselorId, List.of()); }
+        @Override public List<Map<String, Object>> listProfileItems(long counselorId) { return profileItems.getOrDefault(counselorId, List.of()); }
+        @Override public List<Map<String, Object>> listProducts(long counselorId) { return products.getOrDefault(counselorId, List.of()); }
+        @Override public int countOrdersByCounselor(long counselorId) { return counselorOrderCounts.getOrDefault(counselorId, 0); }
+        @Override public List<Map<String, Object>> listOrdersByCounselor(long counselorId) { return counselorOrders.getOrDefault(counselorId, List.of()); }
+        @Override public int countEvaluationsByCounselor(long counselorId) { return evaluationCounts.getOrDefault(counselorId, 0); }
+        @Override public double avgRatingByCounselor(long counselorId) { return avgRatings.getOrDefault(counselorId, 0d); }
+        @Override public List<Map<String, Object>> listEvaluationsByCounselor(long counselorId) { return counselorEvaluations.getOrDefault(counselorId, List.of()); }
+        @Override public Map<String, Object> findWalletByCounselor(long counselorId) { return wallets.get(counselorId); }
     }
 }
