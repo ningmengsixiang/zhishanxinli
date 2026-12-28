@@ -224,7 +224,7 @@ class AdminReviewTest {
         mvc.perform(post("/admin/reviews/PROFILE-5/decision")
                         .header("Authorization", "Bearer " + tokenFor(csAdmin)).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"decision\":\"APPROVE\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
 
         mvc.perform(post("/admin/reviews/CERT-10/decision")
                         .header("Authorization", "Bearer " + rv).contentType(MediaType.APPLICATION_JSON)

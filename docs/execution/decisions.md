@@ -425,3 +425,18 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报；DCF-013~025 均按建议实施）；TK-052 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 越权对象统一 HTTP 404（沿用固定错误码 AUTH_FORBIDDEN，不新增错误码），角色不符保持 403；同会话并发消息用 conversation 行锁串行化修复 InnoDB 死锁，10 并发 seq 唯一；日志级别 info 并完成日志脱敏断言；8.4 性能基线实测 P95 均低于阈值；SecurityPerfIT 并入 L3/CI；EVD-169；下一步 TK-053 运营管理端端到端验收 |
+
+## DCF-027 · M11-TK053 运营管理端端到端验收：RBAC 无权限统一 404、审计只追加返回真实 405（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-027 |
+| 日期 | 2026-12-28 |
+| 类型 | permission-scope + http-status-fix + acceptance |
+| 发现 | ① PRD TC-ADMIN-02 要求无权限访问退款复核等接口返回 404 NOT_FOUND、不返回资源信息；TC-ADMIN-12 要求非财务角色请求对账导出返回 404；但 `AdminService.requirePermission` 对权限点缺失返回 403 AUTH_FORBIDDEN，且固定 30 个错误码无 NOT_FOUND；② PRD TC-ADMIN-11 要求审计日志只追加，尝试修改/删除接口应无接口（405/404）；实际对 `POST /admin/audit-logs` 返回 HTTP 200 + body `{"code":500,"msg":"Request method 'POST' is not supported"}`（若依 `GlobalExceptionHandler` 把 `HttpRequestMethodNotSupportedException` 包成 HTTP 200），不满足 405/404 且暴露 500 语义；③ 管理端既有 L1/IT 断言按 403 编写，缺 TC-ADMIN-02/12/13 审核员越权 404、看板字段裁剪、审计只追加方法与字段完整性断言；④ 管理员不存在/禁用、同人复核、自审、仅申请人、调阅未审批等业务角色限制已有 403 语义，不能一并改 404 |
+| 证据 | PRD TC-ADMIN-01~14（TC-ADMIN-02/11/12/13 重点）；`docs/02-design/API-001.openapi.yaml`（固定 30 错误码）；`AdminService.requirePermission`；`ApiException.hiddenNotFound`；`ApiExceptionHandler`；若依 `GlobalExceptionHandler.handleHttpRequestMethodNotSupported`；`AdminPersistenceIT`；`docs/99-assets/evidence/EVD-170` |
+| 影响 | 管理端无权限接口 HTTP 状态 403→404（错误码仍为固定 `AUTH_FORBIDDEN`，消息「资源不存在」）；对只读审计日志的非支持方法返回真实 HTTP 405（错误码沿用 `COMMON_PARAM_INVALID`，消息「请求方式不支持」）；管理端 L1/IT 状态断言与新增审核员验收断言 |
+| 建议 | ① `AdminService.requirePermission` 权限点缺失分支改为 `throw ApiException.hiddenNotFound()`（HTTP 404 + `AUTH_FORBIDDEN` + 「资源不存在」），复用固定 30 错误码、不新增 NOT_FOUND；`admin==null||DISABLED` 保持 403；同人复核 `REFUND_SAME_REVIEWER`/`WALLET_SAME_REVIEWER`、自审 403、仅申请人 403、`ACCESS_NOT_APPROVED`/`ACCESS_EXPIRED`、仅超管复核大额提现 403 等业务角色限制保持不变；② `ApiExceptionHandler` 加 `@Order(Ordered.HIGHEST_PRECEDENCE)` 并新增 `@ExceptionHandler(HttpRequestMethodNotSupportedException.class)` 返回 `ResponseEntity.status(405)` + `ApiResponse.error(COMMON_PARAM_INVALID, "请求方式不支持", traceId)`，确保优先于若依 `GlobalExceptionHandler`（仅方法不支持场景改变 HTTP 状态，其余异常处理不变）；③ m11 9 个测试类中仅「权限点缺失」断言改 404 与消息「资源不存在」，业务角色 403 断言保留；④ `AdminPersistenceIT` 新增：审计只追加 POST/PUT/DELETE 探针 405 且审计表行数不变、审计字段 adminName/action/targetType/targetId/detail（before/after/reason）/traceId 完整；REVIEWER 临时账号 rev8 验证提现列表/退款复核/对账/对账导出 404 且不泄露 `****`/卡号/`WD`；REVIEWER temp rev10 验证 `/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2024-01-01` 200、metrics 不含 `gmvCent/paidAmountCent/withdrawalSuccessRate`、boards 不含 orders/finance、restrictedBoards 含 orders+finance；清理临时账号；⑤ 不新增 API op/迁移/固定错误码/审计动作，不改冻结文档（API-001/SDD/DATA-001/ERROR-CODES-001/MATRIX） |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报；DCF-013~026 均按建议实施）；TK-053 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 管理端 RBAC 无权限统一 404 隐藏（沿用固定错误码 AUTH_FORBIDDEN），业务角色限制保持 403；审计日志非支持方法返回真实 405 且不落库不改表；TC-ADMIN-01~14 真实库/HTTP 全量回归通过；EVD-170；下一步 TK-054 来访管理 |

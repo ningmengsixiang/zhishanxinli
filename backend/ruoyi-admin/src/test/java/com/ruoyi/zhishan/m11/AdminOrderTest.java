@@ -196,7 +196,7 @@ class AdminOrderTest {
         mvc.perform(get("/admin/orders?page=0").header("Authorization", "Bearer " + tokenFor(cs)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.msg").value("page 不合法"));
         mvc.perform(get("/admin/orders").header("Authorization", "Bearer " + tokenFor(reviewer)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
 
         String detail = mvc.perform(get("/admin/orders/5").header("Authorization", "Bearer " + tokenFor(cs)))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
@@ -332,6 +332,6 @@ class AdminOrderTest {
         mvc.perform(get("/admin/dispatch-records?timeRange=1Y").header("Authorization", "Bearer " + tokenFor(cs)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.msg").value("timeRange 不合法"));
         mvc.perform(get("/admin/dispatch-records").header("Authorization", "Bearer " + tokenFor(reviewer)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
     }
 }

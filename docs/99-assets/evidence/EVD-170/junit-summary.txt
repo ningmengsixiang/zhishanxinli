@@ -1,0 +1,11 @@
+== L1 unit (clean run in verify-all.sh) ==
+[INFO] Tests run: 534, Failures: 0, Errors: 0, Skipped: 0
+L1_UNIT_PASS
+== L3 integration (14 IT classes, clean MySQL 8.0 + Redis) ==
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+== AdminPersistenceIT (TK-053) ==
+-------------------------------------------------------------------------------
+Test set: com.ruoyi.zhishan.m11.AdminPersistenceIT
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.695 s -- in com.ruoyi.zhishan.m11.AdminPersistenceIT
+L3_INTEGRATION_PASS

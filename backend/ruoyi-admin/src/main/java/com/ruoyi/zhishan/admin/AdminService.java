@@ -272,7 +272,8 @@ public class AdminService {
         }
         List<String> perms = permissions(admin.getPermissions());
         if (!perms.contains("*") && !perms.contains(permission)) {
-            throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权执行该操作");
+            // TC-ADMIN-02/12：管理端无权限访问接口统一 404，不返回资源信息、不暴露对象/接口存在（沿用固定错误码，不新增 NOT_FOUND 码）。
+            throw ApiException.hiddenNotFound();
         }
         return ctx;
     }

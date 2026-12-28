@@ -110,10 +110,10 @@ class AdminConfigTest {
         mvc.perform(get("/admin/configs").header("Authorization", "Bearer " + riskToken))
                 .andExpect(status().isOk());
         mvc.perform(get("/admin/configs").header("Authorization", "Bearer " + csToken))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         mvc.perform(get("/admin/configs").header("Authorization", "Bearer " + finToken))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         // API-001 契约上的 value/reason 查询参数被忽略，不影响读取
         mvc.perform(get("/admin/configs?value=x&reason=y").header("Authorization", "Bearer " + opToken))
                 .andExpect(status().isOk());
@@ -172,11 +172,11 @@ class AdminConfigTest {
         mvc.perform(put("/admin/configs/consult.pay_timeout_minutes").header("Authorization", "Bearer " + riskToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JSON.writeValueAsString(Map.of("value", "20", "reason", "风控改值"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         mvc.perform(put("/admin/configs/consult.pay_timeout_minutes").header("Authorization", "Bearer " + csToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JSON.writeValueAsString(Map.of("value", "20", "reason", "客服改值"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         // 草稿不写 CONFIG_PUBLISH 审计（无 CONFIG_DRAFT 固定枚举）；暂停发布无审计
         assertTrue(adminMapper.audits.stream().noneMatch(a -> "CONFIG_PUBLISH".equals(a.getAction())));
     }
@@ -232,12 +232,12 @@ class AdminConfigTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JSON.writeValueAsString(Map.of("versionId", String.valueOf(draft2),
                                 "decision", "SUBMIT", "reason", "风控发起"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         mvc.perform(post("/admin/configs/consult.pay_timeout_minutes/publish").header("Authorization", "Bearer " + csToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JSON.writeValueAsString(Map.of("versionId", String.valueOf(draft2),
                                 "decision", "SUBMIT", "reason", "客服发起"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         assertTrue(res.contains("consult.pay_timeout_minutes"));
     }
 
@@ -273,7 +273,7 @@ class AdminConfigTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JSON.writeValueAsString(Map.of("versionId", String.valueOf(draftId),
                                 "decision", "APPROVE", "reason", "自审"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         mvc.perform(post("/admin/configs/withdrawal.min_amount_cent/publish").header("Authorization", "Bearer " + riskToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JSON.writeValueAsString(Map.of("versionId", String.valueOf(draftId),
@@ -404,7 +404,7 @@ class AdminConfigTest {
         mvc.perform(post("/admin/configs/consult.pay_timeout_minutes/rollback").header("Authorization", "Bearer " + riskToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(JSON.writeValueAsString(Map.of("versionId", "1", "reason", "风控回滚"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
     }
 
     private long saveDraft(String key, String value, String reason, String token) throws Exception {

@@ -268,7 +268,7 @@ class AdminFinanceTest {
                 .andExpect(jsonPath("$.data.total").value(3));
         // 客服无提现读权限
         mvc.perform(get("/admin/withdrawals").header("Authorization", "Bearer " + tokenFor(cs)))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         // 非法参数
         mvc.perform(get("/admin/withdrawals?status=BAD").header("Authorization", "Bearer " + tokenFor(finance)))
@@ -357,7 +357,7 @@ class AdminFinanceTest {
         mvc.perform(post("/admin/withdrawals/202/review").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(cs))
                         .content("{\"decision\":\"APPROVE\"}"))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         // 不存在的单
         mvc.perform(post("/admin/withdrawals/999999/review").contentType(MediaType.APPLICATION_JSON)
@@ -444,11 +444,11 @@ class AdminFinanceTest {
         // 客服无对账权限
         mvc.perform(get("/admin/finance/reconciliation?period=2026-12-28&channel=WECHAT")
                         .header("Authorization", "Bearer " + tokenFor(cs)))
-                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
+                .andExpect(status().isNotFound()).andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         // 运营无 RECONCILIATION_READ
         mvc.perform(get("/admin/finance/reconciliation?period=2026-12-28&channel=WECHAT")
                         .header("Authorization", "Bearer " + tokenFor(operator)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         // 非法参数
         mvc.perform(get("/admin/finance/reconciliation?period=2026/12/28").header("Authorization", "Bearer " + tokenFor(finance)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("COMMON_PARAM_INVALID"));
@@ -539,7 +539,7 @@ class AdminFinanceTest {
         mvc.perform(post("/admin/exports").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(cs))
                         .content("{\"reportType\":\"DASHBOARD\",\"reason\":\"复盘\"}"))
-                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
+                .andExpect(status().isNotFound()).andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         // 缺原因 / 非法报表类型
         mvc.perform(post("/admin/exports").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(operator))
@@ -581,7 +581,7 @@ class AdminFinanceTest {
         mvc.perform(post("/admin/exports").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(operator))
                         .content("{\"reportType\":\"RECONCILIATION\",\"reason\":\"对账\",\"filters\":{\"period\":\"2026-12-28\"}}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         // 财务导出 RECONCILIATION（ALIPAY 当日无交易 → 对账一致批次），filters 以 JSON 字符串传入
         String reconBody = mvc.perform(post("/admin/exports").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(finance))
@@ -599,7 +599,7 @@ class AdminFinanceTest {
         mvc.perform(post("/admin/exports").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(finance))
                         .content("{\"reportType\":\"REVIEW_STATS\",\"reason\":\"审核月报\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         String statsBody = mvc.perform(post("/admin/exports").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(operator))
                         .content("{\"reportType\":\"REVIEW_STATS\",\"reason\":\"审核月报\"}"))

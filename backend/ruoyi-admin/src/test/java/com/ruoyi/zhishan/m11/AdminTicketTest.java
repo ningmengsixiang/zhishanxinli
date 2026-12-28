@@ -234,10 +234,10 @@ class AdminTicketTest {
         mvc.perform(get("/admin/tickets?page=0").header("Authorization", "Bearer " + tokenFor(cs)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.msg").value("page 不合法"));
         mvc.perform(get("/admin/tickets").header("Authorization", "Bearer " + tokenFor(reviewer)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         mvc.perform(post("/admin/tickets/100/actions").header("Authorization", "Bearer " + tokenFor(operator))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"action\":\"ACCEPT\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         mvc.perform(post("/admin/tickets/100/actions").header("Authorization", "Bearer " + tokenFor(cs))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"action\":\"BAD\"}"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.msg").value("action 不合法"));
@@ -328,10 +328,10 @@ class AdminTicketTest {
         // 权限：运营无 ACCESS_APPLY，审核员无任何权限
         mvc.perform(post("/admin/conversation-access").header("Authorization", "Bearer " + tokenFor(operator))
                         .contentType(MediaType.APPLICATION_JSON).content(body(ok)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         mvc.perform(post("/admin/conversation-access").header("Authorization", "Bearer " + tokenFor(reviewer))
                         .contentType(MediaType.APPLICATION_JSON).content(body(ok)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         // 参数校验
         Map<String, Object> bad = new LinkedHashMap<>(ok); bad.put("ticketId", "99999");
         mvc.perform(post("/admin/conversation-access").header("Authorization", "Bearer " + tokenFor(risk1))
@@ -374,7 +374,7 @@ class AdminTicketTest {
         // 客服无 ACCESS_REVIEW
         mvc.perform(post("/admin/conversation-access/" + reqId + "/review").header("Authorization", "Bearer " + tokenFor(cs))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"decision\":\"APPROVE\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         // 申请人自审 403 AUTH_FORBIDDEN
         mvc.perform(post("/admin/conversation-access/" + reqId + "/review").header("Authorization", "Bearer " + tokenFor(risk1))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"decision\":\"APPROVE\"}"))
@@ -450,7 +450,7 @@ class AdminTicketTest {
         mvc.perform(get("/admin/conversations/77/messages?requestId=" + reqId).header("Authorization", "Bearer " + tokenFor(risk2)))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.msg").value("仅申请人可查看调阅内容"));
         mvc.perform(get("/admin/conversations/77/messages?requestId=" + reqId).header("Authorization", "Bearer " + tokenFor(operator)))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
         // 申请人只读查看：TEXT + IMAGE（VOICE 不在 scope；撤回原文保留且 recalled=true）
         String view = mvc.perform(get("/admin/conversations/77/messages?requestId=" + reqId)
                         .header("Authorization", "Bearer " + tokenFor(cs))

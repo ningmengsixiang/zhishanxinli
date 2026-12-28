@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK053 运营管理端端到端验收与回归（RBAC 无权限统一 404、审计日志只追加真实 405、TC-ADMIN-01~14 真实库/HTTP 全量回归，EVD-170）
   - 1.1.0 | 2026-12-28 | M11-TK052 性能冒烟与安全自检（越权对象统一 404、同会话并发消息行锁、日志脱敏、100 并发下单/10 并发消息/8.4 性能基线、SecurityPerfIT 并入 L3/CI，EVD-169）
   - 1.1.0 | 2026-12-28 | M11-TK051 全链路 E2E 与不变量巡检（13 IT + INV-01~20 门禁接入 verify-all/CI，EVD-168）
   - 1.1.0 | 2026-12-28 | M11-TK050 运营数据看板、指标口径、权限数据范围与受控导出（API-ADMIN-03/27，EVD-167）
@@ -35,7 +36,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK052 性能冒烟与安全自检完成）
+## 当前状态（2026-12-28 · M11-TK053 运营管理端端到端验收与回归完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~053，EVD-145~170）完成；**下一步 TK-054 来访管理 → TK-055~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-053 提交；证据 EVD-170）。
+- TK-053 内容：管理端 RBAC 无权限接口统一 404 隐藏（`AdminService.requirePermission` 权限点缺失改 `ApiException.hiddenNotFound()`：HTTP 404 + 固定错误码 `AUTH_FORBIDDEN` + 「资源不存在」，不新增 NOT_FOUND 错误码；管理员不存在/禁用保持 403，同人复核/自审/仅申请人/未审批调阅等业务角色限制保持 403）；只读审计日志 `POST/PUT/DELETE /admin/audit-logs` 返回真实 HTTP 405（`ApiExceptionHandler` 加 `@Order(HIGHEST_PRECEDENCE)` + `HttpRequestMethodNotSupportedException` 处理 → 405 + `COMMON_PARAM_INVALID`「请求方式不支持」，修复若依 `GlobalExceptionHandler` 的 HTTP 200 + code 500 行为），审计表行数不变；`AdminPersistenceIT` 新增审计只追加探针、审计字段 adminName/action/targetType/targetId/detail(before/after/reason)/traceId 断言、REVIEWER 临时账号 `rev8`/`rev10` 覆盖 TC-ADMIN-02/12/13（提现列表/退款复核/对账/对账导出 404 不泄露；看板 200 不返回财务金额/订单/财务看板、restrictedBoards 含 orders+finance）；m11 9 个单测类仅权限点缺失断言 403→404，业务角色 403 保留；无新迁移/op/错误码/审计枚举，冻结文档未改。
+- 验证（EVD-170）：干净库 `./scripts/verify-all.sh` rc=0 → `ALL_DOC_CHECKS_PASS` → L1 534 tests 0 failures/0 errors/0 skips → `API_CONTRACT_PASS`（127/120/30/294+38）→ `L2_CONTRACT_PASS` → `L3_INTEGRATION_PASS`（14 IT 18 tests；`AdminPersistenceIT` 1 test 1.695s）→ `L4_INVARIANTS_PASS: 20/20 项 0 违例` → `VERIFY_ALL_PASS`；四道文档门禁 rc=0（MATRIX 332 行 0 警告）。
+- 待猛爷拍板：**无强制阻断**（DCF-013~027 已按建议实施待复核；DCF-027 记录管理端无权限 404 复用固定错误码、审计只追加 405 与业务角色 403 边界）。
+- 边界：仅管理端权限状态码、审计日志方法不支持 HTTP 状态与测试断言；无新迁移/契约/固定枚举；冻结文档未改（DCF-027）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-admin-acceptance.md；证据：EVD-170；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK052 性能冒烟与安全自检完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~052，EVD-145~169）完成；**下一步 TK-053 运营管理端端到端验收 → TK-054~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-052 提交；证据 EVD-169）。

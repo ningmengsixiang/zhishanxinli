@@ -93,11 +93,23 @@ class AdminPersistenceIT {
         assertEquals(200, me.statusCode(), me.body());
         assertEquals(12, ((List<?>) JsonPath.read(me.body(), "$.data.menus")).size());
 
-        // 3. 审计日志：登录已落库
+        // 3. 审计日志：登录已落库；只追加不可改删（TC-ADMIN-11：无修改/删除接口，405/404）
+        long auditCountBefore = j().queryForObject("SELECT COUNT(*) FROM admin_audit_log", Long.class);
+        for (String m : List.of("POST", "PUT", "DELETE")) {
+            HttpResponse<String> probe = send(m, "/admin/audit-logs", body(Map.of("action", "LOGIN")), token);
+            int code = probe.statusCode();
+            assertTrue(code == 404 || code == 405, m + " /admin/audit-logs 必须 404/405，实际 " + code + " body=" + probe.body());
+        }
+        assertEquals(auditCountBefore, j().queryForObject("SELECT COUNT(*) FROM admin_audit_log", Long.class));
+        // 审计字段：操作人/动作/对象/原因/前后值/traceId
         HttpResponse<String> audits = send("GET", "/admin/audit-logs?action=LOGIN", null, token);
         assertEquals(200, audits.statusCode(), audits.body());
         assertTrue(((Number) JsonPath.read(audits.body(), "$.data.total")).intValue() >= 1);
         assertEquals("LOGIN", JsonPath.read(audits.body(), "$.data.items[0].action"));
+        assertEquals("admin", JsonPath.read(audits.body(), "$.data.items[0].adminName"));
+        assertTrue(((String) JsonPath.read(audits.body(), "$.data.items[0].targetType")).length() > 0);
+        assertTrue(((String) JsonPath.read(audits.body(), "$.data.items[0].detail")).length() > 0);
+        assertTrue(((String) JsonPath.read(audits.body(), "$.data.items[0].traceId")).length() > 0);
 
         // 4. 角色 / 管理员创建 / 禁用 / 审计联动
         String suffix = String.valueOf(System.nanoTime() % 1_000_000);
@@ -130,8 +142,9 @@ class AdminPersistenceIT {
         assertEquals(200, csOk.statusCode(), csOk.body());
         String csToken = JsonPath.read(csOk.body(), "$.data.adminToken");
         HttpResponse<String> csAudits = send("GET", "/admin/audit-logs", null, csToken);
-        assertEquals(403, csAudits.statusCode(), csAudits.body());
+        assertEquals(404, csAudits.statusCode(), csAudits.body());
         assertEquals("AUTH_FORBIDDEN", JsonPath.read(csAudits.body(), "$.code"));
+        assertFalse(csAudits.body().contains("LOGIN"), csAudits.body());
         HttpResponse<String> csMe = send("GET", "/admin/auth/me", null, csToken);
         assertEquals(200, csMe.statusCode());
         assertFalse(((List<?>) JsonPath.read(csMe.body(), "$.data.menus")).toString().contains("系统配置"));
@@ -166,13 +179,17 @@ class AdminPersistenceIT {
                 "action", "FREEZE", "reasonCode", "FRAUD", "reasonNote", "IT 冻结")), token).statusCode());
         assertEquals("FROZEN", j().queryForObject("SELECT status FROM `user` WHERE id = ?", String.class, appUserId));
         assertEquals("FRAUD:IT 冻结", j().queryForObject("SELECT frozen_reason FROM `user` WHERE id = ?", String.class, appUserId));
-        assertTrue(send("GET", "/admin/audit-logs?action=USER_FREEZE", null, token).body().contains("IT 冻结"));
+        String freezeAudits = send("GET", "/admin/audit-logs?action=USER_FREEZE", null, token).body();
+        assertTrue(freezeAudits.contains("IT 冻结"), freezeAudits);
+        assertTrue(freezeAudits.contains("\\\"before\\\":\\\"ACTIVE\\\"") && freezeAudits.contains("\\\"after\\\":\\\"FROZEN\\\""), freezeAudits);
+        assertTrue(((String) JsonPath.read(freezeAudits, "$.data.items[0].traceId")).length() > 0, freezeAudits);
+        assertEquals(String.valueOf(appUserId), JsonPath.read(freezeAudits, "$.data.items[0].targetId"));
         assertEquals(200, send("POST", "/admin/users/" + appUserId + "/status", body(Map.of(
                 "action", "UNFREEZE", "reasonCode", "APPEAL", "reasonNote", "IT 解冻")), token).statusCode());
         assertEquals("ACTIVE", j().queryForObject("SELECT status FROM `user` WHERE id = ?", String.class, appUserId));
         // CS 可查用户列表但无 USER_WRITE，冻结 403（TC-ADMIN-01 / RBAC）
         assertEquals(200, send("GET", "/admin/users", null, csToken).statusCode());
-        assertEquals(403, send("POST", "/admin/users/" + appUserId + "/status", body(Map.of(
+        assertEquals(404, send("POST", "/admin/users/" + appUserId + "/status", body(Map.of(
                 "action", "FREEZE", "reasonCode", "X", "reasonNote", "Y")), csToken).statusCode());
 
         // 5b-3. 咨询师管理 API-ADMIN-07/08：列表/详情 tabs/限制接单落库/审计
@@ -198,7 +215,7 @@ class AdminPersistenceIT {
         assertEquals(200, send("POST", "/admin/counselors/" + counselorId + "/restrict", body(Map.of(
                 "action", "UNRESTRICT", "reasonCode", "APPEAL", "reasonNote", "IT 解除")), token).statusCode());
         assertEquals("ACTIVE", j().queryForObject("SELECT account_status FROM counselor WHERE id = ?", String.class, counselorId));
-        assertEquals(403, send("POST", "/admin/counselors/" + counselorId + "/restrict", body(Map.of(
+        assertEquals(404, send("POST", "/admin/counselors/" + counselorId + "/restrict", body(Map.of(
                 "action", "RESTRICT", "reasonCode", "X", "reasonNote", "Y")), csToken).statusCode());
 
         // 5b-4. 审核队列 API-ADMIN-09/10/11：真实 MySQL 认证/内容待审、详情签名 URL、通过/驳回、内容审核落库与审计
@@ -224,7 +241,7 @@ class AdminPersistenceIT {
                         && String.valueOf(((Map<?, ?>) o).get("url")).contains("reviewSign=")), reviewDetail.body());
         // CS 可读队列但无 REVIEW_WRITE：通过 403
         assertEquals(200, send("GET", "/admin/reviews", null, csToken).statusCode());
-        assertEquals(403, send("POST", "/admin/reviews/CERT-" + pendingCertId + "/decision",
+        assertEquals(404, send("POST", "/admin/reviews/CERT-" + pendingCertId + "/decision",
                 body(Map.of("decision", "APPROVE")), csToken).statusCode());
         HttpResponse<String> certDecision = send("POST", "/admin/reviews/CERT-" + pendingCertId + "/decision",
                 body(Map.of("decision", "APPROVE")), token);
@@ -314,7 +331,7 @@ class AdminPersistenceIT {
                 body(Map.of("action", "OFFLINE", "reason", "IT 下架")), token);
         assertEquals(200, offAssess.statusCode(), offAssess.body());
         assertEquals("OFFLINE", j().queryForObject("SELECT status FROM assessment_definition WHERE id = ?", String.class, itAssessmentId));
-        assertEquals(403, send("POST", "/admin/assessments/" + itAssessmentId + "/status",
+        assertEquals(404, send("POST", "/admin/assessments/" + itAssessmentId + "/status",
                 body(Map.of("action", "PUBLISH")), csToken).statusCode());
         // 清理 IT 造数，避免影响其他 IT 对种子/计数与排序的断言
         j().update("DELETE FROM content_item WHERE id = ?", itContentId);
@@ -382,7 +399,7 @@ class AdminPersistenceIT {
         assertEquals("SERVICE", j().queryForObject("SELECT order_type FROM refund_order WHERE id = ?", String.class, bigRefundId));
         assertEquals(1, j().queryForObject("SELECT need_second_review FROM refund_order WHERE id = ?", Integer.class, bigRefundId));
         assertEquals(csAdminId, String.valueOf(j().queryForObject("SELECT first_reviewer_id FROM refund_order WHERE id = ?", Long.class, bigRefundId)));
-        assertEquals(403, send("POST", "/admin/refunds/" + bigRefundId + "/review", body(Map.of("decision", "APPROVE")), csToken).statusCode());
+        assertEquals(404, send("POST", "/admin/refunds/" + bigRefundId + "/review", body(Map.of("decision", "APPROVE")), csToken).statusCode());
         HttpResponse<String> bigApprove = send("POST", "/admin/refunds/" + bigRefundId + "/review", body(Map.of("decision", "APPROVE", "reasonCode", "OK", "note", "IT 复核通过")), token);
         assertEquals(200, bigApprove.statusCode(), bigApprove.body());
         assertEquals("REFUNDED", JsonPath.read(bigApprove.body(), "$.data.status"));
@@ -545,7 +562,7 @@ class AdminPersistenceIT {
         assertEquals(409, send("POST", "/admin/conversation-access", body(Map.of(
                 "ticketId", String.valueOf(tk1), "orderId", String.valueOf(o4), "reason", "重复", "scope", "TEXT", "timeRange", "ALL")), csToken).statusCode());
         assertEquals(403, send("GET", "/admin/conversations/" + conv4 + "/messages?requestId=" + req1, null, csToken).statusCode());
-        assertEquals(403, send("POST", "/admin/conversation-access/" + req1 + "/review", body(Map.of("decision", "APPROVE")), csToken).statusCode());
+        assertEquals(404, send("POST", "/admin/conversation-access/" + req1 + "/review", body(Map.of("decision", "APPROVE")), csToken).statusCode());
 
         // 新造预算调阅人（RISK）申请 tk2 → 自审 403 → 超管缺原因 400 → 驳回 REJECTED → 查看 403
         String riskLogin = "rk" + suffix;
@@ -628,6 +645,12 @@ class AdminPersistenceIT {
         HttpResponse<String> rk8Created = send("POST", "/admin/admins", body(Map.of(
                 "loginName", rk8Login, "password", "Risk@1234567", "displayName", "风控八", "roleCode", "RISK")), token);
         assertEquals(200, rk8Created.statusCode(), rk8Created.body());
+        String rev8Login = "rev8" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", rev8Login, "password", "Rev@1234567", "displayName", "审核员八", "roleCode", "REVIEWER")), token).statusCode());
+        HttpResponse<String> rev8Ok = login(rev8Login, "Rev@1234567", "8888");
+        assertEquals(200, rev8Ok.statusCode(), rev8Ok.body());
+        String rev8Token = JsonPath.read(rev8Ok.body(), "$.data.adminToken");
         HttpResponse<String> fin8Ok = login(fin8Login, "Fin@1234567", "8888");
         assertEquals(200, fin8Ok.statusCode(), fin8Ok.body());
         String fin8Token = JsonPath.read(fin8Ok.body(), "$.data.adminToken");
@@ -678,8 +701,15 @@ class AdminPersistenceIT {
         assertEquals(200, riskWd.statusCode(), riskWd.body());
         assertTrue(riskWd.body().contains("**** **** **** 4321"), riskWd.body());
         HttpResponse<String> csWd = send("GET", "/admin/withdrawals", null, csToken);
-        assertEquals(403, csWd.statusCode(), csWd.body());
+        assertEquals(404, csWd.statusCode(), csWd.body());
         assertEquals("AUTH_FORBIDDEN", JsonPath.read(csWd.body(), "$.code"));
+        assertFalse(csWd.body().contains("****") || csWd.body().contains("4321"), "无权限不得返回提现/银行卡信息");
+        // TC-ADMIN-02：审核员访问提现列表 / 退款复核 → 404 不返回资源信息
+        HttpResponse<String> revWd = send("GET", "/admin/withdrawals", null, rev8Token);
+        assertEquals(404, revWd.statusCode(), revWd.body());
+        assertFalse(revWd.body().contains("****") || revWd.body().contains("4321") || revWd.body().contains("WD"), revWd.body());
+        HttpResponse<String> revRefund = send("POST", "/admin/refunds/999999/review", body(Map.of("decision", "APPROVE")), rev8Token);
+        assertEquals(404, revRefund.statusCode(), revRefund.body());
         assertEquals(400, send("GET", "/admin/withdrawals?status=BAD", null, fin8Token).statusCode());
         assertEquals(400, send("GET", "/admin/withdrawals?minAmountCent=9&maxAmountCent=1", null, fin8Token).statusCode());
 
@@ -696,7 +726,7 @@ class AdminPersistenceIT {
 
         // API-ADMIN-25 审核 / 复核
         HttpResponse<String> csReview = send("POST", "/admin/withdrawals/" + w1 + "/review", body(Map.of("decision", "APPROVE")), csToken);
-        assertEquals(403, csReview.statusCode(), csReview.body());
+        assertEquals(404, csReview.statusCode(), csReview.body());
         // 驳回缺少原因码 → 400 REVIEW_REASON_REQUIRED
         HttpResponse<String> rejectNoCode = send("POST", "/admin/withdrawals/" + w4 + "/review",
                 body(Map.of("decision", "REJECT", "note", "IT卡号有误")), fin8Token);
@@ -766,7 +796,7 @@ class AdminPersistenceIT {
         assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM reconciliation_batch WHERE biz_date = ? AND channel = 'WECHAT' AND batch_no LIKE 'RC%W%'", Integer.class, java.sql.Date.valueOf(todaySh)));
         assertEquals(200, send("GET", "/admin/finance/reconciliation", null, fin8Token).statusCode());
         assertEquals(2, j().queryForObject("SELECT COUNT(*) FROM reconciliation_batch WHERE biz_date = ? AND period_type = 'DAY'", Integer.class, java.sql.Date.valueOf(todaySh)));
-        assertEquals(403, send("GET", "/admin/finance/reconciliation", null, csToken).statusCode());
+        assertEquals(404, send("GET", "/admin/finance/reconciliation", null, csToken).statusCode());
         assertEquals(400, send("GET", "/admin/finance/reconciliation?period=2026/12/28", null, fin8Token).statusCode());
 
         // API-ADMIN-27 受控导出：财务导出对账 CSV（水印 + 原因 + 差异清单）；超管导出看板/审核统计；缺原因 400；客服 403；写 EXPORT 审计
@@ -792,7 +822,9 @@ class AdminPersistenceIT {
         assertEquals(200, expStats.statusCode(), expStats.body());
         long expStatsId = ((Number) JsonPath.read(expStats.body(), "$.data.exportTaskId")).longValue();
         assertTrue(((String) JsonPath.read(expStats.body(), "$.data.content")).contains("## 审核统计"));
-        assertEquals(403, send("POST", "/admin/exports", body(Map.of("reportType", "DASHBOARD", "reason", "IT客服越权")), csToken).statusCode());
+        assertEquals(404, send("POST", "/admin/exports", body(Map.of("reportType", "DASHBOARD", "reason", "IT客服越权")), csToken).statusCode());
+        assertEquals(404, send("GET", "/admin/finance/reconciliation", null, rev8Token).statusCode());
+        assertEquals(404, send("POST", "/admin/exports", body(Map.of("reportType", "RECONCILIATION", "reason", "IT审核员越权")), rev8Token).statusCode());
         assertEquals(400, send("POST", "/admin/exports", body(Map.of("reportType", "DASHBOARD")), token).statusCode());
         assertEquals(400, send("POST", "/admin/exports", body(Map.of("reportType", "CONVERSATIONS", "reason", "x")), token).statusCode());
 
@@ -803,7 +835,7 @@ class AdminPersistenceIT {
         j().update("DELETE FROM wallet_transaction WHERE account_id = ?", wdAccount);
         j().update("DELETE FROM withdrawal WHERE id IN (?, ?, ?, ?)", w1, w2, w3, w4);
         j().update("DELETE FROM wallet_account WHERE id = ?", wdAccount);
-        j().update("DELETE FROM admin_user WHERE login_name IN (?, ?, ?)", fin8Login, sp8Login, rk8Login);
+        j().update("DELETE FROM admin_user WHERE login_name IN (?, ?, ?, ?)", fin8Login, sp8Login, rk8Login, rev8Login);
 
         // 5b-9. 系统配置分组读取、草稿/发布/双人复核/版本/回滚与优惠券占位 API-ADMIN-28~29（TK-049）：真实 MySQL/HTTP
         for (String t : List.of("config_item", "config_version")) {
@@ -848,7 +880,7 @@ class AdminPersistenceIT {
         assertTrue(snapshot.contains("\"promotion.enabled\":\"false\""), snapshot);
         assertEquals(200, send("GET", "/admin/configs", null, rk9Token).statusCode());
         HttpResponse<String> csCfg = send("GET", "/admin/configs", null, csToken);
-        assertEquals(403, csCfg.statusCode(), csCfg.body());
+        assertEquals(404, csCfg.statusCode(), csCfg.body());
         assertEquals("AUTH_FORBIDDEN", JsonPath.read(csCfg.body(), "$.code"));
 
         // 草稿：运营保存 consult.pay_timeout_minutes=20 → 生成 V2 DRAFT，线上值仍 15；坏值/缺原因 400；风控不可改值 403
@@ -864,8 +896,8 @@ class AdminPersistenceIT {
         assertEquals(400, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "abc", "reason", "坏值")), op9Token).statusCode());
         assertEquals(400, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20")), op9Token).statusCode());
         assertEquals(400, send("PUT", "/admin/configs/no.such.key", body(Map.of("value", "1", "reason", "x")), op9Token).statusCode());
-        assertEquals(403, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20", "reason", "风控改值")), rk9Token).statusCode());
-        assertEquals(403, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20", "reason", "客服改值")), csToken).statusCode());
+        assertEquals(404, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20", "reason", "风控改值")), rk9Token).statusCode());
+        assertEquals(404, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20", "reason", "客服改值")), csToken).statusCode());
 
         // 免复核配置直接发布：运营 SUBMIT → PUBLISHED=20，写 CONFIG_PUBLISH 审计；重复提交 409
         HttpResponse<String> pub1 = send("POST", "/admin/configs/consult.pay_timeout_minutes/publish",
@@ -900,7 +932,7 @@ class AdminPersistenceIT {
         // 待复核期间运营重复提交 409；运营无复核权 403；风控驳回需原因，驳回后仅留版本记录不改线上值
         assertEquals(409, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
                 body(Map.of("versionId", String.valueOf(draft2Id), "decision", "SUBMIT", "reason", "重复")), op9Token).statusCode());
-        assertEquals(403, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+        assertEquals(404, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
                 body(Map.of("versionId", String.valueOf(draft2Id), "decision", "APPROVE", "reason", "运营自审")), op9Token).statusCode());
         assertEquals(400, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
                 body(Map.of("versionId", String.valueOf(draft2Id), "decision", "REJECT")), rk9Token).statusCode());
@@ -950,7 +982,7 @@ class AdminPersistenceIT {
         assertTrue(rbAudit.body().contains("IT恢复15分钟"), rbAudit.body());
         assertEquals(409, send("POST", "/admin/configs/consult.pay_timeout_minutes/rollback",
                 body(Map.of("versionId", "3", "reason", "IT回滚当前")), op9Token).statusCode());
-        assertEquals(403, send("POST", "/admin/configs/consult.pay_timeout_minutes/rollback",
+        assertEquals(404, send("POST", "/admin/configs/consult.pay_timeout_minutes/rollback",
                 body(Map.of("versionId", "1", "reason", "IT风控回滚")), rk9Token).statusCode());
 
         // 清理：删除测试产生的版本，恢复两个配置项初始基线，删除临时管理员
@@ -1081,6 +1113,23 @@ class AdminPersistenceIT {
         HttpResponse<String> fin10Ok = login(fin10Login, "Fin10@123456", "8888");
         assertEquals(200, fin10Ok.statusCode(), fin10Ok.body());
         String fin10Token = JsonPath.read(fin10Ok.body(), "$.data.adminToken");
+        String rev10Login = "rev10" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", rev10Login, "password", "Rev10@123456", "displayName", "审核十", "roleCode", "REVIEWER")), token).statusCode());
+        HttpResponse<String> rev10Ok = login(rev10Login, "Rev10@123456", "8888");
+        assertEquals(200, rev10Ok.statusCode(), rev10Ok.body());
+        String rev10Token = JsonPath.read(rev10Ok.body(), "$.data.adminToken");
+        HttpResponse<String> rev10Dash = send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2024-01-01", null, rev10Token);
+        assertEquals(200, rev10Dash.statusCode(), rev10Dash.body());
+        Map<?, ?> rev10Metrics = JsonPath.read(rev10Dash.body(), "$.data.metrics");
+        Map<?, ?> rev10Boards = JsonPath.read(rev10Dash.body(), "$.data.boards");
+        List<?> rev10Restricted = JsonPath.read(rev10Dash.body(), "$.data.restrictedBoards");
+        assertFalse(rev10Metrics.containsKey("gmvCent"));
+        assertFalse(rev10Metrics.containsKey("paidAmountCent"));
+        assertFalse(rev10Metrics.containsKey("withdrawalSuccessRate"));
+        assertFalse(rev10Boards.containsKey("orders"));
+        assertFalse(rev10Boards.containsKey("finance"));
+        assertTrue(rev10Restricted.contains("orders") && rev10Restricted.contains("finance"), rev10Restricted.toString());
 
         HttpResponse<String> op10Dash = send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2024-01-01", null, op10Token);
         assertEquals(200, op10Dash.statusCode(), op10Dash.body());
@@ -1131,7 +1180,7 @@ class AdminPersistenceIT {
         j().update("DELETE FROM evaluation WHERE id = 990050");
         j().update("DELETE FROM refund_order WHERE id = 990050");
         j().update("DELETE FROM service_order WHERE id IN (990050, 990051)");
-        j().update("DELETE FROM admin_user WHERE login_name IN (?, ?)", op10Login, fin10Login);
+        j().update("DELETE FROM admin_user WHERE login_name IN (?, ?, ?)", op10Login, fin10Login, rev10Login);
 
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;

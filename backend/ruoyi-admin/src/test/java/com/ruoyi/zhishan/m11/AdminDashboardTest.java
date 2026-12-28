@@ -175,6 +175,6 @@ class AdminDashboardTest {
                 "[\"REVIEW_READ\",\"CONTENT_READ\",\"COUNSELOR_READ\"]");
         String token = tokenFor("nd01", reviewer);
         mvc.perform(get("/admin/dashboard").header("Authorization", "Bearer " + token))
-                .andExpect(status().isForbidden()).andExpect(jsonPath("$.msg").value("无权执行该操作"));
+                .andExpect(status().isNotFound()).andExpect(jsonPath("$.msg").value("资源不存在"));
     }
 }

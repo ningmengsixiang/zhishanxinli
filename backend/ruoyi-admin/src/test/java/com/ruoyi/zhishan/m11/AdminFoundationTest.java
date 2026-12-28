@@ -30,7 +30,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-/** M11 L1/L2：管理端底座（登录锁定/令牌/权限菜单/审计/管理员与角色 CRUD + RBAC 403）。 */
+/** M11 L1/L2：管理端底座（登录锁定/令牌/权限菜单/审计/管理员与角色 CRUD + 无权限 404）。 */
 class AdminFoundationTest {
     private static final ObjectMapper JSON = new ObjectMapper();
     private M11Fakes.AdminMapperFake mapper;
@@ -110,11 +110,11 @@ class AdminFoundationTest {
                 .andExpect(jsonPath("$.data.admin.roleCode").value("CS"))
                 .andExpect(jsonPath("$.data.menus.length()").value(3));
         mvc.perform(get("/admin/audit-logs").header("Authorization", "Bearer " + token))
-                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
+                .andExpect(status().isNotFound()).andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         mvc.perform(post("/admin/admins").header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("loginName", "x1", "password", "Pass@1234", "displayName", "x", "roleCode", "CS"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
     }
 
     @Test void adminAndRoleCrudWithAuditAndValidation() throws Exception {

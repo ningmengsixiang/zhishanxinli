@@ -236,11 +236,11 @@ class AdminAccountTest {
     @Test void permissionsEnforced() throws Exception {
         mvc.perform(get("/admin/users")).andExpect(status().isForbidden());
         String rv = tokenFor("rv1", reviewer);
-        mvc.perform(get("/admin/users").header("Authorization", "Bearer " + rv)).andExpect(status().isForbidden());
+        mvc.perform(get("/admin/users").header("Authorization", "Bearer " + rv)).andExpect(status().isNotFound());
         mvc.perform(get("/admin/counselors").header("Authorization", "Bearer " + rv)).andExpect(status().isOk());
         mvc.perform(post("/admin/counselors/1/restrict").header("Authorization", "Bearer " + rv)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("action", "RESTRICT", "reasonCode", "X", "reasonNote", "Y"))))
-                .andExpect(status().isForbidden()).andExpect(jsonPath("$.msg").value("无权执行该操作"));
+                .andExpect(status().isNotFound()).andExpect(jsonPath("$.msg").value("资源不存在"));
     }
 }

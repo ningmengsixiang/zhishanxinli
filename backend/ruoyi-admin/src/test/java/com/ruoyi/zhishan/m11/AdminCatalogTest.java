@@ -116,7 +116,7 @@ class AdminCatalogTest {
         mvc.perform(post("/admin/products/8/force-off-shelf")
                         .header("Authorization", "Bearer " + tokenFor(reader)).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"note\":\"x\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
     }
 
     @Test void homeSlotsListAndUpdateWithAudit() throws Exception {
@@ -139,7 +139,7 @@ class AdminCatalogTest {
         // 只读角色不可改
         mvc.perform(put("/admin/home-slots/5").header("Authorization", "Bearer " + tokenFor(reader))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"title\":\"x\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
     }
 
     @Test void contentListAndStatusTransitionsWithAudit() throws Exception {
@@ -236,7 +236,7 @@ class AdminCatalogTest {
         // 只读角色 403
         mvc.perform(post("/admin/assessments/2/status").header("Authorization", "Bearer " + tokenFor(reader))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"action\":\"PUBLISH\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isNotFound());
     }
 
     private static AssessmentDefinitionRow def(long id, String title, long priceCent, String status, int sort) {
