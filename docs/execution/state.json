@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M11-TK053 运营管理端端到端验收与回归收口（RBAC 无权限 404 / 审计只追加 405 / TC-ADMIN-01~14 真实库回归；EVD-170）",
+  "milestone": "M11-TK054 来访管理收口（API-COUNSELOR-16 / TC-095：有服务关系隔离、筛选排序与来访主页；EVD-171）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 170,
+    "EVD": 171,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 170,
+  "evd_count": 171,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -168,7 +168,8 @@
     "DCF-024": "M11-TK050 运营数据看板与受控导出：复用 API-ADMIN-03/27，无新迁移/op/错误码/审计枚举；GET /admin/dashboard 新增 range(TODAY/7D/30D/CUSTOM)/from/to/bizType/serviceMode/channel 参数与校验，保留旧 overview/todos 字段；新增 range/filters/metrics(比率 0..1、零分母 0.0)/boards(orders、counselors、listening、evaluationsComplaints、finance)/restrictedBoards/metricDefinitions；按最小权限裁剪（orders/listening→ORDER_READ、counselors→COUNSELOR_READ+Top10 需 ORDER_READ、评价子块→ORDER_READ/投诉子块→TICKET_READ、finance→RECONCILIATION_READ+收入佣金退款需 ORDER_READ、withdrawalSuccessRate→WITHDRAWAL_READ）；channel 暂按支付渠道 WECHAT/ALIPAY，PRD 客户端渠道 App/小程序当前无数据字段不伪造；DASHBOARD 导出与页面同源并追加经营指标/筛选范围/各看板 CSV 段，水印/原因/限流/截断/审计保持；DCF-024 待猛爷复核",
     "DCF-025": "2026-12-28 TK-051 按建议实施：INV-01~20 只读 SQL 巡检接入 verify-all L4 与 CI；口径校准（INV-10 咨询师 user_id 映射、INV-13 登录审计 admin_id 可空、INV-14 双人复核仅 need_second_review=1 终态不同人、INV-16 允许 CANCELED+refund_status=REFUNDED）；L3 IT 需干净库前置已写入 E2E-REGRESSION-001；待猛爷复核",
     "DCF-026": "2026-12-28 S1/M11 实施：越权访问他人订单/会话/消息/记录/评价统一 HTTP 404（复用固定错误码 AUTH_FORBIDDEN，不新增错误码；角色不符保持 403）；同会话并发消息 conversation 行锁串行化修复死锁；日志级别 debug→info + 日志脱敏断言；SecurityPerfIT 并入 L3/CI（EVD-169）",
-    "DCF-027": "2026-12-28 M11-TK053 按建议记录并实施：管理端无权限接口统一 HTTP 404（复用固定错误码 AUTH_FORBIDDEN + 资源不存在）；只读审计日志非支持方法返回真实 405（COMMON_PARAM_INVALID 请求方式不支持）；业务角色限制（同人复核/自审/仅申请人/未审批调阅）保持 403；待猛爷复核"
+    "DCF-027": "2026-12-28 M11-TK053 按建议记录并实施：管理端无权限接口统一 HTTP 404（复用固定错误码 AUTH_FORBIDDEN + 资源不存在）；只读审计日志非支持方法返回真实 405（COMMON_PARAM_INVALID 请求方式不支持）；业务角色限制（同人复核/自审/仅申请人/未审批调阅）保持 403；待猛爷复核",
+    "DCF-028": "2026-12-28 M11-TK054 按建议记录并实施：复用 API-COUNSELOR-16 单 op 双用（visitorId/userId 主页）；有服务关系=当前咨询师订单已支付或支付后履约态，未支付取消/其他咨询师订单排除；非咨询师 403、无关系来访者 404 AUTH_FORBIDDEN「资源不存在」；非法参数 400；新增 VisitorPersistenceIT 并入 L3/CI（15 IT/19 tests）；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -204,7 +205,7 @@
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检 + M11-TK052 性能冒烟与安全自检 + M11-TK053 运营管理端端到端验收与回归"
+    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检 + M11-TK052 性能冒烟与安全自检 + M11-TK053 运营管理端端到端验收与回归 + M11-TK054 来访管理"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -773,7 +774,7 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK054 来访管理：来访列表、筛选排序、来访主页与有服务关系访问校验",
+  "current_step": "M11-TK055 内容安全与消息留存：敏感词、站外导流、危机干预、举报与留存清理",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
@@ -783,7 +784,8 @@
     "M11-TK050-dashboard-export",
     "M11-TK051-e2e-invariants",
     "M11-TK052-security-perf",
-    "M11-TK053-admin-acceptance"
+    "M11-TK053-admin-acceptance",
+    "M11-TK054-visitors"
   ],
   "m11_catalog_content": {
     "task": "TK-045",
@@ -1039,5 +1041,34 @@
     },
     "task_card": "docs/execution/task-M11-admin-acceptance.md",
     "dcf": "DCF-027"
+  },
+  "m11_visitors": {
+    "task": "TK-054",
+    "evd": "EVD-171",
+    "status": "completed",
+    "scope": [
+      "API-COUNSELOR-16 单 op 双用（列表/来访主页）",
+      "有服务关系访问校验与 404 隐藏",
+      "列表筛选/排序/分页/快捷标签",
+      "来访主页资料/统计/订单/记录/评价"
+    ],
+    "files": [
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/VisitorController.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/VisitorService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/ZhishanVisitConfiguration.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/mapper/VisitorMapper.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/visit/VisitorServiceTest.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/visit/VisitorPersistenceIT.java"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "tests_total": 537,
+      "failures": 0,
+      "l3": "15 IT / 19 tests",
+      "visitor_persistence_it": "1 test / 0 failures / 0.168s",
+      "l4": "20/20 PASS 0 violations"
+    },
+    "task_card": "docs/execution/task-M11-visitors.md",
+    "dcf": "DCF-028"
   }
 }

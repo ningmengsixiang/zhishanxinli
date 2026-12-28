@@ -1,0 +1,8 @@
+[INFO] Tests run: 537, Failures: 0, Errors: 0, Skipped: 0
+--- VisitorPersistenceIT ---
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.168 s -- in com.ruoyi.zhishan.visit.VisitorPersistenceIT
+--- VisitorServiceTest ---
+-------------------------------------------------------------------------------
+Test set: com.ruoyi.zhishan.visit.VisitorServiceTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.557 s -- in com.ruoyi.zhishan.visit.VisitorServiceTest

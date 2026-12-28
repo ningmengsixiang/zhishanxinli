@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK054 来访管理（API-COUNSELOR-16 / TC-095：列表筛选排序、有服务关系隔离、来访主页、非咨询师 403/无关系 404、VisitorServiceTest + VisitorPersistenceIT，EVD-171）
   - 1.1.0 | 2026-12-28 | M11-TK053 运营管理端端到端验收与回归（RBAC 无权限统一 404、审计日志只追加真实 405、TC-ADMIN-01~14 真实库/HTTP 全量回归，EVD-170）
   - 1.1.0 | 2026-12-28 | M11-TK052 性能冒烟与安全自检（越权对象统一 404、同会话并发消息行锁、日志脱敏、100 并发下单/10 并发消息/8.4 性能基线、SecurityPerfIT 并入 L3/CI，EVD-169）
   - 1.1.0 | 2026-12-28 | M11-TK051 全链路 E2E 与不变量巡检（13 IT + INV-01~20 门禁接入 verify-all/CI，EVD-168）
@@ -36,7 +37,18 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK053 运营管理端端到端验收与回归完成）
+## 当前状态（2026-12-28 · M11-TK054 来访管理完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~054，EVD-145~171）完成；**下一步 TK-055 内容安全与消息留存 → TK-056~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-054 提交；证据 EVD-171）。
+- TK-054 内容：以 API-001 唯一事实源复用 API-COUNSELOR-16 `GET /api/v1/app/counselor/visitors` 单 op 双用（无 visitorId 列表；传 visitorId 或 userId 别名主页）；新增 `com.ruoyi.zhishan.visit`（`VisitorController`/`VisitorService`/`ZhishanVisitConfiguration`/`VisitorMapper` + 4 Row 类）；有服务关系口径=当前咨询师 `service_order.counselor_id` 且 `paid_at IS NOT NULL OR status IN (PENDING_CONFIRM/PENDING_CONSULT/PENDING_SERVE/SERVING/PENDING_EVALUATE/COMPLETED)`，未支付取消单与其他咨询师订单均排除；列表支持 keyword（昵称子串/来访者 ID，≤50）/progress（ALL+PENDING_SERVICE/SERVING/PENDING_EVALUATE/COMPLETED/CLOSED）/lastService（ALL/7D/30D/ABOVE_30D/NEVER）/tag（ALL+7 快捷标签）/sort（5 种默认 LAST_SERVICE_DESC 空值置后）/cursor（v:<offset>，PAGE_SIZE=20）；卡片含昵称/总订单数/业务类型标签（心理咨询/在线倾听）/进度/距上次服务/快捷标签，quickTags 全量计数；主页返回 profile、stats（含 totalPaidCent）、orders≤50（仅当前咨询师关系订单，中文状态/模式标签、评价星级）、records≤50、evaluations≤50（tags 解析为数组、anonymous 布尔）、generatedAt；非咨询师 403、无关系来访者 404 `ApiException.hiddenNotFound()`（固定 AUTH_FORBIDDEN「资源不存在」不新增错误码）且不泄露昵称/手机号/订单，响应无手机号 PII；非法参数 400 COMMON_PARAM_INVALID；不新增迁移/op/错误码/审计枚举，冻结文档未改（DCF-028）。
+- 测试与门禁：新增 `VisitorServiceTest` 3 tests（L1）；新增 `VisitorPersistenceIT` 1 test（真实 MySQL/HTTP 造数隔离/越权/清理）并同步 `scripts/verify-l3.sh`、`.github/workflows/m0-smoke.yml`、`scripts/verify-e2e.sh` 注释、`docs/03-quality/E2E-REGRESSION-001.md`（L3 14→15 IT、18→19 tests）。
+- 验证（EVD-171）：干净库 `./scripts/verify-all.sh` rc=0 → `ALL_DOC_CHECKS_PASS` → L1 537 tests 0 failures/0 errors/0 skips → `API_CONTRACT_PASS`（127/120/30/294+38）→ `L2_CONTRACT_PASS` → `L3_INTEGRATION_PASS`（15 IT / 19 tests；`VisitorPersistenceIT` 1 test 0.168s）→ `L4_INVARIANTS_PASS: 20/20 项 0 违例` → `VERIFY_ALL_PASS`；四道文档门禁 rc=0（MATRIX 332 行 0 警告）。
+- 待猛爷拍板：**无强制阻断**（DCF-013~028 已按建议实施待复核；DCF-028 记录来访管理单 op 双用、有服务关系口径、进度/标签枚举、404 隐藏与 L3 IT 计数同步）。
+- 边界：仅来访管理只读接口/服务/测试与验证清单；无新迁移/契约/固定枚举；冻结文档未改（DCF-028）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-visitors.md；证据：EVD-171；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK053 运营管理端端到端验收与回归完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~053，EVD-145~170）完成；**下一步 TK-054 来访管理 → TK-055~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-053 提交；证据 EVD-170）。

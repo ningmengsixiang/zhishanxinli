@@ -1,0 +1,16 @@
+AuthPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.315 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+S3PersistenceIT: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.871 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+S4PersistenceIT: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.944 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
+M2PersistenceIT: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.371 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT
+ImPersistenceIT: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.272 s -- in com.ruoyi.zhishan.m3.ImPersistenceIT
+ServingPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.248 s -- in com.ruoyi.zhishan.m4.ServingPersistenceIT
+EvaluationPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in com.ruoyi.zhishan.m5.EvaluationPersistenceIT
+ListenPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.267 s -- in com.ruoyi.zhishan.m6.ListenPersistenceIT
+WalletPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.143 s -- in com.ruoyi.zhishan.m7.WalletPersistenceIT
+NotifyPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.108 s -- in com.ruoyi.zhishan.m8.NotifyPersistenceIT
+AssessmentPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.127 s -- in com.ruoyi.zhishan.m9.AssessmentPersistenceIT
+ContentPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.ruoyi.zhishan.m10.ContentPersistenceIT
+AdminPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.895 s -- in com.ruoyi.zhishan.m11.AdminPersistenceIT
+VisitorPersistenceIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.168 s -- in com.ruoyi.zhishan.visit.VisitorPersistenceIT
+SecurityPerfIT: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.900 s -- in com.ruoyi.zhishan.nfr.SecurityPerfIT
+TOTAL: 15 IT / 19 tests

@@ -1,0 +1,2 @@
+unit test classes:       92
+[INFO] Tests run: 537, Failures: 0, Errors: 0, Skipped: 0
