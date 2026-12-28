@@ -2,9 +2,9 @@
   "project_id": "zhishanxinli-v2",
   "spec_version": "1.1.0",
   "status": "已冻结",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M1 收口（S1→S4 完成，待推送/CI）",
+  "milestone": "M2 收口（S1→S4 + M2 订单/支付/退款完成，待推送/CI）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 148,
+    "EVD": 149,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 148,
+  "evd_count": 149,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -146,7 +146,8 @@
     "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束",
     "DCF-003": "2026-12-27 猛爷指示先解决遗留再推进下一个：按建议追认；V1__zhishan_m1_base.sql 为实库事实源，phone_cipher 写 AES-256-GCM 密文（EVD-145）",
     "DCF-004": "2026-12-27 S3 实施中按建议记录并实施：V2 迁移为实库事实源（5 新表+列扩展）；认证口径=实名+5类职业=六类认证；注销保留 phone_hash 并启用用户级 token 失效水位；相册 POST action 复用；待猛爷复核",
-    "DCF-005": "2026-12-27 S4 实施中按建议记录并实施：V3 迁移为实库事实源（5 新表+2 表列扩展）；商品生命周期 DRAFT→PENDING_REVIEW→ON_SALE/OFF_SHELF/REJECTED 并需认证通过才可提交；审核/强制下架与售前消息发送为 service 层（HTTP 分别属 admin/IM TK）；日程卡片订单字段与评价明细 null+note；售前每日每会话限额默认 20 可配；待猛爷复核"
+    "DCF-005": "2026-12-27 S4 实施中按建议记录并实施：V3 迁移为实库事实源（5 新表+2 表列扩展）；商品生命周期 DRAFT→PENDING_REVIEW→ON_SALE/OFF_SHELF/REJECTED 并需认证通过才可提交；审核/强制下架与售前消息发送为 service 层（HTTP 分别属 admin/IM TK）；日程卡片订单字段与评价明细 null+note；售前每日每会话限额默认 20 可配；待猛爷复核",
+    "DCF-006": "2026-12-28 M2 实施中按建议记录并实施：V4 迁移为实库事实源（6 新表+service_order 列扩展+conversation 唯一键）；支付回调公开入口 + HMAC-SHA256 验签 + MockRefundGateway；待确认阶段用户不可自助取消；回调日志 REQUIRES_NEW 独立事务；定时扫描 service 已实现并验证；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -163,13 +164,14 @@
       "S1-persistence",
       "S2-foundation",
       "S3-account-counselor",
-      "S4-product-schedule"
+      "S4-product-schedule",
+      "M2-order-payment"
     ],
-    "current_step": "done · M1 收口（S1→S4 全部完成）"
+    "current_step": "done · M2 订单/支付/退款收口（下一步 IM TK-022~025）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（base feat/REQ-002-auth-login）"
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款）"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -274,5 +276,48 @@
       "TK-015"
     ],
     "note": "M1 收口。admin 审核/强制下架 HTTP 属后续 TK（service 层已实现并测试）；日程卡片订单字段 null+note 待订单 M5；评价明细待 M2；售前发送 HTTP 归 IM TK-022+；冻结文档未改口径，差异记 DCF-005。"
+  },
+  "m2_order_payment": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-149",
+    "task_card": "docs/execution/task-M2-order-payment.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V4__zhishan_m2_order_payment_refund.sql",
+    "tables_added": [
+      "order_snapshot",
+      "order_appointment",
+      "payment_record",
+      "payment_callback_log",
+      "refund_order",
+      "notification"
+    ],
+    "columns_added": [
+      "service_order.contact_name/question_desc/cancel_reason_code/idempotency_key/created_at/updated_at",
+      "conversation uk_conversation_order(order_id)"
+    ],
+    "deliverables": [
+      "TK-016: POST /api/v1/app/consult-orders (Idempotency-Key idempotency, snapshot, slot LOCKED, appointment seq=1, ORDER_IDEMPOTENT_REPLAY) + POST /api/v1/app/orders/{id}/pay (payParams, payment_record PENDING, ORDER_PAY_EXPIRED 410)",
+      "TK-017: POST /api/v1/payments/callback/{channel} public path (AuthContextFilter prefix); PaymentSigner HMAC-SHA256; duplicate callback idempotent; ORDER_PAID notify; ORDER_CLOSED_REFUND; callback log in REQUIRES_NEW tx",
+      "TK-018: GET /api/v1/app/orders (role/tab/subTab/cursor/tab counts) + GET /api/v1/app/orders/{id} (snapshot/appointments/conversation/progress/cancelPolicy/refunds/permissions)",
+      "TK-019: cancel (PENDING_PAY direct; PENDING_CONSULT >24h self-service refund PLATFORM; PENDING_CONFIRM 409), confirm (PENDING_CONSULT + conversation ORDER), reject (full refund COUNSELOR + notifications)",
+      "TK-020: OrderService.scanPayTimeouts / scanConfirmTimeouts",
+      "TK-021: addAppointment (seq+1, BOOKED) + RefundService.fullRefund (idempotent key, MockRefundGateway CHNRF-)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "57 classes / 322 tests / 0 failures / 0 errors (M2 adds 4 classes / 34 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V4/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-016",
+      "TK-017",
+      "TK-018",
+      "TK-019",
+      "TK-020",
+      "TK-021"
+    ],
+    "note": "M2 收口。支付/退款为本地 Mock（PaymentSigner + MockRefundGateway）；定时扫描 service 已实现并验证，调度触发随 DeterministicScheduler 接线；服务中/加时/评价属 M3 RTC / M4 计时与加时 / 评价模块；通知列表 HTTP 属后续 TK；冻结文档未改口径，差异记 DCF-006。"
   }
 }

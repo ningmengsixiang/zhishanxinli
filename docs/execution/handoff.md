@@ -6,15 +6,26 @@ spec_version: 1.1.0
 status: 已冻结
 frozen_at: 2026-12-17
 owner: 项目负责人
-updated_at: 2026-12-27
+updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M2 订单/支付/退款完成（TK-016~021，EVD-149）
   - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 建立执行日志文件
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-27 · S4 商品与排期完成 · M1 收口）
+## 当前状态（2026-12-28 · M2 订单/支付/退款完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（EVD-147）、S4 商品与排期（EVD-148，M1 收口）、**M2 订单/支付/退款**（TK-016/017/018/019/020/021，EVD-149）完成；**下一步 IM（TK-022–025）**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M2 提交；证据 EVD-149）。
+- M2 内容：`order/`（TK-016 建单 `Idempotency-Key` 幂等 + 快照 + 锁时段、支付参数；TK-017 支付回调公开入口 + HMAC-SHA256 验签 + 重复幂等 + 关单后到账自动退款 + 回调日志独立事务；TK-018 订单列表双视角/状态 tab/二级 tab/cursor 分页、详情五步进度 + 快照 + 会话 + 取消策略 + 权限位；TK-019 取消（待付款/待咨询 >24h 自助退款）/ 确认接单（创建订单会话）/ 拒单（全额退款 + 双方通知）；TK-020 `scanPayTimeouts`/`scanConfirmTimeouts`；TK-021 追加预约 + `RefundService.fullRefund` 幂等落库）；`V4__zhishan_m2_order_payment_refund.sql`（6 新表 + `service_order` 列扩展 + `conversation` 唯一键）；`AuthContextFilter` 放行 `/api/v1/payments/callback/`。
+- 验证（EVD-149）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 57 类 322 tests 0 failures；L3 `AuthPersistenceIT` 1/1 + `S3PersistenceIT` 2/2 + `S4PersistenceIT` 2/2 + `M2PersistenceIT` 2/2；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**（DCF-006 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：支付/退款为本地 Mock（`PaymentSigner` + `MockRefundGateway`）；定时扫描 service 已实现，调度接线待接；服务中/加时/评价属 M3/M4/评价模块；通知列表 HTTP 属后续 TK。
+- 状态文件：docs/execution/state.json；任务卡：task-M2-order-payment.md；证据：EVD-149；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-27 · S4 商品与排期完成 · M1 收口）
 
 - 进度：计划 `docs/execution/plan-next-phase-2026-12-27.md` 已确认并**全部按序完成**：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（TK-007/008/009/010，EVD-147）、**S4 商品与排期**（TK-011/012/013/014/015，EVD-148）；M1「账号与商品排期」收口。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 S4 提交；证据 EVD-148）。

@@ -101,3 +101,21 @@ changelog:
 | 状态 | **按建议实施**（2026-12-27，猛爷指示「以 API-001 为唯一事实源，按计划顺序推进」「全部开发完再汇报」）；S4 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | V3 迁移为 S4 实库事实源；商品审核/强制下架 service 层实现（HTTP 属 admin TK）；日程/评价占位字段返回 null + note；售前消息发送 HTTP 归 IM；EVD-148 |
+
+## DCF-006 · M2 订单/支付/退款运行期表/列扩展、支付回调公开路径与状态口径（2026-12-28，M2 实施中记录，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-006 |
+| 日期 | 2026-12-28 |
+| 类型 | data-schema-mismatch + contract-clarification |
+| 发现 | ① DATA-001 定义的 `order_snapshot` / `order_appointment` / `payment_record` / `payment_callback_log` / `refund_order` / `notification` 在 V1 未建，`service_order` 缺 `contact_name`/`question_desc`/`cancel_reason_code`/`idempotency_key`/`created_at`/`updated_at`（API-ORDER-01..08、API-PAY-01）；② API-PAY-01 支付回调由第三方渠道服务器调用，无用户 token，`AuthContextFilter` 默认对非公开 `/api/v1/**` 返回 403；③ SDD §4.1 状态机表 `PENDING_CONFIRM` 仅有咨询师确认 / 拒单 / 超时，无用户取消事件，TC-022 只定义「待咨询且距开始不足 24h 需协商」，未定义待确认阶段的用户取消；④ 咨询师视角列表二级 tab「待确认」与一级 tab `PENDING_CONFIRM` 同名，需明确计数口径；⑤ 本地无微信/支付宝商户能力，无法真实下单与验签 |
+| 证据 | docs/02-design/API-001.openapi.yaml（API-ORDER-01..08、API-PAY-01）；docs/05_SDD_系统详细设计文档_V1.0.md §4.1（L292-308）、§7 定时任务、§9 配置；docs/03-quality/TC-001-acceptance-cases.md（TC-009~015、TC-021、TC-022、TC-093、TC-094）；backend/ruoyi-admin/src/main/resources/db/migration/V1__zhishan_m1_base.sql |
+| 影响 | M2 持久化表结构、支付回调鉴权、订单取消口径、列表计数、本地验证方式 |
+| 建议 | ① 以 `V4__zhishan_m2_order_payment_refund.sql` 为实库事实源：ALTER `service_order` 补 6 列 + uk `idempotency_key` + 索引 `(status,pay_expire_at)`/`(status,paid_at)`；新建 `order_snapshot`（uk order_id）、`order_appointment`（uk order_id+seq）、`payment_record`（uk payment_no/channel_trade_no/idempotency_key）、`payment_callback_log`（uk channel+callback_no）、`refund_order`（uk refund_no/idempotency_key）、`notification`；ALTER `conversation` 增 uk `order_id`；冻结 DATA-001 不改，差异记本表；② `AuthContextFilter` 放行 `/api/v1/payments/callback/` 前缀，以 `PaymentSigner` HMAC-SHA256（canonical `channel|paymentNo|channelTradeNo|tradeState|amountCent`，密钥 `zhishan.payment.callback-secret`，本地默认 `zhishan-local-pay-secret`、IT 用 `s1-it-pay-secret`）作为身份校验；③ 退款网关本地 `MockRefundGateway`（同步受理成功，`channelRefundNo=CHNRF-`+refundNo）；真实微信/支付宝下单与验签在渠道接入时替换实现；④ 待确认阶段用户不可自助取消：`cancel()` 返回 409 `ORDER_STATE_CONFLICT`「订单待咨询师确认，暂不支持自助取消；如需取消请联系客服」，`cancelPolicy.selfCancelAllowed=false`，详情 `permissions.canCancel=false`；待咨询阶段 `now <= 最早有效预约开始 - 24h` 可自助取消并全额退款（责任 PLATFORM，幂等键 `refund:{orderId}:CANCEL`）；不足 24h 409 含「24 小时/协商/客服」；⑤ 咨询师列表 `subCounts`/`subTab=PENDING_CONFIRM` 同时计入 `status=PENDING_CONFIRM` 的待确认订单与待咨询下预约待确认的订单，列表项 `subStatus` 仍按待咨询服务口径返回；⑥ 回调原始日志（验签失败/金额不符/成功/关单后到账/重复）以独立新事务 `PROPAGATION_REQUIRES_NEW` 落库，避免异常回滚丢失审计；⑦ 超时参数按 SDD §9 默认：支付 15 分钟、确认 24 小时、免费取消 24 小时、平台佣金 2000bp；`scanPayTimeouts()`/`scanConfirmTimeouts()` 已实现并 L1+L3 验证，调度触发随 `DeterministicScheduler` 接线；⑧ 拒绝 `PENDING_CONFIRM` 之外的确认/拒单/追加预约均 409 `ORDER_STATE_CONFLICT`，资源不存在用 `COMMON_PARAM_INVALID`，不新增错误码 |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示「以现在目前的 API-001 为唯一事实源，按顺序直接推进计划」「全部开发完再汇报」）；M2 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | V4 迁移为 M2 实库事实源；支付回调公开 + HMAC 验签 + Mock 退款网关；待确认阶段用户不可自助取消；回调日志独立事务落库；定时扫描 service 已实现；EVD-149 |
+__agent_infra_status=$?
+pwd > '/Users/wanzichanpinjingli/Library/Application Support/Doubao/Default/agent_infra/to/lr_30bf3667b78eef17/non_interactive_cwd_43e60961-effc-4b54-8b8a-cc2109406a07.txt'
+exit "$__agent_infra_status"
