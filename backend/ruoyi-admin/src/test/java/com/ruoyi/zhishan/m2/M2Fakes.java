@@ -95,6 +95,26 @@ public final class M2Fakes {
             return 1;
         }
 
+        @Override public int markCompleted(long id, LocalDateTime completedAt) {
+            OrderRow cur = orders.get(id);
+            if (cur == null || !"PENDING_EVALUATE".equals(cur.getStatus())) return 0;
+            cur.setStatus("COMPLETED");
+            cur.setCompletedAt(completedAt);
+            cur.setVersion((cur.getVersion() == null ? 0 : cur.getVersion()) + 1);
+            cur.setUpdatedAt(completedAt);
+            return 1;
+        }
+
+        @Override public List<Long> findPendingEvaluateTimeoutIds(LocalDateTime cutoff, int limit) {
+            List<Long> out = new ArrayList<>();
+            for (OrderRow o : orders.values()) {
+                if ("CONSULT".equals(o.getType()) && "PENDING_EVALUATE".equals(o.getStatus())
+                        && o.getUpdatedAt() != null && !o.getUpdatedAt().isAfter(cutoff)) out.add(o.getId());
+            }
+            out.sort(Long::compareTo);
+            return out.size() <= limit ? out : new ArrayList<>(out.subList(0, limit));
+        }
+
         @Override public int markCanceled(long id, String expectedStatus, String reasonCode, String reason, LocalDateTime now) {
             OrderRow cur = orders.get(id);
             if (cur == null || !Objects.equals(expectedStatus, cur.getStatus())) return 0;

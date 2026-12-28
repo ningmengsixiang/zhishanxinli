@@ -69,6 +69,14 @@ public interface OrderMapper {
             + "version = version + 1, updated_at = #{confirmedAt} WHERE id = #{id} AND status = 'PENDING_CONFIRM'")
     int markConfirmed(@Param("id") long id, @Param("confirmedAt") LocalDateTime confirmedAt);
 
+    @Update("UPDATE service_order SET status = 'COMPLETED', completed_at = #{completedAt}, "
+            + "version = version + 1, updated_at = #{completedAt} WHERE id = #{id} AND status = 'PENDING_EVALUATE'")
+    int markCompleted(@Param("id") long id, @Param("completedAt") LocalDateTime completedAt);
+
+    @Select("SELECT id FROM service_order WHERE type = 'CONSULT' AND status = 'PENDING_EVALUATE' "
+            + "AND updated_at <= #{cutoff} ORDER BY id ASC LIMIT #{limit}")
+    List<Long> findPendingEvaluateTimeoutIds(@Param("cutoff") LocalDateTime cutoff, @Param("limit") int limit);
+
     @Update("UPDATE service_order SET status = 'CANCELED', cancel_reason_code = #{reasonCode}, cancel_reason = #{reason}, "
             + "version = version + 1, updated_at = #{now} WHERE id = #{id} AND status = #{expectedStatus}")
     int markCanceled(@Param("id") long id, @Param("expectedStatus") String expectedStatus,

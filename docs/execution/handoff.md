@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M5 评价完成（TK-031，EVD-152）
   - 1.1.0 | 2026-12-28 | M4 在线服务运行时完成（TK-026~030，EVD-151）
   - 1.1.0 | 2026-12-28 | M3-IM 会话与消息完成（TK-022~025，EVD-150）
   - 1.1.0 | 2026-12-28 | M2 订单/支付/退款完成（TK-016~021，EVD-149）
@@ -17,7 +18,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M4 在线服务运行时完成）
+## 当前状态（2026-12-28 · M5 评价完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + **M5 评价**，EVD-145~152）完成；**下一步 M6 倾听（TK-032~035）→ 钱包（TK-036~037）→ 通知 → 测评 → 内容 → 管理端 → E2E/合规**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M5 提交；证据 EVD-152）。
+- M5 内容（TK-031）：`evaluation/OrderEvaluationService`（提交评价 API-ORDER-11：仅订单用户、PENDING_EVALUATE→COMPLETED、一单一评、rating 1–5 / tags / content ≤500 / anonymous 校验、状态流水 EVALUATE、咨询师通知 EVALUATION_RECEIVED、counselor.rating 回写均分；咨询师回复 API-ORDER-12：仅本单咨询师、≤500 字、仅一次；评价列表 API-ORDER-13：`cursor=e:<offset>` PAGE_SIZE=10、averageRating/total/counts/items、匿名脱敏；evaluationTimeoutJob：待评价超 7 天自动 COMPLETED + EVALUATION_TIMEOUT 流水/通知）；`EvaluationController`；`EvaluationMapper`（`evaluation.mapper`）；`V7__zhishan_evaluation.sql`（evaluation 表 + service_order 索引）；`OrderMapper.markCompleted`/`findPendingEvaluateTimeoutIds`。
+- 验证（EVD-152）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 67 类 416 tests 0 failures；L3 AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 + ImPersistenceIT 2/2 + ServingPersistenceIT 1/1 + EvaluationPersistenceIT 1/1；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**（DCF-009 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：评价期起点用 `service_order.updated_at`；提交/到期只置 COMPLETED + completed_at，结算与 `counselor_income_cent` 随 TK-036 钱包/结算；评价不可编辑/删除；`CatalogService.evaluationSummary` 保持 S4 占位；通知仅站内；evaluationTimeoutJob service 已实现，调度触发随 `DeterministicScheduler` 接线。
+- 状态文件：docs/execution/state.json；任务卡：task-M5-evaluation.md；证据：EVD-152；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M4 在线服务运行时完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（EVD-147）、S4 商品与排期（EVD-148，M1 收口）、M2 订单/支付/退款（EVD-149）、M3-IM 会话与消息（EVD-150）、**M4 在线服务运行时**（TK-026/027/028/029/030，EVD-151）完成；**下一步 M5 评价（TK-031）→ 倾听（TK-032~035）→ 钱包 → 通知 → 测评 → 内容 → 管理端 → E2E/合规**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M4 提交；证据 EVD-151）。
