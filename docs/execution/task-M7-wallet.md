@@ -56,6 +56,7 @@ cd backend && ZHISHAN_S1_IT=true mvn -q -o -pl ruoyi-admin -am -Dtest=WalletPers
 
 ## 结果
 
+- CI 修复：PR #22 `s1-persistence-it` 首跑 `WalletPersistenceIT:144` 失败（共享库遗留可结算订单使 scanSettlement 返回 3）→ 断言改首批 `>=2`/再次扫描 `==0`，重置库重跑全量通过。
 - EVD-154：全量 74 类 453 tests 0 failures；L3 `AuthPersistenceIT` 1/1 + `S3PersistenceIT` 2/2 + `S4PersistenceIT` 2/2 + `M2PersistenceIT` 2/2 + `ImPersistenceIT` 2/2 + `ServingPersistenceIT` 1/1 + `EvaluationPersistenceIT` 1/1 + `ListenPersistenceIT` 1/1 + `WalletPersistenceIT` 1/1；`VERIFY_ALL_PASS`
 - TK-036 / TK-037 → 已完成
 - M7（钱包）收口；下一步通知（TK-038）→ 测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）

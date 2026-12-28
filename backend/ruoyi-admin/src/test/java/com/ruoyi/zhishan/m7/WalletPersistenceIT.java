@@ -141,7 +141,8 @@ class WalletPersistenceIT {
         // 2. 完成订单结算：微信 20000/20% → 16000 入微信余额；非微信 5000/20% → 4000 入平台余额
         long wxOrder = insertCompletedOrder(counselorUser.userId(), counselorId, 20000, 2000, "WECHAT");
         long aliOrder = insertCompletedOrder(counselorUser.userId(), counselorId, 5000, 2000, "ALIPAY");
-        assertEquals(2, walletService.scanSettlement());
+        // 全量 IT 共享库时其他用例可能遗留可结算订单：首批至少结算本用例 2 笔，随后再次扫描必须幂等为 0
+        assertTrue(walletService.scanSettlement() >= 2);
         assertEquals(0, walletService.scanSettlement());
         Map<String, Object> acc = account(counselorId);
         assertEquals(4000, num(acc, "platform_balance_cent"));

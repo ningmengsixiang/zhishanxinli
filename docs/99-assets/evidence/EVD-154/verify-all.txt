@@ -1,4 +1,4 @@
-# ./scripts/verify-all.sh（L0→L1→L2→L3）里程碑输出（2026-12-28，干净 dev-deps 库 127.0.0.1:3307/6380）
+# ./scripts/verify-all.sh（L0→L1→L2→L3）里程碑输出（2026-12-28，干净 dev-deps 库 127.0.0.1:3307/6380；CI 断言修正后重跑）
 ALL_DOC_CHECKS_PASS
 L1_UNIT_PASS
 API_CONTRACT_PASS

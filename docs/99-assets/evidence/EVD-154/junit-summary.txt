@@ -1,15 +1,15 @@
 # M7 新增测试（4 个 L1/L2 类 21 tests）+ L3 集成测试（WalletPersistenceIT 1 test；既有 Auth/S3/S4/M2/Im/Serving/Evaluation/Listen 全量回归）
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s -- in com.ruoyi.zhishan.m7.WalletReviewServiceTest
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.ruoyi.zhishan.m7.WalletSettlementServiceTest
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in com.ruoyi.zhishan.m7.WalletWithdrawalServiceTest
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.ruoyi.zhishan.m7.WalletHttpControllersTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in com.ruoyi.zhishan.m7.WalletReviewServiceTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.ruoyi.zhishan.m7.WalletSettlementServiceTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in com.ruoyi.zhishan.m7.WalletWithdrawalServiceTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.ruoyi.zhishan.m7.WalletHttpControllersTest
 
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.131 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.004 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.801 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.398 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.276 s -- in com.ruoyi.zhishan.m3.ImPersistenceIT
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.264 s -- in com.ruoyi.zhishan.m4.ServingPersistenceIT
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.213 s -- in com.ruoyi.zhishan.m5.EvaluationPersistenceIT
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.464 s -- in com.ruoyi.zhishan.m6.ListenPersistenceIT
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.139 s -- in com.ruoyi.zhishan.m7.WalletPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.100 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.286 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.724 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.369 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.252 s -- in com.ruoyi.zhishan.m3.ImPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.252 s -- in com.ruoyi.zhishan.m4.ServingPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.195 s -- in com.ruoyi.zhishan.m5.EvaluationPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.473 s -- in com.ruoyi.zhishan.m6.ListenPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.131 s -- in com.ruoyi.zhishan.m7.WalletPersistenceIT
