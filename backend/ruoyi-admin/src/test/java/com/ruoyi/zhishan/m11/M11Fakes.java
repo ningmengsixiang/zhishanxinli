@@ -1,8 +1,10 @@
 package com.ruoyi.zhishan.m11;
 
 import com.ruoyi.zhishan.admin.AdminAuditLogRow;
+import com.ruoyi.zhishan.admin.AdminTodoRow;
 import com.ruoyi.zhishan.admin.AdminRoleRow;
 import com.ruoyi.zhishan.admin.AdminUserRow;
+import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminMapper;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -160,5 +162,49 @@ public final class M11Fakes {
             loginLogs.add(loginName + "|" + success);
             return 1;
         }
+    }
+
+    /** TK-042 工作台聚合 Mapper 假实现：概览指标为显式字段，待办列表为内存行。 */
+    public static final class AdminDashboardMapperFake implements AdminDashboardMapper {
+        public int todayOrders;
+        public long todayPaidCent;
+        public long todayRefundCent;
+        public int todayNewUsers;
+        public int onlineCounselors;
+        public int onlineListeners;
+        public final List<AdminTodoRow> certs = new ArrayList<>();
+        public final List<AdminTodoRow> profiles = new ArrayList<>();
+        public final List<AdminTodoRow> products = new ArrayList<>();
+        public final List<AdminTodoRow> contents = new ArrayList<>();
+        public final List<AdminTodoRow> withdrawals = new ArrayList<>();
+        public final List<AdminTodoRow> refunds = new ArrayList<>();
+        public final List<AdminTodoRow> dispatches = new ArrayList<>();
+
+        public AdminTodoRow todo(long id, String title, LocalDateTime submitted, LocalDateTime deadline) {
+            AdminTodoRow r = new AdminTodoRow();
+            r.setId(id); r.setTitle(title); r.setSubmittedAt(submitted); r.setDeadlineAt(deadline);
+            return r;
+        }
+
+        @Override public int countTodayOrders(LocalDateTime start, LocalDateTime end) { return todayOrders; }
+        @Override public long sumTodayPaidCent(LocalDateTime start, LocalDateTime end) { return todayPaidCent; }
+        @Override public long sumTodayRefundCent(LocalDateTime start, LocalDateTime end) { return todayRefundCent; }
+        @Override public int countTodayNewUsers(LocalDateTime start, LocalDateTime end) { return todayNewUsers; }
+        @Override public int countOnlineCounselors() { return onlineCounselors; }
+        @Override public int countOnlineListeners() { return onlineListeners; }
+        @Override public int countPendingCerts() { return certs.size(); }
+        @Override public int countPendingProfileItems() { return profiles.size(); }
+        @Override public int countPendingProducts() { return products.size(); }
+        @Override public int countDraftContents() { return contents.size(); }
+        @Override public int countPendingWithdrawals() { return withdrawals.size(); }
+        @Override public int countPendingRefunds() { return refunds.size(); }
+        @Override public int countAbnormalDispatches(LocalDateTime now) { return dispatches.size(); }
+        @Override public List<AdminTodoRow> listPendingCerts(int limit) { return certs; }
+        @Override public List<AdminTodoRow> listPendingProfileItems(int limit) { return profiles; }
+        @Override public List<AdminTodoRow> listPendingProducts(int limit) { return products; }
+        @Override public List<AdminTodoRow> listDraftContents(int limit) { return contents; }
+        @Override public List<AdminTodoRow> listPendingWithdrawals(int limit) { return withdrawals; }
+        @Override public List<AdminTodoRow> listPendingRefunds(int limit) { return refunds; }
+        @Override public List<AdminTodoRow> listAbnormalDispatches(LocalDateTime now, int limit) { return dispatches; }
     }
 }

@@ -277,6 +277,17 @@ public class AdminService {
         return ctx;
     }
 
+    /** 当前登录管理员是否具备某权限点（用于工作台按权限裁剪指标/待办/入口，TK-042）。 */
+    public boolean hasPermission(String permission) {
+        AdminContextHolder.AdminContext ctx = AdminContextHolder.require();
+        AdminUserRow admin = mapper.findAdminById(ctx.adminId());
+        if (admin == null || !"ACTIVE".equals(admin.getStatus())) {
+            throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权执行该操作");
+        }
+        List<String> perms = permissions(admin.getPermissions());
+        return perms.contains("*") || perms.contains(permission);
+    }
+
     private AdminUserRow currentAdmin() {
         AdminContextHolder.AdminContext ctx = AdminContextHolder.require();
         AdminUserRow admin = mapper.findAdminById(ctx.adminId());

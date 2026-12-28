@@ -256,3 +256,19 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-041 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 管理端独立令牌过滤器 `/admin/**` + 本地验证码 8888 + V13 四表/6 角色/初始超管 admin/Admin@123456 + PBKDF2 + 5 次锁 15 分钟 + RBAC/审计闭环；EVD-158；下一步 TK-042 |
+
+
+## DCF-016 · M11-TK042 管理工作台（API-ADMIN-03 字段/权限裁剪/SLA 口径 + 可选过滤参数）（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-016 |
+| 日期 | 2026-12-28 |
+| 类型 | contract-clarification + permission-scope |
+| 发现 | ① API-ADMIN-03 仅 index-only-draft（入参无声明，出参仅 todos[]/overview{} 字符串占位），PRD 6.2 要求待办含业务类型/对象/提交时间/剩余处理时限与 SLA 置顶标红、按角色显示指标卡片、不同角色仅显示有权限入口；② 现有角色权限点无独立指标权限（仅 DASHBOARD_READ 及业务域 ORDER_READ/USER_READ/COUNSELOR_READ/REVIEW_READ/CONTENT_READ/TICKET_READ/WITHDRAWAL_READ）；③ 工单表尚未落地（TK-047），无法聚合 TICKET 待办；④ `user` 无 created_at，「今日新增用户」需可回查口径；⑤ 待办 SLA 默认值分散于 PRD 6.4/6.7/6.12，提现/退款未明示，需定默认；⑥ 派单异常以 dispatch_record FAILED_TIMEOUT 或 WAITING 超时判定；⑦ 过滤参数与分页未定义 |
+| 证据 | docs/02-design/API-001.openapi.yaml（/admin/dashboard L5932-6000）；PRD/智善心理在线v2.0_PRD.xml 6.2/6.4/6.7/6.8/6.10/6.12；docs/03-quality/TC-001-acceptance-cases.md TC-100；docs/03-quality/TC-001-acceptance-cases.md TC-081；docs/05_SDD_系统详细设计文档_V1.0.md §3；V1/V2/V4/V8/V9/V11/V12 表结构 |
+| 影响 | API-ADMIN-03 响应字段、指标/待办/入口权限裁剪、SLA 计算、工作台排序与过滤、测试装配 |
+| 建议 | ① 不新增 API op/迁移/错误码：`GET /admin/dashboard`（DASHBOARD_READ 必需，否则 403 AUTH_FORBIDDEN）；可选 `type∈CERT/PROFILE/PRODUCT/CONTENT/TICKET/WITHDRAWAL/REFUND/DISPATCH`、`urgency∈ALL/URGENT/OVERDUE/NORMAL`（大小写不敏感，非法 400 COMMON_PARAM_INVALID「type 不合法」/「urgency 不合法」）；② `overview{}` 字段与权限：ORDER_READ→todayOrders（service_order.created_at 今日）/todayPaidAmountCent+todayPaidAmountYuan（payment_record SUCCESS.paid_at 今日 sum）/todayRefundAmountCent+todayRefundAmountYuan（refund_order REFUNDED.updated_at 今日 sum）；USER_READ→todayNewUsers（user_login_log 首个记录在今日的去重 user_id）；COUNSELOR_READ→onlineCounselors（counselor.account_status=ACTIVE 且 work_status=ONLINE）/onlineListeners（倾听师可见口径 + work_status=ONLINE）；始终含 `date`（Asia/Shanghai）；无权限键不返回；③ `todos[]` 结构：todoId=`<TYPE>-<id>`、type、typeLabel、targetType、targetId、title、submittedAt、slaDeadline、remainingSeconds、slaHours、urgency、urgent、overdue、link；来源与 SLA：CERT（counselor_cert.status=PENDING，COALESCE(submitted_at,created_at)，48h）、PROFILE（counselor_profile_item.audit_status=PENDING，COALESCE(updated_at,created_at)，24h）、PRODUCT（counselor_product.status=PENDING_REVIEW，COALESCE(updated_at,created_at)，24h）、CONTENT（content_item.status=DRAFT，COALESCE(updated_at,created_at)，24h）、WITHDRAWAL（withdrawal.status=PENDING，created_at，24h）、REFUND（refund_order.status=PENDING_REVIEW，created_at，24h）、DISPATCH（dispatch_record.status=FAILED_TIMEOUT 或 status=WAITING 且 timeout_at<=now，deadline=timeout_at）、TICKET（工单表待 TK-047，当前 todoSummary.TICKET=0 且无明细）；④ urgency 口径：remainingSeconds≤0→OVERDUE；0<remainingSeconds≤20%总SLA→URGENT；其余 NORMAL；排序 OVERDUE→URGENT→NORMAL，再按 submittedAt 升序，最多 50 条；每类明细最多取 100 条；⑤ `todoSummary{}`：可见类型计数 + total/urgentCount/overdueCount（按当前权限可见范围统计，不随 type/urgency 过滤变化）；⑥ `entries[]` 快捷入口按权限：ORDER_READ→ORDER_QUERY `/admin/orders`、REVIEW_READ→REVIEW_QUEUE `/admin/reviews`、TICKET_READ→TICKET_CREATE `/admin/tickets`、WITHDRAWAL_READ→WITHDRAWAL_REVIEW `/admin/withdrawals`、ACCESS_APPLY→ACCESS_APPLY `/admin/conversation-access/apply`、CONFIG_READ→CONFIG_VIEW `/admin/configs`；⑦ 权限裁剪：REVIEW_READ→CERT/PROFILE/PRODUCT；CONTENT_READ→CONTENT；TICKET_READ→TICKET；WITHDRAWAL_READ→WITHDRAWAL；ORDER_READ→REFUND/DISPATCH；`*` 全量；新增 `AdminService.hasPermission` 复用当前管理员 ACTIVE 校验；⑧ 不改冻结契约，不新增错误码；⑨ 测试：`AdminDashboardTest`(5) + `AdminPersistenceIT` 工作台断言（真实库超级管理员/财务角色），`m0-smoke.yml` 单测列表登记 `AdminDashboardTest` |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-042 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | API-ADMIN-03 工作台按权限裁剪概览/待办/入口，SLA 置顶标红与过滤闭环；TICKET 计数为 0 待 TK-047；EVD-159；下一步 TK-043 |

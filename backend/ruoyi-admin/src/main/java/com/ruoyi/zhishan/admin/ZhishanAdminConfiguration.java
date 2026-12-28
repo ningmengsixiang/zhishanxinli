@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.admin;
 
+import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminMapper;
 import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,6 +21,11 @@ public class ZhishanAdminConfiguration {
     @Bean
     public AdminService adminService(AdminMapper adminMapper, AdminTokenService adminTokenService) {
         return new AdminService(adminMapper, adminTokenService, Clock.systemUTC());
+    }
+
+    @Bean
+    public AdminDashboardService adminDashboardService(AdminService adminService, AdminDashboardMapper adminDashboardMapper) {
+        return new AdminDashboardService(adminService, adminDashboardMapper, Clock.systemUTC());
     }
 
     @Bean

@@ -135,6 +135,37 @@ class AdminPersistenceIT {
         assertFalse(((List<?>) JsonPath.read(csMe.body(), "$.data.menus")).toString().contains("系统配置"));
         assertFalse(((List<?>) JsonPath.read(csMe.body(), "$.data.menus")).toString().contains("审计日志"));
 
+        // 5b. 工作台 API-ADMIN-03（TK-042）：超级管理员全量概览/待办聚合/SLA 字段/快捷入口
+        HttpResponse<String> dash = send("GET", "/admin/dashboard", null, token);
+        assertEquals(200, dash.statusCode(), dash.body());
+        assertTrue(((Number) JsonPath.read(dash.body(), "$.data.overview.todayOrders")).intValue() >= 0);
+        assertTrue(((Number) JsonPath.read(dash.body(), "$.data.overview.todayNewUsers")).intValue() >= 0);
+        assertTrue(((Number) JsonPath.read(dash.body(), "$.data.todoSummary.CONTENT")).intValue() >= 1, "V12 预置 1 条 DRAFT 内容");
+        assertTrue(((List<?>) JsonPath.read(dash.body(), "$.data.todos")).stream()
+                .anyMatch(o -> "CONTENT".equals(((Map<?, ?>) o).get("type")) && ((Map<?, ?>) o).get("slaDeadline") != null));
+        assertTrue(((List<?>) JsonPath.read(dash.body(), "$.data.entries")).size() >= 4);
+        assertEquals(200, send("GET", "/admin/dashboard?type=CONTENT&urgency=NORMAL", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?type=BAD", null, token).statusCode());
+
+        // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
+        String finLogin = "fin" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", finLogin, "password", "Fin@1234567", "displayName", "财务测试", "roleCode", "FINANCE")), token).statusCode());
+        HttpResponse<String> finOk = login(finLogin, "Fin@1234567", "8888");
+        assertEquals(200, finOk.statusCode(), finOk.body());
+        String finToken = JsonPath.read(finOk.body(), "$.data.adminToken");
+        HttpResponse<String> finDash = send("GET", "/admin/dashboard", null, finToken);
+        assertEquals(200, finDash.statusCode(), finDash.body());
+        assertEquals(5, ((Map<?, ?>) JsonPath.read(finDash.body(), "$.data.overview")).containsKey("todayPaidAmountCent") ? 5 : 0);
+        assertFalse(((Map<?, ?>) JsonPath.read(finDash.body(), "$.data.overview")).containsKey("todayNewUsers"));
+        assertFalse(((Map<?, ?>) JsonPath.read(finDash.body(), "$.data.overview")).containsKey("onlineCounselors"));
+        assertFalse(((Map<?, ?>) JsonPath.read(finDash.body(), "$.data.todoSummary")).containsKey("CERT"));
+        assertTrue(((Map<?, ?>) JsonPath.read(finDash.body(), "$.data.todoSummary")).containsKey("WITHDRAWAL"));
+        List<?> finEntries = (List<?>) JsonPath.read(finDash.body(), "$.data.entries");
+        assertEquals(2, finEntries.size());
+        assertEquals("ORDER_QUERY", ((Map<?, ?>) finEntries.get(0)).get("key"));
+        assertEquals("WITHDRAWAL_REVIEW", ((Map<?, ?>) finEntries.get(1)).get("key"));
+
         // 6. 连续 5 次错误密码锁定 15 分钟（落库）
         String lockLogin = "lk" + suffix;
         assertEquals(200, send("POST", "/admin/admins", body(Map.of(
