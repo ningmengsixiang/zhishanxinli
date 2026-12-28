@@ -3,6 +3,7 @@ package com.ruoyi.zhishan.admin;
 import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminCatalogMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
+import com.ruoyi.zhishan.admin.mapper.AdminFinanceMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminOrderMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminTicketMapper;
@@ -24,6 +25,8 @@ import com.ruoyi.zhishan.order.mapper.RefundMapper;
 import com.ruoyi.zhishan.serving.mapper.ServiceSessionMapper;
 import com.ruoyi.zhishan.counselor.mapper.CounselorProfileItemMapper;
 import com.ruoyi.zhishan.counselor.mapper.ReviewMapper;
+import com.ruoyi.zhishan.wallet.WalletService;
+import com.ruoyi.zhishan.wallet.mapper.WalletMapper;
 import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -101,6 +104,25 @@ public class ZhishanAdminConfiguration {
                                                  @Value("${zhishan.admin.access.expire-hours:24}") long accessExpireHours) {
         return new AdminTicketService(adminService, adminTicketMapper, adminMapper, orderMapper, Clock.systemUTC(),
                 firstResponseHours, resolveHours, accessExpireHours);
+    }
+
+    @Bean
+    public AdminFinanceService adminFinanceService(AdminService adminService, AdminFinanceMapper adminFinanceMapper,
+                                                   WalletMapper walletMapper, WalletService walletService,
+                                                   AdminMapper adminMapper, CounselorMapper counselorMapper,
+                                                   AdminDashboardService adminDashboardService,
+                                                   ChannelBillGateway channelBillGateway,
+                                                   @Value("${zhishan.admin.export.max-rows:10000}") int maxExportRows,
+                                                   @Value("${zhishan.admin.export.rate-per-minute:5}") int exportRatePerMinute) {
+        return new AdminFinanceService(adminService, adminFinanceMapper, walletMapper, walletService, adminMapper,
+                counselorMapper, adminDashboardService, channelBillGateway, Clock.systemUTC(), maxExportRows,
+                exportRatePerMinute);
+    }
+
+    /** 渠道账单占位（本地账本模拟渠道账单）；接入真实账单时替换为真实 ChannelBillGateway 实现。 */
+    @Bean
+    public ChannelBillGateway channelBillGateway(AdminFinanceMapper adminFinanceMapper) {
+        return new MockChannelBillGateway(adminFinanceMapper);
     }
 
     @Bean

@@ -22,7 +22,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V15 + Spring 全上下文 + 真实 HTTP）：
+ * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V16 + Spring 全上下文 + 真实 HTTP）：
  * V13 表/预置角色管理员 → 超级管理员登录（验证码/PBKDF2/令牌）→ me 权限菜单 → 审计日志 → 创建角色/管理员/禁用 →
  * 客服角色无审计/管理员权限（403）→ 新管理员连续 5 次错密锁定 15 分钟（DB locked_until 断言）。
  */
@@ -606,6 +606,204 @@ class AdminPersistenceIT {
         j().update("DELETE FROM conversation WHERE order_id = ?", o4);
         j().update("DELETE FROM service_order WHERE id = ?", o4);
         j().update("DELETE FROM admin_user WHERE login_name = ?", riskLogin);
+
+        // 5b-8. 提现审核、财务对账与受控导出 API-ADMIN-24~27（TK-048）：真实 MySQL/HTTP
+        for (String t : List.of("reconciliation_batch", "reconciliation_diff", "export_task")) {
+            assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?", Integer.class, t), t);
+        }
+        String riskPermsV16 = j().queryForObject("SELECT permissions FROM admin_role WHERE code = 'RISK'", String.class);
+        assertTrue(riskPermsV16.contains("\"WITHDRAWAL_READ\""), riskPermsV16);
+
+        String fin8Login = "fin8" + suffix;
+        String sp8Login = "sp8" + suffix;
+        String rk8Login = "rk8" + suffix;
+        HttpResponse<String> fin8Created = send("POST", "/admin/admins", body(Map.of(
+                "loginName", fin8Login, "password", "Fin@1234567", "displayName", "财务八", "roleCode", "FINANCE")), token);
+        assertEquals(200, fin8Created.statusCode(), fin8Created.body());
+        long fin8Id = ((Number) JsonPath.read(fin8Created.body(), "$.data.adminId")).longValue();
+        HttpResponse<String> sp8Created = send("POST", "/admin/admins", body(Map.of(
+                "loginName", sp8Login, "password", "Sup@1234567", "displayName", "超管八", "roleCode", "SUPER_ADMIN")), token);
+        assertEquals(200, sp8Created.statusCode(), sp8Created.body());
+        long sp8Id = ((Number) JsonPath.read(sp8Created.body(), "$.data.adminId")).longValue();
+        HttpResponse<String> rk8Created = send("POST", "/admin/admins", body(Map.of(
+                "loginName", rk8Login, "password", "Risk@1234567", "displayName", "风控八", "roleCode", "RISK")), token);
+        assertEquals(200, rk8Created.statusCode(), rk8Created.body());
+        HttpResponse<String> fin8Ok = login(fin8Login, "Fin@1234567", "8888");
+        assertEquals(200, fin8Ok.statusCode(), fin8Ok.body());
+        String fin8Token = JsonPath.read(fin8Ok.body(), "$.data.adminToken");
+        HttpResponse<String> sp8Ok = login(sp8Login, "Sup@1234567", "8888");
+        assertEquals(200, sp8Ok.statusCode(), sp8Ok.body());
+        String sp8Token = JsonPath.read(sp8Ok.body(), "$.data.adminToken");
+        HttpResponse<String> rk8Ok = login(rk8Login, "Risk@1234567", "8888");
+        assertEquals(200, rk8Ok.statusCode(), rk8Ok.body());
+        String rk8Token = JsonPath.read(rk8Ok.body(), "$.data.adminToken");
+
+        // 造数：钱包账户 + 4 笔提现（w1 小额通过、w2 大额双人复核、w3 同人复核拦截、w4 驳回释放冻结）
+        long wdCounselor = 880000L + (Long.parseLong(suffix) % 10000L);
+        j().update("DELETE FROM wallet_account WHERE counselor_id = ?", wdCounselor);
+        j().update("INSERT INTO wallet_account (counselor_id, platform_balance_cent, wechat_balance_cent, frozen_cent, version, created_at, updated_at) "
+                + "VALUES (?, 5000000, 0, 1250000, 0, NOW(3), NOW(3))", wdCounselor);
+        long wdAccount = j().queryForObject("SELECT id FROM wallet_account WHERE counselor_id = ?", Long.class, wdCounselor);
+        String bankJson = "{\"bankName\":\"IT银行\",\"accountName\":\"IT张三\",\"cardNoTail\":\"4321\","
+                + "\"cardNoCipher\":\"ITCARD-CIPHER\",\"reservedPhoneMasked\":\"138****0000\",\"reservedPhoneCipher\":\"ITPHONE-CIPHER\"}";
+        String w1No = "WD8" + suffix + "01";
+        String w2No = "WD8" + suffix + "02";
+        String w3No = "WD8" + suffix + "03";
+        String w4No = "WD8" + suffix + "04";
+        j().update("INSERT INTO withdrawal (withdraw_no, counselor_id, account_id, balance_type, amount_cent, fee_cent, actual_amount_cent, "
+                + "bank_info, status, review_stage, need_second_review, created_at) VALUES (?, ?, ?, 'PLATFORM', 30000, 0, 30000, ?, 'PENDING', 'FIRST', 0, NOW(3))",
+                w1No, wdCounselor, wdAccount, bankJson);
+        j().update("INSERT INTO withdrawal (withdraw_no, counselor_id, account_id, balance_type, amount_cent, fee_cent, actual_amount_cent, "
+                + "bank_info, status, review_stage, need_second_review, created_at) VALUES (?, ?, ?, 'PLATFORM', 600000, 0, 600000, ?, 'PENDING', 'FIRST', 1, NOW(3))",
+                w2No, wdCounselor, wdAccount, bankJson);
+        j().update("INSERT INTO withdrawal (withdraw_no, counselor_id, account_id, balance_type, amount_cent, fee_cent, actual_amount_cent, "
+                + "bank_info, status, review_stage, need_second_review, created_at) VALUES (?, ?, ?, 'PLATFORM', 600000, 0, 600000, ?, 'PENDING', 'FIRST', 1, NOW(3))",
+                w3No, wdCounselor, wdAccount, bankJson);
+        j().update("INSERT INTO withdrawal (withdraw_no, counselor_id, account_id, balance_type, amount_cent, fee_cent, actual_amount_cent, "
+                + "bank_info, status, review_stage, need_second_review, created_at) VALUES (?, ?, ?, 'PLATFORM', 20000, 0, 20000, ?, 'PENDING', 'FIRST', 0, NOW(3))",
+                w4No, wdCounselor, wdAccount, bankJson);
+        long w1 = j().queryForObject("SELECT id FROM withdrawal WHERE withdraw_no = ?", Long.class, w1No);
+        long w2 = j().queryForObject("SELECT id FROM withdrawal WHERE withdraw_no = ?", Long.class, w2No);
+        long w3 = j().queryForObject("SELECT id FROM withdrawal WHERE withdraw_no = ?", Long.class, w3No);
+        long w4 = j().queryForObject("SELECT id FROM withdrawal WHERE withdraw_no = ?", Long.class, w4No);
+
+        // API-ADMIN-24 列表：财务/风控可读且银行脱敏（不含密文/户名）；客服 403；非法 status 400；金额区间过滤
+        HttpResponse<String> wdList = send("GET", "/admin/withdrawals?status=PENDING&minAmountCent=500000&maxAmountCent=700000", null, fin8Token);
+        assertEquals(200, wdList.statusCode(), wdList.body());
+        assertTrue(wdList.body().contains(w2No) && wdList.body().contains(w3No), wdList.body());
+        assertTrue(wdList.body().contains("**** **** **** 4321"), wdList.body());
+        assertTrue(wdList.body().contains("\"statusLabel\":\"待审核\""));
+        assertFalse(wdList.body().contains("ITCARD-CIPHER") || wdList.body().contains("ITPHONE-CIPHER") || wdList.body().contains("IT张三"), wdList.body());
+        HttpResponse<String> riskWd = send("GET", "/admin/withdrawals?status=PENDING&minAmountCent=500000&maxAmountCent=700000", null, rk8Token);
+        assertEquals(200, riskWd.statusCode(), riskWd.body());
+        assertTrue(riskWd.body().contains("**** **** **** 4321"), riskWd.body());
+        HttpResponse<String> csWd = send("GET", "/admin/withdrawals", null, csToken);
+        assertEquals(403, csWd.statusCode(), csWd.body());
+        assertEquals("AUTH_FORBIDDEN", JsonPath.read(csWd.body(), "$.code"));
+        assertEquals(400, send("GET", "/admin/withdrawals?status=BAD", null, fin8Token).statusCode());
+        assertEquals(400, send("GET", "/admin/withdrawals?minAmountCent=9&maxAmountCent=1", null, fin8Token).statusCode());
+
+        // 详情（按提现单号）：脱敏银行卡 + 钱包余额/冻结 + 历史提现；不含密文与户名
+        HttpResponse<String> wdDetail = send("GET", "/admin/withdrawals/" + w2No, null, fin8Token);
+        assertEquals(200, wdDetail.statusCode(), wdDetail.body());
+        assertEquals("IT银行", JsonPath.read(wdDetail.body(), "$.data.withdrawal.bankInfo.bankName"));
+        assertEquals("4321", JsonPath.read(wdDetail.body(), "$.data.withdrawal.bankInfo.cardNoTail"));
+        assertEquals(1250000L, ((Number) JsonPath.read(wdDetail.body(), "$.data.wallet.frozenCent")).longValue());
+        assertEquals(5000000L, ((Number) JsonPath.read(wdDetail.body(), "$.data.wallet.availableCent")).longValue());
+        assertTrue(((List<?>) JsonPath.read(wdDetail.body(), "$.data.withdrawalHistory.items")).size() >= 4);
+        assertFalse(wdDetail.body().contains("ITCARD-CIPHER") || wdDetail.body().contains("ITPHONE-CIPHER") || wdDetail.body().contains("IT张三"), wdDetail.body());
+        assertEquals(400, send("GET", "/admin/withdrawals/WD-NOPE", null, fin8Token).statusCode());
+
+        // API-ADMIN-25 审核 / 复核
+        HttpResponse<String> csReview = send("POST", "/admin/withdrawals/" + w1 + "/review", body(Map.of("decision", "APPROVE")), csToken);
+        assertEquals(403, csReview.statusCode(), csReview.body());
+        // 驳回缺少原因码 → 400 REVIEW_REASON_REQUIRED
+        HttpResponse<String> rejectNoCode = send("POST", "/admin/withdrawals/" + w4 + "/review",
+                body(Map.of("decision", "REJECT", "note", "IT卡号有误")), fin8Token);
+        assertEquals(400, rejectNoCode.statusCode(), rejectNoCode.body());
+        assertEquals("REVIEW_REASON_REQUIRED", JsonPath.read(rejectNoCode.body(), "$.code"));
+        // 驳回带原因码 + 说明 → REJECTED 并释放冻结（平台余额 +20000，冻结 -20000）
+        HttpResponse<String> wdRejected = send("POST", "/admin/withdrawals/" + w4 + "/review",
+                body(Map.of("decision", "REJECT", "reasonCode", "BANK_INVALID", "note", "IT卡号有误")), fin8Token);
+        assertEquals(200, wdRejected.statusCode(), wdRejected.body());
+        assertEquals("REJECTED", JsonPath.read(wdRejected.body(), "$.data.status"));
+        assertEquals("已驳回", JsonPath.read(wdRejected.body(), "$.data.statusLabel"));
+        assertEquals("IT卡号有误", j().queryForObject("SELECT reject_reason FROM withdrawal WHERE id = ?", String.class, w4));
+        assertEquals(5020000L, j().queryForObject("SELECT platform_balance_cent FROM wallet_account WHERE id = ?", Long.class, wdAccount));
+        assertEquals(1230000L, j().queryForObject("SELECT frozen_cent FROM wallet_account WHERE id = ?", Long.class, wdAccount));
+        // 小额（无需双人复核）财务通过 → PAID（MockPayout 放款并核销冻结）
+        HttpResponse<String> paid1 = send("POST", "/admin/withdrawals/" + w1 + "/review", body(Map.of("decision", "APPROVE", "note", "核对一致")), fin8Token);
+        assertEquals(200, paid1.statusCode(), paid1.body());
+        assertEquals("PAID", JsonPath.read(paid1.body(), "$.data.status"));
+        assertNotNull(j().queryForObject("SELECT paid_at FROM withdrawal WHERE id = ?", java.sql.Timestamp.class, w1));
+        assertEquals("PAY" + w1No, j().queryForObject("SELECT channel_txn_no FROM withdrawal WHERE id = ?", String.class, w1));
+        assertEquals(1200000L, j().queryForObject("SELECT frozen_cent FROM wallet_account WHERE id = ?", Long.class, wdAccount));
+        // 大额初审：财务通过 → PENDING + SECOND；财务二审被角色门槛拒绝 403；超管复核通过 → PAID
+        HttpResponse<String> firstOk = send("POST", "/admin/withdrawals/" + w2 + "/review", body(Map.of("decision", "APPROVE", "note", "初审一致")), fin8Token);
+        assertEquals(200, firstOk.statusCode(), firstOk.body());
+        assertEquals("PENDING", JsonPath.read(firstOk.body(), "$.data.status"));
+        assertEquals("SECOND", JsonPath.read(firstOk.body(), "$.data.reviewStage"));
+        assertEquals(fin8Id, j().queryForObject("SELECT first_reviewer_id FROM withdrawal WHERE id = ?", Long.class, w2));
+        HttpResponse<String> finSecond = send("POST", "/admin/withdrawals/" + w2 + "/review", body(Map.of("decision", "APPROVE")), fin8Token);
+        assertEquals(403, finSecond.statusCode(), finSecond.body());
+        assertEquals("AUTH_FORBIDDEN", JsonPath.read(finSecond.body(), "$.code"));
+        assertEquals("PENDING", j().queryForObject("SELECT status FROM withdrawal WHERE id = ?", String.class, w2));
+        HttpResponse<String> secondOk = send("POST", "/admin/withdrawals/" + w2 + "/review", body(Map.of("decision", "APPROVE", "note", "复核通过")), sp8Token);
+        assertEquals(200, secondOk.statusCode(), secondOk.body());
+        assertEquals("PAID", JsonPath.read(secondOk.body(), "$.data.status"));
+        assertEquals(sp8Id, j().queryForObject("SELECT second_reviewer_id FROM withdrawal WHERE id = ?", Long.class, w2));
+        assertEquals(600000L, j().queryForObject("SELECT frozen_cent FROM wallet_account WHERE id = ?", Long.class, wdAccount));
+        // 同一超管初审后再次复核 → 403 WALLET_SAME_REVIEWER（大额双人复核发起人不可自审）
+        HttpResponse<String> selfFirst = send("POST", "/admin/withdrawals/" + w3 + "/review", body(Map.of("decision", "APPROVE")), token);
+        assertEquals(200, selfFirst.statusCode(), selfFirst.body());
+        assertEquals("SECOND", JsonPath.read(selfFirst.body(), "$.data.reviewStage"));
+        HttpResponse<String> selfSecond = send("POST", "/admin/withdrawals/" + w3 + "/review", body(Map.of("decision", "APPROVE")), token);
+        assertEquals(403, selfSecond.statusCode(), selfSecond.body());
+        assertEquals("WALLET_SAME_REVIEWER", JsonPath.read(selfSecond.body(), "$.code"));
+        assertEquals("PENDING", j().queryForObject("SELECT status FROM withdrawal WHERE id = ?", String.class, w3));
+        // 已打款单再次审核 → 409 REVIEW_STATE_CONFLICT
+        HttpResponse<String> repeat = send("POST", "/admin/withdrawals/" + w1 + "/review", body(Map.of("decision", "APPROVE")), fin8Token);
+        assertEquals(409, repeat.statusCode(), repeat.body());
+        assertEquals("REVIEW_STATE_CONFLICT", JsonPath.read(repeat.body(), "$.code"));
+        // 审计：WITHDRAWAL_REVIEW 含原因码与对象 ID
+        HttpResponse<String> wdAudits = send("GET", "/admin/audit-logs?action=WITHDRAWAL_REVIEW", null, token);
+        assertEquals(200, wdAudits.statusCode(), wdAudits.body());
+        assertTrue(wdAudits.body().contains("\"targetId\":\"" + w4 + "\""), wdAudits.body());
+        assertTrue(wdAudits.body().contains("BANK_INVALID"), wdAudits.body());
+
+        // API-ADMIN-26 财务对账：按日懒生成 WECHAT/ALIPAY 两个日批次（Mock 渠道账单 = 本地账，差异 0），重复查询幂等
+        HttpResponse<String> reconResp = send("GET", "/admin/finance/reconciliation", null, fin8Token);
+        assertEquals(200, reconResp.statusCode(), reconResp.body());
+        assertEquals("DAY", JsonPath.read(reconResp.body(), "$.data.periodType"));
+        assertEquals("ALL", JsonPath.read(reconResp.body(), "$.data.channel"));
+        assertEquals(2, ((List<?>) JsonPath.read(reconResp.body(), "$.data.batches")).size());
+        assertEquals(0, ((Number) JsonPath.read(reconResp.body(), "$.data.summary.diffCount")).intValue());
+        assertEquals(0, ((List<?>) JsonPath.read(reconResp.body(), "$.data.diffs")).size());
+        assertTrue(reconResp.body().contains("\"status\":\"MATCHED\""));
+        java.time.LocalDate todaySh = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Shanghai"));
+        assertEquals(todaySh.toString(), JsonPath.read(reconResp.body(), "$.data.period"));
+        assertEquals(2, j().queryForObject("SELECT COUNT(*) FROM reconciliation_batch WHERE biz_date = ? AND period_type = 'DAY'", Integer.class, java.sql.Date.valueOf(todaySh)));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM reconciliation_batch WHERE biz_date = ? AND channel = 'WECHAT' AND batch_no LIKE 'RC%W%'", Integer.class, java.sql.Date.valueOf(todaySh)));
+        assertEquals(200, send("GET", "/admin/finance/reconciliation", null, fin8Token).statusCode());
+        assertEquals(2, j().queryForObject("SELECT COUNT(*) FROM reconciliation_batch WHERE biz_date = ? AND period_type = 'DAY'", Integer.class, java.sql.Date.valueOf(todaySh)));
+        assertEquals(403, send("GET", "/admin/finance/reconciliation", null, csToken).statusCode());
+        assertEquals(400, send("GET", "/admin/finance/reconciliation?period=2026/12/28", null, fin8Token).statusCode());
+
+        // API-ADMIN-27 受控导出：财务导出对账 CSV（水印 + 原因 + 差异清单）；超管导出看板/审核统计；缺原因 400；客服 403；写 EXPORT 审计
+        HttpResponse<String> expRecon = send("POST", "/admin/exports", body(Map.of(
+                "reportType", "RECONCILIATION", "reason", "IT对账导出", "filters", Map.of())), fin8Token);
+        assertEquals(200, expRecon.statusCode(), expRecon.body());
+        assertEquals("COMPLETED", JsonPath.read(expRecon.body(), "$.data.status"));
+        long expReconId = ((Number) JsonPath.read(expRecon.body(), "$.data.exportTaskId")).longValue();
+        String reconContent = JsonPath.read(expRecon.body(), "$.data.content");
+        assertTrue(reconContent.contains("## 对账汇总") && reconContent.contains("## 差异清单"), reconContent);
+        assertTrue(reconContent.contains("财务八(" + fin8Login + ")"), reconContent);
+        assertTrue(reconContent.contains("IT对账导出"), reconContent);
+        assertTrue(((String) JsonPath.read(expRecon.body(), "$.data.fileName")).startsWith("export_reconciliation_"));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM export_task WHERE id = ? AND status = 'COMPLETED' AND content LIKE '%财务八%' AND truncated = 0", Integer.class, expReconId));
+        assertTrue(send("GET", "/admin/audit-logs?action=EXPORT", null, token).body().contains("\"targetId\":\"" + expReconId + "\""));
+        HttpResponse<String> expDash = send("POST", "/admin/exports", body(Map.of("reportType", "DASHBOARD", "reason", "IT看板导出")), token);
+        assertEquals(200, expDash.statusCode(), expDash.body());
+        long expDashId = ((Number) JsonPath.read(expDash.body(), "$.data.exportTaskId")).longValue();
+        String dashContent = JsonPath.read(expDash.body(), "$.data.content");
+        assertTrue(dashContent.contains("## 经营概览") && dashContent.contains("IT看板导出"), dashContent);
+        assertTrue(((String) JsonPath.read(expDash.body(), "$.data.watermarkText")).contains("(admin)"), expDash.body());
+        HttpResponse<String> expStats = send("POST", "/admin/exports", body(Map.of("reportType", "REVIEW_STATS", "reason", "IT审核统计")), token);
+        assertEquals(200, expStats.statusCode(), expStats.body());
+        long expStatsId = ((Number) JsonPath.read(expStats.body(), "$.data.exportTaskId")).longValue();
+        assertTrue(((String) JsonPath.read(expStats.body(), "$.data.content")).contains("## 审核统计"));
+        assertEquals(403, send("POST", "/admin/exports", body(Map.of("reportType", "DASHBOARD", "reason", "IT客服越权")), csToken).statusCode());
+        assertEquals(400, send("POST", "/admin/exports", body(Map.of("reportType", "DASHBOARD")), token).statusCode());
+        assertEquals(400, send("POST", "/admin/exports", body(Map.of("reportType", "CONVERSATIONS", "reason", "x")), token).statusCode());
+
+        // 清理 IT 造数与批次/导出任务/临时管理员
+        j().update("DELETE FROM export_task WHERE id IN (?, ?, ?)", expReconId, expDashId, expStatsId);
+        j().update("DELETE FROM reconciliation_diff WHERE batch_id IN (SELECT id FROM reconciliation_batch WHERE biz_date = ?)", java.sql.Date.valueOf(todaySh));
+        j().update("DELETE FROM reconciliation_batch WHERE biz_date = ?", java.sql.Date.valueOf(todaySh));
+        j().update("DELETE FROM wallet_transaction WHERE account_id = ?", wdAccount);
+        j().update("DELETE FROM withdrawal WHERE id IN (?, ?, ?, ?)", w1, w2, w3, w4);
+        j().update("DELETE FROM wallet_account WHERE id = ?", wdAccount);
+        j().update("DELETE FROM admin_user WHERE login_name IN (?, ?, ?)", fin8Login, sp8Login, rk8Login);
 
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;

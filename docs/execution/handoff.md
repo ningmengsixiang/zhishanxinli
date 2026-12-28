@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK048 提现审核、财务对账与受控导出（提现列表/详情/双人复核/对账批次/受控导出/V16）完成（EVD-165）
   - 1.1.0 | 2026-12-28 | M11-TK047 工单与会话调阅（工单状态机/调阅申请审批/只读水印查看/V15）完成（EVD-164）
   - 1.1.0 | 2026-12-28 | M11-TK046 订单退款派单管理（订单查询详情/退款双人复核/派单监管/V14）完成（EVD-163）
   - 1.1.0 | 2026-12-28 | M11-TK045 商品内容测评管理（强制下架/首页运营位/百科上下架/测评上下架/审计）完成（EVD-162）
@@ -30,7 +31,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK047 工单与会话调阅完成）
+## 当前状态（2026-12-28 · M11-TK048 提现审核、财务对账与受控导出完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~048，EVD-145~165）完成；**下一步 TK-049 系统配置 → TK-050 看板口径/受控导出 → E2E/合规 TK-051~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-048 提交；证据 EVD-165）。
+- TK-048 内容：`AdminFinanceController` API-ADMIN-24~27：`GET /admin/withdrawals`（WITHDRAWAL_READ，status/timeRange/page + minAmountCent/maxAmountCent 筛选分页，银行卡仅开户行+尾号 `**** **** **** {tail}`，不含户名/手机号/密文）、`GET /admin/withdrawals/{id}`（id/单号，withdrawal+counselor+wallet+transactions≤20+withdrawalHistory≤10）、`POST /admin/withdrawals/{id}/review`（WITHDRAWAL_REVIEW，APPROVE/REJECT，驳回必填 reasonCode+note；非 PENDING 409；大额初审转 SECOND、复核仅 SUPER_ADMIN 且非初审人（同人 403 WALLET_SAME_REVIEWER）；复用 WalletService.review 执行 Mock 打款 `PAY{withdrawNo}` 核销冻结/驳回释放冻结；WITHDRAWAL_REVIEW 审计）、`GET /admin/finance/reconciliation`（RECONCILIATION_READ，channel∈ALL/WECHAT/ALIPAY，period 缺省上海今天，日/月范围；按日×渠道幂等懒生成批次 + 三类差异；summary 订单实收/加时/退款/佣金/提现/平台余额）、`POST /admin/exports`（EXPORT + 分报表读权限：DASHBOARD/RECONCILIATION/REVIEW_STATS；reason 必填，filters≤2000，5 次/分钟限流 429；同步 CSV 水印头尾+原因+时间，最大 10000 行截断，export_task + EXPORT 审计）；新增 `AdminFinanceService`、`AdminFinanceMapper`、`AdminReconBatchRow`、`AdminReconDiffRow`、`AdminExportTaskRow`、`AdminBillItem`、`ChannelBillGateway`、`MockChannelBillGateway`；V16 新增 reconciliation_batch/reconciliation_diff/export_task 三表 + RISK 追加 WITHDRAWAL_READ。
+- 验证（EVD-165）：`VERIFY_ALL_PASS`；全量 88 类 525 tests 0 failures；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无强制阻断**（DCF-013~022 已按建议实施待复核；其中 TK-048 双人复核阈值沿用 SDD/M7 默认 50000 分，比 PRD 500000 分更严格，可通过配置调整，建议猛爷复核确认）。
+- 边界：仅 API-ADMIN-24~27；V16 新增三表与 RISK WITHDRAWAL_READ；复核权收敛至 SUPER_ADMIN；对账渠道账单为 Mock 本地账适配器；导出同步返回 content（下载/异步 op 留后续 CR）；不新增 op/错误码/审计枚举；冻结文档未改（DCF-022）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-finance-export.md；证据：EVD-165；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK047 工单与会话调阅完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~047，EVD-145~164）完成；**下一步 TK-048 提现审核与财务对账导出 → TK-049 系统配置 → TK-050 看板导出 → E2E/合规 TK-051~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-047 提交；证据 EVD-164）。

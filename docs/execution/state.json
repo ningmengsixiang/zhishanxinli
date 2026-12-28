@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M11-TK047 工单与会话调阅收口（S1→S4 + M2～M10 + TK-041~047 完成）",
+  "milestone": "M11-TK048 提现审核、财务对账与受控导出收口（S1→S4 + M2～M10 + TK-041~048 完成）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 164,
+  "evd_count": 165,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -162,7 +162,8 @@
     "DCF-018": "2026-12-28 TK-044 实施中按建议记录并实施：审核队列以业务表为唯一事实源（认证/档案/商品/内容）、复合 id（CERT-/PROFILE-/PRODUCT-/CONTENT-）、SLA 48h/24h、详情 5 分钟签名 URL+水印「仅供审核」、APPROVE/REJECT（驳回说明≥10字、非 PENDING 409）、内容 PUBLISHED/OFFLINE 并落 review_task/review_log、审计 REVIEW_APPROVE/REVIEW_REJECT；待猛爷复核",
     "DCF-019": "2026-12-28 TK-045 实施记录（按建议实施，待猛爷复核）：商品强制下架/运营位/百科/测评复用 CONTENT_WRITE/CONTENT_READ 与 ASSESSMENT_READ/ASSESSMENT_WRITE；审计复用 PRODUCT_FORCE_OFF 与 CONTENT_STATUS（subAction 区分）；测评上下架 PUBLISHED/OFFLINE 状态机、下架需原因、乐观锁 409；运营位 payload 映射既有 imageUrl/linkType/linkValue；无新增表/迁移/op/错误码",
     "DCF-020": "2026-12-28 TK-046 实施中按建议记录并实施：V14 迁移 refund_order.order_type 与 FINANCE REFUND_REVIEW；订单 ID 约定 service 数字 / assessment A{id}；退款申请复用 ORDER_READ、小额直退、大额 ≥50000 分或 ≥实付 50% 双人复核；同人复核按固定 ErrorCode.REFUND_SAME_REVIEWER 返回 HTTP 403；驳回置 REJECTED 不调渠道不改订单；通过/失败联动订单/预约/时段/会话/通知/流水/审计；派单 timeRange TODAY/7D/30D/ALL；不新增 op/错误码；待猛爷复核",
-    "DCF-021": "2026-12-28 TK-047 实施中按建议记录并实施：V15 新增 complaint_ticket/ticket_event/conversation_access_request/conversation_access_log；RISK 追加 ACCESS_APPLY；工单状态机 ACCEPT/RESOLVE/REJECT/CLOSE/REPLY，驳回必填结论+说明、结案写通知与 TICKET_ACTION 审计；调阅申请工单+订单+原因+scope(TEXT/IMAGE/VOICE/CALL)+timeRange(ALL/24H/7D/30D)，同工单+订单待审批 409；审批 ACCESS_REVIEW，申请人自审 403 AUTH_FORBIDDEN，批准 24h；查看仅申请人，scope/timeRange 过滤，撤回保留原文，IMAGE/VOICE 原始 URL 不下发（WATERMARK_ONLY 元信息），写 conversation_access_log 与 ACCESS_VIEW 审计，过期置 EXPIRED 并 410；不新增 op/错误码/审计枚举；待猛爷复核"
+    "DCF-021": "2026-12-28 TK-047 实施中按建议记录并实施：V15 新增 complaint_ticket/ticket_event/conversation_access_request/conversation_access_log；RISK 追加 ACCESS_APPLY；工单状态机 ACCEPT/RESOLVE/REJECT/CLOSE/REPLY，驳回必填结论+说明、结案写通知与 TICKET_ACTION 审计；调阅申请工单+订单+原因+scope(TEXT/IMAGE/VOICE/CALL)+timeRange(ALL/24H/7D/30D)，同工单+订单待审批 409；审批 ACCESS_REVIEW，申请人自审 403 AUTH_FORBIDDEN，批准 24h；查看仅申请人，scope/timeRange 过滤，撤回保留原文，IMAGE/VOICE 原始 URL 不下发（WATERMARK_ONLY 元信息），写 conversation_access_log 与 ACCESS_VIEW 审计，过期置 EXPIRED 并 410；不新增 op/错误码/审计枚举；待猛爷复核",
+    "DCF-022": "2026-12-28 TK-048 实施中按建议记录并实施：V16 新增 reconciliation_batch/reconciliation_diff/export_task；RISK 追加 WITHDRAWAL_READ；提现列表补 minAmountCent/maxAmountCent；银行卡仅开户行+后4位（不含户名/手机号/密文）；审核驳回必填 reasonCode+note；双人复核阈值沿用 SDD/M7 默认 50000 分（比 PRD 500000 更严格，可配置调整），stage=SECOND 仅 SUPER_ADMIN 且非初审人（同人 403 WALLET_SAME_REVIEWER）；对账 channel ALL/WECHAT/ALIPAY、period 日/月（缺省上海今天），按日×渠道幂等懒生成批次，Mock 渠道账单=本地账，三类差异；导出 DASHBOARD/RECONCILIATION/REVIEW_STATS 分报表校验读权限，reason 必填、filters≤2000、5 次/分钟限流、水印头尾、10000 行截断、export_task + EXPORT 审计，同步返回 content；不新增 op/错误码/审计枚举；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -198,7 +199,7 @@
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅）"
+    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出）"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -767,11 +768,12 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK048 提现审核、双人复核、打款适配、财务对账与导出（API-ADMIN-24~27）",
+  "current_step": "M11-TK049 系统配置（API-ADMIN-28~31）",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
-    "M11-TK047-tickets-access"
+    "M11-TK047-tickets-access",
+    "M11-TK048-finance-export"
   ],
   "m11_catalog_content": {
     "task": "TK-045",
@@ -847,5 +849,35 @@
     ],
     "tests": "87 类 520 tests 0 failures；L3 13 IT 17 tests；契约 127/120/30/294+38",
     "dcf": "DCF-021"
+  },
+  "m11_finance_export": {
+    "task": "TK-048",
+    "evd": "EVD-165",
+    "status": "completed",
+    "apis": [
+      "API-ADMIN-24-GET",
+      "API-ADMIN-25",
+      "API-ADMIN-26",
+      "API-ADMIN-27"
+    ],
+    "migration": "V16__zhishan_admin_finance_export.sql（reconciliation_batch/reconciliation_diff/export_task + RISK WITHDRAWAL_READ）",
+    "files": [
+      "admin/AdminFinanceService.java",
+      "admin/AdminFinanceController.java",
+      "admin/mapper/AdminFinanceMapper.java",
+      "admin/AdminReconBatchRow.java",
+      "admin/AdminReconDiffRow.java",
+      "admin/AdminExportTaskRow.java",
+      "admin/AdminBillItem.java",
+      "admin/ChannelBillGateway.java",
+      "admin/MockChannelBillGateway.java",
+      "ZhishanAdminConfiguration.java"
+    ],
+    "tests": {
+      "unit": "AdminFinanceTest 5 tests",
+      "it": "AdminPersistenceIT 5b-8 实库/HTTP 断言",
+      "verify_all": "88 类 525 tests 0 failures; L3 13 IT 17 tests; 契约 127/120/30/294+38"
+    },
+    "dcf": "DCF-022"
   }
 }
