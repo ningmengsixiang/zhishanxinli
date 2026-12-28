@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK055 内容安全与消息留存（TC-041/TC-042/NFR-010/API-SESSION-13：V18 内容安全事件表、危机干预卡片、站外/敏感词拦截与脱敏事件、投诉举报、留存清理；EVD-172）
   - 1.1.0 | 2026-12-28 | M11-TK054 来访管理（API-COUNSELOR-16 / TC-095：列表筛选排序、有服务关系隔离、来访主页、非咨询师 403/无关系 404、VisitorServiceTest + VisitorPersistenceIT，EVD-171）
   - 1.1.0 | 2026-12-28 | M11-TK053 运营管理端端到端验收与回归（RBAC 无权限统一 404、审计日志只追加真实 405、TC-ADMIN-01~14 真实库/HTTP 全量回归，EVD-170）
   - 1.1.0 | 2026-12-28 | M11-TK052 性能冒烟与安全自检（越权对象统一 404、同会话并发消息行锁、日志脱敏、100 并发下单/10 并发消息/8.4 性能基线、SecurityPerfIT 并入 L3/CI，EVD-169）
@@ -37,7 +38,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK054 来访管理完成）
+## 当前状态（2026-12-28 · M11-TK055 内容安全与消息留存完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~055，EVD-145~172）完成；**下一步 TK-056 意见反馈与关于我们 → TK-057~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-055 提交；证据 EVD-172）。
+- TK-055 内容：新增 `V18__zhishan_content_safety.sql` 仅建 `content_safety_event`（不改既有表）；`ModerationLexicon` + `ContentSafetyService`（CRISIS > OFF_SITE > SENSITIVE，仅 TEXT、`moderation.text` 默认 true；危机求助消息放行+响应 `safety`/`crisisCard`（12356/120/110 + 求助入口 `/pages/help/index`）+ CRISIS 事件同事务落库，消息列表刷新仍附 `crisisCard`；站外联系方式/敏感词 400 `COMMON_PARAM_INVALID` 拦截且消息不入库，违规事件 REQUIRES_NEW 独立事务落库并脱敏摘要；`submitComplaint` 落地 API-SESSION-13 `POST /api/v1/app/sessions/{id}/complaints`：参与方校验、越权 404、reason/evidence 校验、每人每日 10 次限流、TC 单号+SLA 24h/72h、复用 `complaint_ticket`/`ticket_event`（SUBMIT/USER），响应含初始 progress；`retention.months` 默认 6 下限 6，`cleanupRetention` 清理超期 message/call_record（保留 conversation/order/content_safety_event），`@EnableScheduling` 每日 03:30 执行）；`ZhishanImConfiguration`/`ImMessageService`/`ImController` 注入接入，旧 5/6 参构造与 M0 骨架 `ContentSafetyService()` 保留兼容；`moderation.image_ocr`/`moderation.voice_asr` 默认 false 未接外部服务；新增 `ContentSafetyServiceTest` 6 tests + `ContentSafetyPersistenceIT` 1 test 并同步 L3/CI/E2E 清单（L3 15→16 IT、19→20 tests），不新增 API op/固定 30 错误码/审计动作，冻结文档未改（DCF-029）。
+- 验证（EVD-172）：干净库 `./scripts/verify-all.sh` rc=0 → `ALL_DOC_CHECKS_PASS` → L1 543 tests 0 failures/0 errors/0 skips → `API_CONTRACT_PASS`（127/120/30/294+38）→ `L2_CONTRACT_PASS` → `L3_INTEGRATION_PASS`（16 IT / 20 tests；`ContentSafetyPersistenceIT` 1 test 0.144s）→ `L4_INVARIANTS_PASS: 20/20 项 0 违例` → `VERIFY_ALL_PASS`；四道文档门禁 rc=0（MATRIX 332 行 0 警告）。
+- 待猛爷拍板：**无强制阻断**（DCF-013~029 已按建议实施待复核；DCF-029 记录 V18 内容安全事件表、危机/站外/敏感词策略、API-SESSION-13 投诉举报、留存清理、OCR/ASR 开关默认关闭与登记册 TK-055 TC 列错配以 TC-041/TC-042 为准）。
+- 边界：V18 表为 DATA-001 运行期补充；图片 OCR/语音转写未接外部服务；用户端工单进度查询无独立 API op（提交响应返回初始进度）；无新 API op/固定错误码/审计动作；冻结文档未改（DCF-029）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-content-safety.md；证据：EVD-172；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK054 来访管理完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~054，EVD-145~171）完成；**下一步 TK-055 内容安全与消息留存 → TK-056~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-054 提交；证据 EVD-171）。

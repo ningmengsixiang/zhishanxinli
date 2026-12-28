@@ -3,8 +3,10 @@ package com.ruoyi.zhishan.im;
 import com.ruoyi.zhishan.common.ApiResponse;
 import com.ruoyi.zhishan.common.auth.AuthContext;
 import com.ruoyi.zhishan.common.web.WebSupport;
+import com.ruoyi.zhishan.safety.ContentSafetyService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,10 +26,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class ImController {
     private final ImSessionService sessions;
     private final ImMessageService messages;
+    private final ContentSafetyService safety;
 
     public ImController(ImSessionService sessions, ImMessageService messages) {
+        this(sessions, messages, null);
+    }
+
+    @Autowired
+    public ImController(ImSessionService sessions, ImMessageService messages, ContentSafetyService safety) {
         this.sessions = sessions;
         this.messages = messages;
+        this.safety = safety;
     }
 
     /** API-SESSION-01：会话列表与未读数（type=ORDER/PRESALE；cursor=s:<offset>）。 */
@@ -72,6 +81,15 @@ public class ImController {
     public ApiResponse<Map<String, Object>> recall(@PathVariable("id") long id, HttpServletRequest http) {
         AuthContext ctx = WebSupport.currentUser();
         return ApiResponse.ok(messages.recall(ctx.userId(), id), WebSupport.trace(http));
+    }
+
+    /** API-SESSION-13：投诉 / 举报（仅会话参与方；body: reason 必填，evidence 可选；落 complaint_ticket + ticket_event）。 */
+    @PostMapping("/sessions/{id}/complaints")
+    public ApiResponse<Map<String, Object>> complaint(@PathVariable("id") long id,
+                                                      @RequestBody(required = false) Map<String, Object> body,
+                                                      HttpServletRequest http) {
+        AuthContext ctx = WebSupport.currentUser();
+        return ApiResponse.ok(safety.submitComplaint(ctx.userId(), id, body), WebSupport.trace(http));
     }
 
     /** API-SESSION-06：标记已读（lastSeq；只增不减）。 */

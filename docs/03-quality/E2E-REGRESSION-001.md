@@ -10,6 +10,7 @@ changelog:
   - 1.0.0 | 2026-12-28 | TK-051 初版：全链路 E2E 回归清单（L3 13 IT）+ 不变量巡检（INV-01~20）+ 全量 TC 对照口径
   - 1.1.0 | 2026-12-28 | TK-052：SecurityPerfIT（TC-PERM-01 越权 404 / 敏感数据 / 日志脱敏 / 并发下单 / 并发消息 / 8.4 性能基线）并入 L3，L3 13→14 IT、17→18 tests
   - 1.1.0 | 2026-12-28 | TK-054：VisitorPersistenceIT（API-COUNSELOR-16 / TC-095 来访列表筛选排序、有服务关系隔离、来访主页与越权 404）并入 L3，L3 14→15 IT、18→19 tests
+  - 1.1.0 | 2026-12-28 | TK-055：ContentSafetyPersistenceIT（TC-041 危机干预卡片与内容安全事件 / TC-042 站外导流拦截与违规事件 / API-SESSION-13 投诉举报 / NFR-010 默认开关 / 留存清理）并入 L3，L3 15→16 IT、19→20 tests
 ---
 
 # E2E-REGRESSION-001 全链路 E2E 与不变量回归清单
@@ -32,7 +33,7 @@ changelog:
 | `python3 scripts/verify-invariants.py` | 巡检脚本 | 支持环境变量 `ZHISHAN_DB_HOST/PORT/USER/PASSWORD/NAME`、`ZHISHAN_MYSQL_BIN` 覆盖连接；错误连接退出 2 |
 | `./scripts/verify-all.sh` | 全门禁 | L0→L1→L2→L3→L4；`--skip-l3` 时同步跳过 L4 并显式打印 `L4_INVARIANTS_SKIPPED` |
 
-## 3. 全链路 E2E 回归清单（L3：14 个 IT 类）
+## 3. 全链路 E2E 回归清单（L3：16 个 IT 类）
 
 | # | IT 类 | 覆盖全链路 | 对应 TC 域 |
 | --- | --- | --- | --- |
@@ -50,7 +51,8 @@ changelog:
 | 12 | `ContentPersistenceIT` | 首页运营位生效过滤、心理百科分类分页/草稿下架不可见、管理端更新运营位/上下架联动 | TC-086~089 |
 | 13 | `AdminPersistenceIT` | 管理端 TK-041~050 全链路：登录锁定→RBAC/数据范围→审核/用户/咨询师→商品内容测评→订单退款派单→工单调阅→提现对账导出→系统配置→看板指标与受控导出 | TC-058~065、TC-070~072、TC-076~082、TC-100 |
 | 14 | `VisitorPersistenceIT` | 来访列表仅展示有服务关系来访者（未支付取消单排除）→ 履约进度/距上次服务/快捷标签/关键词筛选与排序 → 卡片昵称/总订单数/业务类型标签 → 来访主页资料/统计/订单历史/咨询记录/评价 → 非咨询师 403、无关系来访者 404 不泄露 | TC-095 |
-| 15 | `SecurityPerfIT` | 越权访问订单/会话/消息/记录统一 404 且不泄露手机号/问题描述/消息正文；资料手机号脱敏；100 并发同抢一时段仅 1 单成功其余 409；10 并发同会话发消息 seq 不重不漏；日志无敏感明文；订单详情 P95≤300ms / 50 条消息列表 P95≤500ms / 发送可见 P95≤1s | TC-PERM-01、PRD 8.3/8.4 |
+| 15 | `ContentSafetyPersistenceIT` | 服务中会话用户发自伤高风险词 → 消息放行 + 危机干预热线卡片（12356 + 求助入口）+ 内容安全事件（CRISIS/OPEN）→ 消息列表刷新仍带卡片；咨询师发手机号/微信号 → 400 拦截 + 违规事件（OFF_SITE/BLOCK，明文脱敏、消息不落库）；敏感词拦截；投诉/举报落 complaint_ticket + ticket_event（参与方校验 404、参数 400、越权不泄露）；默认开关 text=true / image_ocr=false / voice_asr=false / retention=6；留存清理删除超期 message / call_record、保留期内消息保留 | TC-041、TC-042、NFR-010 |
+| 16 | `SecurityPerfIT` | 越权访问订单/会话/消息/记录统一 404 且不泄露手机号/问题描述/消息正文；资料手机号脱敏；100 并发同抢一时段仅 1 单成功其余 409；10 并发同会话发消息 seq 不重不漏；日志无敏感明文；订单详情 P95≤300ms / 50 条消息列表 P95≤500ms / 发送可见 P95≤1s | TC-PERM-01、PRD 8.3/8.4 |
 
 ## 4. 不变量巡检清单（L4：INV-01 ~ INV-20）
 

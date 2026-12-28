@@ -5,6 +5,7 @@ import com.ruoyi.zhishan.counselor.mapper.CounselorMapper;
 import com.ruoyi.zhishan.im.mapper.ImMapper;
 import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.order.mapper.OrderMapper;
+import com.ruoyi.zhishan.safety.ContentSafetyService;
 import com.ruoyi.zhishan.serving.ServiceTimerService;
 import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
@@ -36,8 +37,8 @@ public class ZhishanImConfiguration {
     public ImMessageService imMessageService(ImMapper imMapper, SessionGuard sessionGuard,
                                              @Value("${zhishan.im.recall-minutes:2}") int recallMinutes,
                                              @Value("${zhishan.presale.daily-message-limit:20}") int presaleDailyLimit,
-                                             NotifyEventPublisher notifyEventPublisher) {
+                                             NotifyEventPublisher notifyEventPublisher, ContentSafetyService contentSafetyService) {
         return new ImMessageService(imMapper, sessionGuard, recallMinutes, presaleDailyLimit, Clock.systemUTC(),
-                notifyEventPublisher);
+                notifyEventPublisher, contentSafetyService);
     }
 }

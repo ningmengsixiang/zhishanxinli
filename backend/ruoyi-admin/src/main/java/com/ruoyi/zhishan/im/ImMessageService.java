@@ -5,6 +5,7 @@ import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.JsonUtil;
 import com.ruoyi.zhishan.common.error.ErrorCode;
 import com.ruoyi.zhishan.im.mapper.ImMapper;
+import com.ruoyi.zhishan.safety.ContentSafetyService;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -46,19 +47,27 @@ public class ImMessageService {
     private final Clock clock;
     /** M8 推送占位：新消息 → NEW_MESSAGE；默认 noop 兼容旧装配。 */
     private final NotifyEventPublisher events;
+    /** TK-055 内容安全（文本敏感词 / 站外导流 / 危机干预）；旧单测构造可为 null（等价关闭）。 */
+    private final ContentSafetyService safety;
 
     public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock) {
-        this(mapper, guard, recallMinutes, presaleDailyLimit, clock, NotifyEventPublisher.noop());
+        this(mapper, guard, recallMinutes, presaleDailyLimit, clock, NotifyEventPublisher.noop(), null);
     }
 
     public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock,
                             NotifyEventPublisher events) {
+        this(mapper, guard, recallMinutes, presaleDailyLimit, clock, events, null);
+    }
+
+    public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock,
+                            NotifyEventPublisher events, ContentSafetyService safety) {
         this.mapper = mapper;
         this.guard = guard;
         this.recallMinutes = recallMinutes <= 0 ? 2 : recallMinutes;
         this.presaleDailyLimit = presaleDailyLimit <= 0 ? 20 : presaleDailyLimit;
         this.clock = clock;
         this.events = events == null ? NotifyEventPublisher.noop() : events;
+        this.safety = safety;
     }
 
     public int recallMinutes() { return recallMinutes; }
@@ -82,6 +91,11 @@ public class ImMessageService {
         if (existing != null) return view(existing, true);
 
         Payload payload = parsePayload(in);
+        ContentSafetyService.Screening screen = safety == null ? null : safety.screen(p.role(), payload.type(), payload.text());
+        if (screen != null && screen.blocked()) {
+            safety.recordBlocked(screen, sessionId, conv.getOrderId(), userId, p.role(), conv.getUserId(), payload.text());
+            throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, screen.prompt());
+        }
         LocalDateTime now = nowLocal();
         if (ImConversationRow.TYPE_PRESALE.equals(conv.getType()) && SessionGuard.ROLE_USER.equals(p.role())) {
             int sentToday = mapper.countUserTextSince(sessionId, userId, now.toLocalDate().atStartOfDay());
@@ -115,7 +129,14 @@ public class ImMessageService {
         mapper.touchConversation(sessionId, now);
         events.publish("NEW_MESSAGE", "MESSAGE", row.getId(),
                 "{\"messageId\":" + row.getId() + ",\"sessionId\":" + sessionId + ",\"senderId\":" + userId + "}");
-        return view(row, false);
+        Map<String, Object> out = view(row, false);
+        if (screen != null && screen.crisis()) {
+            long eventId = safety.record(screen, sessionId, conv.getOrderId(), userId, p.role(), row.getId(),
+                    conv.getUserId(), payload.text());
+            out.put("safety", safety.safetyView(eventId, screen, now));
+            out.put("crisisCard", safety.crisisCardForSession(sessionId));
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------ 撤回消息（API-SESSION-05）
@@ -222,6 +243,10 @@ public class ImMessageService {
         out.put("latestSeq", latestSeq);
         out.put("hasMore", hasMore);
         out.put("nextCursor", nextCursor);
+        if (safety != null) {
+            Map<String, Object> crisisCard = safety.crisisCardForSession(sessionId);
+            if (crisisCard != null) out.put("crisisCard", crisisCard);
+        }
         return out;
     }
 
@@ -290,7 +315,7 @@ public class ImMessageService {
         return parsed;
     }
 
-    private record Payload(String type, String stored) {}
+    private record Payload(String type, String stored, String text) {}
 
     private Payload parsePayload(Map<String, Object> body) {
         String type = asString(body.get("type"));
@@ -308,7 +333,7 @@ public class ImMessageService {
                 if (text.isEmpty() || text.length() > MAX_TEXT_LEN) {
                     throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "消息内容需为 1–" + MAX_TEXT_LEN + " 字");
                 }
-                return new Payload(ImMessageRow.TYPE_TEXT, text);
+                return new Payload(ImMessageRow.TYPE_TEXT, text, text);
             }
             case ImMessageRow.TYPE_IMAGE -> {
                 if (!(content instanceof Map<?, ?> m)) {
@@ -326,7 +351,7 @@ public class ImMessageService {
                 }
                 Map<String, Object> stored = new LinkedHashMap<>();
                 stored.put("urls", urls);
-                return new Payload(ImMessageRow.TYPE_IMAGE, JsonUtil.toJson(stored));
+                return new Payload(ImMessageRow.TYPE_IMAGE, JsonUtil.toJson(stored), null);
             }
             case ImMessageRow.TYPE_VOICE -> {
                 if (!(content instanceof Map<?, ?> m)) {
@@ -341,7 +366,7 @@ public class ImMessageService {
                 Map<String, Object> stored = new LinkedHashMap<>();
                 stored.put("url", url);
                 stored.put("durationSec", dur);
-                return new Payload(ImMessageRow.TYPE_VOICE, JsonUtil.toJson(stored));
+                return new Payload(ImMessageRow.TYPE_VOICE, JsonUtil.toJson(stored), null);
             }
             default -> throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "不支持的消息类型");
         }
