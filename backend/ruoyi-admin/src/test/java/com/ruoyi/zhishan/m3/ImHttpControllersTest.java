@@ -190,13 +190,13 @@ class ImHttpControllersTest {
                         .contentType(MediaType.APPLICATION_JSON).content(body(sendBody("p-1", "TEXT", "hi"))))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("CALL_OUTSIDE_SERVICE"));
-        // 非参与方 → 403
+        // 非参与方 → 404（TC-PERM-01）
         mvc.perform(withToken(get("/api/v1/app/sessions/" + servingSession), strangerToken))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         mvc.perform(withToken(post("/api/v1/app/sessions/" + servingSession + "/messages"), strangerToken)
                         .contentType(MediaType.APPLICATION_JSON).content(body(sendBody("s-1", "TEXT", "hi"))))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
         // 参数校验 → 400
         mvc.perform(withToken(post("/api/v1/app/sessions/" + servingSession + "/messages"), userToken)

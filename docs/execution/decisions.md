@@ -410,3 +410,18 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报；DCF-013~024 均按建议实施）；TK-051 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 全链路 E2E 与不变量巡检落地：INV-01~20 20/20 PASS 0 违例接入 verify-all/CI；`verify-e2e.sh` 输出 E2E_PASS；回归清单与 EVD-168 落盘；下一步 TK-052 性能冒烟与安全自检 |
+
+## DCF-026 · M11-TK052 性能冒烟与安全自检：越权访问统一 404、并发消息行锁、日志脱敏与性能基线（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-026 |
+| 日期 | 2026-12-28 |
+| 类型 | security-contract-clarification + concurrency-fix + logging-hardening |
+| 发现 | ① PRD TC-PERM-01 要求用户 A 访问用户 B 的订单、会话、消息、记录及咨询师访问无服务关系会话「全部 404，不泄露对象是否存在」，PRD 8.3 同样要求越权统一 404；但既有实现使用 403 AUTH_FORBIDDEN（`OrderQueryService.detail`、`SessionGuard.requireParticipant`、`OrderService`/`PaymentService` 订单归属、`EndService.listRecords`、`OrderEvaluationService` 越权分支），既有单测/IT 按 403 断言；② 固定 30 个错误码（API-001）无 NOT_FOUND/404 专用码；③ 同会话 10 并发发送消息时 `ImMessageService.send` 取 `MAX(seq)+1` 并发写 `message` 触发 InnoDB deadlock（duplicate key/锁升级），部分请求 500 级异常，违反 PRD 8.4「10 并发发送不丢消息且 seq 无重复」；④ `application.yml` 的 `logging.level.com.ruoyi: debug` 会输出 MyBatis SQL 参数，存在明文手机号/消息正文入日志风险（PRD 8.3/10.1）；⑤ L3 `verify-l3.sh` 与 CI 的 13 个 IT 列表未包含性能/安全自检；⑥ 消息列表默认 `limit=20`，PRD 8.4「会话消息列表（50 条）」需显式 `?limit=50` 口径 |
+| 证据 | PRD TC-PERM-01 / 8.3 / 8.4 / 10.1；`docs/02-design/API-001.openapi.yaml` info.x-error-codes（30 个固定错误码）；`ApiException.java`、`SessionGuard.java`、`OrderQueryService.java`、`OrderService.java`、`PaymentService.java`、`EndService.java`、`OrderEvaluationService.java`、`ImMessageService.java`、`ImMapper.java`、`application.yml`；`SecurityPerfIT.java`；EVD-169 |
+| 影响 | 越权对象访问的 HTTP 状态码由 403 改为 404（错误码仍为固定枚举 `AUTH_FORBIDDEN`，消息统一「资源不存在」）；角色不符保持 403；订单详情/会话详情/消息/记录/评价等越权接口行为；并发发消息串行化与 seq 分配；运行日志级别；L3/CI 测试名单与回归清单 |
+| 建议 | ① 新增 `ApiException.hiddenNotFound()` = `new ApiException(ErrorCode.AUTH_FORBIDDEN.name(), 404, "资源不存在")`，复用固定 30 错误码、不新增错误码/不改 API-001，凡「非本人/无服务关系访问他人订单、会话、消息、记录、评价」统一走该异常；② 角色不符仍 403 AUTH_FORBIDDEN：订单本人/非咨询师执行咨询师拒单等动作（`OrderService.requireCounselorOwner`）、非咨询师回复评价（`OrderEvaluationService.reply`）、咨询师撤回用户消息（`ImMessageService.recall`）、咨询师/发起人角色限制动作保持；③ `SessionGuard.requireParticipant` 非参与方改为 404；`OrderQueryService.detail` 非订单双方改 404；`OrderService.cancel/addAppointment` 非订单本人改 404；`PaymentService.payParams` 非本人改 404；`EndService.listRecords` 非订单双方改 404；`OrderEvaluationService.submit` 非订单本人改 404；④ 并发消息：`ImMessageService.send` 事务内首条 SQL 调用 `ImMapper.lockConversation(sessionId)`（`SELECT ... FROM conversation WHERE id = #{id} FOR UPDATE`）锁会话行，再 `guard.requireParticipant` 与 `MAX(seq)+1`，保证同会话并发发送串行化、seq 不重不漏、避免 InnoDB deadlock；`ImFakes.ImMapperFake` 补 `lockConversation` 委托；⑤ `application.yml` 的 `logging.level.com.ruoyi` 由 `debug` 改 `info`，避免 SQL 参数打印敏感明文；SecurityPerfIT 挂 Logback root `ListAppender` 断言流程日志无明文手机号/身份证号/问题描述/消息正文；⑥ 新增 `SecurityPerfIT` 单测方法 `tcPerm01AndPerfBaselineSelfCheck`：资料手机号脱敏、8 个越权请求 404+无敏感泄露+不落库、100 并发同 slot 仅 1 成功其余 99 个 409 ORDER_SLOT_UNAVAILABLE、10 并发同会话消息 seq 唯一 10 条、50 条消息列表（`?limit=50`，total=50/items=50）、订单详情 P95≤300ms / 50 条列表 P95≤500ms / 发送可见 P95≤1s（真实 HTTP + 接收方可见最新消息）、日志脱敏；⑦ 测试工具：并发线程池 128、并发用户以本轮唯一 `runPrefix` 查回 100 个 id；⑧ 仅将既有单测/IT 中越权对象访问的 403 状态断言改为 404（M2Http 2、ImHttp 2、ServingHttp 1、ImPersistenceIT 1、ServingPersistenceIT 2、EvaluationPersistenceIT 1），角色 403 断言保持；⑨ `scripts/verify-l3.sh`、`.github/workflows/m0-smoke.yml` 的 IT 名单追加 `SecurityPerfIT`，`scripts/verify-e2e.sh` 与 `docs/03-quality/E2E-REGRESSION-001.md` 更新为 14 IT / 18 tests；不改表结构/迁移/API op/固定错误码/审计枚举/冻结文档 |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报；DCF-013~025 均按建议实施）；TK-052 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 越权对象统一 HTTP 404（沿用固定错误码 AUTH_FORBIDDEN，不新增错误码），角色不符保持 403；同会话并发消息用 conversation 行锁串行化修复 InnoDB 死锁，10 并发 seq 唯一；日志级别 info 并完成日志脱敏断言；8.4 性能基线实测 P95 均低于阈值；SecurityPerfIT 并入 L3/CI；EVD-169；下一步 TK-053 运营管理端端到端验收 |

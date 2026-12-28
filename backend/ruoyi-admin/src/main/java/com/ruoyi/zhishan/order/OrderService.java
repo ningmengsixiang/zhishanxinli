@@ -391,7 +391,7 @@ public class OrderService {
         LocalDateTime now = nowLocal();
         OrderRow order = orders.findById(orderId);
         if (order == null) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "订单不存在");
-        if (!Objects.equals(order.getUserId(), userId)) throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权操作该订单");
+        if (!Objects.equals(order.getUserId(), userId)) throw ApiException.hiddenNotFound();
         String rs = trimToNull(reason);
         if (rs == null) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "请填写取消原因");
         if (rs.length() > 500) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "取消原因过长");
@@ -492,7 +492,7 @@ public class OrderService {
         LocalDateTime now = nowLocal();
         OrderRow order = orders.findById(orderId);
         if (order == null) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "订单不存在");
-        if (!Objects.equals(order.getUserId(), userId)) throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权操作该订单");
+        if (!Objects.equals(order.getUserId(), userId)) throw ApiException.hiddenNotFound();
         if (slotId == null) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "请选择预约时段");
         if (!ConsultOrderStatus.PENDING_CONSULT.name().equals(order.getStatus())) {
             throw new ApiException(ErrorCode.ORDER_STATE_CONFLICT, "当前订单状态不可预约");
@@ -655,8 +655,12 @@ public class OrderService {
 
     private void requireCounselorOwner(OrderRow order, long userId) {
         CounselorRow c = order.getCounselorId() == null ? null : counselors.findById(order.getCounselorId());
-        if (c == null || c.getUserId() == null || c.getUserId().longValue() != userId) {
-            throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权操作该订单");
+        // 订单本人/非咨询师角色在自有可见订单上执行咨询师动作 → 403 角色权限；非订单咨询师访问他人订单 → 404 不泄露对象存在。
+        if (c == null || Objects.equals(order.getUserId(), userId)) {
+            throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "仅咨询师可操作该订单");
+        }
+        if (c.getUserId() == null || c.getUserId().longValue() != userId) {
+            throw ApiException.hiddenNotFound();
         }
     }
 

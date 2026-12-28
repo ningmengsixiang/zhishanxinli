@@ -314,8 +314,8 @@ class ServingPersistenceIT {
         assertEquals(1, ((Number) JsonPath.read(callsList.body(), "$.data.total")).intValue());
         assertEquals("ENDED", JsonPath.read(callsList.body(), "$.data.items[0].status"));
         assertEquals("已结束", JsonPath.read(callsList.body(), "$.data.items[0].statusLabel"));
-        // 外人拉通话记录 → 403
-        assertEquals(403, send("GET", "/api/v1/app/sessions/" + sessionId + "/calls", null, outsider.token()).statusCode());
+        // 外人拉通话记录 → 404（TC-PERM-01）
+        assertEquals(404, send("GET", "/api/v1/app/sessions/" + sessionId + "/calls", null, outsider.token()).statusCode());
 
         // 3) 加时申请：15 分钟 / 1500 分 / PENDING / expires_at ≈ +120s
         HttpResponse<String> extraReq = send("POST", "/api/v1/app/sessions/" + sessionId + "/extra-time", body(Map.of("minutes", 15)), user.token());
@@ -414,7 +414,7 @@ class ServingPersistenceIT {
         assertEquals("职业压力", JsonPath.read(records.body(), "$.data.items[0].payload.topic"));
         assertEquals(200, send("GET", "/api/v1/app/orders/" + orderId + "/records", null, counselor.token()).statusCode());
         HttpResponse<String> outsiderRecords = send("GET", "/api/v1/app/orders/" + orderId + "/records", null, outsider.token());
-        assertEquals(403, outsiderRecords.statusCode(), outsiderRecords.body());
+        assertEquals(404, outsiderRecords.statusCode(), outsiderRecords.body());
         assertEquals("AUTH_FORBIDDEN", JsonPath.read(outsiderRecords.body(), "$.code"));
 
         // ---------- 订单 2：/sessions/{id}/end 手动结束（咨询订单仅咨询师） ----------

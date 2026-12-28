@@ -35,7 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
  *   order 摘要（订单号 / 状态 / 方式 / 商品名 / 最近预约）、inputEnabled 与 inputDisabledReason、viewerRole。
  * - remainingSec：订单会话 SERVING 且 startedAt 非空时 = max(0, base + extra − 已用秒数)（读取 conversation.base_duration_sec /
  *   extra_duration_sec，base 缺省回退订单快照 duration_min×60）；PENDING 尚未开始为 null；ENDED/只读为 0；售前私聊恒为 null。
- * - 会话守卫由 {@link SessionGuard} 统一实现；列表只返回参与方会话，详情非参与方 403 AUTH_FORBIDDEN。
+ * - 会话守卫由 {@link SessionGuard} 统一实现；列表只返回参与方会话，详情非参与方 404（TC-PERM-01）。
  */
 public class ImSessionService {
     public static final int PAGE_SIZE = 20;

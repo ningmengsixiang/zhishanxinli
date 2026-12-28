@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK052 性能冒烟与安全自检（越权对象统一 404、同会话并发消息行锁、日志脱敏、100 并发下单/10 并发消息/8.4 性能基线、SecurityPerfIT 并入 L3/CI，EVD-169）
   - 1.1.0 | 2026-12-28 | M11-TK051 全链路 E2E 与不变量巡检（13 IT + INV-01~20 门禁接入 verify-all/CI，EVD-168）
   - 1.1.0 | 2026-12-28 | M11-TK050 运营数据看板、指标口径、权限数据范围与受控导出（API-ADMIN-03/27，EVD-167）
   - 1.1.0 | 2026-12-28 | M11-TK049 系统配置（分组/草稿/发布/双人复核/版本/回滚/优惠券占位/V17）完成（EVD-166）
@@ -34,7 +35,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK051 全链路 E2E 与不变量巡检完成）
+## 当前状态（2026-12-28 · M11-TK052 性能冒烟与安全自检完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~052，EVD-145~169）完成；**下一步 TK-053 运营管理端端到端验收 → TK-054~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-052 提交；证据 EVD-169）。
+- TK-052 内容：越权访问他人对象统一 HTTP 404（新增 `ApiException.hiddenNotFound()`，复用固定错误码 `AUTH_FORBIDDEN` + 消息「资源不存在」，不新增第 31 个错误码；`SessionGuard.requireParticipant` / `OrderQueryService.detail` / `OrderService.cancel`/`addAppointment`/`requireCounselorOwner` 非订单咨询师 / `PaymentService.payParams` / `EndService.listRecords` / `OrderEvaluationService.submit`/`reply` 非所属咨询师）；角色不符保持 403（订单本人/非咨询师执行咨询师动作、非咨询师回复评价、咨询师撤回用户消息、加时自我响应等）；同会话并发发消息在 `ImMessageService.send` 首条 SQL 以 `ImMapper.lockConversation` 行锁 conversation（`SELECT ... FOR UPDATE`）串行化，修复 10 并发 duplicate-seq InnoDB deadlock、seq 不重不漏；`application.yml` `logging.level.com.ruoyi` debug→info 避免 SQL 参数/消息正文入日志，SecurityPerfIT 挂 Logback ListAppender 断言日志无明文手机号/身份证号/问题描述/消息正文；新增 `SecurityPerfIT` 覆盖 TC-PERM-01 8 个越权请求 404+无泄露、资料手机号脱敏、100 并发同 slot（1 成功 / 99 个 409 ORDER_SLOT_UNAVAILABLE / 1 单 1 预约）、10 并发消息 10 unique seq、50 条消息列表 `?limit=50` total/items=50、订单详情 P95≤300ms / 消息列表 P95≤500ms / 发送可见 P95≤1s（真实 HTTP + 接收方可见最新消息）；`verify-l3.sh` 与 CI `s1-persistence-it` 追加 SecurityPerfIT（13→14 IT，17→18 tests）；既有 8 处越权对象 403 状态断言改 404（角色 403 保留）；`E2E-REGRESSION-001` 升 1.1.0；无新迁移/op/错误码/审计枚举，冻结文档未改。
+- 验证（EVD-169）：干净库 `./scripts/verify-all.sh` rc=0 → `ALL_DOC_CHECKS_PASS` → L1 534 tests 0 failures/0 errors/0 skips → `API_CONTRACT_PASS`（127/120/30/294+38）→ `L2_CONTRACT_PASS` → `L3_INTEGRATION_PASS`（14 IT 18 tests；SELFCHECK_PERF orderDetailP95=4.23ms messageList50P95=3.88ms messageSendP95=4.84ms；concurrentOrder ok=1 conflict=99；concurrentMsg=10 uniqueSeq=10；logEvents=1）→ `L4_INVARIANTS_PASS: 20/20 项 0 违例` → `VERIFY_ALL_PASS`；四道文档门禁 rc=0（MATRIX 332 行 0 警告）。
+- 待猛爷拍板：**无强制阻断**（DCF-013~026 已按建议实施待复核；DCF-026 记录越权对象 404 口径、固定错误码复用、并发消息行锁、日志脱敏与 L3/CI 接入）。
+- 边界：业务代码仅限越权状态码/并发发消息锁/日志级别修复，其余为测试/验证脚本/CI/文档；不改表结构/契约/固定枚举；冻结文档未改（DCF-026）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-security-perf.md；证据：EVD-169；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK051 全链路 E2E 与不变量巡检完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~051，EVD-145~168）完成；**下一步 TK-052 性能冒烟与安全自检 → TK-053~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-051 提交；证据 EVD-168）。

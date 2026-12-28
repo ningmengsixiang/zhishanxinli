@@ -212,9 +212,9 @@ class ServingHttpControllersTest {
                 .andExpect(jsonPath("$.data.items[0].payload.clientName").value("李四"))
                 .andExpect(jsonPath("$.data.items[0].payload.summary").value("完成沟通演练"));
 
-        // 非订单双方不能查看
+        // 非订单双方不能查看 → 404（TC-PERM-01）
         mvc.perform(withToken(get("/api/v1/app/orders/" + serving.orderId() + "/records"), strangerToken))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
     }
 

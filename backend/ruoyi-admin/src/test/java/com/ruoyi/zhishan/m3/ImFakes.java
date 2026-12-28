@@ -75,6 +75,10 @@ public final class ImFakes {
             return conversations.containsKey(id) ? copyConv(conversations.get(id)) : null;
         }
 
+        @Override public ImConversationRow lockConversation(long id) {
+            return findConversation(id);
+        }
+
         @Override public ImConversationRow findOrderConversation(long orderId) {
             for (ImConversationRow c : conversations.values()) {
                 if (ImConversationRow.TYPE_ORDER.equals(c.getType()) && c.getOrderId() != null && c.getOrderId() == orderId) {

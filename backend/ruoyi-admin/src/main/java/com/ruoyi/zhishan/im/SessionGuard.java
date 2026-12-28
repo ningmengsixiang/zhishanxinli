@@ -8,7 +8,7 @@ import com.ruoyi.zhishan.im.mapper.ImMapper;
 
 /**
  * 会话守卫（TK-025；SDD §4.3 / §5.3；PRD 7.2 / 7.3 / 7.5；TC-037 / TC-040）：
- * - 参与方校验：仅会话的用户本人或该会话对应的咨询师可读可发；否则 403 AUTH_FORBIDDEN；会话不存在 400 COMMON_PARAM_INVALID。
+ * - 参与方校验：仅会话的用户本人或该会话对应的咨询师可读可发；否则 404（TC-PERM-01 / PRD 8.3，越权统一 404 不泄露对象存在）；会话不存在 400 COMMON_PARAM_INVALID。
  * - 只读判定：conversation.read_only=1 或 status=ENDED → 409 SESSION_READ_ONLY「会话已结束，仅可查看」。
  * - 服务时段判定：订单会话仅 SERVING（服务中）可收发；PENDING（服务尚未开始）→ 409 CALL_OUTSIDE_SERVICE「当前不在服务时间内」；
  *   售前私聊 OPEN 可收发、不计时不计费（SDD §4.3）。
@@ -41,7 +41,7 @@ public final class SessionGuard {
         if (my != null && conv.getCounselorId() != null && conv.getCounselorId().equals(my.getId())) {
             return new Participant(conv, ROLE_COUNSELOR, my);
         }
-        throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权执行该操作");
+        throw ApiException.hiddenNotFound();
     }
 
     /** 发送消息 / 发起通话前的统一守卫：只读 → SESSION_READ_ONLY；订单会话未到服务中 → CALL_OUTSIDE_SERVICE。 */

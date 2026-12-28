@@ -278,14 +278,14 @@ class EvaluationPersistenceIT {
         assertEquals(200, record.statusCode(), record.body());
         assertEquals("PENDING_EVALUATE", j.queryForObject("SELECT status FROM service_order WHERE id = ?", String.class, orderId));
 
-        // 1) 提交评价：外人 403；用户成功
+        // 1) 提交评价：外人 404（TC-PERM-01 越权对象）；用户成功
         Map<String, Object> evalReq = new LinkedHashMap<>();
         evalReq.put("rating", 5);
         evalReq.put("tags", List.of("专业耐心", "很有帮助"));
         evalReq.put("content", "咨询后情绪稳定很多，谢谢温老师");
         evalReq.put("anonymous", false);
         HttpResponse<String> outsiderSubmit = send("POST", "/api/v1/app/orders/" + orderId + "/evaluation", body(evalReq), outsider.token());
-        assertEquals(403, outsiderSubmit.statusCode(), outsiderSubmit.body());
+        assertEquals(404, outsiderSubmit.statusCode(), outsiderSubmit.body());
         assertEquals("AUTH_FORBIDDEN", JsonPath.read(outsiderSubmit.body(), "$.code"));
 
         HttpResponse<String> submitted = send("POST", "/api/v1/app/orders/" + orderId + "/evaluation", body(evalReq), user.token());

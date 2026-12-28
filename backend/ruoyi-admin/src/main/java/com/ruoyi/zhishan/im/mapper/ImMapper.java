@@ -28,6 +28,9 @@ public interface ImMapper {
 
     @Select("SELECT " + CONV_COLS + " FROM conversation WHERE id = #{id}")
     ImConversationRow findConversation(long id);
+    /** 行锁会话：同会话并发发消息串行化（先锁 conversation 再取 MAX(seq)，避免 seq 冲突/死锁，PRD 8.4）。 */
+    @Select("SELECT " + CONV_COLS + " FROM conversation WHERE id = #{id} FOR UPDATE")
+    ImConversationRow lockConversation(long id);
 
     @Select("SELECT " + CONV_COLS + " FROM conversation WHERE order_id = #{orderId} AND type = 'ORDER' LIMIT 1")
     ImConversationRow findOrderConversation(long orderId);

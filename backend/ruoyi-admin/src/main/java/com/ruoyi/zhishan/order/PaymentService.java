@@ -86,7 +86,7 @@ public class PaymentService {
         if (ch == null || !CHANNELS.contains(ch)) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "暂不支持该支付渠道");
         OrderRow order = orders.findById(orderId);
         if (order == null) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "订单不存在");
-        if (!Objects.equals(order.getUserId(), userId)) throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权操作该订单");
+        if (!Objects.equals(order.getUserId(), userId)) throw ApiException.hiddenNotFound();
         String status = order.getStatus();
         if (ConsultOrderStatus.PENDING_PAY.name().equals(status)) {
             if (order.getPayExpireAt() == null || !order.getPayExpireAt().isAfter(now)) {

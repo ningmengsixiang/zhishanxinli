@@ -115,9 +115,9 @@ class M2HttpControllersTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.permissions.canPay").value(true))
                 .andExpect(jsonPath("$.data.progress.steps.length()").value(5));
-        // 他人查看 → 403
+        // 他人查看 → 404（TC-PERM-01：越权统一 404 不泄露对象存在）
         mvc.perform(withToken(get("/api/v1/app/orders/" + orderId), otherToken))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
 
         // 支付回调（无 token 公开入口）→ 待确认
@@ -230,10 +230,10 @@ class M2HttpControllersTest {
                         .contentType(MediaType.APPLICATION_JSON).content(body(Map.of("slotId", 999999))))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("ORDER_STATE_CONFLICT"));
-        // 他人不能给该订单追加预约 → 403 AUTH_FORBIDDEN
+        // 他人不能给该订单追加预约 → 404（TC-PERM-01）
         mvc.perform(withToken(post("/api/v1/app/consult-orders/" + multi + "/appointments"), otherToken)
                         .contentType(MediaType.APPLICATION_JSON).content(body(Map.of("slotId", slot2))))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("AUTH_FORBIDDEN"));
     }
 }

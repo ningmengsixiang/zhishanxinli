@@ -8,29 +8,30 @@ owner: 测试负责人
 updated_at: 2026-12-28
 changelog:
   - 1.0.0 | 2026-12-28 | TK-051 初版：全链路 E2E 回归清单（L3 13 IT）+ 不变量巡检（INV-01~20）+ 全量 TC 对照口径
+  - 1.1.0 | 2026-12-28 | TK-052：SecurityPerfIT（TC-PERM-01 越权 404 / 敏感数据 / 日志脱敏 / 并发下单 / 并发消息 / 8.4 性能基线）并入 L3，L3 13→14 IT、17→18 tests
 ---
 
 # E2E-REGRESSION-001 全链路 E2E 与不变量回归清单
 
 ## 1. 一句话结论
 
-- **全链路 E2E = L3 真实库集成测试 + L4 不变量巡检**：一条命令 `./scripts/verify-e2e.sh` 依次执行 13 个持久化 IT（覆盖 S1~S4 + M2~M11 后端全链路）与 `INV-01~INV-20` 的只读 SQL 巡检，输出 `E2E_PASS`。
-- **一键全门禁**：`./scripts/verify-all.sh` 已接入 L4（L0 文档 → L1 单测 → L2 契约 → L3 流程 → L4 不变量），CI 的 `s1-persistence-it` job 在 13 个 IT 后追加 `L4 invariants patrol (INV-01~INV-20)`。
-- **全量 TC 口径**：`docs/03-quality/MATRIX.csv` 332 行全部 `通过`（行为 TC-001~100 + NFR TC-201~234），本轮不新增/不修改 TC，只把「E2E 流程回归」和「不变量巡检」固化为可重复执行的门禁；前端/运营端 UI 走查归 TK-053、TK-058~060，性能/安全自检归 TK-052。
+- **全链路 E2E = L3 真实库集成测试 + L4 不变量巡检**：一条命令 `./scripts/verify-e2e.sh` 依次执行 14 个持久化 IT（覆盖 S1~S4 + M2~M11 后端全链路）与 `INV-01~INV-20` 的只读 SQL 巡检，输出 `E2E_PASS`。
+- **一键全门禁**：`./scripts/verify-all.sh` 已接入 L4（L0 文档 → L1 单测 → L2 契约 → L3 流程 → L4 不变量），CI 的 `s1-persistence-it` job 在 14 个 IT 后追加 `L4 invariants patrol (INV-01~INV-20)`。
+- **全量 TC 口径**：`docs/03-quality/MATRIX.csv` 332 行全部 `通过`（行为 TC-001~100 + NFR TC-201~234），本轮不新增/不修改 TC，只把「E2E 流程回归」和「不变量巡检」固化为可重复执行的门禁；前端/运营端 UI 走查归 TK-053、TK-058~060，性能/安全自检已由 TK-052 SecurityPerfIT 并入 L3。
 - **巡检结果**：本地真实 MySQL 8.0（127.0.0.1:3307/zhishanxinli，Flyway V1→V17）20/20 项 PASS、0 违例；证据见 `docs/99-assets/evidence/EVD-168/`。
 
 ## 2. 执行入口
 
-> 前置：L3 的 13 个 IT 与既有 `verify-l3.sh` 一样按「干净库」断言种子/计数（非幂等重跑）。重复执行前先重置本地库：`mysql -h127.0.0.1 -P3307 -uroot -e "DROP DATABASE IF EXISTS zhishanxinli; CREATE DATABASE zhishanxinli DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" && ./scripts/dev-deps.sh init-db`；CI 每次用全新 MySQL service，天然满足。
+> 前置：L3 的 14 个 IT 与既有 `verify-l3.sh` 一样按「干净库」断言种子/计数（非幂等重跑）。重复执行前先重置本地库：`mysql -h127.0.0.1 -P3307 -uroot -e "DROP DATABASE IF EXISTS zhishanxinli; CREATE DATABASE zhishanxinli DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" && ./scripts/dev-deps.sh init-db`；CI 每次用全新 MySQL service，天然满足。
 
 | 命令 | 作用 | 说明 |
 | --- | --- | --- |
-| `./scripts/verify-e2e.sh` | L3 + L4 | 先跑 13 个 IT（必要时自动 `dev-deps.sh start/init-db`），再跑不变量巡检，末尾 `E2E_PASS`；与 L3 同口径，**需在干净库上执行** |
+| `./scripts/verify-e2e.sh` | L3 + L4 | 先跑 14 个 IT（必要时自动 `dev-deps.sh start/init-db`），再跑不变量巡检，末尾 `E2E_PASS`；与 L3 同口径，**需在干净库上执行** |
 | `./scripts/verify-l4.sh` | 仅 L4 | 调用 `python3 scripts/verify-invariants.py`（只读 SQL，0 违例退出 0） |
 | `python3 scripts/verify-invariants.py` | 巡检脚本 | 支持环境变量 `ZHISHAN_DB_HOST/PORT/USER/PASSWORD/NAME`、`ZHISHAN_MYSQL_BIN` 覆盖连接；错误连接退出 2 |
 | `./scripts/verify-all.sh` | 全门禁 | L0→L1→L2→L3→L4；`--skip-l3` 时同步跳过 L4 并显式打印 `L4_INVARIANTS_SKIPPED` |
 
-## 3. 全链路 E2E 回归清单（L3：13 个 IT 类）
+## 3. 全链路 E2E 回归清单（L3：14 个 IT 类）
 
 | # | IT 类 | 覆盖全链路 | 对应 TC 域 |
 | --- | --- | --- | --- |
@@ -47,6 +48,7 @@ changelog:
 | 11 | `AssessmentPersistenceIT` | 测评列表/详情（不泄分值/免责声明）→下单支付→断点保存恢复→提交生成报告 | TC-031~033、TC-208 |
 | 12 | `ContentPersistenceIT` | 首页运营位生效过滤、心理百科分类分页/草稿下架不可见、管理端更新运营位/上下架联动 | TC-086~089 |
 | 13 | `AdminPersistenceIT` | 管理端 TK-041~050 全链路：登录锁定→RBAC/数据范围→审核/用户/咨询师→商品内容测评→订单退款派单→工单调阅→提现对账导出→系统配置→看板指标与受控导出 | TC-058~065、TC-070~072、TC-076~082、TC-100 |
+| 14 | `SecurityPerfIT` | 越权访问订单/会话/消息/记录统一 404 且不泄露手机号/问题描述/消息正文；资料手机号脱敏；100 并发同抢一时段仅 1 单成功其余 409；10 并发同会话发消息 seq 不重不漏；日志无敏感明文；订单详情 P95≤300ms / 50 条消息列表 P95≤500ms / 发送可见 P95≤1s | TC-PERM-01、PRD 8.3/8.4 |
 
 ## 4. 不变量巡检清单（L4：INV-01 ~ INV-20）
 
@@ -77,9 +79,9 @@ changelog:
 
 | 范围 | 当前状态 | 口径 / 归属 |
 | --- | --- | --- |
-| TC-001~082 后端行为用例 | MATRIX 332/332 `通过`（历史 EVD-022~167） | 本轮 L3 13 IT 实际执行回归保证；L4 对数据不变量兜底 |
+| TC-001~082 后端行为用例 | MATRIX 332/332 `通过`（历史 EVD-022~167） | 本轮 L3 14 IT 实际执行回归保证；L4 对数据不变量兜底 |
 | TC-083~100 前端/管理端页面走查 | MATRIX 已登记 `通过`；界面走查与运营端回归分别归 TK-058~060、TK-053 | 本清单不替代页面走查；TK-053 将输出管理端全量 TC-ADMIN 回归 |
-| TC-201~234 NFR | MATRIX 已登记 `通过`；安全/性能自检归 TK-052 | L4 覆盖 NFR-013/014/015/016/232 等数据不变量 |
+| TC-201~234 NFR | MATRIX 已登记 `通过`；TC-PERM-01 与 8.3/8.4 安全性能基线由 TK-052 SecurityPerfIT 实库自检 | L4 覆盖 NFR-013/014/015/016/232 等数据不变量 |
 | MATRIX 校验 | 332 行、13 列、0 警告 | `python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 1.0.0` |
 
 ## 6. 失败排查提示

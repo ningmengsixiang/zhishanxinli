@@ -414,10 +414,10 @@ class ImPersistenceIT {
         assertEquals(true, JsonPath.read(detailAfterEnd.body(), "$.data.readOnly"));
         assertEquals(0, ((Number) JsonPath.read(detailAfterEnd.body(), "$.data.remainingSec")).intValue());
         assertEquals(false, JsonPath.read(detailAfterEnd.body(), "$.data.inputEnabled"));
-        // 非参与方（另一用户）看详情 → 403
+        // 非参与方（另一用户）看详情 → 404（TC-PERM-01）
         Session outsider = loginNewUser(uniquePhone("135"));
         HttpResponse<String> forbidden = send("GET", "/api/v1/app/sessions/" + sessionId, null, outsider.token());
-        assertEquals(403, forbidden.statusCode(), forbidden.body());
+        assertEquals(404, forbidden.statusCode(), forbidden.body());
         assertEquals("AUTH_FORBIDDEN", JsonPath.read(forbidden.body(), "$.code"));
     }
 

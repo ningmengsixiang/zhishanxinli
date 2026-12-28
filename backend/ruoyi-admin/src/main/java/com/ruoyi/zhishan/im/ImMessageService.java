@@ -68,6 +68,8 @@ public class ImMessageService {
     @Transactional
     public Map<String, Object> send(long userId, long sessionId, Map<String, Object> body, String idemHeader) {
         Map<String, Object> in = body == null ? Map.of() : body;
+        // 同会话并发发送串行化：首条语句锁 conversation 行（当前读），后续 MAX(seq) 基于最新已提交快照，seq 不重不漏。
+        mapper.lockConversation(sessionId);
         SessionGuard.Participant p = guard.requireParticipant(userId, sessionId);
         ImConversationRow conv = p.conv();
         guard.requireSendable(conv);

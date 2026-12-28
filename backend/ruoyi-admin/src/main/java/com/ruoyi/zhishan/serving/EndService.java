@@ -197,7 +197,7 @@ public class EndService {
             CounselorRow c = counselors.findByUserId(userId);
             counselor = c != null && order.getCounselorId() != null && order.getCounselorId().equals(c.getId());
         }
-        if (!owner && !counselor) throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权查看该订单咨询记录");
+        if (!owner && !counselor) throw ApiException.hiddenNotFound();
         List<Map<String, Object>> items = new ArrayList<>();
         for (CounselingRecordRow r : sessions.listRecordsByOrder(orderId)) {
             Map<String, Object> item = new LinkedHashMap<>();

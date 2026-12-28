@@ -71,7 +71,7 @@ public class OrderEvaluationService {
         OrderRow order = orders.findById(orderId);
         if (order == null) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "订单不存在");
         if (order.getUserId() == null || order.getUserId() != userId) {
-            throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权评价该订单");
+            throw ApiException.hiddenNotFound();
         }
         if (evaluations.findByOrderId(orderId) != null) {
             throw new ApiException(ErrorCode.ORDER_STATE_CONFLICT, "该订单已评价");
@@ -135,8 +135,9 @@ public class OrderEvaluationService {
         EvaluationRow row = evaluations.findById(evaluationId);
         if (row == null) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "评价不存在");
         CounselorRow counselor = counselors.findByUserId(userId);
-        if (counselor == null || row.getCounselorId() == null || !row.getCounselorId().equals(counselor.getId())) {
-            throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权回复该评价");
+        if (counselor == null) throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "仅咨询师可回复评价");
+        if (row.getCounselorId() == null || !row.getCounselorId().equals(counselor.getId())) {
+            throw ApiException.hiddenNotFound();
         }
         Object raw = body == null ? null : body.get("content");
         if (!(raw instanceof String s) || s.trim().isEmpty()) {

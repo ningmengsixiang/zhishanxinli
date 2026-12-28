@@ -239,7 +239,7 @@ public class OrderQueryService {
             if (c != null && Objects.equals(c.getUserId(), userId)) {
                 asCounselor = true;
             } else {
-                throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "无权查看该订单");
+                throw ApiException.hiddenNotFound();
             }
         }
 
