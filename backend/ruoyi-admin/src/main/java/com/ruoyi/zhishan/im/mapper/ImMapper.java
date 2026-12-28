@@ -32,6 +32,14 @@ public interface ImMapper {
     @Select("SELECT " + CONV_COLS + " FROM conversation WHERE order_id = #{orderId} AND type = 'ORDER' LIMIT 1")
     ImConversationRow findOrderConversation(long orderId);
 
+    /** 倾听接单成功直接创建服务中的订单会话（status=SERVING、started_at、base_duration_sec，开始计时）。 */
+    @Insert("INSERT INTO conversation (type, order_id, user_id, counselor_id, status, read_only, started_at, "
+            + "base_duration_sec, extra_duration_sec, remaining_notified, version, created_at, updated_at) "
+            + "VALUES ('ORDER', #{orderId}, #{userId}, #{counselorId}, 'SERVING', 0, #{startedAt}, "
+            + "#{baseDurationSec}, #{extraDurationSec}, 0, 0, #{createdAt}, #{updatedAt})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    int insertServingOrderConversation(ImConversationRow row);
+
     @Select("<script>SELECT " + CONV_COLS + " FROM conversation WHERE (user_id = #{userId}"
             + "<if test=\"counselorId != null\"> OR counselor_id = #{counselorId}</if>)"
             + "<if test=\"type != null\"> AND type = #{type}</if>"

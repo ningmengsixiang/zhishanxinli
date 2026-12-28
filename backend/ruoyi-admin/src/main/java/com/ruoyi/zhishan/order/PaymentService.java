@@ -40,15 +40,23 @@ public class PaymentService {
     private final Clock clock;
     /** 回调日志独立事务（验签失败/金额不符抛异常时外层回滚，但原始回调日志必须保留；单元测试传 null 走直写）。 */
     private final org.springframework.transaction.support.TransactionTemplate logTx;
+    /** 倾听支付成功钩子（创建派单记录 + 通知倾听师）；为 null 时仅完成订单状态迁移（M2 既有场景）。 */
+    private final OrderPaidHook paidHook;
 
     public PaymentService(OrderMapper orders, PaymentMapper payments, CounselorMapper counselors,
                           OrderService orderService, RefundService refunds, PaymentSigner signer, Clock clock) {
-        this(orders, payments, counselors, orderService, refunds, signer, clock, null);
+        this(orders, payments, counselors, orderService, refunds, signer, clock, null, null);
     }
 
     public PaymentService(OrderMapper orders, PaymentMapper payments, CounselorMapper counselors,
                           OrderService orderService, RefundService refunds, PaymentSigner signer, Clock clock,
                           org.springframework.transaction.support.TransactionTemplate logTx) {
+        this(orders, payments, counselors, orderService, refunds, signer, clock, logTx, null);
+    }
+
+    public PaymentService(OrderMapper orders, PaymentMapper payments, CounselorMapper counselors,
+                          OrderService orderService, RefundService refunds, PaymentSigner signer, Clock clock,
+                          org.springframework.transaction.support.TransactionTemplate logTx, OrderPaidHook paidHook) {
         this.orders = orders;
         this.payments = payments;
         this.counselors = counselors;
@@ -57,6 +65,7 @@ public class PaymentService {
         this.signer = signer;
         this.clock = clock;
         this.logTx = logTx;
+        this.paidHook = paidHook;
     }
 
     /** 发起支付：校验订单本人 / 支付时效 / 渠道 → 复用或新建 PENDING 支付单 → 返回支付参数串。 */
@@ -177,6 +186,33 @@ public class PaymentService {
         boolean accepted = false;
         if (order == null) {
             process = "ORDER_MISSING";
+        } else if (OrderRow.TYPE_LISTENING.equals(order.getType())) {
+            if (orders.markListeningPaid(order.getId(), ch, now) == 1) {
+                orders.insertTransitionLog("LISTENING_ORDER", order.getId(), "PENDING_PAY", "PENDING_SERVE",
+                        0L, "SYSTEM", "PAY_SUCCESS", now);
+                if (paidHook != null) paidHook.afterPaid(order, now);
+                process = "SUCCESS";
+                accepted = true;
+            } else {
+                OrderRow latest = orders.findById(order.getId());
+                String latestStatus = latest == null ? null : latest.getStatus();
+                if ("PENDING_SERVE".equals(latestStatus) || "SERVING".equals(latestStatus)
+                        || "PENDING_EVALUATE".equals(latestStatus) || "COMPLETED".equals(latestStatus)
+                        || "REFUNDED".equals(latestStatus)) {
+                    process = "ALREADY_PAID";
+                    accepted = true;
+                } else {
+                    RefundOrderRow refund = refunds.fullRefund(latest == null ? order : latest, RefundService.TYPE_FULL,
+                            RefundResponsibility.PLATFORM, "PAID_AFTER_CLOSE", "订单已关闭后收到支付，自动全额退款",
+                            "refund:" + order.getId() + ":PAID_AFTER_CLOSE", now);
+                    process = "ORDER_CLOSED_REFUND";
+                    accepted = true;
+                    Map<String, Object> out = ack(paymentNo, false, process);
+                    out.put("refund", RefundService.view(refund));
+                    logCallback(ch, callbackNo, payloadJson, "OK", process, now);
+                    return out;
+                }
+            }
         } else if (orders.markPaid(order.getId(), ch, now) == 1) {
             orders.insertTransitionLog("CONSULT_ORDER", order.getId(), ConsultOrderStatus.PENDING_PAY.name(),
                     ConsultOrderStatus.PENDING_CONFIRM.name(), 0L, "SYSTEM", "PAY_SUCCESS", now);

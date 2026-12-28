@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M6 倾听完成（TK-032~035，EVD-153）
   - 1.1.0 | 2026-12-28 | M5 评价完成（TK-031，EVD-152）
   - 1.1.0 | 2026-12-28 | M4 在线服务运行时完成（TK-026~030，EVD-151）
   - 1.1.0 | 2026-12-28 | M3-IM 会话与消息完成（TK-022~025，EVD-150）
@@ -18,7 +19,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M5 评价完成）
+## 当前状态（2026-12-28 · M6 倾听完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + **M6 倾听**，EVD-145~153）完成；**下一步钱包（TK-036~037）→ 通知（TK-038）→ 测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M6 提交；证据 EVD-153）。
+- M6 内容（TK-032~035）：`listen/`（TK-032 `ListeningCatalogService` 倾诉师列表筛选/排序/`l:<offset>` 分页与详情聚合服务包/证书/评价；TK-033 `ListeningOrderService.createOrder` 0 元公益包直接 PENDING_SERVE+派单 / 付费包 PENDING_PAY 15 分钟、`Idempotency-Key` 幂等、离线/忙碌 409、快照/流水/通知；TK-034 `dispatchRecords` 派单记录分页筛选与 `accept` 接单 CAS + 创建 SERVING 会话与计时 `base_duration_sec=durationMin×60`；TK-035 `scanDispatchTimeouts` 60 秒接单超时：付费自动全额退款 REFUNDED / 0 元 CANCELED）；`V8__zhishan_listening.sql`（counselor 扩展列 + listening_package + dispatch_record 生成列唯一活跃派单）；复用 M2 支付钩子 `OrderPaidHook`、M2 订单取消/超时/列表/详情 LISTENING 分支、M5 评价/回复/评价列表与评价期超时、M4 结束服务（用户结束通知倾听师 `SERVICE_ENDED_BY_USER`）。
+- 验证（EVD-153）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 70 类 432 tests 0 failures；L3 AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 + ImPersistenceIT 2/2 + ServingPersistenceIT 1/1 + EvaluationPersistenceIT 1/1 + ListenPersistenceIT 1/1；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**（DCF-010 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：`listening_package` 无时间戳列；`dispatch_record` 生成列 `waiting_order_id` + `uk_dispatch_waiting_order` 保证同一订单仅一条 WAITING 派单；`ageRange`/`education` 暂无写入接口；`responseRate`/`welfareCount` 派生口径；0 元公益包不经过支付；`commissionRateBp=2000` 仅入快照，佣金/结算随 TK-036；通知仅站内；定时任务 service 已实现，调度触发随 `DeterministicScheduler` 接线。
+- 状态文件：docs/execution/state.json；任务卡：task-M6-listen.md；证据：EVD-153；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M5 评价完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + **M5 评价**，EVD-145~152）完成；**下一步 M6 倾听（TK-032~035）→ 钱包（TK-036~037）→ 通知 → 测评 → 内容 → 管理端 → E2E/合规**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M5 提交；证据 EVD-152）。

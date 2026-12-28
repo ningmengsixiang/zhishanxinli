@@ -22,8 +22,9 @@ public class ZhishanServingConfiguration {
 
     @Bean
     public ServiceTimerService serviceTimerService(ServiceSessionMapper sessions, ImMapper imMapper, OrderMapper orderMapper,
+                                                   CounselorMapper counselorMapper,
                                                    @Value("${zhishan.service.grace-seconds:5}") int graceSeconds) {
-        return new ServiceTimerService(sessions, imMapper, orderMapper, graceSeconds, Clock.systemUTC());
+        return new ServiceTimerService(sessions, imMapper, orderMapper, graceSeconds, Clock.systemUTC(), counselorMapper);
     }
 
     @Bean

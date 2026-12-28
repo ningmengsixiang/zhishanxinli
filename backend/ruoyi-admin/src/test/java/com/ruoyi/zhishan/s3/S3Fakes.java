@@ -83,7 +83,7 @@ public final class S3Fakes {
         private static CounselorRow copy(CounselorRow s) {
             CounselorRow r = new CounselorRow();
             r.setId(s.getId()); r.setUserId(s.getUserId()); r.setName(s.getName()); r.setAvatar(s.getAvatar());
-            r.setGender(s.getGender()); r.setBio(s.getBio()); r.setCity(s.getCity()); r.setWorkStatus(s.getWorkStatus());
+            r.setGender(s.getGender()); r.setAgeRange(s.getAgeRange()); r.setEducation(s.getEducation()); r.setBio(s.getBio()); r.setCity(s.getCity()); r.setYearsExp(s.getYearsExp()); r.setAuditBadgeYear(s.getAuditBadgeYear()); r.setRating(s.getRating()); r.setServiceCount(s.getServiceCount()); r.setTags(s.getTags()); r.setWorkStatus(s.getWorkStatus());
             r.setAccountStatus(s.getAccountStatus()); r.setSwitchConsult(s.getSwitchConsult());
             r.setSwitchListen(s.getSwitchListen()); r.setSwitchDispatch(s.getSwitchDispatch());
             r.setPresaleEnabled(s.getPresaleEnabled()); r.setMessageNotify(s.getMessageNotify());

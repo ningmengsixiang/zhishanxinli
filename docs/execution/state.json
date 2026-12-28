@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 152,
+    "EVD": 153,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 152,
+  "evd_count": 153,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -150,7 +150,8 @@
     "DCF-006": "2026-12-28 M2 实施中按建议记录并实施：V4 迁移为实库事实源（6 新表+service_order 列扩展+conversation 唯一键）；支付回调公开入口 + HMAC-SHA256 验签 + MockRefundGateway；待确认阶段用户不可自助取消；回调日志 REQUIRES_NEW 独立事务；定时扫描 service 已实现并验证；待猛爷复核",
     "DCF-007": "2026-12-28 M3-IM 实施中按建议记录并实施：V5 迁移为实库事实源（message.client_msg_id VARCHAR(128)+uq_message_client；新建 message_read）；撤回审计落 state_transition_log；订单会话 PENDING 阶段拒发（CALL_OUTSIDE_SERVICE）；消息分页 cursor=m:<seq>/seq 增量/limit 1-50；售前用户侧每日每会话 TEXT 上限默认 20；每用户每秒 3 条限流未实现记待办；待猛爷复核",
     "DCF-008": "2026-12-28 M4 实施中按建议记录并实施：V6 迁移为实库事实源（conversation.remaining_notified + call_record/extra_time_request/counseling_record）；RTC mock 凭证 mock-rtc-{callId}-{userId}；活跃通话冲突 429 COMMON_RATE_LIMITED、通话状态冲突 409 ORDER_STATE_CONFLICT（不新增错误码）；加时 15/30 分钟、默认 1500 分/15 分钟可配、费用仅记 extra_time_request.amount_cent；仅自动开始服务（无手动接口）；通话/加时/提醒仅会话内 SYSTEM_TIP；counseling_record 应用层按 (order_id, appointment_id) 防重；ImSessionService 读前懒校验；待猛爷复核",
-    "DCF-009": "2026-12-28 M5 实施中按建议记录并实施：V7 迁移 evaluation 表（order_id 唯一、rating TINYINT、tags JSON、anonymous、reply 一次）+ service_order(status,updated_at) 索引；评价期起点用 service_order.updated_at（默认 7 天可配）；重复评价/已回复用 409 ORDER_STATE_CONFLICT（不新增错误码）；提交与到期只置 COMPLETED+completed_at，结算随 TK-036；counselor.rating 回写均分；列表 cursor=e:<offset> PAGE_SIZE=10 + counts{GOOD/MEDIUM/BAD}；匿名列表脱敏；待猛爷复核"
+    "DCF-009": "2026-12-28 M5 实施中按建议记录并实施：V7 迁移 evaluation 表（order_id 唯一、rating TINYINT、tags JSON、anonymous、reply 一次）+ service_order(status,updated_at) 索引；评价期起点用 service_order.updated_at（默认 7 天可配）；重复评价/已回复用 409 ORDER_STATE_CONFLICT（不新增错误码）；提交与到期只置 COMPLETED+completed_at，结算随 TK-036；counselor.rating 回写均分；列表 cursor=e:<offset> PAGE_SIZE=10 + counts{GOOD/MEDIUM/BAD}；匿名列表脱敏；待猛爷复核",
+    "DCF-010": "2026-12-28 M6 实施中按建议记录并实施：V8 迁移为实库事实源（counselor 扩展列 + listening_package + dispatch_record 生成列唯一活跃派单）；0 元直接 PENDING_SERVE/付费 PENDING_PAY 15 分钟；派单 60 秒超时（付费自动全额退款 REFUNDED / 0 元 CANCELED）；目录/详情/订单列表/评价复用口径见 DCF-010；EVD-153"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -171,13 +172,14 @@
       "M2-order-payment",
       "M3-IM",
       "M4-serving",
-      "M5-evaluation"
+      "M5-evaluation",
+      "M6-listen"
     ],
-    "current_step": "M5 评价完成（下一步 M6 倾听 TK-032~035 → 钱包 TK-036~037 → 通知 → 测评 → 内容 → 管理端 → E2E/合规）"
+    "current_step": "M6 倾听完成（下一步 钱包 TK-036~037 → 通知 TK-038 → 测评 TK-039 → 内容 TK-040 → 管理端 TK-041~050 → E2E/合规 TK-051~061）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价）"
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听）"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -428,5 +430,49 @@
       "TK-031"
     ],
     "note": "M5 收口。评价期起点用 service_order.updated_at（不新增列）；提交/到期仅置 COMPLETED+completed_at，结算与 counselor_income_cent 随 TK-036；评价不可编辑/删除；CatalogService.evaluationSummary 保持 S4 占位；通知仅站内 notification；evaluationTimeoutJob service 已实现，调度触发随 DeterministicScheduler 接线；冻结文档未改口径，差异记 DCF-009。"
+  },
+  "m6_listen": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-153",
+    "task_card": "docs/execution/task-m6-listen.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V8__zhishan_listening.sql",
+    "tables_added": [
+      "listening_package",
+      "dispatch_record"
+    ],
+    "columns_added": [
+      "counselor.age_range",
+      "counselor.education"
+    ],
+    "indexes_added": [
+      "listening_package.idx_listening_package_counselor_status_price",
+      "dispatch_record.uk_dispatch_waiting_order",
+      "dispatch_record.idx_dispatch_order_status",
+      "dispatch_record.idx_dispatch_counselor_status",
+      "dispatch_record.idx_dispatch_status_timeout"
+    ],
+    "deliverables": [
+      "TK-032 API-LISTEN-01/02: GET /api/v1/app/listening/counselors, GET /api/v1/app/listening/counselors/{id} (visibility/ACTIVE+switch_listen+ONLINE/BUSY+REAL_NAME+LISTENER APPROVED; sort/gender/ageRange/specialties; l:<offset> PAGE_SIZE=10; detail packages/certificates/evaluations; responseRate/welfareCount derived)",
+      "TK-033 API-LISTEN-03: POST /api/v1/app/listening-orders (0-yuan welfare -> PENDING_SERVE + dispatch; paid -> PENDING_PAY 15min; Idempotency-Key listen:{userId}:{key}; offline/busy 409 ORDER_STATE_CONFLICT; orderNo LS+yyyyMMdd+6; snapshot commissionRateBp=2000; OrderPaidHook dispatch on paid callback)",
+      "TK-034 API-LISTEN-04/05: GET /api/v1/app/counselor/dispatch-records, POST /api/v1/app/dispatch/{id}/accept (dispatch status CN/enum; d:<offset>; accept CAS WAITING->ACCEPTED + PENDING_SERVE->SERVING + ORDER conversation SERVING baseDurationSec=durationMin*60; transitions + notification LISTENING_ACCEPTED)",
+      "TK-035 dispatchTimeoutJob: ListeningOrderService.scanDispatchTimeouts (WAITING timeout_at<=now; paid fullRefund DISPATCH_TIMEOUT -> REFUNDED; 0-yuan -> CANCELED; notifications LISTENING_DISPATCH_TIMEOUT)",
+      "Reuse: OrderService cancel/pay-timeout LISTENING; OrderQueryService LISTENING list/detail; OrderEvaluationService LISTENING refType/entityType + timeout scan; EndService/ServiceTimerService SERVICE_ENDED_BY_USER notify counselor; ImMapper.insertServingOrderConversation; CounselorRow/Mapper extension fields; V8 migration; ListeningController + ZhishanListenConfiguration"
+    ],
+    "verify": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "l1_l2": "70 classes 432 tests 0 failures",
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived",
+      "doc_gate": "ALL_DOC_CHECKS_PASS",
+      "matrix": "332 rows 0 warnings"
+    },
+    "tk_done": [
+      "TK-032",
+      "TK-033",
+      "TK-034",
+      "TK-035"
+    ],
+    "note": "DCF-010 已按建议实施，待猛爷复核；下一主线 钱包 TK-036~037 → 通知 TK-038 → 测评 TK-039 → 内容 TK-040 → 管理端 TK-041~050 → E2E/合规 TK-051~061"
   }
 }

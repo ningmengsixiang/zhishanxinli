@@ -48,10 +48,10 @@ public interface OrderMapper {
     @Select("SELECT " + ORDER_COLS + " FROM service_order WHERE idempotency_key = #{key} LIMIT 1")
     OrderRow findByIdempotencyKey(String key);
 
-    @Insert("INSERT INTO service_order (type, user_id, counselor_id, product_id, service_mode, contact_name, question_desc, "
+    @Insert("INSERT INTO service_order (type, user_id, counselor_id, product_id, package_id, service_mode, contact_name, question_desc, "
             + "quantity, used_count, unit_price_cent, total_amount_cent, discount_cent, paid_amount_cent, status, "
             + "commission_rate_bp, counselor_income_cent, pay_expire_at, cancel_reason_code, idempotency_key, refund_status, "
-            + "version, created_at, updated_at) VALUES (#{type}, #{userId}, #{counselorId}, #{productId}, #{serviceMode}, "
+            + "version, created_at, updated_at) VALUES (#{type}, #{userId}, #{counselorId}, #{productId}, #{packageId}, #{serviceMode}, "
             + "#{contactName}, #{questionDesc}, #{quantity}, #{usedCount}, #{unitPriceCent}, #{totalAmountCent}, "
             + "#{discountCent}, #{paidAmountCent}, #{status}, #{commissionRateBp}, #{counselorIncomeCent}, #{payExpireAt}, "
             + "#{cancelReasonCode}, #{idempotencyKey}, #{refundStatus}, #{version}, #{createdAt}, #{updatedAt})")
@@ -65,6 +65,22 @@ public interface OrderMapper {
             + "version = version + 1, updated_at = #{paidAt} WHERE id = #{id} AND status = 'PENDING_PAY'")
     int markPaid(@Param("id") long id, @Param("channel") String channel, @Param("paidAt") LocalDateTime paidAt);
 
+    /** 倾听订单支付成功：PENDING_PAY → PENDING_SERVE（等待派单 / 接单）。 */
+    @Update("UPDATE service_order SET status = 'PENDING_SERVE', pay_channel = #{channel}, paid_at = #{paidAt}, "
+            + "version = version + 1, updated_at = #{paidAt} WHERE id = #{id} AND status = 'PENDING_PAY'")
+    int markListeningPaid(@Param("id") long id, @Param("channel") String channel, @Param("paidAt") LocalDateTime paidAt);
+
+    /** 倾听订单接单成功：PENDING_SERVE → SERVING（服务中，开始计时）。 */
+    @Update("UPDATE service_order SET status = 'SERVING', confirmed_at = #{acceptedAt}, version = version + 1, "
+            + "updated_at = #{acceptedAt} WHERE id = #{id} AND status = 'PENDING_SERVE'")
+    int markListeningServing(@Param("id") long id, @Param("acceptedAt") LocalDateTime acceptedAt);
+
+    /** 倾听订单派单超时退款完成：PENDING_SERVE → REFUNDED（带退款原因与退款状态）。 */
+    @Update("UPDATE service_order SET status = 'REFUNDED', refund_status = 'REFUNDED', cancel_reason_code = #{reasonCode}, "
+            + "cancel_reason = #{reason}, version = version + 1, updated_at = #{now} WHERE id = #{id} AND status = 'PENDING_SERVE'")
+    int markListeningRefunded(@Param("id") long id, @Param("reasonCode") String reasonCode, @Param("reason") String reason,
+                              @Param("now") LocalDateTime now);
+
     @Update("UPDATE service_order SET status = 'PENDING_CONSULT', sub_status = 'PENDING_SERVE', confirmed_at = #{confirmedAt}, "
             + "version = version + 1, updated_at = #{confirmedAt} WHERE id = #{id} AND status = 'PENDING_CONFIRM'")
     int markConfirmed(@Param("id") long id, @Param("confirmedAt") LocalDateTime confirmedAt);
@@ -73,7 +89,7 @@ public interface OrderMapper {
             + "version = version + 1, updated_at = #{completedAt} WHERE id = #{id} AND status = 'PENDING_EVALUATE'")
     int markCompleted(@Param("id") long id, @Param("completedAt") LocalDateTime completedAt);
 
-    @Select("SELECT id FROM service_order WHERE type = 'CONSULT' AND status = 'PENDING_EVALUATE' "
+    @Select("SELECT id FROM service_order WHERE type IN ('CONSULT', 'LISTENING') AND status = 'PENDING_EVALUATE' "
             + "AND updated_at <= #{cutoff} ORDER BY id ASC LIMIT #{limit}")
     List<Long> findPendingEvaluateTimeoutIds(@Param("cutoff") LocalDateTime cutoff, @Param("limit") int limit);
 
@@ -88,7 +104,7 @@ public interface OrderMapper {
     @Update("<script>UPDATE service_order SET sub_status = #{subStatus}, updated_at = #{now} WHERE id = #{id}</script>")
     int updateSubStatus(@Param("id") long id, @Param("subStatus") String subStatus, @Param("now") LocalDateTime now);
 
-    @Select("<script>SELECT id FROM service_order WHERE type = 'CONSULT' AND status = 'PENDING_PAY' "
+    @Select("<script>SELECT id FROM service_order WHERE type IN ('CONSULT', 'LISTENING') AND status = 'PENDING_PAY' "
             + "AND pay_expire_at IS NOT NULL AND pay_expire_at &lt;= #{now} ORDER BY id ASC LIMIT #{limit}</script>")
     List<Long> findPayTimeoutIds(@Param("now") LocalDateTime now, @Param("limit") int limit);
 
@@ -104,6 +120,12 @@ public interface OrderMapper {
             + "<if test=\"status != null\"> AND status = #{status} </if>ORDER BY id DESC LIMIT #{limit}</script>")
     List<OrderRow> listByCounselor(@Param("counselorId") long counselorId, @Param("status") String status,
                                    @Param("limit") int limit);
+
+    @Select("SELECT " + ORDER_COLS + " FROM service_order WHERE type = 'LISTENING' AND user_id = #{userId} ORDER BY id DESC LIMIT #{limit}")
+    List<OrderRow> listListeningByUser(@Param("userId") long userId, @Param("limit") int limit);
+
+    @Select("SELECT " + ORDER_COLS + " FROM service_order WHERE type = 'LISTENING' AND counselor_id = #{counselorId} ORDER BY id DESC LIMIT #{limit}")
+    List<OrderRow> listListeningByCounselor(@Param("counselorId") long counselorId, @Param("limit") int limit);
 
     // ---------- order_snapshot ----------
 

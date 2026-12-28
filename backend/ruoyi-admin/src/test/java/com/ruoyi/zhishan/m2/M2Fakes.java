@@ -84,6 +84,39 @@ public final class M2Fakes {
             return 1;
         }
 
+        @Override public int markListeningPaid(long id, String channel, LocalDateTime paidAt) {
+            OrderRow cur = orders.get(id);
+            if (cur == null || !"PENDING_PAY".equals(cur.getStatus())) return 0;
+            cur.setStatus("PENDING_SERVE");
+            cur.setPayChannel(channel);
+            cur.setPaidAt(paidAt);
+            cur.setVersion((cur.getVersion() == null ? 0 : cur.getVersion()) + 1);
+            cur.setUpdatedAt(paidAt);
+            return 1;
+        }
+
+        @Override public int markListeningServing(long id, LocalDateTime acceptedAt) {
+            OrderRow cur = orders.get(id);
+            if (cur == null || !"PENDING_SERVE".equals(cur.getStatus())) return 0;
+            cur.setStatus("SERVING");
+            cur.setConfirmedAt(acceptedAt);
+            cur.setVersion((cur.getVersion() == null ? 0 : cur.getVersion()) + 1);
+            cur.setUpdatedAt(acceptedAt);
+            return 1;
+        }
+
+        @Override public int markListeningRefunded(long id, String reasonCode, String reason, LocalDateTime now) {
+            OrderRow cur = orders.get(id);
+            if (cur == null || !"PENDING_SERVE".equals(cur.getStatus())) return 0;
+            cur.setStatus("REFUNDED");
+            cur.setRefundStatus("REFUNDED");
+            cur.setCancelReasonCode(reasonCode);
+            cur.setCancelReason(reason);
+            cur.setVersion((cur.getVersion() == null ? 0 : cur.getVersion()) + 1);
+            cur.setUpdatedAt(now);
+            return 1;
+        }
+
         @Override public int markConfirmed(long id, LocalDateTime confirmedAt) {
             OrderRow cur = orders.get(id);
             if (cur == null || !"PENDING_CONFIRM".equals(cur.getStatus())) return 0;
@@ -108,7 +141,7 @@ public final class M2Fakes {
         @Override public List<Long> findPendingEvaluateTimeoutIds(LocalDateTime cutoff, int limit) {
             List<Long> out = new ArrayList<>();
             for (OrderRow o : orders.values()) {
-                if ("CONSULT".equals(o.getType()) && "PENDING_EVALUATE".equals(o.getStatus())
+                if (("CONSULT".equals(o.getType()) || "LISTENING".equals(o.getType())) && "PENDING_EVALUATE".equals(o.getStatus())
                         && o.getUpdatedAt() != null && !o.getUpdatedAt().isAfter(cutoff)) out.add(o.getId());
             }
             out.sort(Long::compareTo);
@@ -145,7 +178,7 @@ public final class M2Fakes {
         @Override public List<Long> findPayTimeoutIds(LocalDateTime now, int limit) {
             List<Long> out = new ArrayList<>();
             for (OrderRow o : orders.values()) {
-                if ("CONSULT".equals(o.getType()) && "PENDING_PAY".equals(o.getStatus())
+                if (("CONSULT".equals(o.getType()) || "LISTENING".equals(o.getType())) && "PENDING_PAY".equals(o.getStatus())
                         && o.getPayExpireAt() != null && !o.getPayExpireAt().isAfter(now)) out.add(o.getId());
             }
             out.sort(Long::compareTo);
@@ -179,6 +212,24 @@ public final class M2Fakes {
                 if (!"CONSULT".equals(o.getType()) || o.getCounselorId() == null || o.getCounselorId() != counselorId) continue;
                 if (status != null && !status.equals(o.getStatus())) continue;
                 out.add(copy(o));
+            }
+            out.sort(Comparator.comparing(OrderRow::getId).reversed());
+            return out.size() <= limit ? out : new ArrayList<>(out.subList(0, limit));
+        }
+
+        @Override public List<OrderRow> listListeningByUser(long userId, int limit) {
+            List<OrderRow> out = new ArrayList<>();
+            for (OrderRow o : orders.values()) {
+                if ("LISTENING".equals(o.getType()) && o.getUserId() != null && o.getUserId() == userId) out.add(copy(o));
+            }
+            out.sort(Comparator.comparing(OrderRow::getId).reversed());
+            return out.size() <= limit ? out : new ArrayList<>(out.subList(0, limit));
+        }
+
+        @Override public List<OrderRow> listListeningByCounselor(long counselorId, int limit) {
+            List<OrderRow> out = new ArrayList<>();
+            for (OrderRow o : orders.values()) {
+                if ("LISTENING".equals(o.getType()) && o.getCounselorId() != null && o.getCounselorId() == counselorId) out.add(copy(o));
             }
             out.sort(Comparator.comparing(OrderRow::getId).reversed());
             return out.size() <= limit ? out : new ArrayList<>(out.subList(0, limit));

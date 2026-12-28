@@ -39,6 +39,14 @@ public class OrderQueryService {
             new String[]{"PENDING_CONSULT", "待咨询"},
             new String[]{"PENDING_EVALUATE", "待评价"},
             new String[]{"COMPLETED", "已完成"});
+    private static final String[] LISTENING_TAB_KEYS = {"ALL", "PENDING_PAY", "PENDING_SERVE", "SERVING",
+            "PENDING_EVALUATE", "COMPLETED", "REFUNDED"};
+    private static final List<String[]> LISTENING_PROGRESS_STEPS = List.of(
+            new String[]{"PENDING_PAY", "待付款"},
+            new String[]{"PENDING_SERVE", "待服务"},
+            new String[]{"SERVING", "服务中"},
+            new String[]{"PENDING_EVALUATE", "待评价"},
+            new String[]{"COMPLETED", "已完成"});
 
     private final OrderMapper orders;
     private final RefundMapper refunds;
@@ -70,8 +78,11 @@ public class OrderQueryService {
         Map<String, Integer> subCounts = new LinkedHashMap<>();
         for (String k : SUB_KEYS) subCounts.put(k, 0);
 
+        if (OrderRow.TYPE_LISTENING.equals(typeFilter)) {
+            return listListening(userId, role, tab, cursor);
+        }
         if (!OrderRow.TYPE_CONSULT.equals(typeFilter)) {
-            // 倾听 / 测评订单（后续里程碑）当前无数据：返回空列表而非报错
+            // 测评订单（后续里程碑）当前无数据：返回空列表而非报错
             out.put("items", List.of());
             out.put("total", 0);
             out.put("nextCursor", null);
@@ -146,7 +157,9 @@ public class OrderQueryService {
         m.put("serviceMode", o.getServiceMode());
         m.put("serviceModeLabel", OrderService.serviceModeLabel(o.getServiceMode()));
         m.put("productId", o.getProductId());
+        m.put("packageId", o.getPackageId());
         m.put("productTitle", snap == null ? null : snap.getProductName());
+        m.put("durationMin", snap == null ? null : snap.getDurationMin());
         m.put("counselorId", o.getCounselorId());
         m.put("counselorName", counselorName(o.getCounselorId()));
         m.put("userId", o.getUserId());
@@ -173,6 +186,46 @@ public class OrderQueryService {
         return m;
     }
 
+    /** 倾听订单列表（PRD 4.4：全部 / 待付款 / 待服务 / 服务中 / 待评价 / 已完成 / 已退款）。 */
+    private Map<String, Object> listListening(long userId, String role, String tab, String cursor) {
+        LocalDateTime now = LocalDateTime.ofInstant(clock.instant(), OrderService.SHANGHAI);
+        boolean asCounselor = "COUNSELOR".equalsIgnoreCase(role == null ? "" : role.trim());
+        String status = resolveListeningTab(tab);
+        int offset = parseCursor(cursor);
+
+        List<OrderRow> all;
+        if (asCounselor) {
+            CounselorRow c = counselors.findByUserId(userId);
+            if (c == null) throw new ApiException(ErrorCode.AUTH_FORBIDDEN, "当前账号不是咨询师");
+            all = orders.listListeningByCounselor(c.getId(), MAX_SCAN);
+        } else {
+            all = orders.listListeningByUser(userId, MAX_SCAN);
+        }
+
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (String k : LISTENING_TAB_KEYS) counts.put(k, 0);
+        List<Map<String, Object>> rows = new ArrayList<>();
+        for (OrderRow o : all) {
+            if (counts.containsKey(o.getStatus())) counts.merge(o.getStatus(), 1, Integer::sum);
+            counts.merge("ALL", 1, Integer::sum);
+            if (status != null && !status.equals(o.getStatus())) continue;
+            rows.add(itemView(o, List.of(), null, asCounselor, now));
+        }
+        int from = Math.min(offset, rows.size());
+        int to = Math.min(offset + PAGE_SIZE, rows.size());
+        List<Map<String, Object>> items = new ArrayList<>(rows.subList(from, to));
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("items", items);
+        out.put("total", rows.size());
+        out.put("nextCursor", to < rows.size() ? "o:" + to : null);
+        out.put("tab", status == null ? "ALL" : status);
+        out.put("subTab", null);
+        out.put("role", asCounselor ? "COUNSELOR" : "USER");
+        out.put("counts", counts);
+        out.put("subCounts", new LinkedHashMap<String, Integer>());
+        return out;
+    }
+
     // ------------------------------------------------------------------ 详情（API-ORDER-04 / TC-094）
 
     public Map<String, Object> detail(long userId, long orderId) {
@@ -194,7 +247,8 @@ public class OrderQueryService {
         List<OrderAppointmentRow> appts = orders.listAppointments(orderId);
         String sub = OrderService.deriveSubStatus(order, appts);
         ConversationRow conv = orders.findOrderConversation(orderId);
-        OrderService.CancelPolicy policy = orderService.cancelPolicy(order, appts, now);
+        OrderService.CancelPolicy policy = OrderRow.TYPE_LISTENING.equals(order.getType())
+                ? listeningCancelPolicy(order) : orderService.cancelPolicy(order, appts, now);
         long activeAppts = appts.stream().filter(a -> !"CANCELED".equals(a.getStatus()) && !"DONE".equals(a.getStatus())).count();
 
         Map<String, Object> m = new LinkedHashMap<>();
@@ -275,7 +329,8 @@ public class OrderQueryService {
         String currentStep = ConsultOrderStatus.CANCELED.name().equals(order.getStatus())
                 || ConsultOrderStatus.REFUNDED.name().equals(order.getStatus()) ? order.getStatus() : order.getStatus();
         List<Map<String, Object>> steps = new ArrayList<>();
-        for (String[] s : PROGRESS_STEPS) {
+        List<String[]> stepDefs = OrderRow.TYPE_LISTENING.equals(order.getType()) ? LISTENING_PROGRESS_STEPS : PROGRESS_STEPS;
+        for (String[] s : stepDefs) {
             Map<String, Object> step = new LinkedHashMap<>();
             step.put("key", s[0]);
             step.put("label", s[1]);
@@ -316,6 +371,38 @@ public class OrderQueryService {
     }
 
     // ------------------------------------------------------------------ 工具
+
+    private static OrderService.CancelPolicy listeningCancelPolicy(OrderRow order) {
+        String status = order.getStatus();
+        if ("PENDING_PAY".equals(status)) {
+            return new OrderService.CancelPolicy(24, true, "待付款订单可直接取消");
+        }
+        if ("PENDING_SERVE".equals(status)) {
+            return new OrderService.CancelPolicy(24, false, "等待倾听师接单中，暂不支持自助取消");
+        }
+        return new OrderService.CancelPolicy(24, false, "当前订单状态不可取消");
+    }
+
+    static String resolveListeningTab(String tab) {
+        if (tab == null || tab.isBlank()) return null;
+        String raw = tab.trim();
+        String t = raw.toUpperCase(Locale.ROOT);
+        if ("ALL".equals(t) || "全部".equals(raw)) return null;
+        return switch (raw) {
+            case "待付款", "待支付" -> "PENDING_PAY";
+            case "待服务" -> "PENDING_SERVE";
+            case "服务中" -> "SERVING";
+            case "待评价" -> "PENDING_EVALUATE";
+            case "已完成" -> "COMPLETED";
+            case "已退款" -> "REFUNDED";
+            case "已取消" -> "CANCELED";
+            default -> switch (t) {
+                case "PENDING_PAY", "PENDING_SERVE", "SERVING", "PENDING_EVALUATE", "COMPLETED", "REFUNDED", "CANCELED" -> t;
+                default -> throw new ApiException(ErrorCode.COMMON_PARAM_INVALID,
+                        "tab 仅支持 ALL / PENDING_PAY / PENDING_SERVE / SERVING / PENDING_EVALUATE / COMPLETED / REFUNDED");
+            };
+        };
+    }
 
     private String userNickname(Long userId) {
         if (userId == null) return null;

@@ -383,6 +383,29 @@ public class OrderService {
         if (rs.length() > 500) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "取消原因过长");
 
         String status = order.getStatus();
+        if (OrderRow.TYPE_LISTENING.equals(order.getType())) {
+            if (!"PENDING_PAY".equals(status)) {
+                throw new ApiException(ErrorCode.ORDER_STATE_CONFLICT, "当前状态不可取消");
+            }
+            StateMachine.Result<com.ruoyi.zhishan.common.enums.ListeningOrderStatus> lr = StateMachineRegistry.listeningOrder().fire(
+                    com.ruoyi.zhishan.common.enums.ListeningOrderStatus.PENDING_PAY,
+                    StateMachineRegistry.ListeningOrderEvent.CANCEL,
+                    TransitionContext.of("USER:" + userId).withReason(rs));
+            if (!lr.moved()) throw new ApiException(ErrorCode.ORDER_STATE_CONFLICT, "当前状态不可操作，请刷新后重试");
+            if (orders.markCanceled(orderId, status, REASON_USER_CANCEL, rs, now) == 0) {
+                throw new ApiException(ErrorCode.ORDER_STATE_CONFLICT, "当前状态不可操作，请刷新后重试");
+            }
+            orders.insertTransitionLog("LISTENING_ORDER", orderId, status, "CANCELED", userId, "USER", "USER_CANCEL", now);
+            Map<String, Object> lout = new LinkedHashMap<>();
+            lout.put("orderId", orderId);
+            lout.put("orderNo", order.getOrderNo());
+            lout.put("status", "CANCELED");
+            lout.put("statusLabel", statusLabel("CANCELED"));
+            lout.put("refundStatus", order.getRefundStatus());
+            lout.put("refund", null);
+            lout.put("conversationReadOnly", false);
+            return lout;
+        }
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("orderId", orderId);
         out.put("orderNo", order.getOrderNo());
@@ -521,6 +544,17 @@ public class OrderService {
     public boolean expirePayOrderIfNeeded(OrderRow order, LocalDateTime now) {
         if (order == null || !ConsultOrderStatus.PENDING_PAY.name().equals(order.getStatus())) return false;
         if (order.getPayExpireAt() == null || order.getPayExpireAt().isAfter(now)) return false;
+        if (OrderRow.TYPE_LISTENING.equals(order.getType())) {
+            if (!StateMachineRegistry.listeningOrder().fire(com.ruoyi.zhishan.common.enums.ListeningOrderStatus.PENDING_PAY,
+                    StateMachineRegistry.ListeningOrderEvent.PAY_TIMEOUT, TransitionContext.of("SYSTEM")).moved()) return false;
+            if (orders.markCanceled(order.getId(), "PENDING_PAY", REASON_PAY_TIMEOUT, "支付超时自动关闭", now) == 0) return false;
+            orders.insertTransitionLog("LISTENING_ORDER", order.getId(), "PENDING_PAY", "CANCELED", 0L, "SYSTEM",
+                    "PAY_TIMEOUT", now);
+            order.setStatus("CANCELED");
+            order.setCancelReasonCode(REASON_PAY_TIMEOUT);
+            order.setCancelReason("支付超时自动关闭");
+            return true;
+        }
         if (!StateMachineRegistry.consultOrder().fire(ConsultOrderStatus.PENDING_PAY,
                 StateMachineRegistry.ConsultOrderEvent.PAY_TIMEOUT, TransitionContext.of("SYSTEM")).moved()) return false;
         if (orders.markCanceled(order.getId(), ConsultOrderStatus.PENDING_PAY.name(), REASON_PAY_TIMEOUT,
@@ -678,6 +712,8 @@ public class OrderService {
             case "PENDING_PAY" -> "待付款";
             case "PENDING_CONFIRM" -> "待确认";
             case "PENDING_CONSULT" -> "待咨询";
+            case "PENDING_SERVE" -> "待服务";
+            case "SERVING" -> "服务中";
             case "PENDING_EVALUATE" -> "待评价";
             case "COMPLETED" -> "已完成";
             case "CANCELED" -> "已取消";

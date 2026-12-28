@@ -123,7 +123,7 @@ public class OrderEvaluationService {
         CounselorRow counselor = order.getCounselorId() == null ? null : counselors.findById(order.getCounselorId());
         if (counselor != null && counselor.getUserId() != null) {
             notifyCounselor(counselor.getUserId(), "EVALUATION_RECEIVED", "收到新评价",
-                    "用户已完成订单 " + order.getOrderNo() + " 的评价", orderId, now);
+                    "用户已完成订单 " + order.getOrderNo() + " 的评价", refType(order), orderId, now);
         }
         return view(row, false);
     }
@@ -210,12 +210,12 @@ public class OrderEvaluationService {
             if (order == null || !"PENDING_EVALUATE".equals(order.getStatus())) continue;
             if (order.getUpdatedAt() != null && order.getUpdatedAt().isAfter(cutoff)) continue;
             if (orders.markCompleted(orderId, now) == 0) continue;
-            orders.insertTransitionLog("CONSULT_ORDER", orderId, "PENDING_EVALUATE", "COMPLETED", 0L, "SYSTEM",
-                    "EVALUATION_TIMEOUT", now);
+            orders.insertTransitionLog(OrderRow.TYPE_LISTENING.equals(order.getType()) ? "LISTENING_ORDER" : "CONSULT_ORDER",
+                    orderId, "PENDING_EVALUATE", "COMPLETED", 0L, "SYSTEM", "EVALUATION_TIMEOUT", now);
             CounselorRow counselor = order.getCounselorId() == null ? null : counselors.findById(order.getCounselorId());
             if (counselor != null && counselor.getUserId() != null) {
                 notifyCounselor(counselor.getUserId(), "EVALUATION_TIMEOUT", "评价期已结束",
-                        "订单 " + order.getOrderNo() + " 评价期已结束，订单已自动完成", orderId, now);
+                        "订单 " + order.getOrderNo() + " 评价期已结束，订单已自动完成", refType(order), orderId, now);
             }
             n++;
         }
@@ -299,18 +299,22 @@ public class OrderEvaluationService {
         return out;
     }
 
-    private void notifyCounselor(long counselorUserId, String type, String title, String body, long orderId,
-                                 LocalDateTime now) {
+    private void notifyCounselor(long counselorUserId, String type, String title, String body, String refType,
+                                 long orderId, LocalDateTime now) {
         NotificationRow n = new NotificationRow();
         n.setUserId(counselorUserId);
         n.setUserType(NotificationRow.USER_TYPE_COUNSELOR);
         n.setType(type);
         n.setTitle(title);
         n.setBody(body);
-        n.setRefType("CONSULT_ORDER");
+        n.setRefType(refType);
         n.setRefId(orderId);
         n.setCreatedAt(now);
         orders.insertNotification(n);
+    }
+
+    private static String refType(OrderRow order) {
+        return "LISTENING".equals(order.getType()) ? "LISTENING_ORDER" : "CONSULT_ORDER";
     }
 
     private static int parseCursor(String cursor) {

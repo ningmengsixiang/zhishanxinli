@@ -55,12 +55,13 @@ public class ZhishanM2Configuration {
     public PaymentService paymentService(OrderMapper orderMapper, PaymentMapper paymentMapper,
                                          CounselorMapper counselorMapper, OrderService orderService,
                                          RefundService refundService, PaymentSigner paymentSigner,
+                                         OrderPaidHook paidHook,
                                          org.springframework.transaction.PlatformTransactionManager txManager) {
         org.springframework.transaction.support.TransactionTemplate callbackLogTx =
                 new org.springframework.transaction.support.TransactionTemplate(txManager);
         callbackLogTx.setPropagationBehavior(org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
         return new PaymentService(orderMapper, paymentMapper, counselorMapper, orderService, refundService,
-                paymentSigner, Clock.systemUTC(), callbackLogTx);
+                paymentSigner, Clock.systemUTC(), callbackLogTx, paidHook);
     }
 
     @Bean

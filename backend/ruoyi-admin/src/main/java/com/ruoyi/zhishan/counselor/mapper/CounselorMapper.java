@@ -18,6 +18,10 @@ public interface CounselorMapper {
     @Select("SELECT * FROM counselor WHERE id = #{id}")
     @Results(id = "counselorRow", value = {
             @Result(column = "user_id", property = "userId"),
+            @Result(column = "age_range", property = "ageRange"),
+            @Result(column = "years_exp", property = "yearsExp"),
+            @Result(column = "audit_badge_year", property = "auditBadgeYear"),
+            @Result(column = "service_count", property = "serviceCount"),
             @Result(column = "work_status", property = "workStatus"),
             @Result(column = "account_status", property = "accountStatus"),
             @Result(column = "switch_consult", property = "switchConsult"),
@@ -34,9 +38,9 @@ public interface CounselorMapper {
     @ResultMap("counselorRow")
     CounselorRow findByUserId(long userId);
 
-    @Insert("INSERT INTO counselor (user_id, name, avatar, gender, bio, city, work_status, account_status, "
+    @Insert("INSERT INTO counselor (user_id, name, avatar, gender, age_range, education, bio, city, work_status, account_status, "
             + "switch_consult, switch_listen, switch_dispatch, presale_enabled, message_notify, title_tags, specialties) "
-            + "VALUES (#{userId}, #{name}, #{avatar}, #{gender}, #{bio}, #{city}, #{workStatus}, #{accountStatus}, "
+            + "VALUES (#{userId}, #{name}, #{avatar}, #{gender}, #{ageRange}, #{education}, #{bio}, #{city}, #{workStatus}, #{accountStatus}, "
             + "#{switchConsult}, #{switchListen}, #{switchDispatch}, #{presaleEnabled}, #{messageNotify}, #{titleTags}, #{specialties})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(CounselorRow row);

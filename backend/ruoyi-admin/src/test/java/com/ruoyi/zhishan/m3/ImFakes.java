@@ -59,6 +59,18 @@ public final class ImFakes {
             return out;
         }
 
+        @Override public int insertServingOrderConversation(ImConversationRow row) {
+            ImConversationRow c = copyConv(row);
+            c.setId(++convSeq);
+            c.setStatus(ImConversationRow.STATUS_SERVING);
+            c.setReadOnly(false);
+            c.setVersion(0);
+            c.setExtraDurationSec(c.getExtraDurationSec() == null ? "0" : c.getExtraDurationSec());
+            conversations.put(c.getId(), c);
+            row.setId(c.getId());
+            return 1;
+        }
+
         @Override public ImConversationRow findConversation(long id) {
             return conversations.containsKey(id) ? copyConv(conversations.get(id)) : null;
         }

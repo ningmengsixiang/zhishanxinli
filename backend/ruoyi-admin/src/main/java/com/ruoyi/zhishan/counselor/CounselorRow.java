@@ -12,8 +12,15 @@ public class CounselorRow {
     private String name;
     private String avatar;
     private String gender;
+    private String ageRange;
+    private String education;
     private String bio;
     private String city;
+    private String yearsExp;
+    private String auditBadgeYear;
+    private String rating;
+    private String serviceCount;
+    private String tags;
     private String workStatus;
     private String accountStatus;
     private String switchConsult;
@@ -58,10 +65,24 @@ public class CounselorRow {
     public void setAvatar(String avatar) { this.avatar = avatar; }
     public String getGender() { return gender; }
     public void setGender(String gender) { this.gender = gender; }
+    public String getAgeRange() { return ageRange; }
+    public void setAgeRange(String ageRange) { this.ageRange = ageRange; }
+    public String getEducation() { return education; }
+    public void setEducation(String education) { this.education = education; }
     public String getBio() { return bio; }
     public void setBio(String bio) { this.bio = bio; }
     public String getCity() { return city; }
     public void setCity(String city) { this.city = city; }
+    public String getYearsExp() { return yearsExp; }
+    public void setYearsExp(String yearsExp) { this.yearsExp = yearsExp; }
+    public String getAuditBadgeYear() { return auditBadgeYear; }
+    public void setAuditBadgeYear(String auditBadgeYear) { this.auditBadgeYear = auditBadgeYear; }
+    public String getRating() { return rating; }
+    public void setRating(String rating) { this.rating = rating; }
+    public String getServiceCount() { return serviceCount; }
+    public void setServiceCount(String serviceCount) { this.serviceCount = serviceCount; }
+    public String getTags() { return tags; }
+    public void setTags(String tags) { this.tags = tags; }
     public String getWorkStatus() { return workStatus; }
     public void setWorkStatus(String workStatus) { this.workStatus = workStatus; }
     public String getAccountStatus() { return accountStatus; }

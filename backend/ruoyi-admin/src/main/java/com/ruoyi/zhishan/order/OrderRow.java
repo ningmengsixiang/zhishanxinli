@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 /** service_order 表行对象（TK-016..021；咨询订单）。status ∈ ConsultOrderStatus；refund_status ∈ NONE / REFUNDED / FAILED。 */
 public class OrderRow {
     public static final String TYPE_CONSULT = "CONSULT";
+    public static final String TYPE_LISTENING = "LISTENING";
     public static final String REFUND_NONE = "NONE";
     public static final String REFUND_REFUNDED = "REFUNDED";
     public static final String REFUND_FAILED = "FAILED";

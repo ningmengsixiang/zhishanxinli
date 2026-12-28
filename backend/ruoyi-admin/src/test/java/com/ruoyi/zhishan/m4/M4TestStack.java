@@ -40,7 +40,7 @@ public final class M4TestStack {
     public M4TestStack(Instant now) {
         this.im3 = new ImTestStack(now);
         this.servingMapper = new ServingFakes.ServiceSessionMapperFake(im3.imMapper, im3.m2.orderMapper);
-        this.timer = new ServiceTimerService(servingMapper, im3.imMapper, im3.m2.orderMapper, 5, im3.m2.s4.clock);
+        this.timer = new ServiceTimerService(servingMapper, im3.imMapper, im3.m2.orderMapper, 5, im3.m2.s4.clock, im3.m2.s4.counselorMapper);
         this.calls = new CallService(servingMapper, im3.imMapper, im3.guard, timer, 60, im3.m2.s4.clock);
         this.extraTime = new ExtraTimeService(servingMapper, im3.imMapper, im3.guard, timer, 120, 1500L, im3.m2.s4.clock);
         this.endService = new EndService(servingMapper, im3.imMapper, im3.m2.orderMapper, im3.guard, timer,
