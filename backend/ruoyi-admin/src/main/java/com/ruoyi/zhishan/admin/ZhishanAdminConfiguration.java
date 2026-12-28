@@ -4,6 +4,7 @@ import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminCatalogMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminConfigMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
+import com.ruoyi.zhishan.admin.mapper.AdminDashboardMetricsMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminFinanceMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminOrderMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
@@ -50,8 +51,9 @@ public class ZhishanAdminConfiguration {
     }
 
     @Bean
-    public AdminDashboardService adminDashboardService(AdminService adminService, AdminDashboardMapper adminDashboardMapper) {
-        return new AdminDashboardService(adminService, adminDashboardMapper, Clock.systemUTC());
+    public AdminDashboardService adminDashboardService(AdminService adminService, AdminDashboardMapper adminDashboardMapper,
+                                                       AdminDashboardMetricsMapper adminDashboardMetricsMapper) {
+        return new AdminDashboardService(adminService, adminDashboardMapper, adminDashboardMetricsMapper, Clock.systemUTC());
     }
 
     @Bean

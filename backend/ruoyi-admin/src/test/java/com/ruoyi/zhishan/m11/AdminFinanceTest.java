@@ -532,7 +532,7 @@ class AdminFinanceTest {
         Map<String, Object> dash = new LinkedHashMap<>();
         dash.put("overview", overview);
         dash.put("todoSummary", Map.of("total", 1));
-        when(dashboardService.dashboard(any(), any())).thenReturn(dash);
+        when(dashboardService.dashboard(any(), any(), any(), any(), any(), any(), any(), any())).thenReturn(dash);
         when(mapper.countReviewTaskStats()).thenReturn(List.of(Map.of("bizType", "CERT", "status", "APPROVED", "cnt", 2L)));
 
         // 客服无 EXPORT 权限
@@ -553,7 +553,7 @@ class AdminFinanceTest {
         // 运营导出 DASHBOARD：带水印 CSV + 写审计 + 任务落库
         String body = mvc.perform(post("/admin/exports").contentType(MediaType.APPLICATION_JSON)
                         .header("Authorization", "Bearer " + tokenFor(operator))
-                        .content("{\"reportType\":\"DASHBOARD\",\"reason\":\"月度复盘\",\"filters\":{}}"))
+                        .content("{\"reportType\":\"DASHBOARD\",\"reason\":\"月度复盘\",\"filters\":{\"range\":\"7D\",\"bizType\":\"CONSULT\"}}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
                 .andExpect(jsonPath("$.data.reportType").value("DASHBOARD"))
@@ -569,6 +569,7 @@ class AdminFinanceTest {
         assertTrue(body.contains("月度复盘"));
         assertTrue(body.contains("todayOrders,3"));
         assertTrue(body.contains("total,1"));
+        verify(dashboardService).dashboard(isNull(), isNull(), eq("7D"), isNull(), isNull(), eq("CONSULT"), isNull(), isNull());
         AdminExportTaskRow saved = exports.values().iterator().next();
         assertTrue(saved.getTaskNo().startsWith("EX20261228"));
         assertTrue(saved.getContent().contains("运营乙(op01)"));

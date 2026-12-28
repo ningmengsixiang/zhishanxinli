@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK050 运营数据看板、指标口径、权限数据范围与受控导出（API-ADMIN-03/27，EVD-167）
   - 1.1.0 | 2026-12-28 | M11-TK049 系统配置（分组/草稿/发布/双人复核/版本/回滚/优惠券占位/V17）完成（EVD-166）
   - 1.1.0 | 2026-12-28 | M11-TK048 提现审核、财务对账与受控导出（提现列表/详情/双人复核/对账批次/受控导出/V16）完成（EVD-165）
   - 1.1.0 | 2026-12-28 | M11-TK047 工单与会话调阅（工单状态机/调阅申请审批/只读水印查看/V15）完成（EVD-164）
@@ -32,7 +33,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK049 系统配置完成）
+## 当前状态（2026-12-28 · M11-TK050 运营数据看板与受控导出完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~050，EVD-145~167）完成；**下一步 TK-051 全链路 E2E 与不变量巡检 → 性能/安全/合规 TK-052~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-050 提交；证据 EVD-167）。
+- TK-050 内容：扩展 `GET /admin/dashboard`（API-ADMIN-03）：新增 `range`（TODAY/7D/30D/CUSTOM，CUSTOM 校验 from/to/倒挂/未来/366 天）、`bizType`（CONSULT/LISTENING）、`serviceMode`（TEXT/VOICE/VIDEO）、`channel`（支付渠道 WECHAT/ALIPAY；客户端渠道 App/小程序无数据字段已记 DCF-024）；响应新增 `range`/`filters`/`metrics`（GMV、支付成功金额/订单数、客单价、取消率、退款单数/金额/退款率、咨询/倾听订单量、在线咨询师/倾听师、倾听接单成功率、平均首次响应、好评率/均分/评价数、提现成功率、投诉数/投诉率、新增用户等；比率 0..1 四位，零分母 0.0）、五类专项看板 `orders`/`counselors`/`listening`/`evaluationsComplaints`/`finance`、`restrictedBoards`、`metricDefinitions`，旧 overview/todos 字段保留；按角色最小数据范围裁剪（OPERATOR 无 finance；FINANCE 无 counselors/投诉子块；仅 DASHBOARD_READ 全部专项受限）；`POST /admin/exports` DASHBOARD 与页面同源（filters 支持六参数、非法 400），CSV 追加经营指标/筛选范围与按权限裁剪的各看板段，水印/原因/限流/截断/EXPORT 审计保持；新增 `AdminDashboardMetricsMapper`，扩展 `AdminDashboardService`/`AdminDashboardController`/`AdminFinanceService`/`ZhishanAdminConfiguration`；无新迁移（V17 保持最新）。
+- 验证（EVD-167）：`VERIFY_ALL_PASS`；全量 90 类 534 tests 0 failures；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无强制阻断**（DCF-013~024 已按建议实施待复核；DCF-024 记录看板口径、五类看板权限映射、channel 支付渠道口径与 PRD 客户端渠道缺口）。
+- 边界：仅扩展 API-ADMIN-03/API-ADMIN-27；无新迁移/op/错误码/审计枚举；冻结文档未改（DCF-024）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-dashboard-export.md；证据：EVD-167；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK049 系统配置完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~049，EVD-145~166）完成；**下一步 TK-050 看板口径与受控导出 → E2E/合规 TK-051~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-049 提交；证据 EVD-166）。

@@ -967,6 +967,172 @@ class AdminPersistenceIT {
         assertEquals("1000", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'withdrawal.min_amount_cent'", String.class));
         j().update("DELETE FROM admin_user WHERE login_name IN (?, ?)", op9Login, rk9Login);
 
+        // 5b-10. 运营数据看板/指标口径/权限数据范围/受控导出（TK-050，API-ADMIN-03 / API-ADMIN-27）：真实 MySQL/HTTP
+        // 参数校验（非法 range/bizType/serviceMode/channel、CUSTOM 缺参/倒挂/未来/超 366 天）
+        assertEquals(400, send("GET", "/admin/dashboard?range=BAD", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?range=7D&bizType=BAD", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?serviceMode=HOLO", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?channel=APP", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?range=CUSTOM", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-02&to=2024-01-01", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2099-01-01", null, token).statusCode());
+        assertEquals(400, send("GET", "/admin/dashboard?range=CUSTOM&from=2023-01-01&to=2024-12-31", null, token).statusCode());
+        // 默认 TODAY、7D 区间边界（上海时区今天 2026-12-28，测试环境动态以数据库/服务端为准，仅断言相对字段结构）
+        HttpResponse<String> d7 = send("GET", "/admin/dashboard?range=7D", null, token);
+        assertEquals(200, d7.statusCode(), d7.body());
+        assertEquals("7D", JsonPath.read(d7.body(), "$.data.range.key"));
+        assertEquals("ALL", JsonPath.read(d7.body(), "$.data.filters.bizType"));
+        assertEquals("ALL", JsonPath.read(d7.body(), "$.data.filters.serviceMode"));
+        assertEquals("ALL", JsonPath.read(d7.body(), "$.data.filters.channel"));
+        assertTrue(((Map<?, ?>) JsonPath.read(d7.body(), "$.data.metrics")).containsKey("gmvCent"));
+        assertTrue(((Map<?, ?>) JsonPath.read(d7.body(), "$.data.metrics")).containsKey("metricDefinitions") == false, "口径说明在 data.metricDefinitions");
+        assertTrue(((Map<?, ?>) JsonPath.read(d7.body(), "$.data.metricDefinitions")).containsKey("gmvCent"));
+        Map<?, ?> d7Boards = JsonPath.read(d7.body(), "$.data.boards");
+        assertTrue(d7Boards.containsKey("orders") && d7Boards.containsKey("counselors") && d7Boards.containsKey("listening")
+                && d7Boards.containsKey("evaluationsComplaints") && d7Boards.containsKey("finance"), d7Boards.keySet().toString());
+        assertEquals(0, ((List<?>) JsonPath.read(d7.body(), "$.data.restrictedBoards")).size());
+
+        // 历史区间造数：1 笔 CONSULT/VIDEO/ALIPAY 已支付已完成 50000 分（佣金 20% = 10000）+ 1 笔 LISTENING/VOICE/WECHAT 已取消（不支付）
+        j().update("INSERT INTO service_order (id, order_no, type, user_id, counselor_id, product_id, package_id, service_mode, quantity, used_count, "
+                + "unit_price_cent, total_amount_cent, discount_cent, paid_amount_cent, status, sub_status, commission_rate_bp, counselor_income_cent, "
+                + "pay_channel, paid_at, created_at, updated_at, version) VALUES "
+                + "(990050, 'ITDASH050', 'CONSULT', 1, 1, 1, NULL, 'VIDEO', '1', '0', 50000, 50000, 0, 50000, 'COMPLETED', 'NONE', 2000, 40000, 'ALIPAY', '2024-01-01 12:01:00', '2024-01-01 12:00:00', '2024-01-01 12:00:00', 0)");
+        j().update("INSERT INTO service_order (id, order_no, type, user_id, counselor_id, product_id, package_id, service_mode, quantity, used_count, "
+                + "unit_price_cent, total_amount_cent, discount_cent, paid_amount_cent, status, sub_status, commission_rate_bp, counselor_income_cent, "
+                + "pay_channel, paid_at, created_at, updated_at, version) VALUES "
+                + "(990051, 'ITDASH051', 'LISTENING', 1, 1, 1, NULL, 'VOICE', '1', '0', 20000, 20000, 0, 0, 'CANCELED', 'NONE', 2000, 0, 'WECHAT', NULL, '2024-01-01 13:00:00', '2024-01-01 13:00:00', 0)");
+        j().update("INSERT INTO refund_order (id, refund_no, order_id, order_type, payment_id, amount_cent, refund_type, responsibility, reason_code, reason_text, status, review_stage, need_second_review, created_at, updated_at) "
+                + "VALUES (990050, 'ITDASHR050', 990050, 'SERVICE', NULL, 5000, 'PARTIAL', 'COUNSELOR', 'SERVICE', 'IT部分退款', 'REFUNDED', 'APPROVED', 0, '2024-01-01 12:10:00', '2024-01-01 12:10:00')");
+        j().update("INSERT INTO evaluation (id, order_id, user_id, counselor_id, rating, tags, content, anonymous, created_at) VALUES (990050, 990050, 1, 1, 5, NULL, 'IT好评', 0, '2024-01-01 14:00:00')");
+        j().update("INSERT INTO dispatch_record (id, order_id, counselor_id, status, timeout_at, accepted_at, fail_reason, created_at) VALUES (990051, 990051, 1, 'ACCEPTED', '2024-01-01 13:01:00', '2024-01-01 13:00:10', NULL, '2024-01-01 13:00:00')");
+        j().update("INSERT INTO complaint_ticket (id, ticket_no, user_id, source_type, order_id, session_id, type, title, content, attachments, status, created_at, updated_at) VALUES (990050, 'ITDASHC050', 1, 'ORDER', 990050, NULL, 'SERVICE', 'IT看板投诉', 'IT', NULL, 'OPEN', '2024-01-01 15:00:00', '2024-01-01 15:00:00')");
+        j().update("INSERT INTO withdrawal (id, withdraw_no, counselor_id, account_id, balance_type, amount_cent, fee_cent, actual_amount_cent, bank_info, status, review_stage, need_second_review, created_at) VALUES (990050, 'ITDASHW050', 1, 1, 'WITHDRAWABLE', 10000, 0, 10000, '{}', 'PAID', 'APPROVED', 0, '2024-01-01 16:00:00')");
+
+        // 带筛选：CONSULT/VIDEO/ALIPAY 且 2024-01-01 单日 → 指标与看板同源精确核对
+        HttpResponse<String> dFiltered = send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2024-01-01&bizType=CONSULT&serviceMode=VIDEO&channel=ALIPAY", null, token);
+        assertEquals(200, dFiltered.statusCode(), dFiltered.body());
+        assertEquals("2024-01-01", JsonPath.read(dFiltered.body(), "$.data.range.fromDate"));
+        assertEquals("2024-01-01", JsonPath.read(dFiltered.body(), "$.data.range.toDate"));
+        assertEquals("CONSULT", JsonPath.read(dFiltered.body(), "$.data.filters.bizType"));
+        assertEquals("VIDEO", JsonPath.read(dFiltered.body(), "$.data.filters.serviceMode"));
+        assertEquals("ALIPAY", JsonPath.read(dFiltered.body(), "$.data.filters.channel"));
+        assertEquals(50000, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.gmvCent")).intValue());
+        assertEquals(50000, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.paidAmountCent")).intValue());
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.paidOrderCount")).intValue());
+        assertEquals(50000, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.avgOrderValueCent")).intValue());
+        assertEquals(0.0, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.cancelRate")).doubleValue(), 1e-9);
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.refundCount")).intValue());
+        assertEquals(5000, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.refundAmountCent")).intValue());
+        assertEquals(0.1, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.refundRate")).doubleValue(), 1e-9);
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.consultOrderCount")).intValue());
+        assertEquals(0, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.listeningOrderCount")).intValue());
+        assertEquals(5.0, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.avgRating")).doubleValue(), 1e-9);
+        assertEquals(1.0, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.goodReviewRate")).doubleValue(), 1e-9);
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.complaintCount")).intValue());
+        assertEquals(1.0, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.complaintRate")).doubleValue(), 1e-9);
+        assertEquals(1.0, ((Number) JsonPath.read(dFiltered.body(), "$.data.metrics.withdrawalSuccessRate")).doubleValue(), 1e-9);
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.orders.totalOrders")).intValue());
+        assertEquals("CONSULT", JsonPath.read(dFiltered.body(), "$.data.boards.orders.byType[0].value"));
+        assertEquals("咨询订单", JsonPath.read(dFiltered.body(), "$.data.boards.orders.byType[0].label"));
+        assertEquals("COMPLETED", JsonPath.read(dFiltered.body(), "$.data.boards.orders.byStatus[0].value"));
+        assertEquals("VIDEO", JsonPath.read(dFiltered.body(), "$.data.boards.orders.byServiceMode[0].value"));
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.counselors.topCounselors[0].orderCount")).intValue());
+        assertEquals(50000, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.counselors.topCounselors[0].paidAmountCent")).intValue());
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.evaluationsComplaints.evaluation.total")).intValue());
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.evaluationsComplaints.evaluation.distribution[4].count")).intValue());
+        assertEquals(1, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.evaluationsComplaints.complaint.total")).intValue());
+        assertEquals("服务问题", JsonPath.read(dFiltered.body(), "$.data.boards.evaluationsComplaints.complaint.byType[0].label"));
+        assertEquals(50000, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.finance.incomeCent")).intValue());
+        assertEquals(10000, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.finance.commissionCent")).intValue());
+        assertEquals(5000, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.finance.refundCent")).intValue());
+        assertEquals(10000, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.finance.withdrawalCent")).intValue());
+        assertEquals(0, ((Number) JsonPath.read(dFiltered.body(), "$.data.boards.finance.reconDiffCount")).intValue());
+
+        // 不带筛选同区间：2 笔订单（含 1 笔已取消），倾听派单 1 笔 10 秒接单
+        HttpResponse<String> dAll = send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2024-01-01", null, token);
+        assertEquals(200, dAll.statusCode(), dAll.body());
+        assertEquals(70000, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.gmvCent")).intValue());
+        assertEquals(50000, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.paidAmountCent")).intValue());
+        assertEquals(2, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.orderTotalCount")).intValue());
+        assertEquals(1, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.canceledOrderCount")).intValue());
+        assertEquals(0.5, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.cancelRate")).doubleValue(), 1e-9);
+        assertEquals(1, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.consultOrderCount")).intValue());
+        assertEquals(1, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.listeningOrderCount")).intValue());
+        assertEquals(1.0, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.listeningAcceptRate")).doubleValue(), 1e-9);
+        assertEquals(10.0, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.avgFirstResponseSeconds")).doubleValue(), 1e-9);
+        assertEquals(0.5, ((Number) JsonPath.read(dAll.body(), "$.data.metrics.complaintRate")).doubleValue(), 1e-9);
+        assertEquals(2, ((List<?>) JsonPath.read(dAll.body(), "$.data.boards.orders.byType")).size());
+        assertEquals(2, ((List<?>) JsonPath.read(dAll.body(), "$.data.boards.orders.byServiceMode")).size());
+        assertEquals(1, ((Number) JsonPath.read(dAll.body(), "$.data.boards.listening.totalDispatches")).intValue());
+        assertEquals(1, ((Number) JsonPath.read(dAll.body(), "$.data.boards.listening.accepted")).intValue());
+        assertEquals(1.0, ((Number) JsonPath.read(dAll.body(), "$.data.boards.listening.successRate")).doubleValue(), 1e-9);
+        assertEquals(10.0, ((Number) JsonPath.read(dAll.body(), "$.data.boards.listening.avgAcceptSeconds")).doubleValue(), 1e-9);
+
+        // 运营/财务角色真实权限数据范围裁剪
+        String op10Login = "op10" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", op10Login, "password", "Op10@123456", "displayName", "运营十", "roleCode", "OPERATOR")), token).statusCode());
+        String fin10Login = "fin10" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", fin10Login, "password", "Fin10@123456", "displayName", "财务十", "roleCode", "FINANCE")), token).statusCode());
+        HttpResponse<String> op10Ok = login(op10Login, "Op10@123456", "8888");
+        assertEquals(200, op10Ok.statusCode(), op10Ok.body());
+        String op10Token = JsonPath.read(op10Ok.body(), "$.data.adminToken");
+        HttpResponse<String> fin10Ok = login(fin10Login, "Fin10@123456", "8888");
+        assertEquals(200, fin10Ok.statusCode(), fin10Ok.body());
+        String fin10Token = JsonPath.read(fin10Ok.body(), "$.data.adminToken");
+
+        HttpResponse<String> op10Dash = send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2024-01-01", null, op10Token);
+        assertEquals(200, op10Dash.statusCode(), op10Dash.body());
+        assertTrue(((Map<?, ?>) JsonPath.read(op10Dash.body(), "$.data.boards")).containsKey("orders"));
+        assertTrue(((Map<?, ?>) JsonPath.read(op10Dash.body(), "$.data.boards")).containsKey("counselors"));
+        assertTrue(((Map<?, ?>) JsonPath.read(op10Dash.body(), "$.data.boards")).containsKey("listening"));
+        assertFalse(((Map<?, ?>) JsonPath.read(op10Dash.body(), "$.data.boards")).containsKey("finance"));
+        assertTrue(((List<?>) JsonPath.read(op10Dash.body(), "$.data.restrictedBoards")).contains("finance"));
+        assertFalse(((Map<?, ?>) JsonPath.read(op10Dash.body(), "$.data.metrics")).containsKey("withdrawalSuccessRate"));
+        assertEquals(70000, ((Number) JsonPath.read(op10Dash.body(), "$.data.metrics.gmvCent")).intValue());
+
+        HttpResponse<String> fin10Dash = send("GET", "/admin/dashboard?range=CUSTOM&from=2024-01-01&to=2024-01-01", null, fin10Token);
+        assertEquals(200, fin10Dash.statusCode(), fin10Dash.body());
+        assertTrue(((Map<?, ?>) JsonPath.read(fin10Dash.body(), "$.data.boards")).containsKey("finance"));
+        assertFalse(((Map<?, ?>) JsonPath.read(fin10Dash.body(), "$.data.boards")).containsKey("counselors"));
+        assertTrue(((List<?>) JsonPath.read(fin10Dash.body(), "$.data.restrictedBoards")).contains("counselors"));
+        assertFalse(((Map<?, ?>) JsonPath.read(fin10Dash.body(), "$.data.boards.evaluationsComplaints")).containsKey("complaint"));
+        assertTrue(((Map<?, ?>) JsonPath.read(fin10Dash.body(), "$.data.boards.evaluationsComplaints")).containsKey("evaluation"));
+        assertFalse(((Map<?, ?>) JsonPath.read(fin10Dash.body(), "$.data.metrics")).containsKey("onlineCounselors"));
+        assertTrue(((Map<?, ?>) JsonPath.read(fin10Dash.body(), "$.data.metrics")).containsKey("withdrawalSuccessRate"));
+
+        // 受控导出 DASHBOARD 与页面同源（带筛选）：CSV 含经营指标/筛选范围/订单看板/咨询师看板/倾听看板/评价/投诉/财务段 + 水印 + 原因 + EXPORT 审计
+        HttpResponse<String> expFiltered = send("POST", "/admin/exports", body(Map.of(
+                "reportType", "DASHBOARD", "reason", "IT看板筛选导出",
+                "filters", Map.of("range", "CUSTOM", "from", "2024-01-01", "to", "2024-01-01",
+                        "bizType", "CONSULT", "serviceMode", "VIDEO", "channel", "ALIPAY"))), token);
+        assertEquals(200, expFiltered.statusCode(), expFiltered.body());
+        long expFilteredId = ((Number) JsonPath.read(expFiltered.body(), "$.data.exportTaskId")).longValue();
+        String filteredContent = JsonPath.read(expFiltered.body(), "$.data.content");
+        assertTrue(filteredContent.contains("## 经营指标") && filteredContent.contains("gmvCent,50000")
+                && filteredContent.contains("## 筛选范围"), filteredContent);
+        assertTrue(filteredContent.contains("## 订单看板") && filteredContent.contains("CONSULT")
+                && filteredContent.contains("## 咨询师看板") && filteredContent.contains("## 倾听看板")
+                && filteredContent.contains("## 评价看板") && filteredContent.contains("## 投诉看板")
+                && filteredContent.contains("## 财务看板"), filteredContent);
+        assertTrue(filteredContent.contains("IT看板筛选导出") && filteredContent.contains("(admin)"), filteredContent);
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM export_task WHERE id = ? AND status = 'COMPLETED' AND content LIKE '%gmvCent,50000%'", Integer.class, expFilteredId));
+        assertTrue(send("GET", "/admin/audit-logs?action=EXPORT", null, token).body().contains("\"targetId\":\"" + expFilteredId + "\""));
+        assertEquals(400, send("POST", "/admin/exports", body(Map.of(
+                "reportType", "DASHBOARD", "reason", "IT非法筛选导出",
+                "filters", Map.of("range", "BAD"))), op10Token).statusCode());
+
+        // 清理 5b-10 造数/导出任务/临时管理员
+        j().update("DELETE FROM export_task WHERE id = ?", expFilteredId);
+        j().update("DELETE FROM complaint_ticket WHERE id = 990050");
+        j().update("DELETE FROM withdrawal WHERE id = 990050");
+        j().update("DELETE FROM dispatch_record WHERE id = 990051");
+        j().update("DELETE FROM evaluation WHERE id = 990050");
+        j().update("DELETE FROM refund_order WHERE id = 990050");
+        j().update("DELETE FROM service_order WHERE id IN (990050, 990051)");
+        j().update("DELETE FROM admin_user WHERE login_name IN (?, ?)", op10Login, fin10Login);
+
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;
         assertEquals(200, send("POST", "/admin/admins", body(Map.of(

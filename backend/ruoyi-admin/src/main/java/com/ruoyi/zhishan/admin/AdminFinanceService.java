@@ -489,7 +489,14 @@ public class AdminFinanceService {
             admin.requirePermission("DASHBOARD_READ");
             String type = filters.get("type") == null ? null : String.valueOf(filters.get("type"));
             String urgency = filters.get("urgency") == null ? null : String.valueOf(filters.get("urgency"));
-            Map<String, Object> dash = dashboardService.dashboard(type, urgency);
+            // TK-050：看板导出与页面同源（同一 dashboard 服务、同一指标口径与权限裁剪），支持 range/from/to/bizType/serviceMode/channel
+            String range = filters.get("range") == null ? null : String.valueOf(filters.get("range"));
+            String from = filters.get("from") == null ? null : String.valueOf(filters.get("from"));
+            String to = filters.get("to") == null ? null : String.valueOf(filters.get("to"));
+            String bizType = filters.get("bizType") == null ? null : String.valueOf(filters.get("bizType"));
+            String serviceMode = filters.get("serviceMode") == null ? null : String.valueOf(filters.get("serviceMode"));
+            String channel = filters.get("channel") == null ? null : String.valueOf(filters.get("channel"));
+            Map<String, Object> dash = dashboardService.dashboard(type, urgency, range, from, to, bizType, serviceMode, channel);
             data = dashboardReport(dash);
         } else if (AdminExportTaskRow.REPORT_RECONCILIATION.equals(reportType)) {
             admin.requirePermission("RECONCILIATION_READ");
@@ -611,10 +618,105 @@ public class AdminFinanceService {
             }
         }
         data.sections.add(overview);
+        Object metrics = dash.get("metrics");
+        if (metrics instanceof Map<?, ?> mm) {
+            Section ms = new Section("经营指标", "指标", "值");
+            for (Map.Entry<?, ?> e : mm.entrySet()) {
+                ms.rows.add(new String[]{String.valueOf(e.getKey()), String.valueOf(e.getValue())});
+            }
+            data.sections.add(ms);
+        }
+        Object filters = dash.get("filters");
+        if (filters instanceof Map<?, ?> fm) {
+            Section fs = new Section("筛选范围", "项", "值");
+            for (Map.Entry<?, ?> e : fm.entrySet()) fs.rows.add(new String[]{String.valueOf(e.getKey()), String.valueOf(e.getValue())});
+            data.sections.add(fs);
+        }
         data.sections.add(todos);
+        Object boards = dash.get("boards");
+        if (boards instanceof Map<?, ?> bm) {
+            if (bm.get("orders") instanceof Map<?, ?> ob) appendOrdersBoard(data, ob);
+            if (bm.get("counselors") instanceof Map<?, ?> cb) appendCounselorBoard(data, cb);
+            if (bm.get("listening") instanceof Map<?, ?> lb) appendListeningBoard(data, lb);
+            if (bm.get("evaluationsComplaints") instanceof Map<?, ?> eb) appendEvalComplaintBoard(data, eb);
+            if (bm.get("finance") instanceof Map<?, ?> fb) appendFinanceBoard(data, fb);
+        }
         for (Section s : data.sections) data.rows.addAll(s.rows);
         return data;
     }
+
+    private void appendOrdersBoard(ReportData data, Map<?, ?> ob) {
+        Section s = new Section("订单看板", "维度", "取值", "数量", "金额(分)");
+        appendDim(s, "业务类型", ob.get("byType"));
+        appendDim(s, "状态", ob.get("byStatus"));
+        appendDim(s, "服务方式", ob.get("byServiceMode"));
+        data.sections.add(s);
+    }
+
+    private void appendDim(Section s, String dimName, Object raw) {
+        if (!(raw instanceof List<?> list)) return;
+        for (Object o : list) {
+            if (!(o instanceof Map<?, ?> m)) continue;
+            s.rows.add(new String[]{dimName, String.valueOf(m.get("label")), String.valueOf(m.get("count")), String.valueOf(m.get("amountCent"))});
+        }
+    }
+
+    private void appendCounselorBoard(ReportData data, Map<?, ?> cb) {
+        Section s = new Section("咨询师看板", "指标", "值");
+        row(s, "总咨询师数", cb.get("totalCounselors")); row(s, "周期认证申请", cb.get("certApps"));
+        row(s, "认证通过", cb.get("certApproved")); row(s, "认证驳回", cb.get("certRejected"));
+        row(s, "认证待审", cb.get("certPending")); row(s, "认证通过率", cb.get("certApprovalRate"));
+        row(s, "平均评分", cb.get("avgRating")); row(s, "平均接单响应(秒)", cb.get("avgResponseSeconds"));
+        if (cb.get("topCounselors") instanceof List<?> tops) for (Object o : tops) {
+            if (o instanceof Map<?, ?> m) {
+                s.rows.add(new String[]{"TOP", String.valueOf(m.get("counselorId")), String.valueOf(m.get("counselorName")),
+                        String.valueOf(m.get("orderCount")), String.valueOf(m.get("paidAmountCent")), String.valueOf(m.get("rating"))});
+            }
+        }
+        data.sections.add(s);
+    }
+
+    private void appendListeningBoard(ReportData data, Map<?, ?> lb) {
+        Section s = new Section("倾听看板", "指标", "值");
+        row(s, "派单量", lb.get("totalDispatches")); row(s, "接单成功", lb.get("accepted"));
+        row(s, "超时失败", lb.get("failedTimeout")); row(s, "已取消", lb.get("canceled"));
+        row(s, "等待中", lb.get("waiting")); row(s, "接单成功率", lb.get("successRate"));
+        row(s, "超时率", lb.get("timeoutRate")); row(s, "平均接单耗时(秒)", lb.get("avgAcceptSeconds"));
+        data.sections.add(s);
+    }
+
+    private void appendEvalComplaintBoard(ReportData data, Map<?, ?> eb) {
+        if (eb.get("evaluation") instanceof Map<?, ?> ev) {
+            Section s = new Section("评价看板", "指标", "值");
+            row(s, "评价数", ev.get("total")); row(s, "平均评分", ev.get("avgRating"));
+            row(s, "好评数", ev.get("goodCount")); row(s, "好评率", ev.get("goodRate"));
+            if (ev.get("distribution") instanceof List<?> dist) for (Object o : dist) {
+                if (o instanceof Map<?, ?> m) row(s, m.get("rating") + "星", m.get("count"));
+            }
+            data.sections.add(s);
+        }
+        if (eb.get("complaint") instanceof Map<?, ?> cp) {
+            Section s = new Section("投诉看板", "维度", "取值", "数量");
+            s.rows.add(new String[]{"汇总", "投诉数", String.valueOf(cp.get("total"))});
+            s.rows.add(new String[]{"汇总", "办结数", String.valueOf(cp.get("resolvedCount"))});
+            s.rows.add(new String[]{"汇总", "处理中", String.valueOf(cp.get("openCount"))});
+            s.rows.add(new String[]{"汇总", "办结率", String.valueOf(cp.get("closedRate"))});
+            if (cp.get("byType") instanceof List<?> types) for (Object o : types) {
+                if (o instanceof Map<?, ?> m) s.rows.add(new String[]{"类型", String.valueOf(m.get("label")), String.valueOf(m.get("count"))});
+            }
+            data.sections.add(s);
+        }
+    }
+
+    private void appendFinanceBoard(ReportData data, Map<?, ?> fb) {
+        Section s = new Section("财务看板", "指标", "值");
+        row(s, "收入(分)", fb.get("incomeCent")); row(s, "佣金(分)", fb.get("commissionCent"));
+        row(s, "退款(分)", fb.get("refundCent")); row(s, "提现(分)", fb.get("withdrawalCent"));
+        row(s, "对账差异笔数", fb.get("reconDiffCount")); row(s, "对账差异金额(分)", fb.get("reconDiffAmountCent"));
+        data.sections.add(s);
+    }
+
+    private static void row(Section s, String k, Object v) { s.rows.add(new String[]{k, v == null ? "" : String.valueOf(v)}); }
 
     @SuppressWarnings("unchecked")
     private ReportData reconciliationReport(Map<String, Object> recon) {
