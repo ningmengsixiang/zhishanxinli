@@ -5,6 +5,7 @@ import com.ruoyi.zhishan.admin.mapper.AdminCatalogMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminOrderMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
+import com.ruoyi.zhishan.admin.mapper.AdminTicketMapper;
 import com.ruoyi.zhishan.catalog.CounselorProductService;
 import com.ruoyi.zhishan.catalog.mapper.ProductMapper;
 import com.ruoyi.zhishan.common.pii.PhoneCipher;
@@ -90,6 +91,16 @@ public class ZhishanAdminConfiguration {
         return new AdminOrderService(adminService, adminOrderMapper, orderMapper, paymentMapper, refundMapper,
                 evaluationMapper, serviceSessionMapper, counselorMapper, refundGateway, phoneCipher,
                 Clock.systemUTC(), dualReviewCent, dualReviewRatio);
+    }
+
+    @Bean
+    public AdminTicketService adminTicketService(AdminService adminService, AdminTicketMapper adminTicketMapper,
+                                                 AdminMapper adminMapper, OrderMapper orderMapper,
+                                                 @Value("${zhishan.admin.ticket.first-response-hours:24}") long firstResponseHours,
+                                                 @Value("${zhishan.admin.ticket.resolve-hours:72}") long resolveHours,
+                                                 @Value("${zhishan.admin.access.expire-hours:24}") long accessExpireHours) {
+        return new AdminTicketService(adminService, adminTicketMapper, adminMapper, orderMapper, Clock.systemUTC(),
+                firstResponseHours, resolveHours, accessExpireHours);
     }
 
     @Bean

@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK047 工单与会话调阅（工单状态机/调阅申请审批/只读水印查看/V15）完成（EVD-164）
   - 1.1.0 | 2026-12-28 | M11-TK046 订单退款派单管理（订单查询详情/退款双人复核/派单监管/V14）完成（EVD-163）
   - 1.1.0 | 2026-12-28 | M11-TK045 商品内容测评管理（强制下架/首页运营位/百科上下架/测评上下架/审计）完成（EVD-162）
   - 1.1.0 | 2026-12-28 | M11-TK044 审核队列（统一队列/SLA/详情签名URL/审核决定/内容审核/审计）完成（EVD-161）
@@ -29,7 +30,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK046 订单、退款与派单管理完成）
+## 当前状态（2026-12-28 · M11-TK047 工单与会话调阅完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~047，EVD-145~164）完成；**下一步 TK-048 提现审核与财务对账导出 → TK-049 系统配置 → TK-050 看板导出 → E2E/合规 TK-051~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-047 提交；证据 EVD-164）。
+- TK-047 内容：`AdminTicketController` API-ADMIN-20~23：`GET /admin/tickets`（TICKET_READ，status/type/sourceType/orderId/page 筛选分页 + SLA/events 时间线）、`POST /admin/tickets/{id}/actions`（TICKET_WRITE，ACCEPT/RESOLVE/REJECT/CLOSE/REPLY 状态机，结论/记录/关闭原因校验，回复/结案/驳回通知用户，TICKET_ACTION 审计）；`POST /admin/conversation-access`（ACCESS_APPLY，工单+订单+原因+scope∈TEXT/IMAGE/VOICE/CALL+timeRange∈ALL/24H/7D/30D，同工单+订单待审批 409，AR{yyyyMMdd}{id6}，ACCESS_APPLY 审计）；`POST /admin/conversation-access/{id}/review`（ACCESS_REVIEW，APPROVE/REJECT，驳回必填 note，申请人自审 403 AUTH_FORBIDDEN，APPROVE 24h 有效，ACCESS_REVIEW 审计）；`GET /admin/conversations/{id}/messages?requestId=`（ACCESS_APPLY，仅申请人、仅关联订单会话、scope/timeRange 过滤、撤回原文保留、IMAGE/VOICE 原 URL 不下发仅 WATERMARK_ONLY 元信息、readOnly + watermarkToken/watermarkText、每次查看写 conversation_access_log 与 ACCESS_VIEW 审计、过期置 EXPIRED 并 410 ACCESS_EXPIRED）；`AdminTicketService`、`AdminTicketMapper`、`AdminTicketRow`、`TicketEventRow`、`AdminAccessRequestRow`；V15 新增 complaint_ticket/ticket_event/conversation_access_request/conversation_access_log 四表 + RISK 追加 ACCESS_APPLY。
+- 验证（EVD-164）：`VERIFY_ALL_PASS`；全量 87 类 520 tests 0 failures；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无**（DCF-013~021 已按建议实施待复核）。
+- 边界：仅 API-ADMIN-20~23；V15 新增四表与 RISK ACCESS_APPLY；仅申请人可查看、媒体原始 URL 不下发（水印签名媒体网关后续 CR）；申请人自审用 AUTH_FORBIDDEN 403；不新增 op/错误码/审计枚举；冻结文档未改（DCF-021）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-tickets-access.md；证据：EVD-164；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK046 订单、退款与派单管理完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041/042/043/044/045/046，EVD-145~163）完成；**下一步 TK-047 工单与会话调阅 → TK-048 提现对账 → TK-049 系统配置 → TK-050 看板导出 → E2E/合规 TK-051~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-046 提交；证据 EVD-163）。

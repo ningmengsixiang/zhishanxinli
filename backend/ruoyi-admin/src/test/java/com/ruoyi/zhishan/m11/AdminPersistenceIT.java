@@ -22,7 +22,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V14 + Spring 全上下文 + 真实 HTTP）：
+ * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V15 + Spring 全上下文 + 真实 HTTP）：
  * V13 表/预置角色管理员 → 超级管理员登录（验证码/PBKDF2/令牌）→ me 权限菜单 → 审计日志 → 创建角色/管理员/禁用 →
  * 客服角色无审计/管理员权限（403）→ 新管理员连续 5 次错密锁定 15 分钟（DB locked_until 断言）。
  */
@@ -488,6 +488,124 @@ class AdminPersistenceIT {
         j().update("DELETE FROM assessment_order WHERE id = ?", asmOrderId);
         j().update("DELETE FROM admin_user WHERE login_name = ?", fin2Login);
         j().update("UPDATE `user` SET phone_cipher = NULL WHERE id = ?", appUserId);
+
+        // 5b-7. 工单与会话调阅 API-ADMIN-20~23（TK-047）：真实 MySQL 工单状态机/回复通知、调阅申请/审批/自审拦截/到期、只读水印查看与访问日志
+        for (String t : List.of("complaint_ticket", "ticket_event", "conversation_access_request", "conversation_access_log")) {
+            assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?", Integer.class, t), t);
+        }
+        assertEquals(1, j().queryForObject("SELECT JSON_CONTAINS(permissions, '\"ACCESS_APPLY\"') FROM admin_role WHERE code = 'RISK'", Integer.class));
+        j().update("INSERT INTO service_order (order_no, type, user_id, counselor_id, product_id, service_mode, quantity, used_count, unit_price_cent, total_amount_cent, discount_cent, paid_amount_cent, status, pay_channel, paid_at, refund_status, created_at, updated_at) "
+                + "VALUES (?, 'CONSULT', ?, ?, NULL, 'TEXT', '1', '0', 10000, 10000, 0, 10000, 'PENDING_SERVE', 'WECHAT', NOW(3), 'NONE', NOW(3), NOW(3))", "ITORD4" + suffix, appUserId, counselorId);
+        long o4 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO conversation (type, order_id, user_id, counselor_id, status, read_only, started_at, version, created_at, updated_at) "
+                + "VALUES ('ORDER', ?, ?, ?, 'OPEN', 0, NOW(3), 0, NOW(3), NOW(3))", o4, appUserId, counselorId);
+        long conv4 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO message (session_id, seq, sender_id, sender_role, type, content, created_at) VALUES (?, 1, ?, 'USER', 'TEXT', 'IT会话消息一', NOW(3))", conv4, appUserId);
+        j().update("INSERT INTO message (session_id, seq, sender_id, sender_role, type, content, created_at) VALUES (?, 2, ?, 'COUNSELOR', 'IMAGE', ?, NOW(3))", conv4, appUserId, "{\"urls\":[\"https://cdn.example.com/raw/it-image.png\"]}");
+        j().update("INSERT INTO message (session_id, seq, sender_id, sender_role, type, content, client_msg_id, created_at) VALUES (?, 3, ?, 'USER', 'VOICE', ?, ?, NOW(3))", conv4, appUserId, "{\"url\":\"https://cdn.example.com/raw/it-voice.mp3\",\"durationSec\":8}", "it-voice-" + suffix);
+        j().update("INSERT INTO complaint_ticket (ticket_no, user_id, source_type, order_id, session_id, type, title, content, status, sla_first_response_at, sla_resolve_at, created_at, updated_at) "
+                + "VALUES (?, ?, 'USER_COMPLAINT', ?, ?, 'REFUND_DISPUTE', 'IT投诉工单', 'IT工单描述', 'OPEN', DATE_ADD(NOW(3), INTERVAL 24 HOUR), DATE_ADD(NOW(3), INTERVAL 72 HOUR), NOW(3), NOW(3))",
+                "ITTK1" + suffix, appUserId, o4, conv4);
+        long tk1 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO ticket_event (ticket_id, action, operator_type, operator_id, content, created_at) VALUES (?, 'CREATE', 'USER', ?, '用户提交投诉', NOW(3))", tk1, appUserId);
+        j().update("INSERT INTO complaint_ticket (ticket_no, user_id, source_type, order_id, session_id, type, title, content, status, created_at, updated_at) "
+                + "VALUES (?, ?, 'CS_CREATED', NULL, ?, 'OTHER', 'IT风控调阅工单', 'IT风控调阅描述', 'OPEN', NOW(3), NOW(3))", "ITTK2" + suffix, appUserId, conv4);
+        long tk2 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+
+        // 工单列表 + 状态机（接单 → 结案需结论与记录 → 通知用户 → 关闭）
+        HttpResponse<String> tkList = send("GET", "/admin/tickets?status=OPEN&type=REFUND_DISPUTE&orderId=" + o4 + "&page=1", null, csToken);
+        assertEquals(200, tkList.statusCode(), tkList.body());
+        assertTrue(((List<?>) JsonPath.read(tkList.body(), "$.data.items")).stream().anyMatch(o ->
+                ((Number) ((Map<?, ?>) o).get("ticketId")).longValue() == tk1
+                        && "待处理".equals(((Map<?, ?>) o).get("statusLabel"))
+                        && ((List<?>) ((Map<?, ?>) o).get("events")).size() == 1), tkList.body());
+        HttpResponse<String> tkAccept = send("POST", "/admin/tickets/" + tk1 + "/actions", body(Map.of("action", "ACCEPT", "note", "IT 客服接单")), csToken);
+        assertEquals(200, tkAccept.statusCode(), tkAccept.body());
+        assertEquals("PROCESSING", JsonPath.read(tkAccept.body(), "$.data.ticket.status"));
+        assertEquals(1, j().queryForObject("SELECT handler_admin_id = ? FROM complaint_ticket WHERE id = ?", Integer.class, Long.parseLong(csAdminId), tk1));
+        assertEquals(400, send("POST", "/admin/tickets/" + tk1 + "/actions", body(Map.of("action", "RESOLVE", "conclusion", "已处理")), csToken).statusCode());
+        HttpResponse<String> tkResolve = send("POST", "/admin/tickets/" + tk1 + "/actions",
+                body(Map.of("action", "RESOLVE", "conclusion", "协调退款", "note", "IT 已协调", "reply", "IT 已为您协调退款")), csToken);
+        assertEquals(200, tkResolve.statusCode(), tkResolve.body());
+        assertEquals("RESOLVED", JsonPath.read(tkResolve.body(), "$.data.ticket.status"));
+        assertEquals(3, j().queryForObject("SELECT COUNT(*) FROM ticket_event WHERE ticket_id = ?", Integer.class, tk1));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM notification WHERE ref_type = 'TICKET' AND ref_id = ? AND type = 'TICKET_RESULT' AND user_id = ?", Integer.class, tk1, appUserId));
+        assertEquals(200, send("POST", "/admin/tickets/" + tk1 + "/actions", body(Map.of("action", "CLOSE", "note", "IT 办结")), csToken).statusCode());
+        assertEquals("CLOSED", j().queryForObject("SELECT status FROM complaint_ticket WHERE id = ?", String.class, tk1));
+        assertTrue(send("GET", "/admin/audit-logs?action=TICKET_ACTION", null, token).body().contains("\"targetId\":\"" + tk1 + "\""));
+
+        // 会话调阅：客服申请 → 未审批不可看 → 重复申请 409 → 风控自审 403 → 驳回 → 超管通过 → 客服只读水印查看（媒体脱敏/访问日志/审计）
+        HttpResponse<String> accApply = send("POST", "/admin/conversation-access", body(Map.of(
+                "ticketId", String.valueOf(tk1), "orderId", String.valueOf(o4), "reason", "IT 核对沟通记录",
+                "scope", "TEXT,IMAGE", "timeRange", "ALL")), csToken);
+        assertEquals(200, accApply.statusCode(), accApply.body());
+        assertEquals("REQUESTED", JsonPath.read(accApply.body(), "$.data.status"));
+        long req1 = ((Number) JsonPath.read(accApply.body(), "$.data.requestId")).longValue();
+        assertTrue(((String) JsonPath.read(accApply.body(), "$.data.requestNo")).startsWith("AR"));
+        assertEquals(409, send("POST", "/admin/conversation-access", body(Map.of(
+                "ticketId", String.valueOf(tk1), "orderId", String.valueOf(o4), "reason", "重复", "scope", "TEXT", "timeRange", "ALL")), csToken).statusCode());
+        assertEquals(403, send("GET", "/admin/conversations/" + conv4 + "/messages?requestId=" + req1, null, csToken).statusCode());
+        assertEquals(403, send("POST", "/admin/conversation-access/" + req1 + "/review", body(Map.of("decision", "APPROVE")), csToken).statusCode());
+
+        // 新造预算调阅人（RISK）申请 tk2 → 自审 403 → 超管缺原因 400 → 驳回 REJECTED → 查看 403
+        String riskLogin = "rk" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", riskLogin, "password", "Risk@123456", "displayName", "风控调阅测试", "roleCode", "RISK")), token).statusCode());
+        HttpResponse<String> riskOk = login(riskLogin, "Risk@123456", "8888");
+        assertEquals(200, riskOk.statusCode(), riskOk.body());
+        String riskToken = JsonPath.read(riskOk.body(), "$.data.adminToken");
+        HttpResponse<String> riskApply = send("POST", "/admin/conversation-access", body(Map.of(
+                "ticketId", String.valueOf(tk2), "orderId", String.valueOf(o4), "reason", "IT 风控核查",
+                "scope", "TEXT", "timeRange", "24H")), riskToken);
+        assertEquals(200, riskApply.statusCode(), riskApply.body());
+        long req2 = ((Number) JsonPath.read(riskApply.body(), "$.data.requestId")).longValue();
+        HttpResponse<String> selfReview = send("POST", "/admin/conversation-access/" + req2 + "/review", body(Map.of("decision", "APPROVE")), riskToken);
+        assertEquals(403, selfReview.statusCode(), selfReview.body());
+        assertEquals("AUTH_FORBIDDEN", JsonPath.read(selfReview.body(), "$.code"));
+        HttpResponse<String> noNote = send("POST", "/admin/conversation-access/" + req2 + "/review", body(Map.of("decision", "REJECT")), token);
+        assertEquals(400, noNote.statusCode(), noNote.body());
+        assertEquals("REVIEW_REASON_REQUIRED", JsonPath.read(noNote.body(), "$.code"));
+        HttpResponse<String> riskRejected = send("POST", "/admin/conversation-access/" + req2 + "/review",
+                body(Map.of("decision", "REJECT", "note", "IT 范围过大")), token);
+        assertEquals(200, riskRejected.statusCode(), riskRejected.body());
+        assertEquals("REJECTED", JsonPath.read(riskRejected.body(), "$.data.status"));
+        assertEquals(403, send("GET", "/admin/conversations/" + conv4 + "/messages?requestId=" + req2, null, riskToken).statusCode());
+
+        // 超管通过客服申请 → 客服只读查看
+        HttpResponse<String> accApprove = send("POST", "/admin/conversation-access/" + req1 + "/review",
+                body(Map.of("decision", "APPROVE", "note", "IT 范围合理")), token);
+        assertEquals(200, accApprove.statusCode(), accApprove.body());
+        assertEquals("APPROVED", JsonPath.read(accApprove.body(), "$.data.status"));
+        assertNotNull(JsonPath.read(accApprove.body(), "$.data.expiresAt"));
+        assertEquals(409, send("POST", "/admin/conversation-access/" + req1 + "/review", body(Map.of("decision", "APPROVE")), token).statusCode());
+        HttpResponse<String> view = send("GET", "/admin/conversations/" + conv4 + "/messages?requestId=" + req1, null, csToken);
+        assertEquals(200, view.statusCode(), view.body());
+        assertEquals(Boolean.TRUE, JsonPath.read(view.body(), "$.data.readOnly"));
+        assertTrue(((String) JsonPath.read(view.body(), "$.data.watermarkToken")).startsWith("WM."));
+        assertTrue(((String) JsonPath.read(view.body(), "$.data.watermarkText")).contains("客服测试"));
+        assertEquals(2, ((List<?>) JsonPath.read(view.body(), "$.data.messages")).size());
+        assertEquals("IT会话消息一", JsonPath.read(view.body(), "$.data.messages[0].content"));
+        assertTrue(((String) JsonPath.read(view.body(), "$.data.messages[1].content")).contains("WATERMARK_ONLY"));
+        assertFalse(view.body().contains("https://cdn.example.com"), view.body());
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM conversation_access_log WHERE request_id = ? AND admin_id = ? AND session_id = ? AND action = 'VIEW' AND viewed_seq_from = 1 AND viewed_seq_to = 2 AND ip IS NOT NULL AND ua IS NOT NULL", Integer.class, req1, Long.parseLong(csAdminId), conv4));
+        assertTrue(send("GET", "/admin/audit-logs?action=ACCESS_VIEW", null, token).body().contains("\"targetId\":\"" + req1 + "\""));
+        // 到期：把授权改为已过期 → 410 ACCESS_EXPIRED 且状态置 EXPIRED
+        j().update("UPDATE conversation_access_request SET expires_at = DATE_SUB(NOW(3), INTERVAL 1 MINUTE) WHERE id = ?", req1);
+        HttpResponse<String> expired = send("GET", "/admin/conversations/" + conv4 + "/messages?requestId=" + req1, null, csToken);
+        assertEquals(410, expired.statusCode(), expired.body());
+        assertEquals("ACCESS_EXPIRED", JsonPath.read(expired.body(), "$.code"));
+        assertEquals("EXPIRED", j().queryForObject("SELECT status FROM conversation_access_request WHERE id = ?", String.class, req1));
+
+        // 清理 IT 造数
+        j().update("DELETE FROM notification WHERE ref_type = 'TICKET' AND ref_id IN (?, ?)", tk1, tk2);
+        j().update("DELETE FROM conversation_access_log WHERE request_id IN (?, ?)", req1, req2);
+        j().update("DELETE FROM conversation_access_request WHERE id IN (?, ?)", req1, req2);
+        j().update("DELETE FROM ticket_event WHERE ticket_id IN (?, ?)", tk1, tk2);
+        j().update("DELETE FROM complaint_ticket WHERE id IN (?, ?)", tk1, tk2);
+        j().update("DELETE FROM message WHERE session_id = ?", conv4);
+        j().update("DELETE FROM conversation WHERE order_id = ?", o4);
+        j().update("DELETE FROM service_order WHERE id = ?", o4);
+        j().update("DELETE FROM admin_user WHERE login_name = ?", riskLogin);
 
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;

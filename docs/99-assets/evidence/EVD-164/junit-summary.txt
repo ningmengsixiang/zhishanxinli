@@ -1,0 +1,7 @@
+== L1 total ==
+[INFO] Tests run: 520, Failures: 0, Errors: 0, Skipped: 0
+== AdminTicketTest ==
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in com.ruoyi.zhishan.m11.AdminTicketTest
+== AdminPersistenceIT (surefire xml) ==
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.933 s -- in com.ruoyi.zhishan.m11.AdminPersistenceIT
+L3 aggregate: 13 IT classes, 17 tests, 0 failures, 0 errors
