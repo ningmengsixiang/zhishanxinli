@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M2 收口（S1→S4 + M2 订单/支付/退款完成，待推送/CI）",
+  "milestone": "M3-IM 收口（S1→S4 + M2 + M3-IM 会话与消息完成）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 149,
+    "EVD": 150,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 149,
+  "evd_count": 150,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -147,7 +147,8 @@
     "DCF-003": "2026-12-27 猛爷指示先解决遗留再推进下一个：按建议追认；V1__zhishan_m1_base.sql 为实库事实源，phone_cipher 写 AES-256-GCM 密文（EVD-145）",
     "DCF-004": "2026-12-27 S3 实施中按建议记录并实施：V2 迁移为实库事实源（5 新表+列扩展）；认证口径=实名+5类职业=六类认证；注销保留 phone_hash 并启用用户级 token 失效水位；相册 POST action 复用；待猛爷复核",
     "DCF-005": "2026-12-27 S4 实施中按建议记录并实施：V3 迁移为实库事实源（5 新表+2 表列扩展）；商品生命周期 DRAFT→PENDING_REVIEW→ON_SALE/OFF_SHELF/REJECTED 并需认证通过才可提交；审核/强制下架与售前消息发送为 service 层（HTTP 分别属 admin/IM TK）；日程卡片订单字段与评价明细 null+note；售前每日每会话限额默认 20 可配；待猛爷复核",
-    "DCF-006": "2026-12-28 M2 实施中按建议记录并实施：V4 迁移为实库事实源（6 新表+service_order 列扩展+conversation 唯一键）；支付回调公开入口 + HMAC-SHA256 验签 + MockRefundGateway；待确认阶段用户不可自助取消；回调日志 REQUIRES_NEW 独立事务；定时扫描 service 已实现并验证；待猛爷复核"
+    "DCF-006": "2026-12-28 M2 实施中按建议记录并实施：V4 迁移为实库事实源（6 新表+service_order 列扩展+conversation 唯一键）；支付回调公开入口 + HMAC-SHA256 验签 + MockRefundGateway；待确认阶段用户不可自助取消；回调日志 REQUIRES_NEW 独立事务；定时扫描 service 已实现并验证；待猛爷复核",
+    "DCF-007": "2026-12-28 M3-IM 实施中按建议记录并实施：V5 迁移为实库事实源（message.client_msg_id VARCHAR(128)+uq_message_client；新建 message_read）；撤回审计落 state_transition_log；订单会话 PENDING 阶段拒发（CALL_OUTSIDE_SERVICE）；消息分页 cursor=m:<seq>/seq 增量/limit 1-50；售前用户侧每日每会话 TEXT 上限默认 20；每用户每秒 3 条限流未实现记待办；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -165,13 +166,14 @@
       "S2-foundation",
       "S3-account-counselor",
       "S4-product-schedule",
-      "M2-order-payment"
+      "M2-order-payment",
+      "M3-IM"
     ],
-    "current_step": "done · M2 订单/支付/退款收口（下一步 IM TK-022~025）"
+    "current_step": "M3-IM 会话与消息完成（下一步 RTC 通话 TK-026~027 → 计时/加时/结束服务 TK-028~030）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款）"
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息）"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -319,5 +321,39 @@
       "TK-021"
     ],
     "note": "M2 收口。支付/退款为本地 Mock（PaymentSigner + MockRefundGateway）；定时扫描 service 已实现并验证，调度触发随 DeterministicScheduler 接线；服务中/加时/评价属 M3 RTC / M4 计时与加时 / 评价模块；通知列表 HTTP 属后续 TK；冻结文档未改口径，差异记 DCF-006。"
+  },
+  "m3_im": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-150",
+    "task_card": "docs/execution/task-M3-im.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V5__zhishan_im_session_message.sql",
+    "tables_added": [
+      "message_read"
+    ],
+    "columns_added": [
+      "message.client_msg_id VARCHAR(128) NULL",
+      "message uk_message_client(session_id, client_msg_id)"
+    ],
+    "deliverables": [
+      "TK-022: SessionGuard participant/read-only/service-window guard; ImConversationRow/ImMessageRow/ImMapper",
+      "TK-023: POST /api/v1/app/sessions/{id}/messages (TEXT 1-1000, IMAGE 1-9 urls, VOICE 1-60s; clientMsgId/Idempotency-Key idempotent duplicate=true; seq MAX+1; presale user daily limit 20 -> 429 COMMON_RATE_LIMITED)",
+      "TK-024: POST /api/v1/app/messages/{id}/recall (sender only, 2 min, TEXT/IMAGE/VOICE, recalled_at kept, state_transition_log MESSAGE SENT->RECALLED, MESSAGE_RECALL_EXPIRED); POST /api/v1/app/sessions/{id}/read (message_read monotonic GREATEST); GET /api/v1/app/sessions/{id}/messages (limit<=50, cursor=m:<seq>, seq incremental)",
+      "TK-025: GET /api/v1/app/sessions (type ORDER/PRESALE/ALL, cursor s:<offset>, PAGE_SIZE=20, counts, unreadTotal) + GET /api/v1/app/sessions/{id} (peer/order summary/remainingSec/inputEnabled/recallMinutes/latestSeq/totalMessages)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "60 classes / 354 tests / 0 failures / 0 errors (M3-IM adds 3 classes / 32 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 + ImPersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V5/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-022",
+      "TK-023",
+      "TK-024",
+      "TK-025"
+    ],
+    "note": "M3-IM 收口。订单会话 PENDING->SERVING 由 TK-028 触发（IT 以 JDBC 模拟）；每用户每秒 3 条发送限流未实现（待办）；媒体上传未建；RTC/加时表随 V6；冻结文档未改口径，差异记 DCF-007。"
   }
 }

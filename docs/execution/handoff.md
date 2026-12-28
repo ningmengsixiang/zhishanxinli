@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M3-IM 会话与消息完成（TK-022~025，EVD-150）
   - 1.1.0 | 2026-12-28 | M2 订单/支付/退款完成（TK-016~021，EVD-149）
   - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
@@ -15,7 +16,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M2 订单/支付/退款完成）
+## 当前状态（2026-12-28 · M3-IM 会话与消息完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（EVD-147）、S4 商品与排期（EVD-148，M1 收口）、M2 订单/支付/退款（EVD-149）、**M3-IM 会话与消息**（TK-022/023/024/025，EVD-150）完成；**下一步 RTC 通话（TK-026–027）→ 计时/加时/结束服务（TK-028–030）**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M3-IM 提交；证据 EVD-150）。
+- M3-IM 内容：`im/`（TK-022 `SessionGuard` 参与方/只读/服务时段守卫、`ImConversationRow`/`ImMessageRow`/`ImMapper`；TK-023 `ImMessageService.send` 文本/图片/语音校验 + `clientMsgId`/`Idempotency-Key` 幂等 + `seq` 自增 + `touchConversation`；TK-024 撤回 2 分钟/仅发送者/审计落 `state_transition_log`、标记已读 `message_read` 只增不减、消息分页 cursor/seq/增量；TK-025 `ImSessionService` 会话列表/详情/未读数/`remainingSec`/订单摘要）；`V5__zhishan_im_session_message.sql`（`message.client_msg_id` VARCHAR(128) + `uq_message_client`；新建 `message_read`）；`ImController` 承载 API-SESSION-01..06。
+- 验证（EVD-150）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 60 类 354 tests 0 failures；L3 `AuthPersistenceIT` 1/1 + `S3PersistenceIT` 2/2 + `S4PersistenceIT` 2/2 + `M2PersistenceIT` 2/2 + `ImPersistenceIT` 2/2；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**（DCF-007 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：每用户每秒 3 条发送限流未实现（记 DCF-007 待办）；媒体上传未建（图片/语音仅校验 URL）；订单会话 SERVING 由 TK-028 开始服务触发；RTC（`call_record`）/加时（`extra_time_request`）属 TK-026~030（V6 迁移）。
+- 状态文件：docs/execution/state.json；任务卡：task-M3-im.md；证据：EVD-150；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M2 订单/支付/退款完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（EVD-147）、S4 商品与排期（EVD-148，M1 收口）、**M2 订单/支付/退款**（TK-016/017/018/019/020/021，EVD-149）完成；**下一步 IM（TK-022–025）**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M2 提交；证据 EVD-149）。
