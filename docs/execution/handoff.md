@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M10 心理百科与首页运营位完成（TK-040，EVD-157）
   - 1.1.0 | 2026-12-28 | M9 在线测评完成（TK-039，EVD-156）
   - 1.1.0 | 2026-12-28 | M8 通知中心完成（TK-038，EVD-155）
   - 1.1.0 | 2026-12-28 | M7 钱包完成（TK-036~037，EVD-154）
@@ -22,7 +23,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M9 在线测评完成）
+## 当前状态（2026-12-28 · M10 心理百科与首页运营位完成）
+
+- 进度：主线按计划顺序推进：PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + M9 在线测评 + **M10 心理百科与首页运营位**，EVD-145~157）完成；**下一步管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M10 提交；证据 EVD-157）。
+- M10 内容（TK-040）：`content/`（`ContentController` GET `/api/v1/app/meditations`：登录可访问、`type` 四类兼容中文/非法 400、`category` 精准、`cursor=c:<offset>` PAGE_SIZE=10，返回 home{banners,services,guides,recommendations} 生效运营位 + questionCategories 5 类 + tabs 计数 + categories + items（PUBLISHED，含身体/音频 bodyUrl）+ total/pageSize/hasMore/nextCursor）；`ContentService`：用户端列表/首页 + API-ADMIN-13/14 服务层（adminListHomeSlots `s:<offset>` PAGE_SIZE=20、adminUpdateHomeSlot 校验 title/status/sort/起止时间 end>start/空串清空、adminListContents、adminUpdateContentStatus action PUBLISH/OFFLINE + reason≤255 + 首发 published_at 保留，用户端可见性实时联动）；`V12__zhishan_content.sql`（content_item 2 索引 + home_slot 2 索引 + 预置 9 运营位与 13 内容=11 PUBLISHED+1 DRAFT+1 OFFLINE）；`ZhishanContentConfiguration`；`ContentMapper`。
+- 验证（EVD-157）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 80 类 485 tests 0 failures；L3 Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1 + Assessment 1/1 + Content 1/1（12 个 IT 共 16 tests）；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免（未新增错误码）。
+- 待猛爷拍板：**无**（DCF-013、DCF-014 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：用户端仅 `GET /meditations` 既有 op，不新增 op；API-ADMIN-13/14 仅服务层，admin HTTP/RBAC/审计归 TK-041~045；预置图片/音频为占位 CDN URL；TC-087 失败占位与重试前端承接。
+- 状态文件：docs/execution/state.json；任务卡：task-M10-content.md；证据：EVD-157；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M9 在线测评完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + **M9 在线测评**，EVD-145~156）完成；**下一步内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M9 提交；证据 EVD-156）。

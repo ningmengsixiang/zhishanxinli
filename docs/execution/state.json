@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M9 在线测评收口（S1→S4 + M2～M9 完成）",
+  "milestone": "M10 心理百科与首页运营位收口（S1→S4 + M2～M10 完成）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 156,
+    "EVD": 157,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 156,
+  "evd_count": 157,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -154,7 +154,8 @@
     "DCF-010": "2026-12-28 M6 实施中按建议记录并实施：V8 迁移为实库事实源（counselor 扩展列 + listening_package + dispatch_record 生成列唯一活跃派单）；0 元直接 PENDING_SERVE/付费 PENDING_PAY 15 分钟；派单 60 秒超时（付费自动全额退款 REFUNDED / 0 元 CANCELED）；目录/详情/订单列表/评价复用口径见 DCF-010；EVD-153",
     "DCF-011": "2026-12-28 M7 实施中按建议记录并实施：V9 迁移为实库事实源（wallet_account / wallet_transaction / withdrawal）；订单结算以幂等键 settle:{orderId}:INCOME 防重并回写 service_order.counselor_income_cent；API-WALLET-01..04 为 index-only-draft 字段口径按 DCF-011；提现即时冻结 + 银行卡四要素校验 + 脱敏 AES-GCM 密文 bank_info + 每小时 3 次限流 + 大额 ≥50000 分双人复核（同人 403 WALLET_SAME_REVIEWER）；驳回/打款失败释放冻结并写 WITHDRAW_RETURN；打款默认 MockPayoutGateway；admin 提现 HTTP 归 TK-041~050；待猛爷复核",
     "DCF-012": "2026-12-28 M8 实施中按建议记录并实施：API-NOTIFY-01 列表/已读口径（userType=USER/COUNSELOR 缺省登录角色、cursor=n:<offset>、PAGE_SIZE=20、markRead=true 当前页已读幂等、两箱隔离）；V10 迁移 outbox_event（event_id VARCHAR64 唯一）+ notification 复合索引；NotifyEventPublisher 在订单确认/支付成功/新消息/来电/服务结束写事件；5 类推送占位 MockPushGateway；仅 CONSULT_CONFIRMED 确认短信（phone_cipher 解密、不落明文）；dispatchPending 失败退避重试；待猛爷复核",
-    "DCF-013": "2026-12-28 M9 实施中按建议记录并实施：API-ASSESS-01/02/03 为 index-only-draft，字段与断点保存复用 submit 部分答案（不新增 op）；V11 迁移 assessment_definition/assessment_question/assessment_order + 预置 2 个演示测评（990/1990 分各 3 题）；本地直接支付受理 + 同用户同测评 IN_PROGRESS 复用；题目不下发 score；报告按 result_template 分级含免责声明与 12356/120·110 求助入口；未新增错误码；待猛爷复核"
+    "DCF-013": "2026-12-28 M9 实施中按建议记录并实施：API-ASSESS-01/02/03 为 index-only-draft，字段与断点保存复用 submit 部分答案（不新增 op）；V11 迁移 assessment_definition/assessment_question/assessment_order + 预置 2 个演示测评（990/1990 分各 3 题）；本地直接支付受理 + 同用户同测评 IN_PROGRESS 复用；题目不下发 score；报告按 result_template 分级含免责声明与 12356/120·110 求助入口；未新增错误码；待猛爷复核",
+    "DCF-014": "2026-12-28 M10 按建议记录并实施：API-CONTENT-01 GET /meditations 承载首页运营位+心理百科类型/分类分页（index-only-draft 字段口径）；V12 建 content_item/home_slot + 2 表 4 索引 + 预置 9 运营位与 13 内容；API-ADMIN-13/14 落 ContentService 服务层，admin HTTP/RBAC/审计归 TK-041~045；不新增错误码；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -179,13 +180,14 @@
       "M6-listen",
       "M7-wallet",
       "M8-notify",
-      "M9-assessment"
+      "M9-assessment",
+      "M10-content"
     ],
-    "current_step": "M9 在线测评完成（下一步 内容 TK-040 → 管理端 TK-041~050 → E2E/合规 TK-051~061）"
+    "current_step": "M10 心理百科与首页运营位完成（下一步 管理端 TK-041~050 → E2E/合规 TK-051~061）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + M9 在线测评）"
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + M9 在线测评 + M10 心理百科与首页运营位）"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -606,6 +608,52 @@
       "V11 table/columns runtime additions per DCF-013 (DATA-001 frozen)",
       "local direct payment acceptance without external payment callback; reuse IN_PROGRESS order",
       "2 preset assessments seeded by V11; admin management deferred to TK-045",
+      "no new error codes; frozen docs unchanged"
+    ]
+  },
+  "m10_content": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-157",
+    "task_card": "docs/execution/task-M10-content.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V12__zhishan_content.sql",
+    "tables_added": [
+      "content_item",
+      "home_slot"
+    ],
+    "indexes_added": [
+      "content_item.idx_content_status_type_sort",
+      "content_item.idx_content_status_category_sort",
+      "home_slot.idx_home_slot_code_status",
+      "home_slot.idx_home_slot_status_sort"
+    ],
+    "seed_data": {
+      "home_slots": 9,
+      "content_items_total": 13,
+      "content_items_published": 11,
+      "breakdown": "ARTICLE 4 / VIDEO 2 / COURSE 2 / MEDITATION 3",
+      "draft_offline": 2
+    },
+    "deliverables": [
+      "TK-040 API-CONTENT-01: GET /api/v1/app/meditations (auth required; type 4 types + Chinese aliases, category exact, cursor c:<offset>, PAGE_SIZE=10; home{banners,services,guides,recommendations} effective slots + questionCategories + tabs + categories + items + total/pageSize/hasMore/nextCursor; PUBLISHED only)",
+      "V12 migration: content_item + home_slot with 4 indexes; 9 home slots + 13 content items",
+      "API-ADMIN-13 service layer: adminListHomeSlots(s:<offset>, PAGE_SIZE=20), adminUpdateHomeSlot (title/status/sort/startAt/endAt validation, end>start, blank clears, live visibility)",
+      "API-ADMIN-14 service layer: adminListContents(type,status,c:<offset>, PAGE_SIZE=20), adminUpdateContentStatus (PUBLISH/OFFLINE, reason<=255, keeps first published_at, live visibility)",
+      "Tests: m10 M10Fakes/M10TestStack + ContentServiceTest(4), ContentHttpControllersTest(3), ContentPersistenceIT(1); verify-l3.sh + CI workflow updated"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 80,
+      "tests_total": 485,
+      "failures": 0,
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1 + Assessment 1/1 + Content 1/1 (12 IT, 16 tests)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived (API_CONTRACT_PASS)"
+    },
+    "boundaries": [
+      "API-CONTENT-01 index-only-draft fields/pagination/filter semantics per DCF-014 (no new op)",
+      "V12 added created_at/updated_at and composite indexes beyond frozen DATA-001 per DCF-014",
+      "API-ADMIN-13/14 service layer only; admin HTTP/RBAC/audit deferred to TK-041~045",
+      "placeholder CDN URLs for images/audio; frontend handles TC-087 failure placeholder/retry",
       "no new error codes; frozen docs unchanged"
     ]
   }
