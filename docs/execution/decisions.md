@@ -192,3 +192,19 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示「以现在目前的 API-001 为唯一事实源，按顺序直接推进计划」「继续开发直到所有需求全部开发完整」）；M7 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | V9 迁移为 M7 实库事实源；结算以唯一幂等键 `settle:{orderId}:INCOME` 防重；API-WALLET 4 op 字段与请求/响应口径如上；提现即时冻结 + 脱敏密文存储 + 每小时 3 次限流 + 大额双人复核；admin 提现 HTTP 归 TK-041~050；EVD-154 |
+
+
+## DCF-012 · M8 通知中心（API-NOTIFY-01 列表/已读口径、outbox_event event_id 与通知渠道占位）（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-012 |
+| 日期 | 2026-12-28 |
+| 类型 | contract-clarification + data-schema-mismatch + scope-boundary |
+| 发现 | ① API-001 的 API-NOTIFY-01（`GET /notifications`，摘要「通知列表与已读」）为 index-only-draft，输入仅列 `userType,cursor`，无「已读」操作路径与字段定义；② `notification` 表 V1/V4 已有但缺 `(user_id,user_type,created_at,id)` 组合索引，未建 `outbox_event`；③ DATA-001 `outbox_event.event_id` 为 BIGINT，无法承载并发安全的事件幂等键；④ CLAR-011 要求站内通知全量、短信仅咨询师确认接单（`notify.sms.events=["CONSULT_CONFIRMED"]`）、App/小程序推送覆盖支付成功/确认/新消息/来电/服务结束且 `notify.push.enabled=true`，但未定义占位端口与事件落库方式；⑤ 短信需解密手机号但不可落明文/写日志；⑥ 消息/通话事件此前无 notification 写入，需独立事件出口，不改 IM/通话既有通知口径；⑦ 既有 M2–M7 测试栈直接 `new` 业务服务，构造器加依赖需兼容 |
+| 证据 | docs/02-design/API-001.openapi.yaml（API-NOTIFY-01 L5160 附近；x-input-output userType,cursor；x-error-codes AUTH_FORBIDDEN/COMMON_PARAM_INVALID/COMMON_RATE_LIMITED/SYSTEM_INTERNAL_ERROR）；docs/02-design/DATA-001-ddl.sql L725-738（outbox_event）；docs/00-governance/CLAR-REG-001.md CLAR-011；docs/05_SDD_系统详细设计文档_V1.0.md §3.2 notification/outbox_event、§5.6、§7 notificationDispatchJob；docs/03-quality/TC-001-acceptance-cases.md TC-096（通知设置/新消息提醒） |
+| 影响 | 通知列表分页/字段/已读交互、用户与咨询师通知箱隔离、事件 outbox 表与幂等键、推送/确认短信占位、业务事件打点、测试装配 |
+| 建议 | ① 通知列表与已读：`GET /api/v1/app/notifications`，登录后可访问；`userType∈USER/COUNSELOR`（缺省按登录角色，非法 400 `COMMON_PARAM_INVALID`「userType 不合法」）；`cursor=n:<offset>`（缺省 0，非法 400「cursor 不合法」）；PAGE_SIZE=20，按 `created_at DESC,id DESC`；返回 `userType,items,total,unreadTotal,updatedCount,pageSize,hasMore,nextCursor`；item 含 `notificationId,type,title,body,refType,refId,read,readAt,createdAt`；同一 GET 支持可选 `markRead=true` 将当前页未读置为已读（幂等，`read_at=now`，返回 updatedCount），不新增独立 op/路径（不改 API-001 op 计数），默认不改状态；② V10 迁移：按 DATA-001 建 `outbox_event`（id,event_id,event_type,aggregate_type,aggregate_id,payload,status,retry_count,next_retry_at,created_at；event_id 调整为 VARCHAR(64) 唯一 UUID 幂等键；索引 `(status,next_retry_at,id)`、`(aggregate_type,aggregate_id)`），`notification` 增组合索引 `idx_notification_user_created(user_id,user_type,created_at,id)`；③ 推送占位：`PushGateway` / `MockPushGateway`（本地占位不调外部渠道）；`zhishan.notify.push.enabled` 默认 true；覆盖 `PAYMENT_SUCCESS`（支付成功）、`CONSULT_CONFIRMED`（确认）、`NEW_MESSAGE`（新消息）、`CALL_RINGING`（来电）、`SERVICE_ENDED`（服务结束）；通过 `NotifyEventPublisher`（`NotificationService` 实现）在 OrderService.confirm / PaymentService.notifyCounselor / ImMessageService.send 首次入库 / CallService.startCall / EndService & ServiceTimerService 服务结束后写 outbox_event；旧构造器保留 noop 兼容 M2–M7 测试栈；④ 确认短信：`NotifySmsGateway` / `MockNotifySmsGateway`；仅 `CONSULT_CONFIRMED` 且 `zhishan.notify.sms.events` 包含时发送（CLAR-011 默认 `CONSULT_CONFIRMED`）；`UserPhoneLookup`/`AppUserPhoneLookup` 用 `AppUserMapper.findById` + `PhoneCipher.decrypt` 解密 `phone_cipher`（只在授权发送时使用、不落日志）；内容「您的咨询订单 {orderNo} 已由咨询师确认，请按预约时间进行咨询。」；无手机号跳过短信仍推送；其它事件不发短信；⑤ `NotificationService.dispatchPending(limit)`：消费 PENDING（或 FAILED 且 next_retry_at<=now）；先确认短信后推送占位，成功置 SENT；异常置 FAILED、retry_count+1、next_retry_at=now+60s*retry_count；返回 processed/sent/failed/smsSent/pushSent；定时任务 `notificationDispatchJob` 触发随 `DeterministicScheduler` 统一接入；⑥ 站内通知全量沿用既有业务写入，不改 M2–M7 通知类型/文案；⑦ 不新增错误码（沿用 30 码）；通知设置开关咨询师新消息提醒沿用 S3 API-COUNSELOR-07 |
+| 状态 | **按建议实施**（2026-12-28）；M8 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | API-NOTIFY-01 口径：分页 20、`n:<offset>`、`markRead=true` 当前页已读、USER/COUNSELOR 隔离；V10 outbox_event（event_id UUID 唯一）+ notification 索引为实库事实源；5 类推送占位 + 仅 CONSULT_CONFIRMED 确认短信；EVD-155 |

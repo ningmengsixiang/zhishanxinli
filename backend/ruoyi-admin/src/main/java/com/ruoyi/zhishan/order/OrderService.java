@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.order;
 
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.catalog.CatalogRow;
 import com.ruoyi.zhishan.catalog.ProductRow;
 import com.ruoyi.zhishan.catalog.mapper.CatalogMapper;
@@ -62,11 +63,21 @@ public class OrderService {
     private final int cancelFreeHours;
     private final int commissionRateBp;
     private final Clock clock;
+    /** M8 通知事件发布（确认接单 → CONSULT_CONFIRMED 确认短信 + 推送占位）；默认 noop 兼容旧装配。 */
+    private final NotifyEventPublisher events;
 
     public OrderService(OrderMapper orders, ProductMapper products, CatalogMapper catalog, ScheduleMapper scheduleMapper,
                         ScheduleService scheduleService, CounselorMapper counselors, RefundService refunds,
                         int payTimeoutMinutes, int confirmTimeoutHours, int cancelFreeHours, int commissionRateBp,
                         Clock clock) {
+        this(orders, products, catalog, scheduleMapper, scheduleService, counselors, refunds, payTimeoutMinutes,
+                confirmTimeoutHours, cancelFreeHours, commissionRateBp, clock, NotifyEventPublisher.noop());
+    }
+
+    public OrderService(OrderMapper orders, ProductMapper products, CatalogMapper catalog, ScheduleMapper scheduleMapper,
+                        ScheduleService scheduleService, CounselorMapper counselors, RefundService refunds,
+                        int payTimeoutMinutes, int confirmTimeoutHours, int cancelFreeHours, int commissionRateBp,
+                        Clock clock, NotifyEventPublisher events) {
         this.orders = orders;
         this.products = products;
         this.catalog = catalog;
@@ -79,6 +90,7 @@ public class OrderService {
         this.cancelFreeHours = cancelFreeHours;
         this.commissionRateBp = commissionRateBp;
         this.clock = clock;
+        this.events = events == null ? NotifyEventPublisher.noop() : events;
     }
 
     // ------------------------------------------------------------------ 建单（API-ORDER-01）
@@ -307,6 +319,8 @@ public class OrderService {
         }
         notifyUser(order.getUserId(), NotificationRow.USER_TYPE_USER, "ORDER_CONFIRMED", "咨询师已确认接单",
                 "订单 " + order.getOrderNo() + " 已确认，请按预约时间进行咨询", orderId, now);
+        events.publish("CONSULT_CONFIRMED", "CONSULT_ORDER", orderId,
+                "{\"userId\":" + order.getUserId() + ",\"orderId\":" + orderId + ",\"orderNo\":\"" + order.getOrderNo() + "\",\"notificationType\":\"ORDER_CONFIRMED\"}");
         logOrder(orderId, ConsultOrderStatus.PENDING_CONFIRM.name(), ConsultOrderStatus.PENDING_CONSULT.name(),
                 counselorUserId, "COUNSELOR", "COUNSELOR_CONFIRM", now);
         order.setStatus(ConsultOrderStatus.PENDING_CONSULT.name());

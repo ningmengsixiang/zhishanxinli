@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.serving;
 
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.JsonUtil;
 import com.ruoyi.zhishan.common.enums.ConsultOrderStatus;
@@ -43,9 +44,16 @@ public class EndService {
     private final ServiceTimerService timer;
     private final CounselorMapper counselors;
     private final Clock clock;
+    /** M8 推送占位：服务结束 → SERVICE_ENDED；默认 noop 兼容旧装配。 */
+    private final NotifyEventPublisher events;
 
     public EndService(ServiceSessionMapper sessions, ImMapper im, OrderMapper orders, SessionGuard guard,
                       ServiceTimerService timer, CounselorMapper counselors, Clock clock) {
+        this(sessions, im, orders, guard, timer, counselors, clock, NotifyEventPublisher.noop());
+    }
+
+    public EndService(ServiceSessionMapper sessions, ImMapper im, OrderMapper orders, SessionGuard guard,
+                      ServiceTimerService timer, CounselorMapper counselors, Clock clock, NotifyEventPublisher events) {
         this.sessions = sessions;
         this.im = im;
         this.orders = orders;
@@ -53,6 +61,7 @@ public class EndService {
         this.timer = timer;
         this.counselors = counselors;
         this.clock = clock;
+        this.events = events == null ? NotifyEventPublisher.noop() : events;
     }
 
     // ------------------------------------------------------------------ 结束服务（API-SESSION-12）
@@ -162,7 +171,7 @@ public class EndService {
                 ServingSupport.log(orders, "CONSULT_ORDER", orderId, ConsultOrderStatus.PENDING_CONSULT.name(),
                         ConsultOrderStatus.PENDING_EVALUATE.name(), userId, SessionGuard.ROLE_COUNSELOR, "SERVICE_END", now);
                 ServingSupport.notifyUser(orders, order.getUserId(), NotificationRow.USER_TYPE_USER, "SERVICE_ENDED",
-                        "服务已结束", "订单 " + order.getOrderNo() + " 已提交咨询记录，请对本次服务进行评价", orderId, now);
+                        "服务已结束", "订单 " + order.getOrderNo() + " 已提交咨询记录，请对本次服务进行评价", orderId, now, events);
             }
         }
         Map<String, Object> out = new LinkedHashMap<>();

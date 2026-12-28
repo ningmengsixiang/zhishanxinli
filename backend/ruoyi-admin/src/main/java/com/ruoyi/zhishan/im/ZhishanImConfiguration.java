@@ -3,6 +3,7 @@ package com.ruoyi.zhishan.im;
 import com.ruoyi.zhishan.auth.UserStore;
 import com.ruoyi.zhishan.counselor.mapper.CounselorMapper;
 import com.ruoyi.zhishan.im.mapper.ImMapper;
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.order.mapper.OrderMapper;
 import com.ruoyi.zhishan.serving.ServiceTimerService;
 import java.time.Clock;
@@ -34,7 +35,9 @@ public class ZhishanImConfiguration {
     @Bean
     public ImMessageService imMessageService(ImMapper imMapper, SessionGuard sessionGuard,
                                              @Value("${zhishan.im.recall-minutes:2}") int recallMinutes,
-                                             @Value("${zhishan.presale.daily-message-limit:20}") int presaleDailyLimit) {
-        return new ImMessageService(imMapper, sessionGuard, recallMinutes, presaleDailyLimit, Clock.systemUTC());
+                                             @Value("${zhishan.presale.daily-message-limit:20}") int presaleDailyLimit,
+                                             NotifyEventPublisher notifyEventPublisher) {
+        return new ImMessageService(imMapper, sessionGuard, recallMinutes, presaleDailyLimit, Clock.systemUTC(),
+                notifyEventPublisher);
     }
 }

@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.serving;
 
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.im.ImMessageRow;
 import com.ruoyi.zhishan.im.mapper.ImMapper;
 import com.ruoyi.zhishan.order.NotificationRow;
@@ -115,6 +116,11 @@ final class ServingSupport {
 
     static void notifyUser(OrderMapper orders, long userId, String userType, String type, String title, String body,
                            long orderId, LocalDateTime now) {
+        notifyUser(orders, userId, userType, type, title, body, orderId, now, null);
+    }
+
+    static void notifyUser(OrderMapper orders, long userId, String userType, String type, String title, String body,
+                           long orderId, LocalDateTime now, NotifyEventPublisher events) {
         NotificationRow n = new NotificationRow();
         n.setUserId(userId);
         n.setUserType(userType);
@@ -125,6 +131,11 @@ final class ServingSupport {
         n.setRefId(orderId);
         n.setCreatedAt(now);
         orders.insertNotification(n);
+        if (events != null && "SERVICE_ENDED".equals(type)) {
+            events.publish("SERVICE_ENDED", "CONSULT_ORDER", orderId,
+                    "{\"userId\":" + userId + ",\"userType\":\"" + userType + "\",\"orderId\":" + orderId
+                            + ",\"notificationType\":\"SERVICE_ENDED\"}");
+        }
     }
 
     static void log(OrderMapper orders, String entityType, long entityId, String from, String to, Long actorId,

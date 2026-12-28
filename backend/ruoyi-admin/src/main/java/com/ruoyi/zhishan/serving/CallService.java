@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.serving;
 
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.enums.CallStatus;
 import com.ruoyi.zhishan.common.error.ErrorCode;
@@ -47,15 +48,23 @@ public class CallService {
     private final ServiceTimerService timer;
     private final int ringTimeoutSeconds;
     private final Clock clock;
+    /** M8 推送占位：来电响铃 → CALL_RINGING；默认 noop 兼容旧装配。 */
+    private final NotifyEventPublisher events;
 
     public CallService(ServiceSessionMapper sessions, ImMapper im, SessionGuard guard, ServiceTimerService timer,
                        int ringTimeoutSeconds, Clock clock) {
+        this(sessions, im, guard, timer, ringTimeoutSeconds, clock, NotifyEventPublisher.noop());
+    }
+
+    public CallService(ServiceSessionMapper sessions, ImMapper im, SessionGuard guard, ServiceTimerService timer,
+                       int ringTimeoutSeconds, Clock clock, NotifyEventPublisher events) {
         this.sessions = sessions;
         this.im = im;
         this.guard = guard;
         this.timer = timer;
         this.ringTimeoutSeconds = ringTimeoutSeconds <= 0 ? 60 : ringTimeoutSeconds;
         this.clock = clock;
+        this.events = events == null ? NotifyEventPublisher.noop() : events;
     }
 
     public int ringTimeoutSeconds() { return ringTimeoutSeconds; }
@@ -92,6 +101,9 @@ public class CallService {
         row.setStatus(CallRecordRow.STATUS_RINGING);
         row.setStartedAt(now);
         sessions.insertCall(row);
+        events.publish("CALL_RINGING", "CALL_RECORD", row.getId(),
+                "{\"callId\":" + row.getId() + ",\"sessionId\":" + sessionId + ",\"initiatorId\":" + userId
+                        + ",\"callType\":\"" + callType + "\"}");
         Map<String, Object> out = view(row);
         out.put("rtcToken", "mock-rtc-" + row.getId() + "-" + userId);
         out.put("ringTimeoutSeconds", ringTimeoutSeconds);

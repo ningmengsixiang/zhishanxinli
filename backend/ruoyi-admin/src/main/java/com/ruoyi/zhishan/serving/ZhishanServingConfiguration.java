@@ -3,6 +3,7 @@ package com.ruoyi.zhishan.serving;
 import com.ruoyi.zhishan.counselor.mapper.CounselorMapper;
 import com.ruoyi.zhishan.im.SessionGuard;
 import com.ruoyi.zhishan.im.mapper.ImMapper;
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.order.mapper.OrderMapper;
 import com.ruoyi.zhishan.serving.mapper.ServiceSessionMapper;
 import java.time.Clock;
@@ -23,15 +24,19 @@ public class ZhishanServingConfiguration {
     @Bean
     public ServiceTimerService serviceTimerService(ServiceSessionMapper sessions, ImMapper imMapper, OrderMapper orderMapper,
                                                    CounselorMapper counselorMapper,
-                                                   @Value("${zhishan.service.grace-seconds:5}") int graceSeconds) {
-        return new ServiceTimerService(sessions, imMapper, orderMapper, graceSeconds, Clock.systemUTC(), counselorMapper);
+                                                   @Value("${zhishan.service.grace-seconds:5}") int graceSeconds,
+                                                   NotifyEventPublisher notifyEventPublisher) {
+        return new ServiceTimerService(sessions, imMapper, orderMapper, graceSeconds, Clock.systemUTC(), counselorMapper,
+                notifyEventPublisher);
     }
 
     @Bean
     public CallService callService(ServiceSessionMapper sessions, ImMapper imMapper, SessionGuard sessionGuard,
                                    ServiceTimerService serviceTimerService,
-                                   @Value("${zhishan.call.ring-timeout-seconds:60}") int ringTimeoutSeconds) {
-        return new CallService(sessions, imMapper, sessionGuard, serviceTimerService, ringTimeoutSeconds, Clock.systemUTC());
+                                   @Value("${zhishan.call.ring-timeout-seconds:60}") int ringTimeoutSeconds,
+                                   NotifyEventPublisher notifyEventPublisher) {
+        return new CallService(sessions, imMapper, sessionGuard, serviceTimerService, ringTimeoutSeconds,
+                Clock.systemUTC(), notifyEventPublisher);
     }
 
     @Bean
@@ -46,8 +51,8 @@ public class ZhishanServingConfiguration {
     @Bean
     public EndService endService(ServiceSessionMapper sessions, ImMapper imMapper, OrderMapper orderMapper,
                                  SessionGuard sessionGuard, ServiceTimerService serviceTimerService,
-                                 CounselorMapper counselorMapper) {
+                                 CounselorMapper counselorMapper, NotifyEventPublisher notifyEventPublisher) {
         return new EndService(sessions, imMapper, orderMapper, sessionGuard, serviceTimerService, counselorMapper,
-                Clock.systemUTC());
+                Clock.systemUTC(), notifyEventPublisher);
     }
 }

@@ -4,6 +4,7 @@ import com.ruoyi.zhishan.auth.UserStore;
 import com.ruoyi.zhishan.catalog.mapper.CatalogMapper;
 import com.ruoyi.zhishan.catalog.mapper.ProductMapper;
 import com.ruoyi.zhishan.counselor.mapper.CounselorMapper;
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.order.mapper.OrderMapper;
 import com.ruoyi.zhishan.order.mapper.PaymentMapper;
 import com.ruoyi.zhishan.order.mapper.RefundMapper;
@@ -45,23 +46,24 @@ public class ZhishanM2Configuration {
                                      @Value("${zhishan.order.pay-timeout-minutes:15}") int payTimeoutMinutes,
                                      @Value("${zhishan.order.confirm-timeout-hours:24}") int confirmTimeoutHours,
                                      @Value("${zhishan.order.cancel-free-hours:24}") int cancelFreeHours,
-                                     @Value("${zhishan.order.commission-rate-bp:2000}") int commissionRateBp) {
+                                     @Value("${zhishan.order.commission-rate-bp:2000}") int commissionRateBp,
+                                     NotifyEventPublisher notifyEventPublisher) {
         return new OrderService(orderMapper, productMapper, catalogMapper, scheduleMapper, scheduleService,
                 counselorMapper, refundService, payTimeoutMinutes, confirmTimeoutHours, cancelFreeHours,
-                commissionRateBp, Clock.systemUTC());
+                commissionRateBp, Clock.systemUTC(), notifyEventPublisher);
     }
 
     @Bean
     public PaymentService paymentService(OrderMapper orderMapper, PaymentMapper paymentMapper,
                                          CounselorMapper counselorMapper, OrderService orderService,
                                          RefundService refundService, PaymentSigner paymentSigner,
-                                         OrderPaidHook paidHook,
+                                         OrderPaidHook paidHook, NotifyEventPublisher notifyEventPublisher,
                                          org.springframework.transaction.PlatformTransactionManager txManager) {
         org.springframework.transaction.support.TransactionTemplate callbackLogTx =
                 new org.springframework.transaction.support.TransactionTemplate(txManager);
         callbackLogTx.setPropagationBehavior(org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
         return new PaymentService(orderMapper, paymentMapper, counselorMapper, orderService, refundService,
-                paymentSigner, Clock.systemUTC(), callbackLogTx, paidHook);
+                paymentSigner, Clock.systemUTC(), callbackLogTx, paidHook, notifyEventPublisher);
     }
 
     @Bean

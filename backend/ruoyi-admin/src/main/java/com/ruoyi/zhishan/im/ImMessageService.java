@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.im;
 
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.JsonUtil;
 import com.ruoyi.zhishan.common.error.ErrorCode;
@@ -43,13 +44,21 @@ public class ImMessageService {
     private final int recallMinutes;
     private final int presaleDailyLimit;
     private final Clock clock;
+    /** M8 推送占位：新消息 → NEW_MESSAGE；默认 noop 兼容旧装配。 */
+    private final NotifyEventPublisher events;
 
     public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock) {
+        this(mapper, guard, recallMinutes, presaleDailyLimit, clock, NotifyEventPublisher.noop());
+    }
+
+    public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock,
+                            NotifyEventPublisher events) {
         this.mapper = mapper;
         this.guard = guard;
         this.recallMinutes = recallMinutes <= 0 ? 2 : recallMinutes;
         this.presaleDailyLimit = presaleDailyLimit <= 0 ? 20 : presaleDailyLimit;
         this.clock = clock;
+        this.events = events == null ? NotifyEventPublisher.noop() : events;
     }
 
     public int recallMinutes() { return recallMinutes; }
@@ -102,6 +111,8 @@ public class ImMessageService {
             }
         }
         mapper.touchConversation(sessionId, now);
+        events.publish("NEW_MESSAGE", "MESSAGE", row.getId(),
+                "{\"messageId\":" + row.getId() + ",\"sessionId\":" + sessionId + ",\"senderId\":" + userId + "}");
         return view(row, false);
     }
 

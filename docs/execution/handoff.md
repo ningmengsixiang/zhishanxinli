@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M8 通知中心完成（TK-038，EVD-155）
   - 1.1.0 | 2026-12-28 | M7 钱包完成（TK-036~037，EVD-154）
   - 1.1.0 | 2026-12-28 | M6 倾听完成（TK-032~035，EVD-153）
   - 1.1.0 | 2026-12-28 | M5 评价完成（TK-031，EVD-152）
@@ -20,7 +21,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M7 钱包完成）
+## 当前状态（2026-12-28 · M8 通知中心完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + **M8 通知中心**，EVD-145~155）完成；**下一步测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M8 提交；证据 EVD-155）。
+- M8 内容（TK-038）：`notify/`（`NotificationController` GET `/api/v1/app/notifications`：userType USER/COUNSELOR 缺省登录角色、`cursor=n:<offset>`、PAGE_SIZE=20、created_at DESC,id DESC、total/unreadTotal/updatedCount/pageSize/hasMore/nextCursor；可选 `markRead=true` 当前页已读幂等；用户与咨询师箱隔离）；`NotificationService`（list + `publish` 写 outbox_event + `dispatchPending` 消费 PENDING/到期 FAILED，成功 SENT、异常 FAILED+retry_count+1+60s*n 退避）；`NotifyEventPublisher` 在 OrderService.confirm（CONSULT_CONFIRMED）、PaymentService.notifyCounselor（PAYMENT_SUCCESS）、ImMessageService.send（NEW_MESSAGE）、CallService.startCall（CALL_RINGING）、EndService/ServiceTimerService（SERVICE_ENDED）打点；`PushGateway`/`MockPushGateway` 5 类推送占位（`zhishan.notify.push.enabled=true`）；`NotifySmsGateway`/`MockNotifySmsGateway` 仅 CONSULT_CONFIRMED 确认短信（`zhishan.notify.sms.events`，AppUserPhoneLookup 解密 phone_cipher，不落明文/不写日志）；`V10__zhishan_notification_outbox.sql`（outbox_event event_id UUID 唯一 + notification 复合索引）；`ZhishanNotifyConfiguration`；订单/支付/IM/服务配置注入 publisher（旧构造器保留 noop）。
+- 验证（EVD-155）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 76 类 467 tests 0 failures；L3 Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免（未新增错误码）。
+- 待猛爷拍板：**无**（DCF-012 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：API-NOTIFY-01 为 index-only-draft，字段与 `markRead=true` 当前页已读口径按 DCF-012（不新增 op）；推送/短信默认本地 Mock 占位（不接真实渠道）；`dispatchPending` 定时触发随 `DeterministicScheduler` 接线；通知设置开关沿用 S3 API-COUNSELOR-07；站内通知全量沿用 M2–M7 既有写入。
+- 状态文件：docs/execution/state.json；任务卡：task-M8-notify.md；证据：EVD-155；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M7 钱包完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + **M7 钱包**，EVD-145~154）完成；**下一步通知（TK-038）→ 测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M7 提交；证据 EVD-154）。

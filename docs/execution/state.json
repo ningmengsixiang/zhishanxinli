@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 154,
+    "EVD": 155,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 154,
+  "evd_count": 155,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -152,7 +152,8 @@
     "DCF-008": "2026-12-28 M4 实施中按建议记录并实施：V6 迁移为实库事实源（conversation.remaining_notified + call_record/extra_time_request/counseling_record）；RTC mock 凭证 mock-rtc-{callId}-{userId}；活跃通话冲突 429 COMMON_RATE_LIMITED、通话状态冲突 409 ORDER_STATE_CONFLICT（不新增错误码）；加时 15/30 分钟、默认 1500 分/15 分钟可配、费用仅记 extra_time_request.amount_cent；仅自动开始服务（无手动接口）；通话/加时/提醒仅会话内 SYSTEM_TIP；counseling_record 应用层按 (order_id, appointment_id) 防重；ImSessionService 读前懒校验；待猛爷复核",
     "DCF-009": "2026-12-28 M5 实施中按建议记录并实施：V7 迁移 evaluation 表（order_id 唯一、rating TINYINT、tags JSON、anonymous、reply 一次）+ service_order(status,updated_at) 索引；评价期起点用 service_order.updated_at（默认 7 天可配）；重复评价/已回复用 409 ORDER_STATE_CONFLICT（不新增错误码）；提交与到期只置 COMPLETED+completed_at，结算随 TK-036；counselor.rating 回写均分；列表 cursor=e:<offset> PAGE_SIZE=10 + counts{GOOD/MEDIUM/BAD}；匿名列表脱敏；待猛爷复核",
     "DCF-010": "2026-12-28 M6 实施中按建议记录并实施：V8 迁移为实库事实源（counselor 扩展列 + listening_package + dispatch_record 生成列唯一活跃派单）；0 元直接 PENDING_SERVE/付费 PENDING_PAY 15 分钟；派单 60 秒超时（付费自动全额退款 REFUNDED / 0 元 CANCELED）；目录/详情/订单列表/评价复用口径见 DCF-010；EVD-153",
-    "DCF-011": "2026-12-28 M7 实施中按建议记录并实施：V9 迁移为实库事实源（wallet_account / wallet_transaction / withdrawal）；订单结算以幂等键 settle:{orderId}:INCOME 防重并回写 service_order.counselor_income_cent；API-WALLET-01..04 为 index-only-draft 字段口径按 DCF-011；提现即时冻结 + 银行卡四要素校验 + 脱敏 AES-GCM 密文 bank_info + 每小时 3 次限流 + 大额 ≥50000 分双人复核（同人 403 WALLET_SAME_REVIEWER）；驳回/打款失败释放冻结并写 WITHDRAW_RETURN；打款默认 MockPayoutGateway；admin 提现 HTTP 归 TK-041~050；待猛爷复核"
+    "DCF-011": "2026-12-28 M7 实施中按建议记录并实施：V9 迁移为实库事实源（wallet_account / wallet_transaction / withdrawal）；订单结算以幂等键 settle:{orderId}:INCOME 防重并回写 service_order.counselor_income_cent；API-WALLET-01..04 为 index-only-draft 字段口径按 DCF-011；提现即时冻结 + 银行卡四要素校验 + 脱敏 AES-GCM 密文 bank_info + 每小时 3 次限流 + 大额 ≥50000 分双人复核（同人 403 WALLET_SAME_REVIEWER）；驳回/打款失败释放冻结并写 WITHDRAW_RETURN；打款默认 MockPayoutGateway；admin 提现 HTTP 归 TK-041~050；待猛爷复核",
+    "DCF-012": "2026-12-28 M8 实施中按建议记录并实施：API-NOTIFY-01 列表/已读口径（userType=USER/COUNSELOR 缺省登录角色、cursor=n:<offset>、PAGE_SIZE=20、markRead=true 当前页已读幂等、两箱隔离）；V10 迁移 outbox_event（event_id VARCHAR64 唯一）+ notification 复合索引；NotifyEventPublisher 在订单确认/支付成功/新消息/来电/服务结束写事件；5 类推送占位 MockPushGateway；仅 CONSULT_CONFIRMED 确认短信（phone_cipher 解密、不落明文）；dispatchPending 失败退避重试；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -175,13 +176,14 @@
       "M4-serving",
       "M5-evaluation",
       "M6-listen",
-      "M7-wallet"
+      "M7-wallet",
+      "M8-notify"
     ],
-    "current_step": "M7 钱包完成（下一步 通知 TK-038 → 测评 TK-039 → 内容 TK-040 → 管理端 TK-041~050 → E2E/合规 TK-051~061）"
+    "current_step": "M8 通知中心完成（下一步 测评 TK-039 → 内容 TK-040 → 管理端 TK-041~050 → E2E/合规 TK-051~061）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包）"
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心）"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -522,6 +524,45 @@
       "bank card submitted per withdrawal, AES-GCM encrypted cipher + masked only, no bank_card bind table",
       "admin withdrawal list/detail/review HTTP deferred to TK-041~050 (review service implemented)",
       "scheduled settlement/payout retry trigger via DeterministicScheduler later"
+    ]
+  },
+  "m8_notify": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-155",
+    "task_card": "docs/execution/task-M8-notify.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V10__zhishan_notification_outbox.sql",
+    "tables_added": [
+      "outbox_event"
+    ],
+    "indexes_added": [
+      "outbox_event.uk_outbox_event_event_id",
+      "outbox_event.idx_outbox_event_status_next",
+      "outbox_event.idx_outbox_event_aggregate",
+      "notification.idx_notification_user_created"
+    ],
+    "deliverables": [
+      "TK-038 API-NOTIFY-01: GET /api/v1/app/notifications (userType USER/COUNSELOR default by role; cursor n:<offset>; PAGE_SIZE=20; order created_at DESC,id DESC; items/total/unreadTotal/updatedCount/nextCursor; optional markRead=true marks current page read idempotently; strict user/type isolation)",
+      "Outbox events: NotificationService.publish + NotifyEventPublisher wired at OrderService.confirm (CONSULT_CONFIRMED), PaymentService.notifyCounselor (PAYMENT_SUCCESS), ImMessageService.send (NEW_MESSAGE), CallService.startCall (CALL_RINGING), EndService/ServiceTimerService (SERVICE_ENDED)",
+      "Push placeholder: PushGateway/MockPushGateway covering 5 event types; zhishan.notify.push.enabled default true",
+      "Confirm SMS: NotifySmsGateway/MockNotifySmsGateway, only CONSULT_CONFIRMED when zhishan.notify.sms.events includes it; AppUserPhoneLookup decrypts phone_cipher; no plaintext log/storage",
+      "Dispatcher: NotificationService.dispatchPending(limit) PENDING or due FAILED -> SENT; failure -> FAILED retry_count+1 next_retry_at=now+60s*n; idempotent when empty",
+      "Tests: m8 M8Fakes/M8TestStack + NotificationServiceTest(10), NotifyHttpControllersTest(4), NotifyPersistenceIT(1); verify-l3.sh + CI workflow updated"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 76,
+      "tests_total": 467,
+      "failures": 0,
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived (API_CONTRACT_PASS)"
+    },
+    "boundaries": [
+      "API-NOTIFY-01 index-only-draft fields and markRead=true page-read semantics per DCF-012",
+      "outbox_event event_id VARCHAR(64) UUID unique per DCF-012",
+      "MockPushGateway / MockNotifySmsGateway local placeholders (no real external channel)",
+      "notificationDispatchJob trigger wiring deferred to DeterministicScheduler",
+      "no new error codes; frozen docs unchanged"
     ]
   }
 }

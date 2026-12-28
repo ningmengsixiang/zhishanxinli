@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.order;
 
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.JsonUtil;
 import com.ruoyi.zhishan.common.enums.ConsultOrderStatus;
@@ -42,6 +43,8 @@ public class PaymentService {
     private final org.springframework.transaction.support.TransactionTemplate logTx;
     /** 倾听支付成功钩子（创建派单记录 + 通知倾听师）；为 null 时仅完成订单状态迁移（M2 既有场景）。 */
     private final OrderPaidHook paidHook;
+    /** M8 推送占位：支付成功 → PAYMENT_SUCCESS；默认 noop 兼容旧装配。 */
+    private final NotifyEventPublisher events;
 
     public PaymentService(OrderMapper orders, PaymentMapper payments, CounselorMapper counselors,
                           OrderService orderService, RefundService refunds, PaymentSigner signer, Clock clock) {
@@ -57,6 +60,13 @@ public class PaymentService {
     public PaymentService(OrderMapper orders, PaymentMapper payments, CounselorMapper counselors,
                           OrderService orderService, RefundService refunds, PaymentSigner signer, Clock clock,
                           org.springframework.transaction.support.TransactionTemplate logTx, OrderPaidHook paidHook) {
+        this(orders, payments, counselors, orderService, refunds, signer, clock, logTx, paidHook, NotifyEventPublisher.noop());
+    }
+
+    public PaymentService(OrderMapper orders, PaymentMapper payments, CounselorMapper counselors,
+                          OrderService orderService, RefundService refunds, PaymentSigner signer, Clock clock,
+                          org.springframework.transaction.support.TransactionTemplate logTx, OrderPaidHook paidHook,
+                          NotifyEventPublisher events) {
         this.orders = orders;
         this.payments = payments;
         this.counselors = counselors;
@@ -66,6 +76,7 @@ public class PaymentService {
         this.clock = clock;
         this.logTx = logTx;
         this.paidHook = paidHook;
+        this.events = events == null ? NotifyEventPublisher.noop() : events;
     }
 
     /** 发起支付：校验订单本人 / 支付时效 / 渠道 → 复用或新建 PENDING 支付单 → 返回支付参数串。 */
@@ -261,6 +272,9 @@ public class PaymentService {
         n.setRefId(order.getId());
         n.setCreatedAt(now);
         orders.insertNotification(n);
+        events.publish("PAYMENT_SUCCESS", "CONSULT_ORDER", order.getId(),
+                "{\"counselorUserId\":" + c.getUserId() + ",\"orderId\":" + order.getId()
+                        + ",\"orderNo\":\"" + order.getOrderNo() + "\",\"notificationType\":\"ORDER_PAID\"}");
     }
 
     private void logCallback(String channel, String callbackNo, String payload, String verifyResult,

@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.serving;
 
+import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.enums.CallStatus;
 import com.ruoyi.zhishan.common.enums.ConsultOrderStatus;
@@ -45,6 +46,8 @@ public class ServiceTimerService {
     private final Clock clock;
     /** 倾听结束通知倾听师（M6 TK-035：用户结束倾听服务时通知倾听师端）；可空兼容旧装配。 */
     private final CounselorMapper counselors;
+    /** M8 推送占位：服务结束 → SERVICE_ENDED；默认 noop 兼容旧装配。 */
+    private final NotifyEventPublisher events;
 
     public ServiceTimerService(ServiceSessionMapper sessions, ImMapper im, OrderMapper orders, int graceSeconds, Clock clock) {
         this(sessions, im, orders, graceSeconds, clock, null);
@@ -52,12 +55,18 @@ public class ServiceTimerService {
 
     public ServiceTimerService(ServiceSessionMapper sessions, ImMapper im, OrderMapper orders, int graceSeconds, Clock clock,
                                CounselorMapper counselors) {
+        this(sessions, im, orders, graceSeconds, clock, counselors, NotifyEventPublisher.noop());
+    }
+
+    public ServiceTimerService(ServiceSessionMapper sessions, ImMapper im, OrderMapper orders, int graceSeconds, Clock clock,
+                               CounselorMapper counselors, NotifyEventPublisher events) {
         this.sessions = sessions;
         this.im = im;
         this.orders = orders;
         this.graceSeconds = Math.max(0, graceSeconds);
         this.clock = clock;
         this.counselors = counselors;
+        this.events = events == null ? NotifyEventPublisher.noop() : events;
     }
 
     public int graceSeconds() { return graceSeconds; }
@@ -211,13 +220,13 @@ public class ServiceTimerService {
                 String from = consultEnded ? ConsultOrderStatus.PENDING_CONSULT.name() : "SERVING";
                 ServingSupport.log(orders, entity, order.getId(), from, "PENDING_EVALUATE", actorId, actorRole, "SERVICE_END", now);
                 ServingSupport.notifyUser(orders, order.getUserId(), NotificationRow.USER_TYPE_USER, "SERVICE_ENDED",
-                        "服务已结束", "订单 " + order.getOrderNo() + " 服务已结束，请对本次服务进行评价", order.getId(), now);
+                        "服务已结束", "订单 " + order.getOrderNo() + " 服务已结束，请对本次服务进行评价", order.getId(), now, events);
                 if (listeningEnded && "USER".equals(actorRole) && counselors != null && order.getCounselorId() != null) {
                     CounselorRow c = counselors.findById(order.getCounselorId());
                     if (c != null && c.getUserId() != null) {
                         ServingSupport.notifyUser(orders, c.getUserId(), NotificationRow.USER_TYPE_COUNSELOR,
                                 "SERVICE_ENDED_BY_USER", "用户已结束服务",
-                                "订单 " + order.getOrderNo() + " 用户已结束倾听服务，请查看订单", order.getId(), now);
+                                "订单 " + order.getOrderNo() + " 用户已结束倾听服务，请查看订单", order.getId(), now, events);
                     }
                 }
             }
