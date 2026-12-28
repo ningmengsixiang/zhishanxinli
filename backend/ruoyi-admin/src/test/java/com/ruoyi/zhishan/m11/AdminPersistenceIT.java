@@ -199,6 +199,55 @@ class AdminPersistenceIT {
         assertEquals(403, send("POST", "/admin/counselors/" + counselorId + "/restrict", body(Map.of(
                 "action", "RESTRICT", "reasonCode", "X", "reasonNote", "Y")), csToken).statusCode());
 
+        // 5b-4. 审核队列 API-ADMIN-09/10/11：真实 MySQL 认证/内容待审、详情签名 URL、通过/驳回、内容审核落库与审计
+        j().update("INSERT INTO counselor_cert (counselor_id, type, status, payload, submitted_at, created_at, updated_at) "
+                + "VALUES (?, 'COUNSELOR', 'PENDING', ?, NOW(3), NOW(3), NOW(3))", counselorId,
+                "{\"certName\":\"心理咨询师证\",\"certImages\":[\"https://cdn.example/it-cert.jpg\"],\"org\":\"IT机构\"}");
+        long pendingCertId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO content_item (type, title, summary, status, created_at, updated_at) "
+                + "VALUES ('ARTICLE', 'IT 待审文章', 'IT 摘要', 'DRAFT', NOW(3), NOW(3))");
+        long draftContentId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+
+        HttpResponse<String> reviewQueue = send("GET", "/admin/reviews?targetType=PROFESSIONAL_CERT", null, token);
+        assertEquals(200, reviewQueue.statusCode(), reviewQueue.body());
+        assertTrue(((List<?>) JsonPath.read(reviewQueue.body(), "$.data.items")).stream()
+                .anyMatch(o -> ("CERT-" + pendingCertId).equals(((Map<?, ?>) o).get("id"))), reviewQueue.body());
+        assertTrue(((String) JsonPath.read(reviewQueue.body(), "$.data.slaDueAt")).endsWith("+08:00"));
+        HttpResponse<String> reviewDetail = send("GET", "/admin/reviews/CERT-" + pendingCertId, null, token);
+        assertEquals(200, reviewDetail.statusCode(), reviewDetail.body());
+        assertEquals("PROFESSIONAL_CERT", JsonPath.read(reviewDetail.body(), "$.data.review.targetType"));
+        assertEquals("心理咨询师证", JsonPath.read(reviewDetail.body(), "$.data.snapshot.certName"));
+        assertTrue(((List<?>) JsonPath.read(reviewDetail.body(), "$.data.signedUrls")).stream()
+                .anyMatch(o -> "仅供审核".equals(((Map<?, ?>) o).get("watermark"))
+                        && String.valueOf(((Map<?, ?>) o).get("url")).contains("reviewSign=")), reviewDetail.body());
+        // CS 可读队列但无 REVIEW_WRITE：通过 403
+        assertEquals(200, send("GET", "/admin/reviews", null, csToken).statusCode());
+        assertEquals(403, send("POST", "/admin/reviews/CERT-" + pendingCertId + "/decision",
+                body(Map.of("decision", "APPROVE")), csToken).statusCode());
+        HttpResponse<String> certDecision = send("POST", "/admin/reviews/CERT-" + pendingCertId + "/decision",
+                body(Map.of("decision", "APPROVE")), token);
+        assertEquals(200, certDecision.statusCode(), certDecision.body());
+        assertEquals("APPROVED", JsonPath.read(certDecision.body(), "$.data.status"));
+        assertEquals("APPROVED", j().queryForObject("SELECT status FROM counselor_cert WHERE id = ?", String.class, pendingCertId));
+        assertTrue(send("GET", "/admin/audit-logs?action=REVIEW_APPROVE", null, token).body().contains("\"targetId\":\"" + pendingCertId + "\""));
+        assertEquals(409, send("POST", "/admin/reviews/CERT-" + pendingCertId + "/decision",
+                body(Map.of("decision", "APPROVE")), token).statusCode());
+
+        HttpResponse<String> contentDetail = send("GET", "/admin/reviews/CONTENT-" + draftContentId, null, token);
+        assertEquals(200, contentDetail.statusCode(), contentDetail.body());
+        assertEquals("IT 待审文章", JsonPath.read(contentDetail.body(), "$.data.snapshot.title"));
+        HttpResponse<String> contentReject = send("POST", "/admin/reviews/CONTENT-" + draftContentId + "/decision",
+                body(Map.of("decision", "REJECT", "reasonCode", "QUALITY", "note", "内容与心理百科定位不符，暂不发布")), token);
+        assertEquals(200, contentReject.statusCode(), contentReject.body());
+        assertEquals("REJECTED", JsonPath.read(contentReject.body(), "$.data.status"));
+        assertEquals("OFFLINE", j().queryForObject("SELECT status FROM content_item WHERE id = ?", String.class, draftContentId));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM review_task WHERE biz_type = 'CONTENT' AND biz_id = ? AND status = 'REJECTED'", Integer.class, draftContentId));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM review_log l JOIN review_task t ON t.id = l.task_id WHERE t.biz_type = 'CONTENT' AND t.biz_id = ? AND l.action = 'REJECTED'", Integer.class, draftContentId));
+        assertTrue(send("GET", "/admin/audit-logs?action=REVIEW_REJECT", null, token).body().contains("\"targetId\":\"" + draftContentId + "\""));
+        HttpResponse<String> contentAfter = send("GET", "/admin/reviews/CONTENT-" + draftContentId, null, token);
+        assertEquals(1, ((List<?>) JsonPath.read(contentAfter.body(), "$.data.history")).size());
+        assertEquals("REJECTED", JsonPath.read(contentAfter.body(), "$.data.review.status"));
+
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;
         assertEquals(200, send("POST", "/admin/admins", body(Map.of(

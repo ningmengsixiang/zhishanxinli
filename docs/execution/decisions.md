@@ -288,3 +288,19 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-043 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 用户/咨询师管理五组接口脱敏、详情、状态处置与审计闭环；EVD-160；下一步 TK-044 审核队列 |
+
+
+## DCF-018 · M11-TK044 审核队列（API-ADMIN-09~11 队列来源/复合 ID/签名 URL/驳回口径）（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-018 |
+| 日期 | 2026-12-28 |
+| 类型 | contract-clarification + security-privacy |
+| 发现 | ① API-ADMIN-09/10/11 均 index-only-draft：queue 仅给 targetType/status/page 与 items/total/slaDueAt；详情仅 id；决定仅 decision/reasonCode/note 且「驳回说明≥10字」；② review_task 仅认证/档案/商品提交时生成，内容草稿无任务，且 review_task 无 created_at/SLA 字段；③ 路径 id 为 string 未定义格式；工作台链接为 `/admin/reviews?type=CERT&id={bizId}`；④ 材料签名 URL 无既有对象存储签名服务；⑤ 管理员操作审计枚举含 REVIEW_APPROVE/REVIEW_REJECT，但既有业务服务只写 review_log |
+| 证据 | docs/02-design/API-001.openapi.yaml（/admin/reviews、/admin/reviews/{id}、/admin/reviews/{id}/decision）；PRD 6.3–6.5；TC-001 TC-045/046/047/053/058/062/063；V1/V2/V12 表；V13 权限种子；T-85-04 |
+| 影响 | 审核队列接口字段、ID 口径、SLA、签名 URL、驳回校验、内容审核落库与审计 |
+| 建议 | ① 不新增表/迁移/op/错误码：队列以业务表为唯一事实源（认证/专业信息/执业档案/商品/内容，与工作台待办同源），id 采用复合串 `CERT-{id}`/`PROFILE-{id}`/`PRODUCT-{id}`/`CONTENT-{id}`；`GET /admin/reviews`（REVIEW_READ）：targetType∈6 类（非法 400「targetType 不合法」）、status∈PENDING/APPROVED/REJECTED/ALL 默认 PENDING（非法 400「status 不合法」）、page 默认 1（非法 400「page 不合法」），兼容 type∈CERT/PROFILE/PRODUCT/CONTENT 与 id（数字配 type 或复合串）；返回 items/total/page/pageSize=20/hasMore/slaDueAt/generatedAt；SLA 认证 48h、其余 24h，逾期 overdue=status PENDING 且 remainingSeconds≤0；② `GET /admin/reviews/{id}`（REVIEW_READ）：非法/不存在 400「审核记录不存在」；返回 review（含最新 taskId/taskNo/assigneeAdminId/submitterId/version）、snapshot（认证剔除 idNumberCipher，仅保留已脱敏 idNumberMasked/材料 URL）、signedUrls（从快照 URL 字段与 certImages 生成，5 分钟有效 `expiresAt=now+300s`，URL 带 reviewSign/expires 与「仅供审核」水印，本地审查参数模拟签名）、history（review_task→review_log 全量，含 adminName/前后快照）；③ `POST /admin/reviews/{id}/decision`（REVIEW_WRITE）：decision∈APPROVE/REJECT（非法 400「decision 不合法」）；REJECT 缺 reasonCode/note → 400 REVIEW_REASON_REQUIRED；note<10 字 → 400「驳回说明不能少于 10 字」；note>500 或 reasonCode>64 → 400；非 PENDING → 409 REVIEW_STATE_CONFLICT「该记录已被处理，请刷新」；认证/档案/商品复用既有服务；内容 APPROVE→PUBLISHED、REJECT→OFFLINE，并确保 CONTENT review_task 创建/关闭 + review_log 写入；每次决定写管理员审计 REVIEW_APPROVE/REVIEW_REJECT；④ 权限不新增：REVIEW_READ 读（REVIEWER/OPERATOR/RISK/CS 可读）、REVIEW_WRITE 写（REVIEWER/OPERATOR；CS 写 403）；⑤ 不改冻结契约；⑥ 测试：`AdminReviewTest` 5 + `AdminPersistenceIT` 实库断言；`m0-smoke.yml` 登记 |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-044 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 审核队列跨 5 类业务统一、详情与审核历史闭环、通过/驳回与内容处置落库；EVD-161；下一步 TK-045 商品内容测评管理 |

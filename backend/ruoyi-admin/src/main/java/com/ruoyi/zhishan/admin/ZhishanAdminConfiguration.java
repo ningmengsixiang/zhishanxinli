@@ -2,8 +2,18 @@ package com.ruoyi.zhishan.admin;
 
 import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
+import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
+import com.ruoyi.zhishan.catalog.CounselorProductService;
+import com.ruoyi.zhishan.catalog.mapper.ProductMapper;
 import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import com.ruoyi.zhishan.admin.mapper.AdminMapper;
+import com.ruoyi.zhishan.content.ContentService;
+import com.ruoyi.zhishan.content.mapper.ContentMapper;
+import com.ruoyi.zhishan.counselor.CounselorCertificationService;
+import com.ruoyi.zhishan.counselor.CounselorProfileService;
+import com.ruoyi.zhishan.counselor.mapper.CounselorCertMapper;
+import com.ruoyi.zhishan.counselor.mapper.CounselorProfileItemMapper;
+import com.ruoyi.zhishan.counselor.mapper.ReviewMapper;
 import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -34,6 +44,20 @@ public class ZhishanAdminConfiguration {
     public AdminAccountService adminAccountService(AdminService adminService, AdminAccountMapper adminAccountMapper,
                                                    PhoneCipher phoneCipher) {
         return new AdminAccountService(adminService, adminAccountMapper, phoneCipher, Clock.systemUTC());
+    }
+
+    @Bean
+    public AdminReviewService adminReviewService(AdminService adminService, AdminReviewMapper adminReviewMapper,
+                                                 CounselorCertificationService certService,
+                                                 CounselorProfileService profileService,
+                                                 CounselorProductService productService,
+                                                 ContentService contentService, ContentMapper contentMapper,
+                                                 CounselorCertMapper certMapper,
+                                                 CounselorProfileItemMapper profileMapper,
+                                                 ProductMapper productMapper, ReviewMapper reviewMapper) {
+        return new AdminReviewService(adminService, adminReviewMapper, certService, profileService, productService,
+                contentService, contentMapper, certMapper, profileMapper, productMapper, reviewMapper,
+                Clock.systemUTC());
     }
 
     @Bean

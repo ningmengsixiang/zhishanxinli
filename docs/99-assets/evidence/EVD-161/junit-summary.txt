@@ -1,0 +1,15 @@
+# M11-TK044 新增测试（1 个 L1/L2 类 5 tests）+ L3 集成测试（AdminPersistenceIT 1 test 含审核队列断言；既有 12 个 IT 全量回归；2026-12-28）
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.296 s -- in com.ruoyi.zhishan.m11.AdminReviewTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.139 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.ruoyi.zhishan.m10.ContentPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.632 s -- in com.ruoyi.zhishan.m11.AdminPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.371 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.269 s -- in com.ruoyi.zhishan.m3.ImPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.268 s -- in com.ruoyi.zhishan.m4.ServingPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in com.ruoyi.zhishan.m5.EvaluationPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.329 s -- in com.ruoyi.zhishan.m6.ListenPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.136 s -- in com.ruoyi.zhishan.m7.WalletPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.266 s -- in com.ruoyi.zhishan.m8.NotifyPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in com.ruoyi.zhishan.m9.AssessmentPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.024 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.774 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT

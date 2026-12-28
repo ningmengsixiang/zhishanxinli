@@ -1,6 +1,9 @@
 package com.ruoyi.zhishan.m11;
 
 import com.ruoyi.zhishan.admin.AdminAppUserRow;
+import com.ruoyi.zhishan.admin.AdminReviewItem;
+import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
+import com.ruoyi.zhishan.counselor.ReviewTaskRow;
 import com.ruoyi.zhishan.admin.AdminAuditLogRow;
 import com.ruoyi.zhishan.admin.AdminTodoRow;
 import com.ruoyi.zhishan.admin.AdminRoleRow;
@@ -290,5 +293,60 @@ public final class M11Fakes {
         @Override public double avgRatingByCounselor(long counselorId) { return avgRatings.getOrDefault(counselorId, 0d); }
         @Override public List<Map<String, Object>> listEvaluationsByCounselor(long counselorId) { return counselorEvaluations.getOrDefault(counselorId, List.of()); }
         @Override public Map<String, Object> findWalletByCounselor(long counselorId) { return wallets.get(counselorId); }
+    }
+
+
+    // ---------------------------------------------------------------- TK-044 审核队列假 Mapper
+
+    public static final class AdminReviewMapperFake implements AdminReviewMapper {
+        public final Map<String, AdminReviewItem> items = new LinkedHashMap<>();
+        public final Map<String, List<Map<String, Object>>> history = new LinkedHashMap<>();
+        public final Map<Long, ReviewTaskRow> tasks = new LinkedHashMap<>();
+        public List<String> lastTargetTypes;
+        public String lastStatus;
+        public String lastId;
+
+        public AdminReviewItem seed(AdminReviewItem r) {
+            items.put(r.getId(), r);
+            return r;
+        }
+
+        private List<AdminReviewItem> filtered(List<String> targetTypes, String reviewStatus, String id) {
+            lastTargetTypes = targetTypes; lastStatus = reviewStatus; lastId = id;
+            List<AdminReviewItem> out = new ArrayList<>();
+            for (AdminReviewItem r : items.values()) {
+                if (id != null && !id.equals(r.getId())) continue;
+                if (reviewStatus != null && !reviewStatus.equals(r.getReviewStatus())) continue;
+                if (targetTypes != null && !targetTypes.isEmpty() && !targetTypes.contains(r.getTargetType())) continue;
+                out.add(r);
+            }
+            out.sort(Comparator.comparing(AdminReviewItem::getSubmittedAt, Comparator.nullsLast(Comparator.naturalOrder()))
+                    .thenComparing(AdminReviewItem::getId));
+            return out;
+        }
+
+        @Override public List<AdminReviewItem> listReviews(List<String> targetTypes, String reviewStatus, String id,
+                                                           int offset, int limit) {
+            List<AdminReviewItem> all = filtered(targetTypes, reviewStatus, id);
+            int from = Math.min(offset, all.size());
+            int to = Math.min(from + limit, all.size());
+            return new ArrayList<>(all.subList(from, to));
+        }
+
+        @Override public int countReviews(List<String> targetTypes, String reviewStatus, String id) {
+            return filtered(targetTypes, reviewStatus, id).size();
+        }
+
+        @Override public AdminReviewItem findById(String id) {
+            return items.get(id);
+        }
+
+        @Override public ReviewTaskRow findTask(long id) {
+            return tasks.get(id);
+        }
+
+        @Override public List<Map<String, Object>> listHistory(String targetType, long bizId) {
+            return history.getOrDefault(targetType + ":" + bizId, List.of());
+        }
     }
 }
