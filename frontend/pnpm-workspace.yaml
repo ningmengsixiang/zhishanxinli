@@ -123,7 +123,7 @@ overrides:
   zod: 4.6.6
 catalog:
   '@ast-grep/napi': ^0.42.3
-  '@axe-core/playwright': ^0.0.0
+  '@axe-core/playwright': ^4.14.1
   '@bpmn-io/properties-panel': ^3.60.3
   '@changesets/changelog-github': ^0.7.0
   '@changesets/cli': ^2.31.0
@@ -180,7 +180,7 @@ catalog:
   '@vueuse/motion': ^3.0.3
   ant-design-vue: ^4.2.6
   archiver: ^7.0.1
-  axe-core: ^0.0.0
+  axe-core: ^4.14.1
   axios: ^1.16.1
   axios-mock-adapter: ^2.1.0
   bpmn-js: ^18.33.1
