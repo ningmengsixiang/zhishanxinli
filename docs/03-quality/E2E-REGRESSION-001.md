@@ -11,29 +11,30 @@ changelog:
   - 1.1.0 | 2026-12-28 | TK-052：SecurityPerfIT（TC-PERM-01 越权 404 / 敏感数据 / 日志脱敏 / 并发下单 / 并发消息 / 8.4 性能基线）并入 L3，L3 13→14 IT、17→18 tests
   - 1.1.0 | 2026-12-28 | TK-054：VisitorPersistenceIT（API-COUNSELOR-16 / TC-095 来访列表筛选排序、有服务关系隔离、来访主页与越权 404）并入 L3，L3 14→15 IT、18→19 tests
   - 1.1.0 | 2026-12-28 | TK-055：ContentSafetyPersistenceIT（TC-041 危机干预卡片与内容安全事件 / TC-042 站外导流拦截与违规事件 / API-SESSION-13 投诉举报 / NFR-010 默认开关 / 留存清理）并入 L3，L3 15→16 IT、19→20 tests
+  - 1.1.0 | 2026-12-28 | TK-056：FeedbackPersistenceIT（TC-099 意见反馈/投诉建议提交、反馈记录与进度、联系方式脱敏、越权 404、关于我们与帮助入口）并入 L3，L3 16→17 IT、20→21 tests
 ---
 
 # E2E-REGRESSION-001 全链路 E2E 与不变量回归清单
 
 ## 1. 一句话结论
 
-- **全链路 E2E = L3 真实库集成测试 + L4 不变量巡检**：一条命令 `./scripts/verify-e2e.sh` 依次执行 14 个持久化 IT（覆盖 S1~S4 + M2~M11 后端全链路）与 `INV-01~INV-20` 的只读 SQL 巡检，输出 `E2E_PASS`。
-- **一键全门禁**：`./scripts/verify-all.sh` 已接入 L4（L0 文档 → L1 单测 → L2 契约 → L3 流程 → L4 不变量），CI 的 `s1-persistence-it` job 在 14 个 IT 后追加 `L4 invariants patrol (INV-01~INV-20)`。
+- **全链路 E2E = L3 真实库集成测试 + L4 不变量巡检**：一条命令 `./scripts/verify-e2e.sh` 依次执行 17 个持久化 IT（覆盖 S1~S4 + M2~M11 后端全链路）与 `INV-01~INV-20` 的只读 SQL 巡检，输出 `E2E_PASS`。
+- **一键全门禁**：`./scripts/verify-all.sh` 已接入 L4（L0 文档 → L1 单测 → L2 契约 → L3 流程 → L4 不变量），CI 的 `s1-persistence-it` job 在 17 个 IT 后追加 `L4 invariants patrol (INV-01~INV-20)`。
 - **全量 TC 口径**：`docs/03-quality/MATRIX.csv` 332 行全部 `通过`（行为 TC-001~100 + NFR TC-201~234），本轮不新增/不修改 TC，只把「E2E 流程回归」和「不变量巡检」固化为可重复执行的门禁；前端/运营端 UI 走查归 TK-053、TK-058~060，性能/安全自检已由 TK-052 SecurityPerfIT 并入 L3。
-- **巡检结果**：本地真实 MySQL 8.0（127.0.0.1:3307/zhishanxinli，Flyway V1→V17）20/20 项 PASS、0 违例；证据见 `docs/99-assets/evidence/EVD-168/`。
+- **巡检结果**：本地真实 MySQL 8.0（127.0.0.1:3307/zhishanxinli，Flyway V1→V19）20/20 项 PASS、0 违例；证据见 `docs/99-assets/evidence/EVD-168/`。
 
 ## 2. 执行入口
 
-> 前置：L3 的 14 个 IT 与既有 `verify-l3.sh` 一样按「干净库」断言种子/计数（非幂等重跑）。重复执行前先重置本地库：`mysql -h127.0.0.1 -P3307 -uroot -e "DROP DATABASE IF EXISTS zhishanxinli; CREATE DATABASE zhishanxinli DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" && ./scripts/dev-deps.sh init-db`；CI 每次用全新 MySQL service，天然满足。
+> 前置：L3 的 17 个 IT 与既有 `verify-l3.sh` 一样按「干净库」断言种子/计数（非幂等重跑）。重复执行前先重置本地库：`mysql -h127.0.0.1 -P3307 -uroot -e "DROP DATABASE IF EXISTS zhishanxinli; CREATE DATABASE zhishanxinli DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" && ./scripts/dev-deps.sh init-db`；CI 每次用全新 MySQL service，天然满足。
 
 | 命令 | 作用 | 说明 |
 | --- | --- | --- |
-| `./scripts/verify-e2e.sh` | L3 + L4 | 先跑 14 个 IT（必要时自动 `dev-deps.sh start/init-db`），再跑不变量巡检，末尾 `E2E_PASS`；与 L3 同口径，**需在干净库上执行** |
+| `./scripts/verify-e2e.sh` | L3 + L4 | 先跑 17 个 IT（必要时自动 `dev-deps.sh start/init-db`），再跑不变量巡检，末尾 `E2E_PASS`；与 L3 同口径，**需在干净库上执行** |
 | `./scripts/verify-l4.sh` | 仅 L4 | 调用 `python3 scripts/verify-invariants.py`（只读 SQL，0 违例退出 0） |
 | `python3 scripts/verify-invariants.py` | 巡检脚本 | 支持环境变量 `ZHISHAN_DB_HOST/PORT/USER/PASSWORD/NAME`、`ZHISHAN_MYSQL_BIN` 覆盖连接；错误连接退出 2 |
 | `./scripts/verify-all.sh` | 全门禁 | L0→L1→L2→L3→L4；`--skip-l3` 时同步跳过 L4 并显式打印 `L4_INVARIANTS_SKIPPED` |
 
-## 3. 全链路 E2E 回归清单（L3：16 个 IT 类）
+## 3. 全链路 E2E 回归清单（L3：17 个 IT 类）
 
 | # | IT 类 | 覆盖全链路 | 对应 TC 域 |
 | --- | --- | --- | --- |
@@ -52,7 +53,8 @@ changelog:
 | 13 | `AdminPersistenceIT` | 管理端 TK-041~050 全链路：登录锁定→RBAC/数据范围→审核/用户/咨询师→商品内容测评→订单退款派单→工单调阅→提现对账导出→系统配置→看板指标与受控导出 | TC-058~065、TC-070~072、TC-076~082、TC-100 |
 | 14 | `VisitorPersistenceIT` | 来访列表仅展示有服务关系来访者（未支付取消单排除）→ 履约进度/距上次服务/快捷标签/关键词筛选与排序 → 卡片昵称/总订单数/业务类型标签 → 来访主页资料/统计/订单历史/咨询记录/评价 → 非咨询师 403、无关系来访者 404 不泄露 | TC-095 |
 | 15 | `ContentSafetyPersistenceIT` | 服务中会话用户发自伤高风险词 → 消息放行 + 危机干预热线卡片（12356 + 求助入口）+ 内容安全事件（CRISIS/OPEN）→ 消息列表刷新仍带卡片；咨询师发手机号/微信号 → 400 拦截 + 违规事件（OFF_SITE/BLOCK，明文脱敏、消息不落库）；敏感词拦截；投诉/举报落 complaint_ticket + ticket_event（参与方校验 404、参数 400、越权不泄露）；默认开关 text=true / image_ocr=false / voice_asr=false / retention=6；留存清理删除超期 message / call_record、保留期内消息保留 | TC-041、TC-042、NFR-010 |
-| 16 | `SecurityPerfIT` | 越权访问订单/会话/消息/记录统一 404 且不泄露手机号/问题描述/消息正文；资料手机号脱敏；100 并发同抢一时段仅 1 单成功其余 409；10 并发同会话发消息 seq 不重不漏；日志无敏感明文；订单详情 P95≤300ms / 50 条消息列表 P95≤500ms / 发送可见 P95≤1s | TC-PERM-01、PRD 8.3/8.4 |
+| 16 | `FeedbackPersistenceIT` | 提交意见反馈与投诉建议落 complaint_ticket（USER_FEEDBACK/USER_SUGGESTION + 联系人字段）与 ticket_event（SUBMIT）→ 反馈记录仅本人可见、状态/SLA/时间线/联系方式脱敏 → 他人查看 404 不泄露、参数 400、未登录 403 → 关于我们返回品牌 logo、版本号、品牌介绍、客服电话 0537-2215666、工作日 9:00–17:00、注销账号入口与帮助入口 | TC-099 |
+| 17 | `SecurityPerfIT` | 越权访问订单/会话/消息/记录统一 404 且不泄露手机号/问题描述/消息正文；资料手机号脱敏；100 并发同抢一时段仅 1 单成功其余 409；10 并发同会话发消息 seq 不重不漏；日志无敏感明文；订单详情 P95≤300ms / 50 条消息列表 P95≤500ms / 发送可见 P95≤1s | TC-PERM-01、PRD 8.3/8.4 |
 
 ## 4. 不变量巡检清单（L4：INV-01 ~ INV-20）
 

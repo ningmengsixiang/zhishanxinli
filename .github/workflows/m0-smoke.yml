@@ -68,7 +68,7 @@ jobs:
           S1_IT_DB_PASSWORD: ''
           S1_IT_REDIS_HOST: 127.0.0.1
           S1_IT_REDIS_PORT: '6379'
-        run: mvn -B -pl ruoyi-admin -am -Dtest=AuthPersistenceIT,S3PersistenceIT,S4PersistenceIT,M2PersistenceIT,ImPersistenceIT,ServingPersistenceIT,EvaluationPersistenceIT,ListenPersistenceIT,WalletPersistenceIT,NotifyPersistenceIT,AssessmentPersistenceIT,ContentPersistenceIT,AdminPersistenceIT,VisitorPersistenceIT,ContentSafetyPersistenceIT,SecurityPerfIT -Dsurefire.failIfNoSpecifiedTests=false test
+        run: mvn -B -pl ruoyi-admin -am -Dtest=AuthPersistenceIT,S3PersistenceIT,S4PersistenceIT,M2PersistenceIT,ImPersistenceIT,ServingPersistenceIT,EvaluationPersistenceIT,ListenPersistenceIT,WalletPersistenceIT,NotifyPersistenceIT,AssessmentPersistenceIT,ContentPersistenceIT,AdminPersistenceIT,VisitorPersistenceIT,ContentSafetyPersistenceIT,FeedbackPersistenceIT,SecurityPerfIT -Dsurefire.failIfNoSpecifiedTests=false test
       - name: L4 invariants patrol (INV-01~INV-20, TK-051)
         working-directory: .
         env:

@@ -40,7 +40,7 @@ public class AdminTicketService {
     public static final List<String> TICKET_STATUSES = List.of("OPEN", "PROCESSING", "RESOLVED", "REJECTED", "CLOSED");
     public static final List<String> TICKET_TYPES = List.of("SERVICE_ATTITUDE", "FAKE_QUALIFICATION",
             "CONTENT_VIOLATION", "REFUND_DISPUTE", "OTHER");
-    public static final List<String> SOURCE_TYPES = List.of("USER_COMPLAINT", "USER_REPORT", "ORDER_DISPUTE", "CS_CREATED");
+    public static final List<String> SOURCE_TYPES = List.of("USER_COMPLAINT", "USER_REPORT", "USER_FEEDBACK", "USER_SUGGESTION", "ORDER_DISPUTE", "CS_CREATED");
     public static final List<String> ACTIONS = List.of("ACCEPT", "RESOLVE", "REJECT", "CLOSE", "REPLY");
     public static final List<String> SCOPES = List.of("TEXT", "IMAGE", "VOICE", "CALL");
     public static final List<String> TIME_RANGES = List.of("ALL", "24H", "7D", "30D");
@@ -51,7 +51,7 @@ public class AdminTicketService {
             "SERVICE_ATTITUDE", "服务态度", "FAKE_QUALIFICATION", "资质造假", "CONTENT_VIOLATION", "内容违规",
             "REFUND_DISPUTE", "退款纠纷", "OTHER", "其他");
     private static final Map<String, String> SOURCE_LABELS = Map.of(
-            "USER_COMPLAINT", "用户投诉", "USER_REPORT", "用户举报", "ORDER_DISPUTE", "订单纠纷", "CS_CREATED", "客服代建");
+            "USER_COMPLAINT", "用户投诉", "USER_REPORT", "用户举报", "USER_FEEDBACK", "意见反馈", "USER_SUGGESTION", "投诉建议", "ORDER_DISPUTE", "订单纠纷", "CS_CREATED", "客服代建");
 
     private final AdminService admin;
     private final AdminTicketMapper mapper;

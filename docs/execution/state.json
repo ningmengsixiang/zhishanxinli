@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M11-TK055 内容安全与消息留存收口（TC-041 危机干预 / TC-042 站外导流拦截 / NFR-010 留存清理 / API-SESSION-13 投诉举报；V18；EVD-172）",
+  "milestone": "M11-TK056 意见反馈与关于我们收口（PRD 5.16 / TC-099：反馈提交/反馈记录/关于我们与帮助入口；V19；EVD-173）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 172,
+    "EVD": 173,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 172,
+  "evd_count": 173,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -170,7 +170,8 @@
     "DCF-026": "2026-12-28 S1/M11 实施：越权访问他人订单/会话/消息/记录/评价统一 HTTP 404（复用固定错误码 AUTH_FORBIDDEN，不新增错误码；角色不符保持 403）；同会话并发消息 conversation 行锁串行化修复死锁；日志级别 debug→info + 日志脱敏断言；SecurityPerfIT 并入 L3/CI（EVD-169）",
     "DCF-027": "2026-12-28 M11-TK053 按建议记录并实施：管理端无权限接口统一 HTTP 404（复用固定错误码 AUTH_FORBIDDEN + 资源不存在）；只读审计日志非支持方法返回真实 405（COMMON_PARAM_INVALID 请求方式不支持）；业务角色限制（同人复核/自审/仅申请人/未审批调阅）保持 403；待猛爷复核",
     "DCF-028": "2026-12-28 M11-TK054 按建议记录并实施：复用 API-COUNSELOR-16 单 op 双用（visitorId/userId 主页）；有服务关系=当前咨询师订单已支付或支付后履约态，未支付取消/其他咨询师订单排除；非咨询师 403、无关系来访者 404 AUTH_FORBIDDEN「资源不存在」；非法参数 400；新增 VisitorPersistenceIT 并入 L3/CI（15 IT/19 tests）；待猛爷复核",
-    "DCF-029": "2026-12-28 S 实现中按建议记录并实施：V18 新增 content_safety_event（不改既有表）；CRISIS 放行+干预卡片（12356/120/110），OFF_SITE/SENSITIVE 400 拦截+独立事务脱敏事件；API-SESSION-13 投诉举报复用 complaint_ticket/ticket_event（参与方校验、每日 10 次、TC 单号+SLA 24h/72h、progress 初始节点）；retention.months 默认 6 下限 6，每日 03:30 清理超期 message/call_record；保留 M0 骨架兼容；登记册 TK-055 TC 列错配以 TC-041/TC-042 为准；待猛爷复核"
+    "DCF-029": "2026-12-28 S 实现中按建议记录并实施：V18 新增 content_safety_event（不改既有表）；CRISIS 放行+干预卡片（12356/120/110），OFF_SITE/SENSITIVE 400 拦截+独立事务脱敏事件；API-SESSION-13 投诉举报复用 complaint_ticket/ticket_event（参与方校验、每日 10 次、TC 单号+SLA 24h/72h、progress 初始节点）；retention.months 默认 6 下限 6，每日 03:30 清理超期 message/call_record；保留 M0 骨架兼容；登记册 TK-055 TC 列错配以 TC-041/TC-042 为准；待猛爷复核",
+    "DCF-030": "2026-12-28 S 实现中按建议记录并实施：API-001 无反馈/关于我们 op，运行期补充 /api/v1/app/feedback（提交/列表/详情）与 /api/v1/app/about；复用 complaint_ticket/ticket_event（source_type USER_FEEDBACK/USER_SUGGESTION、type OTHER、FB 单号、SLA 24h/72h、SUBMIT 事件），管理端 SOURCE_TYPES 扩展来源标签；V19 增 contact_name/contact_contact，响应仅返回 contactMasked；关于我们含品牌 logo/版本 V1.0/介绍/电话 0537-2215666/工作日 9:00–17:00/注销账号入口/帮助入口；不改固定错误码/审计枚举；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -201,13 +202,14 @@
       "M11-TK042-dashboard",
       "M11-TK043-account-counselor",
       "M11-TK044-review-queue",
-      "M11-TK055-content-safety"
+      "M11-TK055-content-safety",
+      "M11-TK056-feedback"
     ],
     "current_step": "TK-044 审核队列完成（下一步 TK-045 商品内容测评管理 → TK-046~050 → E2E/合规 TK-051~061）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检 + M11-TK052 性能冒烟与安全自检 + M11-TK053 运营管理端端到端验收与回归 + M11-TK054 来访管理 + M11-TK055 内容安全与消息留存"
+    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检 + M11-TK052 性能冒烟与安全自检 + M11-TK053 运营管理端端到端验收与回归 + M11-TK054 来访管理 + M11-TK055 内容安全与消息留存 + M11-TK056 意见反馈与关于我们"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -776,7 +778,7 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK056 意见反馈与关于我们：反馈提交、反馈记录、关于我们与帮助入口",
+  "current_step": "M11-TK057 文档族基线与 CI 校验：文档头 / 编号 / 追溯 / 契约 / Token 检查（原 §13.7 T-90-01，改号 T-91-01）",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
@@ -788,7 +790,8 @@
     "M11-TK052-security-perf",
     "M11-TK053-admin-acceptance",
     "M11-TK054-visitors",
-    "M11-TK055-content-safety"
+    "M11-TK055-content-safety",
+    "M11-TK056-feedback"
   ],
   "m11_catalog_content": {
     "task": "TK-045",
@@ -1108,5 +1111,37 @@
       "l4": "20/20 PASS 0 violations"
     },
     "task_card": "docs/execution/task-M11-content-safety.md"
+  },
+  "m11_feedback": {
+    "task": "TK-056",
+    "evd": "EVD-173",
+    "status": "completed",
+    "dcf": "DCF-030",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V19__zhishan_feedback.sql",
+    "scope": [
+      "意见反馈/投诉建议提交（图片/姓名/联系方式，TB 单号进入工单队列）",
+      "反馈记录列表/详情/进度/时间线（仅本人、联系方式脱敏）",
+      "关于我们与帮助入口（品牌 logo/版本/电话/工作日/注销账号入口）"
+    ],
+    "files": [
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackController.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/ZhishanFeedbackConfiguration.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackTicketRow.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackEventRow.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/mapper/FeedbackMapper.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/admin/AdminTicketService.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/feedback/FeedbackServiceTest.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/feedback/FeedbackPersistenceIT.java"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "tests_total": 548,
+      "failures": 0,
+      "l3": "17 IT / 21 tests",
+      "feedback_it": "1 test / 0 failures / 0.093s",
+      "l4": "20/20 PASS 0 violations"
+    },
+    "task_card": "docs/execution/task-M11-feedback.md"
   }
 }

@@ -10,5 +10,5 @@ if grep -q "DOWN" <<<"$status"; then
   ./scripts/dev-deps.sh init-db
 fi
 cd backend
-ZHISHAN_S1_IT=true mvn -B -q -pl ruoyi-admin -am -Dtest=AuthPersistenceIT,S3PersistenceIT,S4PersistenceIT,M2PersistenceIT,ImPersistenceIT,ServingPersistenceIT,EvaluationPersistenceIT,ListenPersistenceIT,WalletPersistenceIT,NotifyPersistenceIT,AssessmentPersistenceIT,ContentPersistenceIT,AdminPersistenceIT,VisitorPersistenceIT,ContentSafetyPersistenceIT,SecurityPerfIT -Dsurefire.failIfNoSpecifiedTests=false test
+ZHISHAN_S1_IT=true mvn -B -q -pl ruoyi-admin -am -Dtest=AuthPersistenceIT,S3PersistenceIT,S4PersistenceIT,M2PersistenceIT,ImPersistenceIT,ServingPersistenceIT,EvaluationPersistenceIT,ListenPersistenceIT,WalletPersistenceIT,NotifyPersistenceIT,AssessmentPersistenceIT,ContentPersistenceIT,AdminPersistenceIT,VisitorPersistenceIT,ContentSafetyPersistenceIT,FeedbackPersistenceIT,SecurityPerfIT -Dsurefire.failIfNoSpecifiedTests=false test
 echo "L3_INTEGRATION_PASS"

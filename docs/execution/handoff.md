@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK056 意见反馈与关于我们（PRD 5.16 / TC-099：反馈提交/投诉建议、反馈记录与进度、关于我们与帮助入口、V19 联系人字段；EVD-173）
   - 1.1.0 | 2026-12-28 | M11-TK055 内容安全与消息留存（TC-041/TC-042/NFR-010/API-SESSION-13：V18 内容安全事件表、危机干预卡片、站外/敏感词拦截与脱敏事件、投诉举报、留存清理；EVD-172）
   - 1.1.0 | 2026-12-28 | M11-TK054 来访管理（API-COUNSELOR-16 / TC-095：列表筛选排序、有服务关系隔离、来访主页、非咨询师 403/无关系 404、VisitorServiceTest + VisitorPersistenceIT，EVD-171）
   - 1.1.0 | 2026-12-28 | M11-TK053 运营管理端端到端验收与回归（RBAC 无权限统一 404、审计日志只追加真实 405、TC-ADMIN-01~14 真实库/HTTP 全量回归，EVD-170）
@@ -38,7 +39,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK055 内容安全与消息留存完成）
+## 当前状态（2026-12-28 · M11-TK056 意见反馈与关于我们完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~056，EVD-145~173）完成；**下一步 TK-057 文档族基线与 CI 校验 → TK-058~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-056 提交；证据 EVD-173）。
+- TK-056 内容：新增 `V19__zhishan_feedback.sql` 对 `complaint_ticket` 增 `contact_name`/`contact_contact`（运行期补充）；新增 `com.ruoyi.zhishan.feedback`（FeedbackService/FeedbackController/ZhishanFeedbackConfiguration/FeedbackMapper/FeedbackTicketRow/FeedbackEventRow）；运行期补充 `POST/GET /api/v1/app/feedback`、`GET /api/v1/app/feedback/{id}`、`GET /api/v1/app/about`（API-001 无对应 op，DCF-030）；支持意见反馈/投诉建议切换（FEEDBACK / COMPLAINT_SUGGESTION，兼容别名），content 必填≤1000、images≤9、name/contact 可选；落 complaint_ticket（source_type=USER_FEEDBACK/USER_SUGGESTION、type=OTHER、FB 单号、SLA 24h/72h）+ ticket_event（SUBMIT/USER），管理端 `AdminTicketService.SOURCE_TYPES` 扩展来源标签进入既有工单队列；反馈记录仅本人分页/详情含状态/结论/回复/进度/时间线，联系方式仅返回 `contactMasked`（138****1234），他人详情 404「资源不存在」；关于我们返回品牌 logo、版本 心理咨询 V1.0、品牌介绍、客服电话 0537-2215666、工作日 9:00–17:00、注销账号入口（POST /api/v1/app/users/me/cancel）与帮助入口；新增 `FeedbackServiceTest` 5 tests + `FeedbackPersistenceIT` 1 test 并同步 L3/CI/E2E 清单（L3 16→17 IT、20→21 tests），不新增固定 30 错误码/20 审计动作，冻结文档未改（DCF-030）。
+- 验证（EVD-173）：干净库 `./scripts/verify-all.sh` rc=0 → `ALL_DOC_CHECKS_PASS` → L1 548 tests 0 failures/0 errors/0 skips → `API_CONTRACT_PASS`（127/120/30/294+38）→ `L2_CONTRACT_PASS` → `L3_INTEGRATION_PASS`（17 IT / 21 tests；`FeedbackPersistenceIT` 1 test 0.093s）→ `L4_INVARIANTS_PASS: 20/20 项 0 违例` → `VERIFY_ALL_PASS`；四道文档门禁 rc=0（MATRIX 332 行 0 警告）。
+- 待猛爷拍板：**无强制阻断**（DCF-013~030 已按建议实施待复核；DCF-030 记录运行期反馈/关于我们接口、复用 complaint_ticket、V19 联系人字段与脱敏、管理端来源扩展）。
+- 边界：API-001 无反馈/关于我们 op 经 DCF 运行期补充；images 接收已上传 URL 不内嵌上传/OCR；无新固定错误码/审计动作；冻结文档未改（DCF-030）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-feedback.md；证据：EVD-173；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK055 内容安全与消息留存完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~055，EVD-145~172）完成；**下一步 TK-056 意见反馈与关于我们 → TK-057~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-055 提交；证据 EVD-172）。
