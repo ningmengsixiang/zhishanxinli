@@ -159,6 +159,25 @@ public final class M2Fakes {
             return 1;
         }
 
+        public final java.util.Set<Long> settledOrderIds = new java.util.HashSet<>();
+
+        @Override public List<Long> findSettlementCandidateIds(int limit) {
+            List<Long> out = new ArrayList<>();
+            for (OrderRow o : orders.values()) {
+                if ("COMPLETED".equals(o.getStatus()) && o.paidAmountCent() > 0 && !settledOrderIds.contains(o.getId())) out.add(o.getId());
+            }
+            out.sort(Long::compareTo);
+            return out.size() <= limit ? out : new ArrayList<>(out.subList(0, limit));
+        }
+
+        @Override public int updateCounselorIncome(long id, long income) {
+            OrderRow cur = orders.get(id);
+            if (cur == null) return 0;
+            cur.setCounselorIncomeCent(income);
+            settledOrderIds.add(id);
+            return 1;
+        }
+
         @Override public int updateRefundStatus(long id, String refundStatus, LocalDateTime now) {
             OrderRow cur = orders.get(id);
             if (cur == null) return 0;

@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M7 钱包完成（TK-036~037，EVD-154）
   - 1.1.0 | 2026-12-28 | M6 倾听完成（TK-032~035，EVD-153）
   - 1.1.0 | 2026-12-28 | M5 评价完成（TK-031，EVD-152）
   - 1.1.0 | 2026-12-28 | M4 在线服务运行时完成（TK-026~030，EVD-151）
@@ -19,7 +20,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M6 倾听完成）
+## 当前状态（2026-12-28 · M7 钱包完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + **M7 钱包**，EVD-145~154）完成；**下一步通知（TK-038）→ 测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M7 提交；证据 EVD-154）。
+- M7 内容（TK-036~037）：`wallet/`（TK-036 `WalletService.scanSettlement/settleOrder` 完成订单结算（按快照佣金比例，微信→微信收付通余额 / 其它→平台余额，幂等键 `settle:{orderId}:INCOME` 唯一 + 回写 `counselor_income_cent`）；`overview` 双余额+冻结+可提现；`transactions` `t:<offset>` 分页与 `balanceType` 筛选、状态联动提现单；TK-037 `createWithdrawal` 金额/四要素银行卡校验、可选 balanceType、每小时 3 次限流、Idempotency-Key 幂等、原子冻结、`WD` 单号、脱敏+密文 `bank_info`；`withdrawals` `w:<offset>` 分页；`review` 单审放款/大额双人复核（同人 403 `WALLET_SAME_REVIEWER`）/驳回释放冻结/打款失败释放冻结，默认 `MockPayoutGateway`）；`V9__zhishan_wallet.sql`（wallet_account / wallet_transaction / withdrawal）；`WalletController` 4 个用户端接口；`OrderMapper.findSettlementCandidateIds/updateCounselorIncome`。
+- 验证（EVD-154）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 74 类 453 tests 0 failures；L3 AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 + ImPersistenceIT 2/2 + ServingPersistenceIT 1/1 + EvaluationPersistenceIT 1/1 + ListenPersistenceIT 1/1 + WalletPersistenceIT 1/1；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免（未新增错误码）。
+- 待猛爷拍板：**无**（DCF-011 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：API-WALLET-01..04 为 index-only-draft，请求/响应字段以 DCF-011 为准；提现默认不预绑银行卡（随提现单提交并 AES-GCM 密文 + 脱敏落库）；打款网关默认本地 mock；admin 提现列表/详情/审核 HTTP（API-ADMIN-24/25）归 TK-041~050（`review` service 层已实现并验证）；结算/打款重试调度触发随 `DeterministicScheduler` 接线；提现限流每小时 3 次（DB 计数）；旧内存 mock `WalletSettlementService` 保留。
+- 状态文件：docs/execution/state.json；任务卡：task-M7-wallet.md；证据：EVD-154；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M6 倾听完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + **M6 倾听**，EVD-145~153）完成；**下一步钱包（TK-036~037）→ 通知（TK-038）→ 测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M6 提交；证据 EVD-153）。

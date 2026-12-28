@@ -98,6 +98,16 @@ public interface OrderMapper {
     int markCanceled(@Param("id") long id, @Param("expectedStatus") String expectedStatus,
                      @Param("reasonCode") String reasonCode, @Param("reason") String reason, @Param("now") LocalDateTime now);
 
+    /** M7 结算扫描：已完成、有实付、尚未记结算收入流水的订单（幂等以 wallet_transaction 是否存在为准）。 */
+    @Select("SELECT id FROM service_order o WHERE o.status = 'COMPLETED' AND o.paid_amount_cent > 0 "
+            + "AND NOT EXISTS (SELECT 1 FROM wallet_transaction t WHERE t.order_id = o.id AND t.biz_type = 'SETTLEMENT_INCOME') "
+            + "ORDER BY o.id ASC LIMIT #{limit}")
+    List<Long> findSettlementCandidateIds(@Param("limit") int limit);
+
+    /** M7 结算回写订单的咨询师收入（按订单快照佣金比例计算出的整数分）。 */
+    @Update("UPDATE service_order SET counselor_income_cent = #{income} WHERE id = #{id}")
+    int updateCounselorIncome(@Param("id") long id, @Param("income") long income);
+
     @Update("UPDATE service_order SET refund_status = #{refundStatus}, updated_at = #{now} WHERE id = #{id}")
     int updateRefundStatus(@Param("id") long id, @Param("refundStatus") String refundStatus, @Param("now") LocalDateTime now);
 
