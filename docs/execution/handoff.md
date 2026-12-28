@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M4 在线服务运行时完成（TK-026~030，EVD-151）
   - 1.1.0 | 2026-12-28 | M3-IM 会话与消息完成（TK-022~025，EVD-150）
   - 1.1.0 | 2026-12-28 | M2 订单/支付/退款完成（TK-016~021，EVD-149）
   - 1.0.0 | 2026-12-17 | 用户确认“全部按建议”：冻结 1.0.0；CLAR-029–035 已确认
@@ -16,7 +17,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M3-IM 会话与消息完成）
+## 当前状态（2026-12-28 · M4 在线服务运行时完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（EVD-147）、S4 商品与排期（EVD-148，M1 收口）、M2 订单/支付/退款（EVD-149）、M3-IM 会话与消息（EVD-150）、**M4 在线服务运行时**（TK-026/027/028/029/030，EVD-151）完成；**下一步 M5 评价（TK-031）→ 倾听（TK-032~035）→ 钱包 → 通知 → 测评 → 内容 → 管理端 → E2E/合规**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M4 提交；证据 EVD-151）。
+- M4 内容：`serving/`（TK-026/027 `CallService` 发起通话 + mock rtcToken + 同订单活跃唯一 429 + 接听/拒绝/取消/超时/挂断/计费秒 + CALL_RECORD 消息 + 通话记录分页；TK-028 `ServiceTimerService` 预约到点自动开始（快照时长/预约时长/50 分钟回退）+ 到期结束 + 剩余 5 分钟提醒防重 + 懒校验；TK-029 `ExtraTimeService` 15/30 分钟申请、120 秒响应超时、同意顺延/拒绝/过期、`amount_cent` 记录；TK-030 `EndService` 结束服务 + 咨询记录必填校验/同预约防重/提交即转待评价/记录查看）；`V6__zhishan_service_runtime.sql`（`conversation.remaining_notified` + `call_record`/`extra_time_request`/`counseling_record`）；`ServingController` 承载 API-SESSION-07..13 与 API-ORDER-09/10；`ImSessionService` 列表/详情读前懒开始/懒到期。
+- 验证（EVD-151）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 65 类 401 tests 0 failures；L3 `AuthPersistenceIT` 1/1 + `S3PersistenceIT` 2/2 + `S4PersistenceIT` 2/2 + `M2PersistenceIT` 2/2 + `ImPersistenceIT` 2/2 + `ServingPersistenceIT` 1/1；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免。
+- 待猛爷拍板：**无**（DCF-008 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：RTC 为 mock 凭证（不接真实 SDK）；加时单价默认 1500 分/15 分钟可配、费用仅记 `extra_time_request.amount_cent`（支付/结算随 M5）；仅自动开始服务（无手动接口）；通话/加时/提醒仅会话内 SYSTEM_TIP；`counseling_record` 无唯一键应用层查重；定时任务 service 已实现，调度触发随 `DeterministicScheduler` 接线。
+- 状态文件：docs/execution/state.json；任务卡：task-M4-serving.md；证据：EVD-151；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M3-IM 会话与消息完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1 + S2，EVD-145/146）、S3 账号与咨询师（EVD-147）、S4 商品与排期（EVD-148，M1 收口）、M2 订单/支付/退款（EVD-149）、**M3-IM 会话与消息**（TK-022/023/024/025，EVD-150）完成；**下一步 RTC 通话（TK-026–027）→ 计时/加时/结束服务（TK-028–030）**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M3-IM 提交；证据 EVD-150）。

@@ -23,6 +23,7 @@ public class ImConversationRow {
     private String endReason;
     private String baseDurationSec;
     private String extraDurationSec;
+    private Boolean remainingNotified;
     private Integer version;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -51,6 +52,8 @@ public class ImConversationRow {
     public void setBaseDurationSec(String baseDurationSec) { this.baseDurationSec = baseDurationSec; }
     public String getExtraDurationSec() { return extraDurationSec; }
     public void setExtraDurationSec(String extraDurationSec) { this.extraDurationSec = extraDurationSec; }
+    public Boolean getRemainingNotified() { return remainingNotified; }
+    public void setRemainingNotified(Boolean remainingNotified) { this.remainingNotified = remainingNotified; }
     public Integer getVersion() { return version; }
     public void setVersion(Integer version) { this.version = version; }
     public LocalDateTime getCreatedAt() { return createdAt; }

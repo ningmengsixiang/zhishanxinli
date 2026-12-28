@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M3-IM 收口（S1→S4 + M2 + M3-IM 会话与消息完成）",
+  "milestone": "M4 在线服务运行时收口（S1→S4 + M2 + M3-IM + M4 完成）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 150,
+    "EVD": 151,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 150,
+  "evd_count": 151,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -148,7 +148,8 @@
     "DCF-004": "2026-12-27 S3 实施中按建议记录并实施：V2 迁移为实库事实源（5 新表+列扩展）；认证口径=实名+5类职业=六类认证；注销保留 phone_hash 并启用用户级 token 失效水位；相册 POST action 复用；待猛爷复核",
     "DCF-005": "2026-12-27 S4 实施中按建议记录并实施：V3 迁移为实库事实源（5 新表+2 表列扩展）；商品生命周期 DRAFT→PENDING_REVIEW→ON_SALE/OFF_SHELF/REJECTED 并需认证通过才可提交；审核/强制下架与售前消息发送为 service 层（HTTP 分别属 admin/IM TK）；日程卡片订单字段与评价明细 null+note；售前每日每会话限额默认 20 可配；待猛爷复核",
     "DCF-006": "2026-12-28 M2 实施中按建议记录并实施：V4 迁移为实库事实源（6 新表+service_order 列扩展+conversation 唯一键）；支付回调公开入口 + HMAC-SHA256 验签 + MockRefundGateway；待确认阶段用户不可自助取消；回调日志 REQUIRES_NEW 独立事务；定时扫描 service 已实现并验证；待猛爷复核",
-    "DCF-007": "2026-12-28 M3-IM 实施中按建议记录并实施：V5 迁移为实库事实源（message.client_msg_id VARCHAR(128)+uq_message_client；新建 message_read）；撤回审计落 state_transition_log；订单会话 PENDING 阶段拒发（CALL_OUTSIDE_SERVICE）；消息分页 cursor=m:<seq>/seq 增量/limit 1-50；售前用户侧每日每会话 TEXT 上限默认 20；每用户每秒 3 条限流未实现记待办；待猛爷复核"
+    "DCF-007": "2026-12-28 M3-IM 实施中按建议记录并实施：V5 迁移为实库事实源（message.client_msg_id VARCHAR(128)+uq_message_client；新建 message_read）；撤回审计落 state_transition_log；订单会话 PENDING 阶段拒发（CALL_OUTSIDE_SERVICE）；消息分页 cursor=m:<seq>/seq 增量/limit 1-50；售前用户侧每日每会话 TEXT 上限默认 20；每用户每秒 3 条限流未实现记待办；待猛爷复核",
+    "DCF-008": "2026-12-28 M4 实施中按建议记录并实施：V6 迁移为实库事实源（conversation.remaining_notified + call_record/extra_time_request/counseling_record）；RTC mock 凭证 mock-rtc-{callId}-{userId}；活跃通话冲突 429 COMMON_RATE_LIMITED、通话状态冲突 409 ORDER_STATE_CONFLICT（不新增错误码）；加时 15/30 分钟、默认 1500 分/15 分钟可配、费用仅记 extra_time_request.amount_cent；仅自动开始服务（无手动接口）；通话/加时/提醒仅会话内 SYSTEM_TIP；counseling_record 应用层按 (order_id, appointment_id) 防重；ImSessionService 读前懒校验；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -167,13 +168,14 @@
       "S3-account-counselor",
       "S4-product-schedule",
       "M2-order-payment",
-      "M3-IM"
+      "M3-IM",
+      "M4-serving"
     ],
-    "current_step": "M3-IM 会话与消息完成（下一步 RTC 通话 TK-026~027 → 计时/加时/结束服务 TK-028~030）"
+    "current_step": "M4 在线服务运行时完成（下一步 M5 评价 TK-031 → 倾听 TK-032~035 → 钱包 → 通知 → 测评 → 内容 → 管理端 → E2E/合规）"
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息）"
+    "22": "feat/S1-persistence（base feat/REQ-002-auth-login；含 S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时）"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -355,5 +357,42 @@
       "TK-025"
     ],
     "note": "M3-IM 收口。订单会话 PENDING->SERVING 由 TK-028 触发（IT 以 JDBC 模拟）；每用户每秒 3 条发送限流未实现（待办）；媒体上传未建；RTC/加时表随 V6；冻结文档未改口径，差异记 DCF-007。"
+  },
+  "m4_serving": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-151",
+    "task_card": "docs/execution/task-M4-serving.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V6__zhishan_service_runtime.sql",
+    "tables_added": [
+      "call_record",
+      "extra_time_request",
+      "counseling_record"
+    ],
+    "columns_added": [
+      "conversation.remaining_notified TINYINT(1)"
+    ],
+    "deliverables": [
+      "TK-026: POST /api/v1/app/sessions/{id}/calls (ORDER session only; refresh+guard; VOICE/VIDEO; lockConversation; active call conflict 429 COMMON_RATE_LIMITED; RINGING + mock rtcToken mock-rtc-{callId}-{userId} + ringTimeoutSeconds + expiresAt)",
+      "TK-027: POST /api/v1/app/hangup (ACCEPT/REJECT/CANCEL/HANGUP|END; timeout->MISSED; role checks; durationSec/billableSec; state machine ORDER_STATE_CONFLICT; CALL_RECORD message; listCalls cursor PAGE_SIZE=20; scanRingTimeouts)",
+      "TK-028: ServiceTimerService (startIfDue auto start on appointment start_at with snapshot duration base; endAt/remainingSec; finishService TIME_EXHAUSTED with grace; scanServiceStart/scanServiceExpire/scanRemainingNotify remaining<=300s once via remaining_notified; lazy refresh in ImSessionService list/detail)",
+      "TK-029: POST /api/v1/app/sessions/{id}/extra-time (15/30 min; amount_cent=1500*(minutes/15); expiresAt=now+120s; old PENDING expired) + POST /api/v1/app/extra-time/{id}/respond (ACCEPT extends extra_duration_sec + remainingSec; REJECT; scanTimeouts EXPIRED)",
+      "TK-030: POST /api/v1/app/sessions/{id}/end (ORDER session, CONSULT counselor only, COUNSELOR_ENDED/USER_ENDED) + POST /api/v1/app/consult-orders/{id}/records (required fields validation; duplicate appointment 409; JSON payload; PENDING_CONSULT->PENDING_EVALUATE + finishService) + GET /api/v1/app/orders/{id}/records"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "65 classes / 401 tests / 0 failures / 0 errors (M4 adds 5 classes / 47 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 + ImPersistenceIT 2/2 + ServingPersistenceIT 1/1 (real MySQL/Redis/Flyway V1->V6/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-026",
+      "TK-027",
+      "TK-028",
+      "TK-029",
+      "TK-030"
+    ],
+    "note": "M4 收口。RTC 为 mock rtcToken（不接真实 SDK）；加时默认 1500 分/15 分钟可配、费用仅记 extra_time_request.amount_cent；仅自动开始服务（无手动接口）；通话/加时/提醒仅会话内 SYSTEM_TIP；counseling_record 应用层按 (order_id, appointment_id) 防重；定时任务 service 已实现，调度触发随 DeterministicScheduler 接线；冻结文档未改口径，差异记 DCF-008。"
   }
 }

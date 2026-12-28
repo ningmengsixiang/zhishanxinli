@@ -17,7 +17,7 @@ public interface ImMapper {
 
     String CONV_COLS = "id, type, order_id AS orderId, user_id AS userId, counselor_id AS counselorId, status, "
             + "read_only AS readOnly, started_at AS startedAt, ended_at AS endedAt, end_reason AS endReason, "
-            + "base_duration_sec AS baseDurationSec, extra_duration_sec AS extraDurationSec, version, "
+            + "base_duration_sec AS baseDurationSec, extra_duration_sec AS extraDurationSec, remaining_notified AS remainingNotified, version, "
             + "created_at AS createdAt, updated_at AS updatedAt";
 
     String MSG_COLS = "id, session_id AS sessionId, seq, sender_id AS senderId, sender_role AS senderRole, type, "

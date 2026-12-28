@@ -4,6 +4,7 @@ import com.ruoyi.zhishan.auth.UserStore;
 import com.ruoyi.zhishan.counselor.mapper.CounselorMapper;
 import com.ruoyi.zhishan.im.mapper.ImMapper;
 import com.ruoyi.zhishan.order.mapper.OrderMapper;
+import com.ruoyi.zhishan.serving.ServiceTimerService;
 import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -24,10 +25,10 @@ public class ZhishanImConfiguration {
 
     @Bean
     public ImSessionService imSessionService(ImMapper imMapper, SessionGuard sessionGuard, CounselorMapper counselorMapper,
-                                             UserStore userStore, OrderMapper orderMapper,
+                                             UserStore userStore, OrderMapper orderMapper, ServiceTimerService serviceTimerService,
                                              @Value("${zhishan.im.recall-minutes:2}") int recallMinutes) {
         return new ImSessionService(imMapper, sessionGuard, counselorMapper, userStore, orderMapper, recallMinutes,
-                Clock.systemUTC());
+                serviceTimerService, Clock.systemUTC());
     }
 
     @Bean

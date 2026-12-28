@@ -12,6 +12,7 @@ import com.ruoyi.zhishan.order.OrderRow;
 import com.ruoyi.zhishan.order.OrderService;
 import com.ruoyi.zhishan.order.OrderSnapshotRow;
 import com.ruoyi.zhishan.order.mapper.OrderMapper;
+import com.ruoyi.zhishan.serving.ServiceTimerService;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -48,22 +49,34 @@ public class ImSessionService {
     private final UserStore users;
     private final OrderMapper orders;
     private final int recallMinutes;
+    private final ServiceTimerService timer;
     private final Clock clock;
 
     public ImSessionService(ImMapper mapper, SessionGuard guard, CounselorMapper counselors, UserStore users,
                             OrderMapper orders, int recallMinutes, Clock clock) {
+        this(mapper, guard, counselors, users, orders, recallMinutes, null, clock);
+    }
+
+    public ImSessionService(ImMapper mapper, SessionGuard guard, CounselorMapper counselors, UserStore users,
+                            OrderMapper orders, int recallMinutes, ServiceTimerService timer, Clock clock) {
         this.mapper = mapper;
         this.guard = guard;
         this.counselors = counselors;
         this.users = users;
         this.orders = orders;
         this.recallMinutes = recallMinutes <= 0 ? 2 : recallMinutes;
+        this.timer = timer;
         this.clock = clock;
+    }
+
+    /** 订单会话读取前懒校验（到达预约时间自动开始 / 到期自动结束，SDD §7）；未装配计时器时跳过。 */
+    private void refresh(ImConversationRow c) {
+        if (timer != null && c != null && ImConversationRow.TYPE_ORDER.equals(c.getType())) timer.refresh(c);
     }
 
     // ------------------------------------------------------------------ 会话列表（API-SESSION-01）
 
-    @Transactional(readOnly = true)
+    @Transactional
     public Map<String, Object> list(long userId, String typeRaw, String cursorRaw) {
         String type = normalizeType(typeRaw);
         int offset = parseOffset(cursorRaw);
@@ -74,7 +87,7 @@ public class ImSessionService {
         int total = mapper.countForParticipant(userId, myCounselorId, type);
         List<ImConversationRow> convs = mapper.listForParticipant(userId, myCounselorId, type, offset, PAGE_SIZE);
         List<Map<String, Object>> items = new ArrayList<>();
-        for (ImConversationRow c : convs) items.add(item(c, userId, now));
+        for (ImConversationRow c : convs) { refresh(c); items.add(item(c, userId, now)); }
         boolean hasMore = offset + items.size() < total;
 
         Map<String, Integer> counts = new LinkedHashMap<>();
@@ -99,10 +112,11 @@ public class ImSessionService {
 
     // ------------------------------------------------------------------ 会话详情（API-SESSION-02）
 
-    @Transactional(readOnly = true)
+    @Transactional
     public Map<String, Object> detail(long userId, long sessionId) {
         SessionGuard.Participant p = guard.requireParticipant(userId, sessionId);
         ImConversationRow c = p.conv();
+        refresh(c);
         LocalDateTime now = nowLocal();
         Map<String, Object> out = new LinkedHashMap<>(item(c, userId, now));
         out.put("viewerRole", p.role());

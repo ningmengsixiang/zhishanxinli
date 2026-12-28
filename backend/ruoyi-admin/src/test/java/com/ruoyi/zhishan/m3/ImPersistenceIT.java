@@ -282,9 +282,10 @@ class ImPersistenceIT {
         assertEquals("CALL_OUTSIDE_SERVICE", JsonPath.read(early.body(), "$.code"));
         assertEquals(0, j.queryForObject("SELECT COUNT(*) FROM message WHERE session_id = ?", Integer.class, sessionId));
 
-        // 2) 模拟服务开始（TK-028 才实现自动开始服务）：会话置 SERVING、started_at = 60 秒前
+        // 2) 模拟服务开始（真实入口见 M4 ServingPersistenceIT：预约到点自动开始）：会话置 SERVING、started_at = 60 秒前、
+        //    base_duration_sec = 30 分钟 × 60（与 ServiceTimerService.startIfDue 写入口径一致）
         LocalDateTime startedAt = LocalDateTime.now(SHANGHAI).minusSeconds(60);
-        j.update("UPDATE conversation SET status = 'SERVING', started_at = ?, updated_at = ? WHERE id = ?", startedAt, startedAt, sessionId);
+        j.update("UPDATE conversation SET status = 'SERVING', started_at = ?, base_duration_sec = '1800', updated_at = ? WHERE id = ?", startedAt, startedAt, sessionId);
 
         // 用户发文本 seq=1 → 200 落库
         HttpResponse<String> m1 = send("POST", "/api/v1/app/sessions/" + sessionId + "/messages",
