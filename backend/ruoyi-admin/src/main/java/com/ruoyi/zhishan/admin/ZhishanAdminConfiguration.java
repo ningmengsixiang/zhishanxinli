@@ -2,6 +2,7 @@ package com.ruoyi.zhishan.admin;
 
 import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminCatalogMapper;
+import com.ruoyi.zhishan.admin.mapper.AdminConfigMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminFinanceMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminOrderMapper;
@@ -117,6 +118,12 @@ public class ZhishanAdminConfiguration {
         return new AdminFinanceService(adminService, adminFinanceMapper, walletMapper, walletService, adminMapper,
                 counselorMapper, adminDashboardService, channelBillGateway, Clock.systemUTC(), maxExportRows,
                 exportRatePerMinute);
+    }
+
+    @Bean
+    public AdminConfigService adminConfigService(AdminService adminService, AdminConfigMapper adminConfigMapper,
+                                                 AdminMapper adminMapper) {
+        return new AdminConfigService(adminService, adminConfigMapper, adminMapper, Clock.systemUTC());
     }
 
     /** 渠道账单占位（本地账本模拟渠道账单）；接入真实账单时替换为真实 ChannelBillGateway 实现。 */

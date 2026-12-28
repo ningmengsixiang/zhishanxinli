@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK049 系统配置（分组/草稿/发布/双人复核/版本/回滚/优惠券占位/V17）完成（EVD-166）
   - 1.1.0 | 2026-12-28 | M11-TK048 提现审核、财务对账与受控导出（提现列表/详情/双人复核/对账批次/受控导出/V16）完成（EVD-165）
   - 1.1.0 | 2026-12-28 | M11-TK047 工单与会话调阅（工单状态机/调阅申请审批/只读水印查看/V15）完成（EVD-164）
   - 1.1.0 | 2026-12-28 | M11-TK046 订单退款派单管理（订单查询详情/退款双人复核/派单监管/V14）完成（EVD-163）
@@ -31,7 +32,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK048 提现审核、财务对账与受控导出完成）
+## 当前状态（2026-12-28 · M11-TK049 系统配置完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~049，EVD-145~166）完成；**下一步 TK-050 看板口径与受控导出 → E2E/合规 TK-051~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-049 提交；证据 EVD-166）。
+- TK-049 内容：`AdminConfigController` API-ADMIN-28~29：`GET /admin/configs`（CONFIG_READ；SUPER_ADMIN/OPERATOR/RISK 可读，CS/FINANCE 403）：已发布快照 `config`（JSON 字符串）、`versionDraft`（最新草稿版本 id 或 ""）、`total`（28 项）、`groups`（9 分组：交易 5/服务计时 5/消息 1/派单 1/评价 1/结算与提现 4/留存与内容审核 7/营销占位 1/管理后台 4）、`items`（含 `versions[]` 版本历史与状态/复核/发布/回滚来源）、`couponPlaceholder`（enabled=false、PLACEHOLDER、8 占位字段）；`PUT /admin/configs/{id}`（CONFIG_WRITE；id 支持数字或 configKey；INT/BOOL/JSON/STRING 校验 + reason 必填≤500；行锁分配 version_no=max+1 新增 DRAFT 版本，不改线上值，不写审计）；`POST /admin/configs/{id}/publish`（SUBMIT 需 CONFIG_PUBLISH，APPROVE/REJECT 需 CONFIG_REVIEW；涉敏 need_review=1 且 `admin.config.dual_review` 非 false → HTTP 202 CONFIG_APPROVAL_REQUIRED 置 PENDING_REVIEW，同人复核 403 AUTH_FORBIDDEN「复核人不可与提交人相同」，REJECT 记 review_note 不改线上值不写审计，APPROVE/免复核直接发布写 CONFIG_PUBLISH 审计）；`POST /admin/configs/{id}/rollback`（CONFIG_PUBLISH；仅历史 PUBLISHED 且非当前版本，当前版本置 ROLLED_BACK，以目标值生成 max+1 新版本生效，历史保留，写 CONFIG_ROLLBACK 审计）；新增 `AdminConfigItemRow`、`AdminConfigVersionRow`、`AdminConfigMapper`、`AdminConfigService`、`AdminConfigController`；V17 新增 config_item / config_version 两表 + 28 项 9 分组种子（每项 V1 PUBLISHED/APPROVED「系统初始化」）+ RISK 追加 CONFIG_READ/CONFIG_REVIEW（不授予 CONFIG_WRITE/CONFIG_PUBLISH）。
+- 验证（EVD-166）：`VERIFY_ALL_PASS`；全量 89 类 530 tests 0 failures；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无强制阻断**（DCF-013~023 已按建议实施待复核；DCF-023 记录了配置两表、28 项种子、RISK 只读/复核、草稿不写审计、202 待复核、回滚生成新版本等口径）。
+- 边界：仅 API-ADMIN-28~29；V17 新增两表与 RISK CONFIG_READ/CONFIG_REVIEW；优惠券/红包仅占位默认关闭；发布/回滚仅对新请求/新订单生效（不回溯订单快照）；业务侧读取配置消费留后续集成；不新增 op/错误码/审计枚举；冻结文档未改（DCF-023）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-config.md；证据：EVD-166；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK048 提现审核、财务对账与受控导出完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~048，EVD-145~165）完成；**下一步 TK-049 系统配置 → TK-050 看板口径/受控导出 → E2E/合规 TK-051~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-048 提交；证据 EVD-165）。

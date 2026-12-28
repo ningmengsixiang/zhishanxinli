@@ -22,7 +22,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V16 + Spring 全上下文 + 真实 HTTP）：
+ * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V17 + Spring 全上下文 + 真实 HTTP）：
  * V13 表/预置角色管理员 → 超级管理员登录（验证码/PBKDF2/令牌）→ me 权限菜单 → 审计日志 → 创建角色/管理员/禁用 →
  * 客服角色无审计/管理员权限（403）→ 新管理员连续 5 次错密锁定 15 分钟（DB locked_until 断言）。
  */
@@ -804,6 +804,168 @@ class AdminPersistenceIT {
         j().update("DELETE FROM withdrawal WHERE id IN (?, ?, ?, ?)", w1, w2, w3, w4);
         j().update("DELETE FROM wallet_account WHERE id = ?", wdAccount);
         j().update("DELETE FROM admin_user WHERE login_name IN (?, ?, ?)", fin8Login, sp8Login, rk8Login);
+
+        // 5b-9. 系统配置分组读取、草稿/发布/双人复核/版本/回滚与优惠券占位 API-ADMIN-28~29（TK-049）：真实 MySQL/HTTP
+        for (String t : List.of("config_item", "config_version")) {
+            assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?", Integer.class, t), t);
+        }
+        assertEquals(28, j().queryForObject("SELECT COUNT(*) FROM config_item", Integer.class));
+        assertEquals(28, j().queryForObject("SELECT COUNT(*) FROM config_version WHERE version_no = 1 AND status = 'PUBLISHED'", Integer.class));
+        String riskPermsV17 = j().queryForObject("SELECT permissions FROM admin_role WHERE code = 'RISK'", String.class);
+        assertTrue(riskPermsV17.contains("\"CONFIG_READ\"") && riskPermsV17.contains("\"CONFIG_REVIEW\""), riskPermsV17);
+        assertFalse(riskPermsV17.contains("\"CONFIG_WRITE\"") || riskPermsV17.contains("\"CONFIG_PUBLISH\""), riskPermsV17);
+
+        String op9Login = "op9" + suffix;
+        String rk9Login = "rk9" + suffix;
+        HttpResponse<String> op9Created = send("POST", "/admin/admins", body(Map.of(
+                "loginName", op9Login, "password", "Op@1234567", "displayName", "运营九", "roleCode", "OPERATOR")), token);
+        assertEquals(200, op9Created.statusCode(), op9Created.body());
+        HttpResponse<String> rk9Created = send("POST", "/admin/admins", body(Map.of(
+                "loginName", rk9Login, "password", "Risk@1234567", "displayName", "风控九", "roleCode", "RISK")), token);
+        assertEquals(200, rk9Created.statusCode(), rk9Created.body());
+        long rk9Id = ((Number) JsonPath.read(rk9Created.body(), "$.data.adminId")).longValue();
+        HttpResponse<String> op9Ok = login(op9Login, "Op@1234567", "8888");
+        assertEquals(200, op9Ok.statusCode(), op9Ok.body());
+        String op9Token = JsonPath.read(op9Ok.body(), "$.data.adminToken");
+        HttpResponse<String> rk9Ok = login(rk9Login, "Risk@1234567", "8888");
+        assertEquals(200, rk9Ok.statusCode(), rk9Ok.body());
+        String rk9Token = JsonPath.read(rk9Ok.body(), "$.data.adminToken");
+
+        // 读取：28 项分组 + 已发布快照 + 优惠券占位（默认关闭）+ 权限（运营/风控/超管可读，客服 403）
+        HttpResponse<String> cfgList = send("GET", "/admin/configs", null, op9Token);
+        assertEquals(200, cfgList.statusCode(), cfgList.body());
+        assertEquals(28, ((Number) JsonPath.read(cfgList.body(), "$.data.total")).intValue());
+        assertEquals(9, ((List<?>) JsonPath.read(cfgList.body(), "$.data.groups")).size());
+        assertEquals("", JsonPath.read(cfgList.body(), "$.data.versionDraft"));
+        assertEquals(false, JsonPath.read(cfgList.body(), "$.data.couponPlaceholder.enabled"));
+        assertEquals("PLACEHOLDER", JsonPath.read(cfgList.body(), "$.data.couponPlaceholder.status"));
+        assertTrue(cfgList.body().contains("\"groupLabel\":\"结算与提现\""), cfgList.body());
+        assertTrue(cfgList.body().contains("\"groupLabel\":\"留存与内容审核\""), cfgList.body());
+        assertTrue(cfgList.body().contains("\"groupLabel\":\"营销占位\""), cfgList.body());
+        assertTrue(cfgList.body().contains("优惠券 / 红包配置为占位"), cfgList.body());
+        String snapshot = JsonPath.read(cfgList.body(), "$.data.config");
+        assertTrue(snapshot.contains("\"consult.pay_timeout_minutes\":\"15\""), snapshot);
+        assertTrue(snapshot.contains("\"promotion.enabled\":\"false\""), snapshot);
+        assertEquals(200, send("GET", "/admin/configs", null, rk9Token).statusCode());
+        HttpResponse<String> csCfg = send("GET", "/admin/configs", null, csToken);
+        assertEquals(403, csCfg.statusCode(), csCfg.body());
+        assertEquals("AUTH_FORBIDDEN", JsonPath.read(csCfg.body(), "$.code"));
+
+        // 草稿：运营保存 consult.pay_timeout_minutes=20 → 生成 V2 DRAFT，线上值仍 15；坏值/缺原因 400；风控不可改值 403
+        HttpResponse<String> draft1 = send("PUT", "/admin/configs/consult.pay_timeout_minutes",
+                body(Map.of("value", "20", "reason", "IT调整支付超时")), op9Token);
+        assertEquals(200, draft1.statusCode(), draft1.body());
+        long draft1Id = Long.parseLong(JsonPath.read(draft1.body(), "$.data.versionDraft"));
+        assertEquals(2, ((Number) JsonPath.read(draft1.body(), "$.data.draft.versionNo")).intValue());
+        assertEquals("DRAFT", JsonPath.read(draft1.body(), "$.data.draft.status"));
+        assertEquals("运营九", JsonPath.read(draft1.body(), "$.data.draft.submittedByName"));
+        assertEquals("15", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'consult.pay_timeout_minutes'", String.class));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM config_version WHERE config_key = 'consult.pay_timeout_minutes' AND version_no = 2 AND status = 'DRAFT' AND approval_status = 'NONE'", Integer.class));
+        assertEquals(400, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "abc", "reason", "坏值")), op9Token).statusCode());
+        assertEquals(400, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20")), op9Token).statusCode());
+        assertEquals(400, send("PUT", "/admin/configs/no.such.key", body(Map.of("value", "1", "reason", "x")), op9Token).statusCode());
+        assertEquals(403, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20", "reason", "风控改值")), rk9Token).statusCode());
+        assertEquals(403, send("PUT", "/admin/configs/consult.pay_timeout_minutes", body(Map.of("value", "20", "reason", "客服改值")), csToken).statusCode());
+
+        // 免复核配置直接发布：运营 SUBMIT → PUBLISHED=20，写 CONFIG_PUBLISH 审计；重复提交 409
+        HttpResponse<String> pub1 = send("POST", "/admin/configs/consult.pay_timeout_minutes/publish",
+                body(Map.of("versionId", String.valueOf(draft1Id), "decision", "SUBMIT", "reason", "IT上线20分钟")), op9Token);
+        assertEquals(200, pub1.statusCode(), pub1.body());
+        assertEquals("PUBLISHED", JsonPath.read(pub1.body(), "$.data.status"));
+        assertEquals("20", JsonPath.read(pub1.body(), "$.data.value"));
+        assertEquals("20", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'consult.pay_timeout_minutes'", String.class));
+        assertEquals(2, j().queryForObject("SELECT current_version FROM config_item WHERE config_key = 'consult.pay_timeout_minutes'", Integer.class));
+        assertEquals("运营九", j().queryForObject("SELECT updated_by_name FROM config_item WHERE config_key = 'consult.pay_timeout_minutes'", String.class));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM config_version WHERE config_key = 'consult.pay_timeout_minutes' AND version_no = 2 AND status = 'PUBLISHED' AND approval_status = 'APPROVED'", Integer.class));
+        HttpResponse<String> pubAudit = send("GET", "/admin/audit-logs?action=CONFIG_PUBLISH", null, token);
+        assertEquals(200, pubAudit.statusCode(), pubAudit.body());
+        assertTrue(pubAudit.body().contains("\"targetId\":\"consult.pay_timeout_minutes\""), pubAudit.body());
+        assertTrue(pubAudit.body().contains("IT上线20分钟"), pubAudit.body());
+        HttpResponse<String> pubRepeat = send("POST", "/admin/configs/consult.pay_timeout_minutes/publish",
+                body(Map.of("versionId", String.valueOf(draft1Id), "decision", "SUBMIT", "reason", "重复提交")), op9Token);
+        assertEquals(409, pubRepeat.statusCode(), pubRepeat.body());
+        assertEquals("CONFIG_VERSION_CONFLICT", JsonPath.read(pubRepeat.body(), "$.code"));
+
+        // 涉敏配置（最低提现金额 need_review=1）：提交 → 202 待复核，线上值不变；风控驳回；超管再提交后自己复核 403；风控复核通过生效
+        HttpResponse<String> draft2 = send("PUT", "/admin/configs/withdrawal.min_amount_cent",
+                body(Map.of("value", "2000", "reason", "IT提高最低提现")), op9Token);
+        assertEquals(200, draft2.statusCode(), draft2.body());
+        long draft2Id = Long.parseLong(JsonPath.read(draft2.body(), "$.data.versionDraft"));
+        HttpResponse<String> submit2 = send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft2Id), "decision", "SUBMIT", "reason", "IT提高最低提现")), op9Token);
+        assertEquals(202, submit2.statusCode(), submit2.body());
+        assertEquals("CONFIG_APPROVAL_REQUIRED", JsonPath.read(submit2.body(), "$.code"));
+        assertEquals("1000", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'withdrawal.min_amount_cent'", String.class));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM config_version WHERE config_key = 'withdrawal.min_amount_cent' AND version_no = 2 AND status = 'DRAFT' AND approval_status = 'PENDING_REVIEW'", Integer.class));
+        // 待复核期间运营重复提交 409；运营无复核权 403；风控驳回需原因，驳回后仅留版本记录不改线上值
+        assertEquals(409, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft2Id), "decision", "SUBMIT", "reason", "重复")), op9Token).statusCode());
+        assertEquals(403, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft2Id), "decision", "APPROVE", "reason", "运营自审")), op9Token).statusCode());
+        assertEquals(400, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft2Id), "decision", "REJECT")), rk9Token).statusCode());
+        HttpResponse<String> rejectedCfg = send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft2Id), "decision", "REJECT", "reason", "IT依据不足")), rk9Token);
+        assertEquals(200, rejectedCfg.statusCode(), rejectedCfg.body());
+        assertEquals("DRAFT", JsonPath.read(rejectedCfg.body(), "$.data.status"));
+        assertEquals("REJECTED", JsonPath.read(rejectedCfg.body(), "$.data.approvalStatus"));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM config_version WHERE config_key = 'withdrawal.min_amount_cent' AND version_no = 2 AND approval_status = 'REJECTED' AND reviewed_by = ? AND review_note = 'IT依据不足'", Integer.class, rk9Id));
+        assertEquals("1000", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'withdrawal.min_amount_cent'", String.class));
+        // 超管保存并提交 V3=3000 → 202；超管自己复核 → 403 AUTH_FORBIDDEN；风控复核通过 → PUBLISHED=3000
+        HttpResponse<String> draft3 = send("PUT", "/admin/configs/withdrawal.min_amount_cent",
+                body(Map.of("value", "3000", "reason", "IT再次调整")), token);
+        assertEquals(200, draft3.statusCode(), draft3.body());
+        long draft3Id = Long.parseLong(JsonPath.read(draft3.body(), "$.data.versionDraft"));
+        assertEquals(202, send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft3Id), "decision", "SUBMIT", "reason", "IT再次调整")), token).statusCode());
+        HttpResponse<String> cfgSelfReview = send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft3Id), "decision", "APPROVE", "reason", "IT自己通过")), token);
+        assertEquals(403, cfgSelfReview.statusCode(), cfgSelfReview.body());
+        assertEquals("AUTH_FORBIDDEN", JsonPath.read(cfgSelfReview.body(), "$.code"));
+        HttpResponse<String> approvedCfg = send("POST", "/admin/configs/withdrawal.min_amount_cent/publish",
+                body(Map.of("versionId", String.valueOf(draft3Id), "decision", "APPROVE", "reason", "IT依据充分")), rk9Token);
+        assertEquals(200, approvedCfg.statusCode(), approvedCfg.body());
+        assertEquals("PUBLISHED", JsonPath.read(approvedCfg.body(), "$.data.status"));
+        assertEquals("3000", JsonPath.read(approvedCfg.body(), "$.data.item.value"));
+        assertEquals("3000", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'withdrawal.min_amount_cent'", String.class));
+        assertEquals(3, j().queryForObject("SELECT current_version FROM config_item WHERE config_key = 'withdrawal.min_amount_cent'", Integer.class));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM config_version WHERE config_key = 'withdrawal.min_amount_cent' AND version_no = 3 AND status = 'PUBLISHED' AND approval_status = 'APPROVED' AND reviewed_by = ? AND submitted_by <> ?", Integer.class, rk9Id, rk9Id));
+
+        // 回滚：consult.pay_timeout_minutes 回滚到 V1 → 生成 V3=15 生效，V2 标记 ROLLED_BACK，V1 历史保留，写 CONFIG_ROLLBACK 审计
+        HttpResponse<String> rollback = send("POST", "/admin/configs/consult.pay_timeout_minutes/rollback",
+                body(Map.of("versionId", "V1", "decision", "ROLLBACK", "reason", "IT恢复15分钟")), op9Token);
+        assertEquals(200, rollback.statusCode(), rollback.body());
+        assertEquals("3", JsonPath.read(rollback.body(), "$.data.version"));
+        assertEquals("PUBLISHED", JsonPath.read(rollback.body(), "$.data.status"));
+        assertEquals("15", JsonPath.read(rollback.body(), "$.data.value"));
+        assertEquals(1, ((Number) JsonPath.read(rollback.body(), "$.data.rollbackFromVersion")).intValue());
+        assertEquals("15", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'consult.pay_timeout_minutes'", String.class));
+        assertEquals(3, j().queryForObject("SELECT current_version FROM config_item WHERE config_key = 'consult.pay_timeout_minutes'", Integer.class));
+        assertEquals("PUBLISHED", j().queryForObject("SELECT status FROM config_version WHERE config_key = 'consult.pay_timeout_minutes' AND version_no = 1", String.class));
+        assertEquals("ROLLED_BACK", j().queryForObject("SELECT status FROM config_version WHERE config_key = 'consult.pay_timeout_minutes' AND version_no = 2", String.class));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM config_version WHERE config_key = 'consult.pay_timeout_minutes' AND version_no = 3 AND status = 'PUBLISHED' AND rollback_from_version = 1 AND change_reason = 'IT恢复15分钟'", Integer.class));
+        HttpResponse<String> rbAudit = send("GET", "/admin/audit-logs?action=CONFIG_ROLLBACK", null, token);
+        assertEquals(200, rbAudit.statusCode(), rbAudit.body());
+        assertTrue(rbAudit.body().contains("\"targetId\":\"consult.pay_timeout_minutes\""), rbAudit.body());
+        assertTrue(rbAudit.body().contains("IT恢复15分钟"), rbAudit.body());
+        assertEquals(409, send("POST", "/admin/configs/consult.pay_timeout_minutes/rollback",
+                body(Map.of("versionId", "3", "reason", "IT回滚当前")), op9Token).statusCode());
+        assertEquals(403, send("POST", "/admin/configs/consult.pay_timeout_minutes/rollback",
+                body(Map.of("versionId", "1", "reason", "IT风控回滚")), rk9Token).statusCode());
+
+        // 清理：删除测试产生的版本，恢复两个配置项初始基线，删除临时管理员
+        j().update("DELETE FROM config_version WHERE config_key = 'consult.pay_timeout_minutes' AND version_no > 1");
+        j().update("DELETE FROM config_version WHERE config_key = 'withdrawal.min_amount_cent' AND version_no > 1");
+        j().update("UPDATE config_item SET `value` = '15', current_version = 1, updated_by = 1, updated_by_name = '系统初始化', "
+                + "published_at = (SELECT published_at FROM (SELECT published_at FROM config_version WHERE config_key = 'consult.pay_timeout_minutes' AND version_no = 1) v1), updated_at = NOW(3) "
+                + "WHERE config_key = 'consult.pay_timeout_minutes'");
+        j().update("UPDATE config_item SET `value` = '1000', current_version = 1, updated_by = 1, updated_by_name = '系统初始化', "
+                + "published_at = (SELECT published_at FROM (SELECT published_at FROM config_version WHERE config_key = 'withdrawal.min_amount_cent' AND version_no = 1) v1), updated_at = NOW(3) "
+                + "WHERE config_key = 'withdrawal.min_amount_cent'");
+        assertEquals(28, j().queryForObject("SELECT COUNT(*) FROM config_version", Integer.class));
+        assertEquals("15", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'consult.pay_timeout_minutes'", String.class));
+        assertEquals("1000", j().queryForObject("SELECT `value` FROM config_item WHERE config_key = 'withdrawal.min_amount_cent'", String.class));
+        j().update("DELETE FROM admin_user WHERE login_name IN (?, ?)", op9Login, rk9Login);
 
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;
