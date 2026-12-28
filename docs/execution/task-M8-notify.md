@@ -58,3 +58,5 @@ cd backend && ZHISHAN_S1_IT=true mvn -q -o -pl ruoyi-admin -am -Dtest=NotifyPers
 - EVD-155：全量 76 类 467 tests 0 failures；L3 Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1；契约 127/120/30/294+38；`VERIFY_ALL_PASS`
 - TK-038 → 已完成
 - M8（通知）收口；下一步测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）
+
+- CI 修复（2026-12-28）：PR #22 CI `NotifyPersistenceIT` 首条断言失败（CI MySQL NOW(3) UTC 与 JVM LocalDateTime UTC+8 混用导致测试通知排在 ORDER_CONFIRMED 通知之后）；改为以订单确认通知 created_at 为基准 `DATE_ADD` 构造 24 条测试通知；重置库重跑 `./scripts/verify-all.sh` → `VERIFY_ALL_PASS`（76 类 467 tests，L3 10 个 IT 全绿）。

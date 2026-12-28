@@ -160,9 +160,12 @@ class NotifyPersistenceIT {
 
         // 4. 追加 24 条用户站内通知（共 25 条）与 1 条同账号咨询师箱通知，验证分页/已读/隔离
         for (int i = 1; i <= 24; i++) {
+            // 以订单确认通知的 created_at 为基准递增，避免 CI 与本地 MySQL/JVM 时区差异影响排序
             j().update("INSERT INTO notification (user_id, user_type, type, title, body, ref_type, ref_id, created_at) "
-                    + "VALUES (?, 'USER', 'TEST_NOTICE', ?, ?, 'TEMP', ?, DATE_ADD(NOW(3), INTERVAL ? SECOND))",
-                    user.userId(), "测试通知" + i, "正文" + i, i, 100 + i);
+                    + "VALUES (?, 'USER', 'TEST_NOTICE', ?, ?, 'TEMP', ?, DATE_ADD((SELECT created_at FROM ("
+                    + "SELECT created_at FROM notification WHERE user_id = ? AND user_type = 'USER' "
+                    + "AND type = 'ORDER_CONFIRMED' AND ref_id = ?) base), INTERVAL ? SECOND))",
+                    user.userId(), "测试通知" + i, "正文" + i, i, user.userId(), orderId, 100 + i);
         }
         j().update("INSERT INTO notification (user_id, user_type, type, title, body, ref_type, ref_id, created_at) "
                 + "VALUES (?, 'COUNSELOR', 'COUNSELOR_NOTICE', '咨询师箱通知', '正文', 'TEMP', 1, NOW(3))", user.userId());
