@@ -7,6 +7,7 @@ public class RefundOrderRow {
     private Long id;
     private String refundNo;
     private Long orderId;
+    private String orderType;
     private Long paymentId;
     private Long amountCent;
     private String refundType;
@@ -30,6 +31,8 @@ public class RefundOrderRow {
     public void setRefundNo(String refundNo) { this.refundNo = refundNo; }
     public Long getOrderId() { return orderId; }
     public void setOrderId(Long orderId) { this.orderId = orderId; }
+    public String getOrderType() { return orderType; }
+    public void setOrderType(String orderType) { this.orderType = orderType; }
     public Long getPaymentId() { return paymentId; }
     public void setPaymentId(Long paymentId) { this.paymentId = paymentId; }
     public Long getAmountCent() { return amountCent; }

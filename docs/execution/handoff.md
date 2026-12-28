@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK046 订单退款派单管理（订单查询详情/退款双人复核/派单监管/V14）完成（EVD-163）
   - 1.1.0 | 2026-12-28 | M11-TK045 商品内容测评管理（强制下架/首页运营位/百科上下架/测评上下架/审计）完成（EVD-162）
   - 1.1.0 | 2026-12-28 | M11-TK044 审核队列（统一队列/SLA/详情签名URL/审核决定/内容审核/审计）完成（EVD-161）
   - 1.1.0 | 2026-12-28 | M11-TK043 用户与咨询师管理（列表/详情/冻结解冻/限制接单/审计）完成（EVD-160）
@@ -28,7 +29,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK045 商品内容测评管理完成）
+## 当前状态（2026-12-28 · M11-TK046 订单、退款与派单管理完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041/042/043/044/045/046，EVD-145~163）完成；**下一步 TK-047 工单与会话调阅 → TK-048 提现对账 → TK-049 系统配置 → TK-050 看板导出 → E2E/合规 TK-051~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-046 提交；证据 EVD-163）。
+- TK-046 内容：`AdminOrderController` API-ADMIN-16~19：`GET /admin/orders`、`GET /admin/orders/{id}`（ORDER_READ，咨询/倾听/测评统一查询，测评 `A{id}`，手机号后四位过滤 + 脱敏，详情聚合支付/记录/评价/时间线/会话摘要不含消息正文）；`POST /admin/refunds`（复用 ORDER_READ，责任方/类型/金额校验，小额直退生效、大额 ≥50000 分或 ≥实付 50% 进入双人复核，REFUND_APPLY 审计）；`POST /admin/refunds/{id}/review`（REFUND_REVIEW；驳回必填原因码+说明且不退款；同人自审返回固定 `REFUND_SAME_REVIEWER` HTTP 403；通过调渠道成功→REFUNDED 并联动订单/预约取消/时段释放/会话只读/通知双方/流水/审计；失败→FAILED + 通知用户；重复复核 409）；`GET /admin/dispatch-records`（状态/咨询师/时间范围分页 + waitSeconds/abnormal）；`AdminOrderService`、`AdminOrderMapper`、`AdminOrderRow`、`AdminDispatchRow`；V14 迁移 `refund_order.order_type` + FINANCE `REFUND_REVIEW`。
+- 验证（EVD-163）：`VERIFY_ALL_PASS`；全量 86 类 515 tests；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无**（DCF-013~020 已按建议实施待复核）。
+- 边界：仅 API-ADMIN-16~19；V14 仅列扩展/角色权限种子，不新增表/op/错误码；同人复核 HTTP 状态遵循固定 ErrorCode 403（DCF-020）；冻结文档未改（DCF-020）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-orders-refunds-dispatch.md；证据：EVD-163；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK045 商品内容测评管理完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041/042/043/044/045，EVD-145~162）完成；**下一步 TK-046 订单退款派单 → TK-047 工单会话调阅 → TK-048 提现对账 → TK-049 系统配置 → TK-050 看板导出 → E2E/合规 TK-051~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-045 提交；证据 EVD-162）。

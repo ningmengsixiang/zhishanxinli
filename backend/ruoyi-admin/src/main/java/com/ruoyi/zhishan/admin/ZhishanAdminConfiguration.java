@@ -3,6 +3,7 @@ package com.ruoyi.zhishan.admin;
 import com.ruoyi.zhishan.admin.mapper.AdminAccountMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminCatalogMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminDashboardMapper;
+import com.ruoyi.zhishan.admin.mapper.AdminOrderMapper;
 import com.ruoyi.zhishan.admin.mapper.AdminReviewMapper;
 import com.ruoyi.zhishan.catalog.CounselorProductService;
 import com.ruoyi.zhishan.catalog.mapper.ProductMapper;
@@ -13,6 +14,13 @@ import com.ruoyi.zhishan.content.mapper.ContentMapper;
 import com.ruoyi.zhishan.counselor.CounselorCertificationService;
 import com.ruoyi.zhishan.counselor.CounselorProfileService;
 import com.ruoyi.zhishan.counselor.mapper.CounselorCertMapper;
+import com.ruoyi.zhishan.counselor.mapper.CounselorMapper;
+import com.ruoyi.zhishan.evaluation.mapper.EvaluationMapper;
+import com.ruoyi.zhishan.order.RefundGateway;
+import com.ruoyi.zhishan.order.mapper.OrderMapper;
+import com.ruoyi.zhishan.order.mapper.PaymentMapper;
+import com.ruoyi.zhishan.order.mapper.RefundMapper;
+import com.ruoyi.zhishan.serving.mapper.ServiceSessionMapper;
 import com.ruoyi.zhishan.counselor.mapper.CounselorProfileItemMapper;
 import com.ruoyi.zhishan.counselor.mapper.ReviewMapper;
 import java.time.Clock;
@@ -68,6 +76,20 @@ public class ZhishanAdminConfiguration {
                                                    AdminCatalogMapper adminCatalogMapper) {
         return new AdminCatalogService(adminService, contentService, productService, contentMapper, productMapper,
                 adminCatalogMapper, Clock.systemUTC());
+    }
+
+    @Bean
+    public AdminOrderService adminOrderService(AdminService adminService, AdminOrderMapper adminOrderMapper,
+                                               OrderMapper orderMapper, PaymentMapper paymentMapper,
+                                               RefundMapper refundMapper, EvaluationMapper evaluationMapper,
+                                               ServiceSessionMapper serviceSessionMapper,
+                                               CounselorMapper counselorMapper, RefundGateway refundGateway,
+                                               PhoneCipher phoneCipher,
+                                               @Value("${zhishan.admin.refund.dual-review-cent:50000}") long dualReviewCent,
+                                               @Value("${zhishan.admin.refund.dual-review-ratio:0.5}") double dualReviewRatio) {
+        return new AdminOrderService(adminService, adminOrderMapper, orderMapper, paymentMapper, refundMapper,
+                evaluationMapper, serviceSessionMapper, counselorMapper, refundGateway, phoneCipher,
+                Clock.systemUTC(), dualReviewCent, dualReviewRatio);
     }
 
     @Bean

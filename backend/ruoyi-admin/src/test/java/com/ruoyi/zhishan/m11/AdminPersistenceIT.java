@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jayway.jsonpath.JsonPath;
+import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -21,7 +22,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V13 + Spring 全上下文 + 真实 HTTP）：
+ * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V14 + Spring 全上下文 + 真实 HTTP）：
  * V13 表/预置角色管理员 → 超级管理员登录（验证码/PBKDF2/令牌）→ me 权限菜单 → 审计日志 → 创建角色/管理员/禁用 →
  * 客服角色无审计/管理员权限（403）→ 新管理员连续 5 次错密锁定 15 分钟（DB locked_until 断言）。
  */
@@ -42,6 +43,7 @@ class AdminPersistenceIT {
     private static final ObjectMapper JSON = new ObjectMapper();
     @LocalServerPort int port;
     @Autowired DataSource dataSource;
+    @Autowired PhoneCipher phoneCipher;
     private final HttpClient http = HttpClient.newHttpClient();
     private JdbcTemplate jdbc;
 
@@ -318,6 +320,174 @@ class AdminPersistenceIT {
         j().update("DELETE FROM content_item WHERE id = ?", itContentId);
         j().update("DELETE FROM assessment_definition WHERE id = ?", itAssessmentId);
         j().update("DELETE FROM counselor_product WHERE id = ?", itProductId);
+
+        // 5b-6. 订单/退款/派单 API-ADMIN-16~19（TK-046）：真实 MySQL 订单查询/详情、退款双人复核与联动、派单异常
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'refund_order' AND column_name = 'order_type'", Integer.class));
+        j().update("UPDATE `user` SET phone_cipher = ? WHERE id = ?", phoneCipher.encrypt("13800001234"), appUserId);
+        String csAdminId = String.valueOf(j().queryForObject("SELECT id FROM admin_user WHERE login_name = ?", Long.class, csLogin));
+        String fin2Login = "f2" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", fin2Login, "password", "Fin2@123456", "displayName", "财务复核测试", "roleCode", "FINANCE")), token).statusCode());
+        HttpResponse<String> fin2Ok = login(fin2Login, "Fin2@123456", "8888");
+        assertEquals(200, fin2Ok.statusCode(), fin2Ok.body());
+        String fin2Token = JsonPath.read(fin2Ok.body(), "$.data.adminToken");
+        long fin2Id = ((Number) JsonPath.read(fin2Ok.body(), "$.data.admin.adminId")).longValue();
+
+        // 造数：订单1（咨询 80000 分，已支付 + 已确认预约 + 占用时段 + 订单会话 + 超时派单）
+        j().update("INSERT INTO service_order (order_no, type, user_id, counselor_id, product_id, service_mode, contact_name, question_desc, "
+                + "quantity, used_count, unit_price_cent, total_amount_cent, discount_cent, paid_amount_cent, status, commission_rate_bp, "
+                + "counselor_income_cent, pay_channel, paid_at, refund_status, created_at, updated_at) "
+                + "VALUES (?, 'CONSULT', ?, ?, NULL, 'TEXT', 'IT联系人', 'IT订单描述', '1', '0', 80000, 80000, 0, 80000, 'PENDING_CONSULT', 2000, 64000, 'WECHAT', NOW(3), 'NONE', NOW(3), NOW(3))",
+                "ITORD1" + suffix, appUserId, counselorId);
+        long o1 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO payment_record (payment_no, order_id, channel, amount_cent, status, channel_trade_no, paid_at, idempotency_key, created_at, updated_at) "
+                + "VALUES (?, ?, 'WECHAT', 80000, 'SUCCESS', ?, NOW(3), ?, NOW(3), NOW(3))", "ITPAY1" + suffix, o1, "ITTRADE1" + suffix, "it-pay1-" + suffix);
+        j().update("INSERT INTO conversation (type, order_id, user_id, counselor_id, status, read_only, started_at, version, created_at, updated_at) "
+                + "VALUES ('ORDER', ?, ?, ?, 'OPEN', 0, NOW(3), 0, NOW(3), NOW(3))", o1, appUserId, counselorId);
+        long conv1 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO schedule_slot (counselor_id, date, start_at, end_at, status, order_id, appointment_id, source, created_at, updated_at) "
+                + "VALUES (?, '2026-12-29', '2026-12-29 10:00:00', '2026-12-29 11:00:00', 'BOOKED', ?, NULL, 'ORDER', NOW(3), NOW(3))", counselorId, o1);
+        long slot1 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO order_appointment (order_id, seq, slot_id, start_at, end_at, status, created_at, updated_at) "
+                + "VALUES (?, 1, ?, '2026-12-29 10:00:00', '2026-12-29 11:00:00', 'CONFIRMED', NOW(3), NOW(3))", o1, slot1);
+        j().update("INSERT INTO dispatch_record (order_id, counselor_id, status, timeout_at, fail_reason, created_at) "
+                + "VALUES (?, ?, 'FAILED_TIMEOUT', NOW(3), 'TIMEOUT', NOW(3))", o1, counselorId);
+        long dispatch1 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+
+        // 订单列表/详情（客服 ORDER_READ）：手机号后四位过滤 + 脱敏 + 支付/预约会话摘要
+        HttpResponse<String> itOrders = send("GET", "/admin/orders?type=CONSULT&phoneSuffix=1234&page=1", null, csToken);
+        assertEquals(200, itOrders.statusCode(), itOrders.body());
+        assertTrue(((List<?>) JsonPath.read(itOrders.body(), "$.data.items")).stream().anyMatch(o ->
+                ("ITORD1" + suffix).equals(((Map<?, ?>) o).get("orderNo"))
+                        && "138****1234".equals(((Map<?, ?>) o).get("phoneMasked"))
+                        && "800.00".equals(((Map<?, ?>) o).get("paidAmountYuan"))), itOrders.body());
+        HttpResponse<String> itDetail = send("GET", "/admin/orders/" + o1, null, csToken);
+        assertEquals(200, itDetail.statusCode(), itDetail.body());
+        assertEquals("ITORD1" + suffix, JsonPath.read(itDetail.body(), "$.data.order.orderNo"));
+        assertEquals("ITPAY1" + suffix, JsonPath.read(itDetail.body(), "$.data.payment.paymentNo"));
+        assertEquals(conv1, ((Number) JsonPath.read(itDetail.body(), "$.data.conversation.conversationId")).longValue());
+        assertEquals(0, ((Number) JsonPath.read(itDetail.body(), "$.data.conversation.messageCount")).intValue());
+        assertEquals(0, ((Number) JsonPath.read(itDetail.body(), "$.data.conversation.callCount")).intValue());
+        assertEquals(Boolean.FALSE, JsonPath.read(itDetail.body(), "$.data.conversation.readOnly"));
+
+        // 大额退款（80000 的 50000 ≥ 50% 且 ≥ 50000 分）：客服申请 → 待复核 → 客服无复核权 403 → 超管复核通过 → 退款成功并联动
+        HttpResponse<String> bigCreate = send("POST", "/admin/refunds", body(Map.of("orderId", String.valueOf(o1),
+                "responsibility", "PLATFORM", "refundType", "PARTIAL", "amountCent", 50000, "reason", "IT 大额仲裁", "attachments", List.of("https://cdn/it-1.png"))), csToken);
+        assertEquals(200, bigCreate.statusCode(), bigCreate.body());
+        assertEquals("PENDING_REVIEW", JsonPath.read(bigCreate.body(), "$.data.status"));
+        assertEquals(Boolean.TRUE, JsonPath.read(bigCreate.body(), "$.data.needSecondReview"));
+        assertTrue(((String) JsonPath.read(bigCreate.body(), "$.data.refundNo")).startsWith("RF"));
+        long bigRefundId = ((Number) JsonPath.read(bigCreate.body(), "$.data.refundId")).longValue();
+        assertEquals("PENDING_REVIEW", j().queryForObject("SELECT status FROM refund_order WHERE id = ?", String.class, bigRefundId));
+        assertEquals("SERVICE", j().queryForObject("SELECT order_type FROM refund_order WHERE id = ?", String.class, bigRefundId));
+        assertEquals(1, j().queryForObject("SELECT need_second_review FROM refund_order WHERE id = ?", Integer.class, bigRefundId));
+        assertEquals(csAdminId, String.valueOf(j().queryForObject("SELECT first_reviewer_id FROM refund_order WHERE id = ?", Long.class, bigRefundId)));
+        assertEquals(403, send("POST", "/admin/refunds/" + bigRefundId + "/review", body(Map.of("decision", "APPROVE")), csToken).statusCode());
+        HttpResponse<String> bigApprove = send("POST", "/admin/refunds/" + bigRefundId + "/review", body(Map.of("decision", "APPROVE", "reasonCode", "OK", "note", "IT 复核通过")), token);
+        assertEquals(200, bigApprove.statusCode(), bigApprove.body());
+        assertEquals("REFUNDED", JsonPath.read(bigApprove.body(), "$.data.status"));
+        assertTrue(((String) JsonPath.read(bigApprove.body(), "$.data.channelRefundNo")).startsWith("CHNRF-"));
+        assertEquals("REFUNDED", j().queryForObject("SELECT status FROM refund_order WHERE id = ?", String.class, bigRefundId));
+        assertEquals(1, j().queryForObject("SELECT second_reviewer_id = 1 FROM refund_order WHERE id = ?", Integer.class, bigRefundId));
+        assertEquals("REFUNDED", j().queryForObject("SELECT status FROM service_order WHERE id = ?", String.class, o1));
+        assertEquals("REFUNDED", j().queryForObject("SELECT refund_status FROM service_order WHERE id = ?", String.class, o1));
+        assertEquals("CANCELED", j().queryForObject("SELECT status FROM order_appointment WHERE order_id = ?", String.class, o1));
+        assertEquals("AVAILABLE", j().queryForObject("SELECT status FROM schedule_slot WHERE id = ?", String.class, slot1));
+        assertNull(j().queryForObject("SELECT order_id FROM schedule_slot WHERE id = ?", Long.class, slot1));
+        assertEquals(1, j().queryForObject("SELECT read_only FROM conversation WHERE id = ?", Integer.class, conv1));
+        assertEquals("ENDED", j().queryForObject("SELECT status FROM conversation WHERE id = ?", String.class, conv1));
+        assertEquals("ORDER_REFUNDED", j().queryForObject("SELECT end_reason FROM conversation WHERE id = ?", String.class, conv1));
+        assertEquals(2, j().queryForObject("SELECT COUNT(*) FROM notification WHERE ref_type = 'SERVICE_ORDER' AND ref_id = ? AND type = 'ORDER_REFUNDED'", Integer.class, o1));
+        assertTrue(j().queryForObject("SELECT COUNT(*) FROM state_transition_log WHERE entity_type = 'REFUND_ORDER' AND entity_id = ? AND to_state = 'REFUNDED'", Integer.class, bigRefundId) == 1);
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM state_transition_log WHERE entity_type = 'CONSULT_ORDER' AND entity_id = ? AND to_state = 'REFUNDED'", Integer.class, o1));
+        HttpResponse<String> afterAudits = send("GET", "/admin/audit-logs?action=REFUND_REVIEW", null, token);
+        assertTrue(afterAudits.body().contains("\"targetId\":\"" + bigRefundId + "\"") && afterAudits.body().contains("IT 复核通过"), afterAudits.body());
+        // TC-069 幂等：已终态再次复核 409，不重复退款
+        assertEquals(409, send("POST", "/admin/refunds/" + bigRefundId + "/review", body(Map.of("decision", "APPROVE")), token).statusCode());
+
+        // 订单2（小额部分退款 20000 的 5000 分：<50000 且 <50%）直接渠道退款生效
+        j().update("INSERT INTO service_order (order_no, type, user_id, counselor_id, product_id, service_mode, quantity, used_count, unit_price_cent, total_amount_cent, discount_cent, paid_amount_cent, status, pay_channel, paid_at, refund_status, created_at, updated_at) "
+                + "VALUES (?, 'LISTENING', ?, ?, NULL, 'TEXT', '1', '0', 20000, 20000, 0, 20000, 'PENDING_SERVE', 'WECHAT', NOW(3), 'NONE', NOW(3), NOW(3))", "ITORD2" + suffix, appUserId, counselorId);
+        long o2 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO payment_record (payment_no, order_id, channel, amount_cent, status, paid_at, idempotency_key, created_at, updated_at) VALUES (?, ?, 'WECHAT', 20000, 'SUCCESS', NOW(3), ?, NOW(3), NOW(3))", "ITPAY2" + suffix, o2, "it-pay2-" + suffix);
+        HttpResponse<String> smallRefund = send("POST", "/admin/refunds", body(Map.of("orderId", String.valueOf(o2),
+                "responsibility", "COUNSELOR", "refundType", "PARTIAL", "amountCent", 5000, "reason", "IT 小额补偿")), csToken);
+        assertEquals(200, smallRefund.statusCode(), smallRefund.body());
+        assertEquals("REFUNDED", JsonPath.read(smallRefund.body(), "$.data.status"));
+        assertEquals(Boolean.FALSE, JsonPath.read(smallRefund.body(), "$.data.needSecondReview"));
+        long smallRefundId = ((Number) JsonPath.read(smallRefund.body(), "$.data.refundId")).longValue();
+        assertTrue(j().queryForObject("SELECT channel_refund_no FROM refund_order WHERE id = ?", String.class, smallRefundId).startsWith("CHNRF-"));
+        assertEquals("REFUNDED", j().queryForObject("SELECT status FROM service_order WHERE id = ?", String.class, o2));
+
+        // 订单3（大额待复核 → 发起人自审 403 REFUND_SAME_REVIEWER → 财务驳回：缺原因 400，驳回后不调渠道/订单不变）
+        j().update("INSERT INTO service_order (order_no, type, user_id, counselor_id, product_id, service_mode, quantity, used_count, unit_price_cent, total_amount_cent, discount_cent, paid_amount_cent, status, pay_channel, paid_at, refund_status, created_at, updated_at) "
+                + "VALUES (?, 'CONSULT', ?, ?, NULL, 'TEXT', '1', '0', 60000, 60000, 0, 60000, 'PENDING_CONSULT', 'WECHAT', NOW(3), 'NONE', NOW(3), NOW(3))", "ITORD3" + suffix, appUserId, counselorId);
+        long o3 = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        j().update("INSERT INTO payment_record (payment_no, order_id, channel, amount_cent, status, paid_at, idempotency_key, created_at, updated_at) VALUES (?, ?, 'WECHAT', 60000, 'SUCCESS', NOW(3), ?, NOW(3), NOW(3))", "ITPAY3" + suffix, o3, "it-pay3-" + suffix);
+        HttpResponse<String> rejectCreate = send("POST", "/admin/refunds", body(Map.of("orderId", String.valueOf(o3),
+                "responsibility", "USER", "refundType", "PARTIAL", "amountCent", 30000, "reason", "IT 争议订单")), token);
+        assertEquals(200, rejectCreate.statusCode(), rejectCreate.body());
+        assertEquals("PENDING_REVIEW", JsonPath.read(rejectCreate.body(), "$.data.status"));
+        long rejectRefundId = ((Number) JsonPath.read(rejectCreate.body(), "$.data.refundId")).longValue();
+        HttpResponse<String> sameReviewer = send("POST", "/admin/refunds/" + rejectRefundId + "/review", body(Map.of("decision", "APPROVE")), token);
+        assertEquals(403, sameReviewer.statusCode(), sameReviewer.body());
+        assertEquals("REFUND_SAME_REVIEWER", JsonPath.read(sameReviewer.body(), "$.code"));
+        HttpResponse<String> noReason = send("POST", "/admin/refunds/" + rejectRefundId + "/review", body(Map.of("decision", "REJECT")), fin2Token);
+        assertEquals(400, noReason.statusCode(), noReason.body());
+        assertEquals("REVIEW_REASON_REQUIRED", JsonPath.read(noReason.body(), "$.code"));
+        HttpResponse<String> rejected = send("POST", "/admin/refunds/" + rejectRefundId + "/review",
+                body(Map.of("decision", "REJECT", "reasonCode", "NO_EVIDENCE", "note", "IT 驳回说明")), fin2Token);
+        assertEquals(200, rejected.statusCode(), rejected.body());
+        assertEquals("REJECTED", JsonPath.read(rejected.body(), "$.data.status"));
+        assertEquals("REJECTED", j().queryForObject("SELECT status FROM refund_order WHERE id = ?", String.class, rejectRefundId));
+        assertEquals(fin2Id, j().queryForObject("SELECT second_reviewer_id FROM refund_order WHERE id = ?", Long.class, rejectRefundId));
+        assertNull(j().queryForObject("SELECT channel_refund_no FROM refund_order WHERE id = ?", String.class, rejectRefundId));
+        assertEquals("PENDING_CONSULT", j().queryForObject("SELECT status FROM service_order WHERE id = ?", String.class, o3));
+        assertEquals("NONE", j().queryForObject("SELECT refund_status FROM service_order WHERE id = ?", String.class, o3));
+        assertTrue(send("GET", "/admin/audit-logs?action=REFUND_REVIEW", null, token).body().contains("NO_EVIDENCE"));
+
+        // 测评订单（orderId=A{id}）：详情 + 小额部分退款 → 渠道退款并置 REFUNDED
+        j().update("INSERT INTO assessment_order (order_no, user_id, assessment_id, status, progress, amount_cent, pay_channel, payment_no, paid_at, created_at, updated_at) "
+                + "VALUES (?, ?, 1, 'IN_PROGRESS', 1, 990, 'WECHAT', ?, NOW(3), NOW(3), NOW(3))", "ITASM" + suffix, appUserId, "ITASMPAY" + suffix);
+        long asmOrderId = j().queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        HttpResponse<String> asmDetail = send("GET", "/admin/orders/A" + asmOrderId, null, csToken);
+        assertEquals(200, asmDetail.statusCode(), asmDetail.body());
+        assertEquals("ASSESSMENT", JsonPath.read(asmDetail.body(), "$.data.order.type"));
+        assertEquals("A" + asmOrderId, JsonPath.read(asmDetail.body(), "$.data.order.orderId"));
+        assertEquals("ITASMPAY" + suffix, JsonPath.read(asmDetail.body(), "$.data.payment.paymentNo"));
+        HttpResponse<String> asmRefund = send("POST", "/admin/refunds", body(Map.of("orderId", "A" + asmOrderId,
+                "responsibility", "PLATFORM", "refundType", "PARTIAL", "amountCent", 300, "reason", "IT 测评部分退款")), csToken);
+        assertEquals(200, asmRefund.statusCode(), asmRefund.body());
+        assertEquals("REFUNDED", JsonPath.read(asmRefund.body(), "$.data.status"));
+        assertEquals("ASSESSMENT", JsonPath.read(asmRefund.body(), "$.data.orderType"));
+        assertEquals("REFUNDED", j().queryForObject("SELECT status FROM assessment_order WHERE id = ?", String.class, asmOrderId));
+
+        // 派单记录查询：失败超时 + 咨询师 + 30D 范围 → 异常标记
+        HttpResponse<String> itDispatch = send("GET", "/admin/dispatch-records?status=FAILED_TIMEOUT&counselorId=" + counselorId + "&timeRange=30D&page=1", null, csToken);
+        assertEquals(200, itDispatch.statusCode(), itDispatch.body());
+        assertTrue(((List<?>) JsonPath.read(itDispatch.body(), "$.data.items")).stream().anyMatch(o ->
+                ((Number) ((Map<?, ?>) o).get("dispatchId")).longValue() == dispatch1
+                        && "接单失败：超时接单".equals(((Map<?, ?>) o).get("statusLabel"))
+                        && Boolean.TRUE.equals(((Map<?, ?>) o).get("abnormal"))), itDispatch.body());
+
+        // 清理 IT 造数与联动数据，避免影响其他 IT 的用户订单数/统计
+        j().update("DELETE FROM notification WHERE ref_type = 'SERVICE_ORDER' AND ref_id IN (?, ?, ?)", o1, o2, o3);
+        j().update("DELETE FROM notification WHERE ref_type = 'ASSESSMENT_ORDER' AND ref_id = ?", asmOrderId);
+        j().update("DELETE FROM state_transition_log WHERE entity_type = 'REFUND_ORDER' AND entity_id IN (SELECT id FROM refund_order WHERE order_type = 'SERVICE' AND order_id IN (?, ?, ?))", o1, o2, o3);
+        j().update("DELETE FROM state_transition_log WHERE entity_type = 'REFUND_ORDER' AND entity_id IN (SELECT id FROM refund_order WHERE order_type = 'ASSESSMENT' AND order_id = ?)", asmOrderId);
+        j().update("DELETE FROM state_transition_log WHERE entity_type IN ('CONSULT_ORDER', 'LISTENING_ORDER') AND entity_id IN (?, ?, ?)", o1, o2, o3);
+        j().update("DELETE FROM state_transition_log WHERE entity_type = 'ASSESSMENT_ORDER' AND entity_id = ?", asmOrderId);
+        j().update("DELETE FROM refund_order WHERE order_type = 'SERVICE' AND order_id IN (?, ?, ?)", o1, o2, o3);
+        j().update("DELETE FROM refund_order WHERE order_type = 'ASSESSMENT' AND order_id = ?", asmOrderId);
+        j().update("DELETE FROM dispatch_record WHERE order_id = ?", o1);
+        j().update("DELETE FROM conversation WHERE order_id = ?", o1);
+        j().update("DELETE FROM order_appointment WHERE order_id = ?", o1);
+        j().update("DELETE FROM schedule_slot WHERE id = ?", slot1);
+        j().update("DELETE FROM payment_record WHERE order_id IN (?, ?, ?)", o1, o2, o3);
+        j().update("DELETE FROM service_order WHERE id IN (?, ?, ?)", o1, o2, o3);
+        j().update("DELETE FROM assessment_order WHERE id = ?", asmOrderId);
+        j().update("DELETE FROM admin_user WHERE login_name = ?", fin2Login);
+        j().update("UPDATE `user` SET phone_cipher = NULL WHERE id = ?", appUserId);
 
         // 5c. 财务角色：仅财务指标与授权待办（无 todayNewUsers/online*，无审核队列）
         String finLogin = "fin" + suffix;

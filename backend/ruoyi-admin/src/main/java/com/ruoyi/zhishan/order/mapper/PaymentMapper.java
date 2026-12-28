@@ -34,6 +34,9 @@ public interface PaymentMapper {
             + "ORDER BY id DESC LIMIT 1")
     PaymentRecordRow findSuccessByOrder(long orderId);
 
+    @Select("SELECT " + PAY_COLS + " FROM payment_record WHERE order_id = #{orderId} ORDER BY id DESC LIMIT 1")
+    PaymentRecordRow findLatestByOrder(long orderId);
+
     @Insert("INSERT INTO payment_record (order_id, channel, amount_cent, status, idempotency_key, created_at, updated_at) "
             + "VALUES (#{orderId}, #{channel}, #{amountCent}, #{status}, #{idempotencyKey}, #{createdAt}, #{updatedAt})")
     @Options(useGeneratedKeys = true, keyProperty = "id")

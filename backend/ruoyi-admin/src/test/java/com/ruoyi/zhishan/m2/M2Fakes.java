@@ -547,6 +547,15 @@ public final class M2Fakes {
             return null;
         }
 
+        @Override public PaymentRecordRow findLatestByOrder(long orderId) {
+            PaymentRecordRow latest = null;
+            for (PaymentRecordRow p : payments.values()) {
+                if (p.getOrderId() == null || p.getOrderId() != orderId) continue;
+                if (latest == null || (p.getId() != null && p.getId() > latest.getId())) latest = p;
+            }
+            return latest == null ? null : copy(latest);
+        }
+
         @Override public PaymentRecordRow findSuccessByOrder(long orderId) {
             PaymentRecordRow found = null;
             for (PaymentRecordRow p : payments.values()) {
@@ -658,11 +667,62 @@ public final class M2Fakes {
             return 1;
         }
 
+        @Override public List<RefundOrderRow> listByOrderAndType(long orderId, String orderType) {
+            List<RefundOrderRow> out = new ArrayList<>();
+            for (RefundOrderRow r : refunds.values()) {
+                if (r.getOrderId() != null && r.getOrderId() == orderId && Objects.equals(orderType, r.getOrderType())) out.add(copy(r));
+            }
+            out.sort(Comparator.comparing(RefundOrderRow::getId));
+            return out;
+        }
+
+        @Override public long sumRefunded(long orderId, String orderType) {
+            long sum = 0;
+            for (RefundOrderRow r : refunds.values()) {
+                if (r.getOrderId() != null && r.getOrderId() == orderId && Objects.equals(orderType, r.getOrderType())
+                        && "REFUNDED".equals(r.getStatus())) sum += r.getAmountCent() == null ? 0 : r.getAmountCent();
+            }
+            return sum;
+        }
+
+        @Override public int countPending(long orderId, String orderType) {
+            int n = 0;
+            for (RefundOrderRow r : refunds.values()) {
+                if (r.getOrderId() != null && r.getOrderId() == orderId && Objects.equals(orderType, r.getOrderType())
+                        && "PENDING_REVIEW".equals(r.getStatus())) n++;
+            }
+            return n;
+        }
+
+        @Override public int assignReviewer(long id, boolean needSecondReview, long firstReviewerId, String reviewStage,
+                                           LocalDateTime now) {
+            RefundOrderRow cur = refunds.get(id);
+            if (cur == null) return 0;
+            cur.setNeedSecondReview(needSecondReview);
+            cur.setFirstReviewerId(firstReviewerId);
+            cur.setReviewStage(reviewStage);
+            cur.setUpdatedAt(now);
+            return 1;
+        }
+
+        @Override public int moveAdminStatus(long id, String from, String to, String reviewStage, Long secondReviewerId,
+                                             String channelRefundNo, LocalDateTime now) {
+            RefundOrderRow cur = refunds.get(id);
+            if (cur == null || !Objects.equals(from, cur.getStatus())) return 0;
+            cur.setStatus(to);
+            if (reviewStage != null) cur.setReviewStage(reviewStage);
+            if (secondReviewerId != null) cur.setSecondReviewerId(secondReviewerId);
+            if (channelRefundNo != null) cur.setChannelRefundNo(channelRefundNo);
+            cur.setUpdatedAt(now);
+            return 1;
+        }
+
         private static RefundOrderRow copy(RefundOrderRow s) {
             RefundOrderRow c = new RefundOrderRow();
             c.setId(s.getId());
             c.setRefundNo(s.getRefundNo());
             c.setOrderId(s.getOrderId());
+            c.setOrderType(s.getOrderType());
             c.setPaymentId(s.getPaymentId());
             c.setAmountCent(s.getAmountCent());
             c.setRefundType(s.getRefundType());
