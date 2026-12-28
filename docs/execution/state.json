@@ -50,15 +50,16 @@
     "github_actions_docs_check": "success run 49998828480 (6b30b53)",
     "github_actions_latest": "acd1c32: docs-check success; m0-smoke success (2026-12-18 check)"
   },
-  "git_commit": "8e0a984",
+  "git_commit": "b9c85794d480e132841008eaea60df70fa2b6dee",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
   "push_status": "pushed: origin/main = 8e0a984",
-  "remote_sha": "8e0a984",
+  "remote_sha": "b9c85794d480e132841008eaea60df70fa2b6dee",
   "github_actions": {
-    "run_id": "49998828480",
+    "run_id": "52341073112",
     "conclusion": "success",
-    "head_sha": "6b30b53298b8f93d2936d3c593958c677cabb9c3",
-    "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/49998828480"
+    "head_sha": "b9c85794d480e132841008eaea60df70fa2b6dee",
+    "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52341073112",
+    "checks": "backend/docs/frontend/s1-persistence-it/api-contract 全 pass"
   },
   "frozen_at": "2026-12-17",
   "wp2_migration": "executed 2026-12-17: MySQL 8.0.46 temporary instance; 48 tables/490 columns; rollback+re-run OK; log docs/execution/wp2-migration-2026-12-17.log; type heuristic un-reviewed; PII not signed",
@@ -67,7 +68,7 @@
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
   "evd_count": 178,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
-  "github_actions_success_commit": "acd1c32",
+  "github_actions_success_commit": "b9c85794d480e132841008eaea60df70fa2b6dee",
   "acceptance_snapshot": {
     "date": "2026-12-18",
     "verdict": "不通过（未满足验收条件）",
@@ -778,7 +779,7 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK057~061 全部完成；PR #22 最终推送与 CI 验证",
+  "current_step": "M11-TK057~061 全部完成；PR #22 已推送且 CI 全绿（run 52341073112）",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
