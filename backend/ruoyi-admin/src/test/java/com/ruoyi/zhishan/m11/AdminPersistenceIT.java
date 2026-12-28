@@ -1,0 +1,157 @@
+package com.ruoyi.zhishan.m11;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jayway.jsonpath.JsonPath;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import javax.sql.DataSource;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+/**
+ * M11 管理端底座集成验收（TK-041；真实 MySQL + Flyway V1→V13 + Spring 全上下文 + 真实 HTTP）：
+ * V13 表/预置角色管理员 → 超级管理员登录（验证码/PBKDF2/令牌）→ me 权限菜单 → 审计日志 → 创建角色/管理员/禁用 →
+ * 客服角色无审计/管理员权限（403）→ 新管理员连续 5 次错密锁定 15 分钟（DB locked_until 断言）。
+ */
+@EnabledIfEnvironmentVariable(named = "ZHISHAN_S1_IT", matches = "true")
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
+        "spring.datasource.druid.master.url=${S1_IT_DB_URL:jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}",
+        "spring.datasource.druid.master.username=${S1_IT_DB_USER:root}",
+        "spring.datasource.druid.master.password=${S1_IT_DB_PASSWORD:}",
+        "spring.data.redis.host=${S1_IT_REDIS_HOST:127.0.0.1}",
+        "spring.data.redis.port=${S1_IT_REDIS_PORT:6380}",
+        "spring.data.redis.database=0",
+        "spring.data.redis.password=",
+        "token.secret=s1-it-token-secret-0123456789abcdef",
+        "spring.quartz.auto-startup=false",
+        "zhishan.payment.callback-secret=s1-it-pay-secret"
+})
+class AdminPersistenceIT {
+    private static final ObjectMapper JSON = new ObjectMapper();
+    @LocalServerPort int port;
+    @Autowired DataSource dataSource;
+    private final HttpClient http = HttpClient.newHttpClient();
+    private JdbcTemplate jdbc;
+
+    private JdbcTemplate j() {
+        if (jdbc == null) jdbc = new JdbcTemplate(dataSource);
+        return jdbc;
+    }
+
+    private static String body(Object v) {
+        try { return JSON.writeValueAsString(v); } catch (Exception e) { throw new IllegalStateException(e); }
+    }
+
+    private HttpResponse<String> send(String method, String path, String json, String bearer) throws Exception {
+        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path));
+        if (json != null) b.header("Content-Type", "application/json");
+        if (bearer != null) b.header("Authorization", "Bearer " + bearer);
+        b.method(method, json == null ? HttpRequest.BodyPublishers.noBody()
+                : HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8));
+        return http.send(b.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private HttpResponse<String> login(String loginName, String password, String captcha) throws Exception {
+        return send("POST", "/admin/auth/login", body(Map.of("loginName", loginName, "password", password, "captcha", captcha)), null);
+    }
+
+    @Test void adminAuthRbacAuditCrudAndLockoutEndToEnd() throws Exception {
+        // 1. Flyway V13 表与预置数据
+        for (String t : List.of("admin_role", "admin_user", "admin_audit_log", "admin_login_log")) {
+            assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?", Integer.class, t), t);
+        }
+        assertEquals(6, j().queryForObject("SELECT COUNT(*) FROM admin_role", Integer.class));
+        assertEquals(1, j().queryForObject("SELECT COUNT(*) FROM admin_user WHERE login_name = 'admin'", Integer.class));
+
+        // 2. 未授权 / 验证码校验 / 超级管理员登录 / me
+        assertEquals(403, send("GET", "/admin/auth/me", null, null).statusCode());
+        HttpResponse<String> badCaptcha = login("admin", "Admin@123456", "0000");
+        assertEquals(400, badCaptcha.statusCode(), badCaptcha.body());
+        assertEquals("验证码错误", JsonPath.read(badCaptcha.body(), "$.msg"));
+
+        HttpResponse<String> ok = login("admin", "Admin@123456", "8888");
+        assertEquals(200, ok.statusCode(), ok.body());
+        String token = JsonPath.read(ok.body(), "$.data.adminToken");
+        assertEquals("SUPER_ADMIN", JsonPath.read(ok.body(), "$.data.admin.roleCode"));
+        assertTrue(j().queryForObject("SELECT last_login_at FROM admin_user WHERE login_name = 'admin'", java.sql.Timestamp.class) != null);
+
+        HttpResponse<String> me = send("GET", "/admin/auth/me", null, token);
+        assertEquals(200, me.statusCode(), me.body());
+        assertEquals(12, ((List<?>) JsonPath.read(me.body(), "$.data.menus")).size());
+
+        // 3. 审计日志：登录已落库
+        HttpResponse<String> audits = send("GET", "/admin/audit-logs?action=LOGIN", null, token);
+        assertEquals(200, audits.statusCode(), audits.body());
+        assertTrue(((Number) JsonPath.read(audits.body(), "$.data.total")).intValue() >= 1);
+        assertEquals("LOGIN", JsonPath.read(audits.body(), "$.data.items[0].action"));
+
+        // 4. 角色 / 管理员创建 / 禁用 / 审计联动
+        String suffix = String.valueOf(System.nanoTime() % 1_000_000);
+        HttpResponse<String> role = send("POST", "/admin/roles", body(Map.of(
+                "code", "AUDITOR" + suffix.substring(0, 4), "name", "审计员", "permissions", List.of("AUDIT_READ", "ADMIN_READ"))), token);
+        assertEquals(200, role.statusCode(), role.body());
+        long roleId = ((Number) JsonPath.read(role.body(), "$.data.roleId")).longValue();
+        HttpResponse<String> updRole = send("PUT", "/admin/roles/" + roleId + "/permissions",
+                body(Map.of("permissions", List.of("AUDIT_READ"))), token);
+        assertEquals(200, updRole.statusCode(), updRole.body());
+        assertEquals(1, ((List<?>) JsonPath.read(updRole.body(), "$.data.permissions")).size());
+
+        String opLogin = "op" + suffix;
+        HttpResponse<String> created = send("POST", "/admin/admins", body(Map.of(
+                "loginName", opLogin, "password", "Oper@123456", "displayName", "运营测试", "roleCode", "CS")), token);
+        assertEquals(200, created.statusCode(), created.body());
+        long adminId = ((Number) JsonPath.read(created.body(), "$.data.adminId")).longValue();
+        HttpResponse<String> disabled = send("POST", "/admin/admins/" + adminId + "/status",
+                body(Map.of("status", "DISABLED", "reason", "测试禁用")), token);
+        assertEquals(200, disabled.statusCode(), disabled.body());
+        assertEquals("DISABLED", j().queryForObject("SELECT status FROM admin_user WHERE id = ?", String.class, adminId));
+        assertEquals(403, login(opLogin, "Oper@123456", "8888").statusCode());
+
+        // 5. 客服角色：无审计/管理员权限（403）与菜单限制（TC-ADMIN-01）
+        String csLogin = "cs" + suffix;
+        HttpResponse<String> csCreated = send("POST", "/admin/admins", body(Map.of(
+                "loginName", csLogin, "password", "Cs@1234567", "displayName", "客服测试", "roleCode", "CS")), token);
+        assertEquals(200, csCreated.statusCode(), csCreated.body());
+        HttpResponse<String> csOk = login(csLogin, "Cs@1234567", "8888");
+        assertEquals(200, csOk.statusCode(), csOk.body());
+        String csToken = JsonPath.read(csOk.body(), "$.data.adminToken");
+        HttpResponse<String> csAudits = send("GET", "/admin/audit-logs", null, csToken);
+        assertEquals(403, csAudits.statusCode(), csAudits.body());
+        assertEquals("AUTH_FORBIDDEN", JsonPath.read(csAudits.body(), "$.code"));
+        HttpResponse<String> csMe = send("GET", "/admin/auth/me", null, csToken);
+        assertEquals(200, csMe.statusCode());
+        assertFalse(((List<?>) JsonPath.read(csMe.body(), "$.data.menus")).toString().contains("系统配置"));
+        assertFalse(((List<?>) JsonPath.read(csMe.body(), "$.data.menus")).toString().contains("审计日志"));
+
+        // 6. 连续 5 次错误密码锁定 15 分钟（落库）
+        String lockLogin = "lk" + suffix;
+        assertEquals(200, send("POST", "/admin/admins", body(Map.of(
+                "loginName", lockLogin, "password", "Lock@123456", "displayName", "锁定测试", "roleCode", "CS")), token).statusCode());
+        for (int i = 1; i <= 4; i++) assertEquals(403, login(lockLogin, "bad-password", "8888").statusCode());
+        HttpResponse<String> fifth = login(lockLogin, "bad-password", "8888");
+        assertEquals(403, fifth.statusCode());
+        assertEquals("账号已锁定 15 分钟", JsonPath.read(fifth.body(), "$.msg"));
+        HttpResponse<String> lockedCorrect = login(lockLogin, "Lock@123456", "8888");
+        assertEquals(403, lockedCorrect.statusCode());
+        assertEquals("账号已锁定 15 分钟", JsonPath.read(lockedCorrect.body(), "$.msg"));
+        assertEquals(1, j().queryForObject("SELECT locked_until IS NOT NULL FROM admin_user WHERE login_name = ?", Integer.class, lockLogin));
+        assertEquals(5, j().queryForObject("SELECT failed_count FROM admin_user WHERE login_name = ?", Integer.class, lockLogin));
+
+        // 7. 退出登录令牌失效
+        HttpResponse<String> logout = send("POST", "/admin/auth/logout", null, token);
+        assertEquals(200, logout.statusCode(), logout.body());
+        assertEquals(403, send("GET", "/admin/auth/me", null, token).statusCode());
+    }
+}

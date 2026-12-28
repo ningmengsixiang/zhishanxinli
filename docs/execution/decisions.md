@@ -240,3 +240,19 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示「按顺序直接推进计划」「全部开发完再汇报」）；M10 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 以 API-001 为唯一契约事实源，不新增 op/错误码；`GET /meditations` 承载首页运营位+心理百科类型/分类分页；V12 迁移为 M10 实库事实源（2 表 + 4 索引 + 9 运营位 + 13 内容）；API-ADMIN-13/14 本切片为服务层，admin HTTP/RBAC/审计归 TK-041~045；EVD-157 |
+
+
+## DCF-015 · M11-TK041 管理端底座（/admin/** 路径鉴权、本地验证码 8888、V13 admin_* 表与初始超管）（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-015 |
+| 日期 | 2026-12-28 |
+| 类型 | contract-clarification + data-schema-mismatch + local-dev-boundary |
+| 发现 | ① API-001 管理端路径为 `/admin/**`（非 `/api/v1`），现有 AuthContextFilter 只拦 `/api/v1/*`，SecurityConfig `.anyRequest().authenticated()` 会拦截管理端；② API-ADMIN-01 入参 captcha 必填但本地无图形验证码/短信服务；③ DATA-001（1.0.0 冻结）无 admin_role/admin_user/admin_audit_log/admin_login_log 表；④ API-ADMIN-01/02/30/31/32 均 index-only-draft，无字段 schema；⑤ 管理端令牌与用户 token 共用 secret 会导致越权串用；⑥ 登录失败计数若随异常事务回滚会无法锁定；⑦ 初始超管账号与密码无来源 |
+| 证据 | docs/02-design/API-001.openapi.yaml（/admin/auth/login、/admin/auth/logout、/admin/auth/me、/admin/audit-logs、/admin/admins、/admin/roles）；docs/05_SDD_系统详细设计文档_V1.0.md §2 AdminRoleType/AdminAuditAction；docs/03-quality/TC-001-acceptance-cases.md TC-ADMIN-01/02/11；backend/ruoyi-framework/src/main/java/com/ruoyi/framework/config/SecurityConfig.java |
+| 影响 | 管理端鉴权链路、V13 表结构、登录锁定、RBAC 权限点、审计日志、初始账号 |
+| 建议 | ① `/admin/**` 在 SecurityConfig permitAll 后由 `AdminAuthFilter`（除 `/admin/auth/login` 外）统一校验 Bearer 管理端令牌，缺失/失效/伪造返回 403 AUTH_FORBIDDEN；管理端令牌由 `AdminTokenService` 以独立 secret（`token.secret + ":admin"`）签发 8h，与用户 token 互不通用；② 本地验证码固定 `8888`（DCF 本地开发口径，生产接图形验证码服务替换）；登录连续 5 次错密写 failed_count 并 locked_until=now+15min，登录方法 `@Transactional(noRollbackFor = ApiException.class)` 保证失败计数/审计落库；DISABLED 账号拒绝；③ V13 建 `admin_role`（id/code 唯一/name/permissions JSON 文本/时间戳）、`admin_user`（id/login_name 唯一/password_hash PBKDF2WithHmacSHA256 120000 迭代/display_name/role_id/status ACTIVE·DISABLED/failed_count/locked_until/last_login_at/时间戳 + idx role_id）、`admin_audit_log`（id/admin_id 可空/admin_name/action/target_type/target_id/detail/trace_id/created_at + 3 索引）、`admin_login_log`（id/login_name/success/created_at + idx）；冻结 DATA-001 不改；④ 预置 6 角色：SUPER_ADMIN `["*"]`、OPERATOR、REVIEWER、CS（无 CONFIG_*/ADMIN_*/AUDIT_READ，TC-ADMIN-01 客服不可访问系统配置）、FINANCE、RISK；初始超管 loginName=`admin`、密码 `Admin@123456`（PBKDF2 哈希入库，上线前改密）；⑤ API-ADMIN-01：入 loginName/password/captcha；校验失败 400 COMMON_PARAM_INVALID「验证码错误」/字段必填；未知账号/密码错 403 AUTH_FORBIDDEN「账号或密码错误」，第 5 次及锁定期间 403「账号已锁定 15 分钟」；成功返回 adminToken/admin/menus 并写 LOGIN 审计+登录日志；⑥ API-ADMIN-02：logout 撤销令牌写 LOGOUT 审计；me 返回 admin/menus；⑦ API-ADMIN-30：`GET /admin/audit-logs`（AUDIT_READ；action∈AdminAuditAction 非法 400「action 不合法」；adminName 过滤；cursor=a:<offset> PAGE_SIZE=20）；⑧ API-ADMIN-31：`GET /admin/admins`（ADMIN_READ，u:<offset> PAGE_SIZE=20）、`POST /admin/admins`（ADMIN_WRITE；loginName≤64/password≥8/displayName≤64/roleCode 存在；重复 400「登录名已存在」）、`POST /admin/admins/{id}/status`（ACTIVE/DISABLED、reason≤255、不能禁用当前登录账号 400、不存在 400「管理员不存在」；ROLE_UPDATE 审计 subAction ADMIN_STATUS）；⑨ API-ADMIN-32：`GET /admin/roles`（ADMIN_READ，r:<offset> PAGE_SIZE=20）、`POST /admin/roles`（ROLE_WRITE；code 大写 1-32 唯一、name≤64、permissions 数组≤64 去重；重复 400「角色编码已存在」）、`PUT /admin/roles/{id}/permissions`（不存在 400「角色不存在」、缺 permissions 400；ROLE_UPDATE 审计）；⑩ RBAC：角色 permissions 含 `*` 或权限点方可访问，否则 403 AUTH_FORBIDDEN；admin HTTP 仅覆盖 TK-041 五组接口，TK-042~050 复用同一过滤器与 requirePermission；不新增错误码（沿用 30 码）；不改冻结文档；⑪ 测试：`com.ruoyi.zhishan.m11` AdminFoundationTest(5) + AdminPersistenceIT(1) |
+| 状态 | **按建议实施**（2026-12-28，猛爷指示按顺序推进、全部开发完再汇报）；TK-041 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 管理端独立令牌过滤器 `/admin/**` + 本地验证码 8888 + V13 四表/6 角色/初始超管 admin/Admin@123456 + PBKDF2 + 5 次锁 15 分钟 + RBAC/审计闭环；EVD-158；下一步 TK-042 |

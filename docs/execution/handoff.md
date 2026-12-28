@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK041 管理端账号/角色/RBAC/登录安全/审计底座完成（EVD-158）
   - 1.1.0 | 2026-12-28 | M10 心理百科与首页运营位完成（TK-040，EVD-157）
   - 1.1.0 | 2026-12-28 | M9 在线测评完成（TK-039，EVD-156）
   - 1.1.0 | 2026-12-28 | M8 通知中心完成（TK-038，EVD-155）
@@ -23,7 +24,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M10 心理百科与首页运营位完成）
+## 当前状态（2026-12-28 · M11-TK041 管理端底座完成）
+
+- 进度：PR #22（S1–S4 + M2～M10 + **M11-TK041 管理端底座**，EVD-145~158）完成；**下一步 TK-042 工作台待办聚合 → TK-043~050（用户/咨询师/审核/商品内容测评/订单退款/工单调阅/提现对账/系统配置/看板导出）→ E2E/合规 TK-051~061**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-041 提交；证据 EVD-158）。
+- TK-041 内容：`V13__zhishan_admin.sql`（admin_role / admin_user / admin_audit_log / admin_login_log + 6 角色 + 初始超管 admin/Admin@123456）；`admin/`（AdminController `/admin/auth/login|logout|me`、`/admin/audit-logs`、`/admin/admins`、`/admin/admins/{id}/status`、`/admin/roles`、`/admin/roles/{id}/permissions`；AdminService 登录/锁定/PBKDF2/RBAC/审计/角色账号；AdminAuthFilter `/admin/*` + AdminTokenService 独立 secret 8h；AdminContextHolder；AdminPasswordHasher；AdminMapper；ZhishanAdminConfiguration）；SecurityConfig 放行 `/admin/**`。
+- 验证（EVD-158）：`VERIFY_ALL_PASS`；全量 81 类 490 tests；L3 13 个 IT 共 17 tests；契约 127/120/30/294+38。
+- 待猛爷拍板：**无**（DCF-013~015 已按建议实施待复核）。
+- 边界：本地验证码 8888、初始超管 admin/Admin@123456 上线前改密；管理员 token 与用户 token 互不通用；CS 无 CONFIG/ADMIN/AUDIT 权限（403）；未新增错误码；冻结文档未改（DCF-015）。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-admin-foundation.md；证据：EVD-158；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M10 心理百科与首页运营位完成）
 
 - 进度：主线按计划顺序推进：PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + M9 在线测评 + **M10 心理百科与首页运营位**，EVD-145~157）完成；**下一步管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M10 提交；证据 EVD-157）。
