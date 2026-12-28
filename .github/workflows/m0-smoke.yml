@@ -95,3 +95,4 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec vitest run m0-baseline.test.ts
+      - run: pnpm verify:turing

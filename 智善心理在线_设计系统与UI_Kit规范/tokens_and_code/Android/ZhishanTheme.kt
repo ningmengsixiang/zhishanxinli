@@ -28,6 +28,7 @@ data class ZsColors(
     val gradientMid: Color = Color(0xFFFFEFE4),
     val pageBg: Color = Color(0xFFFFFFFF),
     val pageMutedBg: Color = Color(0xFFFAFAFA),
+    val cardBg: Color = Color(0xFFFFFFFF),
     val inputBg: Color = Color(0xFFF7F7F7),
     val darkAction: Color = Color(0xFF2B2B2B),
 
@@ -67,10 +68,12 @@ object ZsDimens {
     val SpaceXl = 20.dp
     val SpaceXxl = 24.dp
 
+    val XsShape = RoundedCornerShape(4.dp)
+    val SmallShape = RoundedCornerShape(8.dp)
     val CardShape = RoundedCornerShape(12.dp)
     val LargeCardShape = RoundedCornerShape(16.dp)
     val TagShape = RoundedCornerShape(4.dp)
-    val PillShape = RoundedCornerShape(50)
+    val PillShape = RoundedCornerShape(9999.dp)
 }
 
 val LocalZsColors = staticCompositionLocalOf { ZsColors() }

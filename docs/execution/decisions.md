@@ -485,3 +485,63 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，猛爷指示以 API-001 为唯一事实源按顺序推进、全部开发完再汇报；DCF-013~029 均按建议实施）；TK-056 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 意见反馈与关于我们落地：运行期接口 /feedback（提交/记录/详情）与 /about，复用 complaint_ticket/ticket_event 进入管理端工单队列，V19 补联系人字段并全程脱敏；TC-099 单测+真实库 IT 全绿；EVD-173；下一步 TK-057 |
+
+## DCF-031 · M11-TK057/TK058 文档族基线与四端 Token 同步：统一校验入口、CI 单步与 Token 唯一来源（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-031 |
+| 日期 | 2026-12-28 |
+| 类型 | tooling + token-consistency |
+| 发现 | ① CI docs-check 分四步重复且未含 Token 校验；`scripts/verify.sh` 未检查 `scripts/verify-tokens.py` 语法与结果；② 四端 Token 文件缺 SwiftUI `ZSRadius.pill` + 8 个 `zsBento*`、Android `cardBg` + 4 档 Shape、HarmonyOS `CARD_BG` + 8 个 `BENTO_*`、MiniProgram `--zs-bg-card` + `--zs-space-xxl`；③ `design-tokens.json` bg 键实际为 `brandGradientStart`/`brandGradientMid`；④ 小程序 1pt=2rpx，`radius.pill` 按 PDD 2.3 允许 9999rpx |
+| 证据 | PDD §2；`智善心理在线_设计系统与UI_Kit规范/tokens_and_code/design-tokens.json` 及四端 Token 文件；`.github/workflows/docs-check.yml`；`scripts/verify.sh`；EVD-174/EVD-175 |
+| 影响 | 新增 `scripts/verify-doc-baseline.sh` 与 `scripts/verify-tokens.py`；CI docs-check 合并单步；四端 Token 补齐；不改 `design-tokens.json` 结构、不新增 typography、保持 spec_version 1.1.0 |
+| 建议 | ① 新增 `scripts/verify-doc-baseline.sh`：5 个校验脚本 Python compile → verify_docs → verify_selfdev → check_matrix draft/frozen 1.1.0 → check_api_contract → verify-tokens，输出 `DOC_BASELINE_PASS`；② `.github/workflows/docs-check.yml` 单步执行该脚本；③ `scripts/verify.sh` syntax 纳入 verify-tokens.py 并在 `ALL_DOC_CHECKS_PASS` 前执行；④ `verify-tokens.py` 按 design-tokens.json 实际键名比对四端 + Web CSS（3 位 hex 归一化，小程序 1pt=2rpx、pill 9999rpx，支持 `--json`）；⑤ 四端补齐缺失 Token 常量，不改 design-tokens.json 结构；⑥ 运行 baseline、verify-all 与文档门禁，产出 EVD-174/EVD-175 |
+| 状态 | **按建议实施**（2026-12-28，按顺序推进、全部开发完再汇报；DCF-013~030 均按建议实施）；TK-057/058 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 文档族 baseline 统一入口与 Token 一致性门禁落地；四端 + Web CSS Token diff=0；EVD-174/175；下一步 TK-059 |
+
+## DCF-032 · M11-TK059 运营后台品牌主题与 ui-kit 适配：智善橙替换、品牌文案、zod/v3 兼容与预览页走查（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-032 |
+| 日期 | 2026-12-28 |
+| 类型 | theme + ui-kit + dependency-compat |
+| 发现 | ① `@base/theme` 仍为图灵紫（`--base-primary*`、阴影、登录页渐变、portal/body 背景），与智善橙 `#FF883D`/`#E6732B` 不一致；② 登录页/布局/标题/locale 仍出现“图灵软件工厂”；③ 缺少智善橙主题 + BaseStatusTag 6 语义 + 5 分类色 + base-modal-sm/md/lg + base-form-grid-1/2/3/4 的统一验收页；④ overrides zod 4.6.6 下 form-ui 6 处 `from 'zod'` 类型不兼容；oxfmt/stylelint/eslint 模板与样式规则需同时满足 |
+| 证据 | PDD §9/§10；`@base/theme/src/index.css`、`src/tokens.ts`；`layouts/auth.vue` 等；EVD-176（4 张截图 + theme-walkthrough-report.json） |
+| 影响 | 运营后台主题换智善橙、品牌文案替换、新增 AdminThemePreview 与 Playwright 走查；form-ui zod/v3 兼容；pnpm-workspace catalog 调整（新增 axe-core/playwright、删除未用 xlsx）；分类色 `--base-tone-purple` 保留（非品牌色） |
+| 建议 | ① 主题色阶改橙阶 50~950（500 #ff883d、600 #f0742a、active #e6732b、hover #ff9a57），阴影/渐变同步暖橙；② 品牌文案统一为“智善心理在线/运营管理平台”，水印同步；登录页渐变用深橙阶；③ `brandColors.primary=primary[500]`，`overridesPreferences.theme.colorPrimary` 自动取品牌橙；④ 新增 AdminThemePreview 与 `/zhishan-admin-theme-preview` 路由：橙阶、11 个 BaseStatusTag、base-form-grid-4、三档弹窗（sm/md/lg + 1/2/3 列网格）；⑤ 新增 Playwright 走查脚本输出 4 张截图与报告，断言 primary500/active、11 tags、无紫色、弹窗宽度 640/1040/≥1280、无 page error；⑥ zod/v3 兼容与 form-field 类型桥接，lint 修复与 catalog 调整；⑦ 分类紫色仅作多值分类，不实现完整 CRUD 页（ADR-002 TUR-03） |
+| 状态 | **按建议实施**（2026-12-28，按顺序推进、全部开发完再汇报）；TK-059 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 运营后台品牌主题与 ui-kit 适配完成：智善橙主题/品牌水印/预览页与走查 pass；EVD-176；下一步 TK-060 |
+
+## DCF-033 · M11-TK060 PDD 页面走查与七状态补齐：四端 Web 验收视口截图与原生边界说明（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-033 |
+| 日期 | 2026-12-28 |
+| 类型 | design-acceptance + scope-clarification |
+| 发现 | ① PDD 6.2 要求核心页面覆盖 7 状态，现有 `DesignPreview.vue` 仅 4 屏静态结构、无统一状态展示；② PDD 页面覆盖用户端 PD-U-01~08、咨询师端 PD-C-01~09、运营后台 15 模块与小程序安全区；③ 本仓库无 iOS/Android/HarmonyOS 原生工程，仅有四端 Token 文件与小程序安全区工具，无法产出原生真机截图；④ 任务验收要求“逐页检查表 + 四端关键截图” |
+| 证据 | PDD §4/§5/§6.2/§6.3/§10；`DesignPreview.vue`；EVD-177（4 张截图 + report）；`docs/03-quality/PDD-WALKTHROUGH-001.md` |
+| 影响 | 新增 PddWalkthrough.vue（`/zhishan-pdd-walkthrough`）与 Playwright 走查脚本；新增逐页检查表；四端关键截图明确为 Web 验收页在 390px 手机视口与 1440px 后台视口的视觉验收截图，不冒充原生真机；完整业务 CRUD 页面待接入（ADR-002 §3） |
+| 建议 | ① 新增 PddWalkthrough 验收页：四端切换（用户端/咨询师端/运营后台/小程序端），每端展示关键页面结构 + 7 个状态卡（loading/empty/error/forbidden/submitting/success/readonly）；用户端与小程序 390px 视口、后台 1440px 视口，移动端状态网格 2 列不溢出；② `zhishan-pdd-walkthrough.mjs` 输出 4 张截图与报告，断言四端采集、`end` 参数、每端 7 状态、无横向溢出、无 page error；③ `PDD-WALKTHROUGH-001.md` 逐页检查表，状态列标“已纳入”统一七状态口径，原生实机列标“待原生实现”，后台 CRUD 列标“验收页已覆盖；业务页面待接入”；④ 小程序胶囊/安全区以视口 + Token/安全区基线验收；⑤ 不改既有 DesignPreview 四屏，不伪造原生截图，不改冻结文档 |
+| 状态 | **按建议实施**（2026-12-28，按顺序推进、全部开发完再汇报）；TK-060 实施记录，待猛爷复核 |
+| 负责人 | 设计负责人 |
+| 结论 | PDD 逐页检查表与四端关键截图归档，七状态补齐；EVD-177；下一步 TK-061 |
+
+## DCF-034 · M11-TK061 图灵标准合规审计：verify:turing 静态门禁、ADR-002 豁免与管理端替代实现（2026-12-28，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-034 |
+| 日期 | 2026-12-28 |
+| 类型 | compliance-audit + adr-waiver |
+| 发现 | ① TDD §12 要求 `@PreAuthorize`/`@Log`/`BaseEntity`，但运营后台账号独立存于 `admin_user`/`admin_role`，实际使用 `AdminAuthFilter` + `AdminService.requirePermission`（9 个运行时服务、24 权限点）与 `admin_audit_log`；② 图灵落库规范要求 DDL 写入 `sql/base`/`sql/full`，但业务表由 Flyway `V1..V19` 增量迁移；③ `flowable/task/detail.vue` 存在 `<Modal width="90%" wrap-class-name="base-modal-raw">` 违规；④ `pnpm verify:turing` 不存在；⑤ `sql/base` 部门种子含图灵演示组织；⑥ 运营后台完整 CRUD 页未接入，当前为验收预览页 |
+| 证据 | TDD §12；PDD §9；`AdminAuthFilter.java`、`AdminService.java`、`AdminMapper.java`、`ADR-002-turing-standard-deviations.md`、`TURING-COMPLIANCE-AUDIT-001.md`、EVD-178、`verify-turing.mjs` |
+| 影响 | 新增 `pnpm verify:turing` 并接入 CI m0-smoke frontend job；修复 flowable 弹窗分档；新增 ADR-002（鉴权/审计/BaseEntity 替代实现、Flyway 业务 DDL 路径、验收页范围）与审计报告 TUR-01~05；不改冻结文档/固定枚举/`sql/base`/`sql/full` |
+| 建议 | ① `verify-turing.mjs` 静态检查：46 业务视图禁 `@vben/common-ui`/`@vben-core`、43 `<Modal>` 必须 `base-modal-sm|md|lg` 且无 `:width`、`BasePage` 无 title、19 表单网格/26 vxe-table、9 服务 `requirePermission`（24 权限点）+ `admin_audit_log`、`sql/base`/`sql/full` 含 `sys_menu`、Flyway V1..V19 连续、ADR-002 关键词、Token diff=0；② `detail.vue` Modal 改 `base-modal-lg` 去 width；③ ADR-002 记录偏离与等效性；④ 审计报告 TUR-01/02 豁免闭环、TUR-03 阶段性说明、TUR-04 上线运维前置项、TUR-05 清零；⑤ package.json 加 `verify:turing`，m0-smoke.yml frontend job 追加 `pnpm verify:turing`；⑥ 不改冻结文档与 MATRIX，产出 EVD-178 |
+| 状态 | **按建议实施**（2026-12-28，按顺序推进、全部开发完再汇报）；TK-061 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 图灵标准审计 0 违规，两处偏离经 ADR-002 豁免并由 verify:turing 强制校验；flowable 弹窗违规清零；EVD-178；M11-TK057~061 全部收口 |

@@ -10,4 +10,4 @@ export type {
 
 export * from './use-vben-form';
 // export { default as VbenForm } from './vben-form.vue';
-export * as z from 'zod';
+export * as z from 'zod/v3';

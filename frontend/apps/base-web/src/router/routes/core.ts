@@ -28,6 +28,22 @@ const coreRoutes: RouteRecordRaw[] = [
     component: () => import('#/views/zhishan/DesignPreview.vue'),
     meta: { hideInMenu: true, hideInTab: true, title: '智善心理设计验收页' },
   },
+  {
+    path: '/zhishan-admin-theme-preview',
+    name: 'ZhishanAdminThemePreview',
+    component: () => import('#/views/zhishan/AdminThemePreview.vue'),
+    meta: {
+      hideInMenu: true,
+      hideInTab: true,
+      title: '智善心理运营后台主题验收',
+    },
+  },
+  {
+    path: '/zhishan-pdd-walkthrough',
+    name: 'ZhishanPddWalkthrough',
+    component: () => import('#/views/zhishan/PddWalkthrough.vue'),
+    meta: { hideInMenu: true, hideInTab: true, title: '智善心理PDD页面走查' },
+  },
   /**
    * 根路由
    * 使用基础布局，作为所有页面的父级容器，子级就不必配置BasicLayout。

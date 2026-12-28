@@ -63,10 +63,11 @@
     "test:e2e": "turbo run test:e2e",
     "update:deps": "npx taze -r -w",
     "version": "pnpm exec changeset version && pnpm install --no-frozen-lockfile",
-    "catalog": "pnpx codemod pnpm/catalog"
+    "catalog": "pnpx codemod pnpm/catalog",
+    "verify:turing": "node scripts/verify-turing.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
+    "@axe-core/playwright": "catalog:",
     "@changesets/changelog-github": "catalog:",
     "@changesets/cli": "catalog:",
     "@eslint-community/eslint-plugin-eslint-comments": "catalog:",
@@ -84,7 +85,7 @@
     "@vben/vsh": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
     "@vitejs/plugin-vue-jsx": "catalog:",
-    "axe-core": "^4.14.1",
+    "axe-core": "catalog:",
     "cross-env": "catalog:",
     "cspell": "catalog:",
     "eslint-plugin-better-tailwindcss": "catalog:",

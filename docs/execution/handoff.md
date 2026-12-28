@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M11-TK057~061 文档族基线与 CI 校验、四端 Token 同步、运营后台智善橙主题与 ui-kit 适配、PDD 页面走查与七状态、图灵标准合规审计（EVD-174~178）
   - 1.1.0 | 2026-12-28 | M11-TK056 意见反馈与关于我们（PRD 5.16 / TC-099：反馈提交/投诉建议、反馈记录与进度、关于我们与帮助入口、V19 联系人字段；EVD-173）
   - 1.1.0 | 2026-12-28 | M11-TK055 内容安全与消息留存（TC-041/TC-042/NFR-010/API-SESSION-13：V18 内容安全事件表、危机干预卡片、站外/敏感词拦截与脱敏事件、投诉举报、留存清理；EVD-172）
   - 1.1.0 | 2026-12-28 | M11-TK054 来访管理（API-COUNSELOR-16 / TC-095：列表筛选排序、有服务关系隔离、来访主页、非咨询师 403/无关系 404、VisitorServiceTest + VisitorPersistenceIT，EVD-171）
@@ -39,7 +40,22 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK056 意见反馈与关于我们完成）
+## 当前状态（2026-12-28 · M11-TK057~061 全部完成 / PR #22 收口）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~061，EVD-145~178）完成；**TK-057 文档族基线与 CI 校验 → TK-058 四端 Token 同步 → TK-059 运营后台品牌主题与 ui-kit 适配 → TK-060 PDD 页面走查与七状态 → TK-061 图灵标准合规审计全部落地，M11 任务清单 61/61 收口**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-057~061 提交；证据 EVD-174~178）。
+- TK-057~061 内容：
+  - TK-057 新增 `scripts/verify-doc-baseline.sh`（5 脚本 compile → verify_docs → verify_selfdev → check_matrix draft/frozen 1.1.0 → check_api_contract → verify-tokens → `DOC_BASELINE_PASS`）；docs-check 合并单步；`scripts/verify.sh` 纳入 Token 检查（EVD-174）。
+  - TK-058 新增 `scripts/verify-tokens.py`，按 `design-tokens.json` 校验 SwiftUI/Android/HarmonyOS/MiniProgram/WebCSS 五平台，四端补齐缺失常量，`diff=0`（EVD-175）。
+  - TK-059 运营后台主题由图灵紫换智善橙（500 `#ff883d` / 600 `#f0742a` / active `#e6732b`），品牌文案替换为“智善心理在线/运营管理平台”；新增 `AdminThemePreview.vue` 与 `zhishan-admin-theme-walkthrough.mjs`（4 截图 + 报告，Playwright pass）；form-ui zod/v3 兼容；`pnpm lint` 0/0、typecheck rc=0（EVD-176）。
+  - TK-060 新增 `PddWalkthrough.vue`（四端 × 7 状态）与 `zhishan-pdd-walkthrough.mjs`（4 截图 + 报告），新增 `docs/03-quality/PDD-WALKTHROUGH-001.md` 逐页检查表；明确无原生工程、截图为 Web 验收页对应端视口（EVD-177）。
+  - TK-061 新增 `pnpm verify:turing`（46 视图 / 43 Modal / 26 vxe / 19 表单网格 / 9 服务 24 权限点 / Flyway V1..V19 / Token diff=0）并接入 CI；修复 `flowable/task/detail.vue` 弹窗分档；新增 `ADR-002` 与 `TURING-COMPLIANCE-AUDIT-001.md`（TUR-01~05 闭环）（EVD-178）。
+- 验证（EVD-174~178）：干净库 `./scripts/verify-all.sh` rc=0 → `ALL_DOC_CHECKS_PASS` → L1 548 tests 0 failures/0 errors/0 skips → `API_CONTRACT_PASS`（127/120/30/294+38）→ `L2_CONTRACT_PASS` → `L3_INTEGRATION_PASS`（17 IT / 21 tests）→ `L4_INVARIANTS_PASS: 20/20 项 0 违例` → `VERIFY_ALL_PASS`；`bash scripts/verify-doc-baseline.sh` rc=0；四道文档门禁 rc=0（MATRIX 332 行 0 警告）；`pnpm lint` 0/0、typecheck rc=0、`pnpm verify:turing` pass。
+- 待猛爷拍板：**无强制阻断**（DCF-031~034 已按建议实施待复核；TUR-04 `sql/base` 图灵演示组织种子为上线运维前置项；TUR-03 后台完整 CRUD 页面为阶段性说明）。
+- 边界：不改冻结文档/固定 30 错误码/20 审计动作/`sql/base`/`sql/full`；TK-060 截图为 Web 验收视口不冒充原生真机；TK-061 偏离经 ADR-002 豁免。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-doc-baseline.md、task-M11-tokens.md、task-M11-admin-theme.md、task-M11-pdd-walkthrough.md、task-M11-turing-audit.md；证据：EVD-174~178；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M11-TK056 意见反馈与关于我们完成）
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~056，EVD-145~173）完成；**下一步 TK-057 文档族基线与 CI 校验 → TK-058~061**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-056 提交；证据 EVD-173）。

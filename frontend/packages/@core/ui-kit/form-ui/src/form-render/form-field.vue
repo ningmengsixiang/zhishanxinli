@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { ZodType } from 'zod';
-
 import type {
   FormActions,
   FormFieldProps,
@@ -176,7 +174,8 @@ const fieldRules = computed(() => {
       rules = unwrappedRules;
     }
   }
-  return toTypedSchema(rules as ZodType);
+  // zod v3 兼容 schema 与 @vee-validate/zod 的 v4 类型声明存在版本错位，仅做类型桥接
+  return toTypedSchema(rules as any);
 });
 
 const computedProps = computed(() => {

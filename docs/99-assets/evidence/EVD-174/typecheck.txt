@@ -1,0 +1,4 @@
+
+> base-web@5.7.0 typecheck /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/frontend/apps/base-web
+> vue-tsc --noEmit --skipLibCheck
+

@@ -17,6 +17,7 @@ export class ZsColors {
   static readonly GRADIENT_MID: string = '#FFEFE4';
   static readonly PAGE_BG: string = '#FFFFFF';
   static readonly PAGE_MUTED_BG: string = '#FAFAFA';
+  static readonly CARD_BG: string = '#FFFFFF';
   static readonly INPUT_BG: string = '#F7F7F7';
   static readonly DARK_ACTION: string = '#2B2B2B';
 
@@ -33,6 +34,16 @@ export class ZsColors {
   static readonly SUCCESS: string = '#34C759';
   static readonly INFO: string = '#4A90E2';
   static readonly WARNING: string = '#FF9F43';
+
+  // 金刚区渐变（Bento，仅用户端首页）
+  static readonly BENTO_CONSULT_START: string = '#FF6EB4';
+  static readonly BENTO_CONSULT_END: string = '#FF9AD0';
+  static readonly BENTO_TEST_START: string = '#7C6DFF';
+  static readonly BENTO_TEST_END: string = '#A79BFF';
+  static readonly BENTO_HOTLINE_START: string = '#FFA238';
+  static readonly BENTO_HOTLINE_END: string = '#FFC36B';
+  static readonly BENTO_WIKI_START: string = '#52A6FF';
+  static readonly BENTO_WIKI_END: string = '#8AC5FF';
 }
 
 export class ZsDimens {
@@ -84,5 +95,4 @@ export function zsPrimaryButtonStyle() {
   .height(46)
 }
 
-// bento tokens synced from design-tokens.json
-// #FF6EB4 #FF9AD0 #7C6DFF #A79BFF #FFA238 #FFC36B #52A6FF #8AC5FF
+// bento tokens 已同步为 ZsColors.BENTO_* 常量（与 design-tokens.json 一致）

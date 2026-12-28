@@ -5,7 +5,7 @@ import type {
   ZodNumber,
   ZodString,
   ZodTypeAny,
-} from 'zod';
+} from 'zod/v3';
 
 import { isObject, isString } from '@vben-core/shared/utils';
 

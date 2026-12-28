@@ -56,6 +56,19 @@ public enum ZSRadius {
     public static let sm: CGFloat = 8
     public static let md: CGFloat = 12
     public static let lg: CGFloat = 16
+    public static let pill: CGFloat = 9999
+}
+
+// MARK: - 2.1 金刚区渐变 (Bento Tokens)
+public extension Color {
+    static let zsBentoConsultStart = Color(hex: 0xFF6EB4)
+    static let zsBentoConsultEnd   = Color(hex: 0xFF9AD0)
+    static let zsBentoTestStart    = Color(hex: 0x7C6DFF)
+    static let zsBentoTestEnd      = Color(hex: 0xA79BFF)
+    static let zsBentoHotlineStart = Color(hex: 0xFFA238)
+    static let zsBentoHotlineEnd   = Color(hex: 0xFFC36B)
+    static let zsBentoWikiStart    = Color(hex: 0x52A6FF)
+    static let zsBentoWikiEnd      = Color(hex: 0x8AC5FF)
 }
 
 // MARK: - 3. 字体系统 (Typography)

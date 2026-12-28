@@ -1,0 +1,116 @@
+{
+  "tool": "playwright",
+  "url": "http://127.0.0.1:5778/zhishan-admin-theme-preview",
+  "screenshots": [
+    "01-admin-theme-overview.png",
+    "02-modal-sm.png",
+    "03-modal-md.png",
+    "04-modal-lg.png"
+  ],
+  "tokens": {
+    "primary500": "#ff883d",
+    "primary": "#ff883d",
+    "primaryActive": "#e6732b",
+    "tagCount": 11,
+    "status": [
+      {
+        "text": "正常:正常",
+        "color": "rgb(82, 168, 119)",
+        "background": "color(srgb 0.90502 0.952235 0.925333)",
+        "border": "color(srgb 0.782902 0.890824 0.829333)"
+      },
+      {
+        "text": "信息:信息",
+        "color": "rgb(255, 136, 61)",
+        "background": "color(srgb 1 0.934667 0.89349)",
+        "border": "color(srgb 1 0.850667 0.756549)"
+      },
+      {
+        "text": "注意:注意",
+        "color": "rgb(197, 138, 31)",
+        "background": "color(srgb 0.968157 0.935765 0.87702)",
+        "border": "color(srgb 0.927216 0.853176 0.718902)"
+      },
+      {
+        "text": "风险:风险",
+        "color": "rgb(224, 82, 82)",
+        "background": "color(srgb 0.98298 0.90502 0.90502)",
+        "border": "color(srgb 0.961098 0.782902 0.782902)"
+      },
+      {
+        "text": "中性:中性",
+        "color": "rgb(100, 116, 139)",
+        "background": "color(srgb 0.914902 0.923686 0.936314)",
+        "border": "color(srgb 0.80549 0.825569 0.854431)"
+      },
+      {
+        "text": "特殊:特殊",
+        "color": "rgb(154, 116, 32)",
+        "background": "color(srgb 0.944549 0.923686 0.877569)",
+        "border": "color(srgb 0.873255 0.825569 0.720157)"
+      },
+      {
+        "text": "分类色 1",
+        "color": "rgb(48, 86, 211)",
+        "background": "color(srgb 0.886353 0.907216 0.975843)",
+        "border": "color(srgb 0.740235 0.787922 0.944784)"
+      },
+      {
+        "text": "分类色 2",
+        "color": "rgb(15, 118, 110)",
+        "background": "color(srgb 0.868235 0.924784 0.920392)",
+        "border": "color(srgb 0.698824 0.828078 0.818039)"
+      },
+      {
+        "text": "分类色 3",
+        "color": "rgb(109, 40, 217)",
+        "background": "color(srgb 0.919843 0.881961 0.979137)",
+        "border": "color(srgb 0.816784 0.730196 0.952314)"
+      },
+      {
+        "text": "分类色 4",
+        "color": "rgb(194, 65, 12)",
+        "background": "color(srgb 0.96651 0.895686 0.866588)",
+        "border": "color(srgb 0.923451 0.761569 0.695059)"
+      },
+      {
+        "text": "分类色 5",
+        "color": "rgb(225, 29, 72)",
+        "background": "color(srgb 0.983529 0.875922 0.899529)",
+        "border": "color(srgb 0.962353 0.716392 0.770353)"
+      }
+    ],
+    "pageBackground": "rgb(255, 247, 241)",
+    "bodyBackgroundImage": "radial-gradient(1100px 640px at 88% -8%, rgba(255, 136, 61, 0.16), rgba(0, 0, 0, 0) 60%), radial-gradient(900px 620px at -8% 18%, rgba(255, 136, 61, 0.12), rgba(0, 0, 0, 0) 55%), radial-gradient(1100px 820px at 52% 112%, rgba(250, 180, 132, 0.14), rgba(0, 0, 0, 0) 60%), linear-gradient(rgb(255, 249, 244) 0%, rgb(255, 239, 226) 100%)"
+  },
+  "modalResults": [
+    {
+      "tier": "sm",
+      "wrapClass": "base-modal-sm",
+      "width": 640
+    },
+    {
+      "tier": "md",
+      "wrapClass": "base-modal-md",
+      "width": 1040
+    },
+    {
+      "tier": "lg",
+      "wrapClass": "base-modal-lg",
+      "width": 1296
+    }
+  ],
+  "checks": {
+    "primary500": true,
+    "primary": true,
+    "primaryActive": true,
+    "tagsRendered": true,
+    "noPurpleInStatus": true,
+    "modalSm": true,
+    "modalMd": true,
+    "modalLg": true,
+    "noPageErrors": true
+  },
+  "pageErrors": [],
+  "result": "pass"
+}

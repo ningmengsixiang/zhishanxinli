@@ -35,7 +35,7 @@ export const overridesPreferences = defineOverridesPreferences({
     source: '/home/logo.png',
   },
   copyright: {
-    companyName: '图灵软件工厂',
+    companyName: '智善心理在线',
     companySiteLink: '',
     date: '2026',
     enable: true,

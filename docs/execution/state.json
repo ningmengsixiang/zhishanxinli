@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-28",
   "phase": "development",
-  "milestone": "M11-TK056 意见反馈与关于我们收口（PRD 5.16 / TC-099：反馈提交/反馈记录/关于我们与帮助入口；V19；EVD-173）",
+  "milestone": "M11-TK057~061 全部收口（文档族 baseline/四端 Token/运营后台智善橙主题/PDD 走查七状态/图灵标准审计；EVD-174~178）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -39,7 +39,7 @@
   "blockers": [],
   "next_action": [
     "可选：人类签署、生产级 E2E 与外部审计",
-    "持续维护"
+    "持续维护；待猛爷复核 DCF-031~034"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 173,
+  "evd_count": 178,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "acd1c32",
   "acceptance_snapshot": {
@@ -209,7 +209,7 @@
   },
   "prs_open": {
     "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
-    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检 + M11-TK052 性能冒烟与安全自检 + M11-TK053 运营管理端端到端验收与回归 + M11-TK054 来访管理 + M11-TK055 内容安全与消息留存 + M11-TK056 意见反馈与关于我们"
+    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检 + M11-TK052 性能冒烟与安全自检 + M11-TK053 运营管理端端到端验收与回归 + M11-TK054 来访管理 + M11-TK055 内容安全与消息留存 + M11-TK056 意见反馈与关于我们 + M11-TK057 文档族基线与 CI 校验 + M11-TK058 四端 Token 同步 + M11-TK059 运营后台品牌主题与 ui-kit 适配 + M11-TK060 PDD 走查七状态 + M11-TK061 图灵标准审计"
   },
   "s2_foundation": {
     "date": "2026-12-27",
@@ -778,7 +778,7 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK057 文档族基线与 CI 校验：文档头 / 编号 / 追溯 / 契约 / Token 检查（原 §13.7 T-90-01，改号 T-91-01）",
+  "current_step": "M11-TK057~061 全部完成；PR #22 最终推送与 CI 验证",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
@@ -791,7 +791,12 @@
     "M11-TK053-admin-acceptance",
     "M11-TK054-visitors",
     "M11-TK055-content-safety",
-    "M11-TK056-feedback"
+    "M11-TK056-feedback",
+    "M11-TK057-doc-baseline",
+    "M11-TK058-tokens",
+    "M11-TK059-admin-theme",
+    "M11-TK060-pdd-walkthrough",
+    "M11-TK061-turing-audit"
   ],
   "m11_catalog_content": {
     "task": "TK-045",
@@ -1143,5 +1148,39 @@
       "l4": "20/20 PASS 0 violations"
     },
     "task_card": "docs/execution/task-M11-feedback.md"
+  },
+  "m11_doc_baseline": {
+    "status": "done",
+    "evd": "EVD-174",
+    "dcf": "DCF-031",
+    "artifact": "scripts/verify-doc-baseline.sh"
+  },
+  "m11_token_sync": {
+    "status": "done",
+    "evd": "EVD-175",
+    "dcf": "DCF-031",
+    "artifact": "scripts/verify-tokens.py",
+    "detail": "TOKEN_CONSISTENCY_PASS diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS"
+  },
+  "m11_admin_theme": {
+    "status": "done",
+    "evd": "EVD-176",
+    "dcf": "DCF-032",
+    "artifact": "AdminThemePreview.vue / zhishan-admin-theme-walkthrough.mjs",
+    "detail": "智善橙主题 primary500=#ff883d active=#e6732b；Playwright pass"
+  },
+  "m11_pdd_walkthrough": {
+    "status": "done",
+    "evd": "EVD-177",
+    "dcf": "DCF-033",
+    "artifact": "PddWalkthrough.vue / PDD-WALKTHROUGH-001.md",
+    "detail": "四端 × 7 状态；Web 验收视口截图"
+  },
+  "m11_turing_audit": {
+    "status": "done",
+    "evd": "EVD-178",
+    "dcf": "DCF-034",
+    "artifact": "verify-turing.mjs / ADR-002 / TURING-COMPLIANCE-AUDIT-001.md",
+    "detail": "TURING_STANDARD_PASS views=46 modals=43 vxe=26 grid=19 permissionCodes=24 migrations=19 tokenDiff=0"
   }
 }

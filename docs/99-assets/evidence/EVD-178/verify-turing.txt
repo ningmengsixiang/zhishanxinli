@@ -1,0 +1,5 @@
+
+> turing-single-admin@5.7.0 verify:turing /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/frontend
+> node scripts/verify-turing.mjs
+
+TURING_STANDARD_PASS: views=46 modals=43 vxe=26 grid=19 permissionCodes=24 migrations=19 tokenDiff=0

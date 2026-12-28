@@ -4,27 +4,27 @@
  * 对 @vben 主题变量的覆写见文件后半部分。
  */
 :root {
-  /* 主色:图灵紫(品牌主题色) */
-  --base-primary-50: #f5f3ff;
-  --base-primary-100: #ede9fe;
-  --base-primary-200: #ddd6fe;
-  --base-primary-300: #c4b5fd;
-  --base-primary-400: #a78bfa;
-  --base-primary-500: #8b5cf6;
-  --base-primary-600: #7c3aed;
-  --base-primary-700: #6d28d9;
-  --base-primary-800: #5b21b6;
-  --base-primary-900: #4c1d95;
-  --base-primary-950: #2e1065;
-  --base-primary: var(--base-primary-600);
-  --base-primary-hover: #8b5cf6;
-  --base-primary-active: var(--base-primary-700);
+  /* 主色:智善橙(品牌主题色 design-tokens.json color.brand.primary=#FF883D) */
+  --base-primary-50: #fff7f1;
+  --base-primary-100: #ffefe4;
+  --base-primary-200: #ffd9c0;
+  --base-primary-300: #fab484;
+  --base-primary-400: #f39b63;
+  --base-primary-500: #ff883d;
+  --base-primary-600: #f0742a;
+  --base-primary-700: #d8621f;
+  --base-primary-800: #b54e18;
+  --base-primary-900: #8e3d14;
+  --base-primary-950: #5e280d;
+  --base-primary: var(--base-primary-500);
+  --base-primary-hover: #ff9a57;
+  --base-primary-active: #e6732b;
 
   /* 辅助色:鎏金 / 铜褐 / 竹青 */
-  --base-gold-100: #f3ead2;
-  --base-gold-300: #dabe7a;
-  --base-gold-500: #c9a55c;
-  --base-gold-700: #8f7339;
+  --base-gold-100: #fbf3da;
+  --base-gold-300: #f0d58f;
+  --base-gold-500: #e3b64a;
+  --base-gold-700: #9a7420;
   --base-gold: var(--base-gold-500);
   --base-bronze: #8c6b3f;
   --base-bamboo: #4c7a67;
@@ -77,17 +77,17 @@
   --base-radius-card: 26px;
 
   /* 阴影 */
-  --base-shadow-sm: 0 1px 4px rgb(76 29 149 / 8%);
-  --base-shadow-md: 0 4px 10px rgb(124 58 237 / 12%);
-  --base-shadow-lg: 0 12px 28px rgb(76 29 149 / 14%);
+  --base-shadow-sm: 0 1px 4px rgb(230 115 43 / 8%);
+  --base-shadow-md: 0 4px 10px rgb(240 116 42 / 12%);
+  --base-shadow-lg: 0 12px 28px rgb(230 115 43 / 14%);
   --base-shadow-card:
-    0 6px 24px rgb(91 33 182 / 8%), 0 1px 3px rgb(91 33 182 / 5%);
-  --base-shadow-card-hover: 0 14px 32px rgb(91 33 182 / 13%);
-  --base-shadow-menu-active: 0 2px 12px rgb(124 58 237 / 28%);
+    0 6px 24px rgb(230 115 43 / 8%), 0 1px 3px rgb(230 115 43 / 5%);
+  --base-shadow-card-hover: 0 14px 32px rgb(230 115 43 / 13%);
+  --base-shadow-menu-active: 0 2px 12px rgb(240 116 42 / 28%);
 
   /* 门户页背景渐变(项目主题底色,门户页复用) */
-  --base-portal-bg-start: #f3eefe;
-  --base-portal-bg-end: #e9e2fd;
+  --base-portal-bg-start: #fff7f1;
+  --base-portal-bg-end: #ffe9d9;
 
   /* 后台布局留白(卡片式布局间距) */
   --base-layout-gap: 26px;
@@ -105,20 +105,20 @@ html:not(.dark) body {
   background:
     radial-gradient(
       1100px 640px at 88% -8%,
-      rgb(139 92 246 / 16%),
+      rgb(255 136 61 / 16%),
       transparent 60%
     ),
     radial-gradient(
       900px 620px at -8% 18%,
-      rgb(139 92 246 / 12%),
+      rgb(255 136 61 / 12%),
       transparent 55%
     ),
     radial-gradient(
       1100px 820px at 52% 112%,
-      rgb(167 139 250 / 14%),
+      rgb(250 180 132 / 14%),
       transparent 60%
     ),
-    linear-gradient(180deg, #f7f5fd 0%, #efeafd 100%);
+    linear-gradient(180deg, #fff9f4 0%, #ffefe2 100%);
   background-attachment: fixed;
 }
 
@@ -140,8 +140,8 @@ html:not(.dark) header.bg-header {
   border: none;
   border-radius: var(--base-radius-2xl);
   box-shadow:
-    0 6px 24px rgb(91 33 182 / 10%),
-    0 1px 3px rgb(91 33 182 / 6%);
+    0 6px 24px rgb(230 115 43 / 10%),
+    0 1px 3px rgb(230 115 43 / 6%);
   backdrop-filter: blur(14px);
 }
 
@@ -170,7 +170,7 @@ html:not(.dark) aside.light > .bg-sidebar {
   border-radius: var(--base-radius-2xl);
 }
 
-/* 底部折叠/固定按钮:去底色,hover 浅蓝 */
+/* 底部折叠/固定按钮:去底色,hover 浅橙 */
 html:not(.dark) aside.light > .bg-sidebar > .absolute.bottom-2 {
   color: var(--base-muted);
   background: transparent;
@@ -281,8 +281,8 @@ html:not(.dark) aside.light ~ .flex-1 main.bg-background-deep {
 
 /**
  * 菜单项配色(app-design 工作台):
- * 默认文字 #42506B(--base-ink-2),hover 浅蓝底 #F2F7FE + 蓝字,
- * 激活态蓝色渐变 pill + 白字 + 四周柔和投影。
+ * 默认文字 #42506B(--base-ink-2),hover 浅橙底 #FFF7F1 + 品牌橙字,
+ * 激活态品牌橙渐变 pill + 白字 + 四周柔和投影。
  * 选择器带 html:not(.dark) 提高优先级(框架 .vben-menu.is-light 同为 0,2,0,
  * dev 下 SFC 样式后注入会胜出),确保渐变/hover/圆角变量真正生效。
  */
@@ -314,7 +314,7 @@ html:not(.dark) .vben-menu.is-light .vben-sub-menu-content {
   right: 2.5rem;
 }
 
-/* 折叠态:激活的父级菜单(渐变底)图标/文字改白色,避免蓝图标落在蓝渐变上看不清 */
+/* 折叠态:激活的父级菜单(渐变底)图标/文字改白色,避免深色图标落在橙渐变上看不清 */
 html:not(.dark)
   .vben-menu.is-light.is-collapse
   .vben-sub-menu.is-active
@@ -371,7 +371,7 @@ html:not(.dark) .vben-tabs-content .tab-item:not(.is-active):hover {
 
 html:not(.dark) .vben-tabs-content .tab-item.is-active {
   background: #fff;
-  box-shadow: 0 2px 10px rgb(91 33 182 / 12%);
+  box-shadow: 0 2px 10px rgb(230 115 43 / 12%);
 }
 
 html:not(.dark) .vben-tabs-content .tab-item.is-active * {

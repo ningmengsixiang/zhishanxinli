@@ -1,0 +1,13 @@
+{
+  "source": "智善心理在线_设计系统与UI_Kit规范/tokens_and_code/design-tokens.json",
+  "platforms": [
+    "SwiftUI",
+    "Android",
+    "HarmonyOS",
+    "MiniProgram",
+    "WebCSS"
+  ],
+  "diff": 0,
+  "problems": [],
+  "result": "pass"
+}

@@ -48,6 +48,7 @@ page {
   --zs-space-md: 24rpx;
   --zs-space-lg: 32rpx;
   --zs-space-xl: 40rpx;
+  --zs-space-xxl: 48rpx;
 
   background-color: var(--zs-bg-page);
   color: var(--zs-text-body);

@@ -16,13 +16,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Syntax check validators
-        run: python3 -c "import sys; [compile(open(f, encoding='utf-8').read(), f, 'exec') for f in sys.argv[1:]]" docs/verify_docs.py docs/verify_selfdev.py docs/03-quality/tools/check_matrix.py
-      - name: Legacy document structural check (153 checks)
-        run: python3 docs/verify_docs.py
-      - name: Self-development documentation system check
-        run: python3 docs/verify_selfdev.py
-      - name: Acceptance matrix — draft rules
-        run: python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage draft --version 1.1.0
-      - name: Acceptance matrix — frozen-rule preflight (not a freeze)
-        run: python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs docs --stage frozen --version 1.1.0
+      - name: Document family baseline (headers / IDs / traceability / API contract / tokens)
+        run: bash scripts/verify-doc-baseline.sh

@@ -1,4 +1,4 @@
-import type { ZodRawShape } from 'zod';
+import type { ZodRawShape } from 'zod/v3';
 
 import type { ComputedRef } from 'vue';
 
@@ -10,7 +10,13 @@ import { createContext } from '@vben-core/shadcn-ui';
 import { isString, mergeWithArrayOverride, set } from '@vben-core/shared/utils';
 
 import { useForm } from 'vee-validate';
-import { object, ZodIntersection, ZodNumber, ZodObject, ZodString } from 'zod';
+import {
+  object,
+  ZodIntersection,
+  ZodNumber,
+  ZodObject,
+  ZodString,
+} from 'zod/v3';
 const getDefaultsForSchema = (_schema: unknown): Record<string, any> => ({});
 
 type ExtendFormProps = VbenFormProps & { formApi?: ExtendedFormApi };
