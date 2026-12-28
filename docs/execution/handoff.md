@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-28
 changelog:
+  - 1.1.0 | 2026-12-28 | M9 在线测评完成（TK-039，EVD-156）
   - 1.1.0 | 2026-12-28 | M8 通知中心完成（TK-038，EVD-155）
   - 1.1.0 | 2026-12-28 | M7 钱包完成（TK-036~037，EVD-154）
   - 1.1.0 | 2026-12-28 | M6 倾听完成（TK-032~035，EVD-153）
@@ -21,7 +22,17 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M8 通知中心完成）
+## 当前状态（2026-12-28 · M9 在线测评完成）
+
+- 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + M8 通知中心 + **M9 在线测评**，EVD-145~156）完成；**下一步内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
+- 分支：`feat/S1-persistence`（在 PR #22 上追加 M9 提交；证据 EVD-156）。
+- M9 内容（TK-039）：`assessment/`（`AssessmentController`：GET `/api/v1/app/assessments`、GET `/api/v1/app/assessments/{id}`、POST `/api/v1/app/assessment-orders`、POST `/api/v1/app/assessment-orders/{id}/submit`；`OnlineAssessmentService` 列表 `cursor=n:<offset>` PAGE_SIZE=20 仅 PUBLISHED、详情题目不下发 score + 免责声明 + 当前用户 `myOrder` 断点/报告；创建订单校验 assessmentId/channel WECHAT·ALIPAY，同用户同测评 IN_PROGRESS 复用 `reused=true`，否则本地直接支付受理置 IN_PROGRESS + paid_at + ASM/ASMPAY 单号；submit 支持 map/list answers 累积保存断点（IN_PROGRESS、progress、currentQuestion=n+1，如 20/96→21），答完 SUM 计分 + result_template 分级生成报告（totalScore/maxScore/level/interpretation/suggestions/disclaimer/helpEntry 12356 与 120·110）并 COMPLETED，重复提交幂等 alreadyCompleted=true，非本人 403，状态冲突 409）；`V11__zhishan_assessment.sql`（assessment_definition / assessment_question uk(assessment_id,seq) / assessment_order uk order_no·payment_no + 用户/测评/状态索引 + 预置 2 个演示测评 990/1990 分各 3 题）；`ZhishanAssessmentConfiguration`；`AssessmentMapper`。
+- 验证（EVD-156）：`./scripts/verify-all.sh` → `VERIFY_ALL_PASS`；全量 78 类 478 tests 0 failures；L3 Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1 + Assessment 1/1（11 个 IT 共 15 tests）；契约 127 ops / 120 api_ids / 30 error codes / 294 映射 + 38 豁免（未新增错误码）。
+- 待猛爷拍板：**无**（DCF-013 已按建议实施并在 decisions.md 登记，待复核；open_dcf 为空）。
+- 边界：API-ASSESS-01/02/03 为 index-only-draft，字段与断点保存/恢复口径按 DCF-013（复用 submit 部分答案，不新增 op）；本地直接受理支付（不接外部支付回调）；预置 2 个测评由 V11 写入，运营端上下架/题库归 TK-045；题目不下发 score。
+- 状态文件：docs/execution/state.json；任务卡：task-M9-assessment.md；证据：EVD-156；日志：dev-log-2026-12-28.md。
+
+## 历史快照（2026-12-28 · M8 通知中心完成）
 
 - 进度：主线按 `docs/execution/plan-next-phase-2026-12-27.md` 推进：PR #21、PR #22（S1–S4 + M2 订单/支付/退款 + M3-IM 会话与消息 + M4 在线服务运行时 + M5 评价 + M6 倾听 + M7 钱包 + **M8 通知中心**，EVD-145~155）完成；**下一步测评（TK-039）→ 内容（TK-040）→ 管理端（TK-041~050）→ E2E/合规（TK-051~061）**。
 - 分支：`feat/S1-persistence`（在 PR #22 上追加 M8 提交；证据 EVD-155）。
