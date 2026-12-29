@@ -1,0 +1,13 @@
+.gallery-page { min-height: 100vh; background: var(--zs-bg-page-muted); padding-bottom: 64rpx; }
+.gallery-hero { background: linear-gradient(180deg, #FFE1CB 0%, #FFEFE3 55%, #FFF7F1 100%); padding-bottom: 40rpx; }
+.gallery-hero__body { padding: 16rpx 32rpx 0; display: flex; flex-direction: column; gap: 8rpx; }
+.gallery-hero__eyebrow { font-size: 20rpx; letter-spacing: 2rpx; color: var(--zs-brand-primary); font-weight: 700; }
+.gallery-hero__title { font-size: var(--zs-font-display); line-height: 64rpx; font-weight: 800; color: var(--zs-text-primary); }
+.gallery-hero__subtitle { font-size: var(--zs-font-body); color: var(--zs-text-secondary); }
+.gallery-hero__search { margin-top: 20rpx; }
+.gallery-content { padding: 24rpx 32rpx 0; display: flex; flex-direction: column; gap: 40rpx; }
+.gallery-section { display: flex; flex-direction: column; gap: 16rpx; }
+.gallery-section__title { font-size: var(--zs-font-h2); font-weight: 800; color: var(--zs-text-primary); margin-top: 8rpx; }
+.gallery-gap { height: 16rpx; }
+.gallery-row { display: flex; flex-direction: column; gap: 16rpx; }
+.gallery-row--wrap { flex-direction: row; flex-wrap: wrap; gap: 12rpx; align-items: center; }

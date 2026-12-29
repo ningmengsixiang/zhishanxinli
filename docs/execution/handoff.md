@@ -443,3 +443,11 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 展示页：`智善心理在线_设计系统与UI_Kit规范_v2.2.html`（由 `scripts/build-design-system-html.py` 生成），暖桃渐变 Hero + 6 张关键原稿 + 3 页 16 热点拆解 + 取色 / 字体 / 12 组组件还原 + 26 组图册筛选灯箱 + 多端 / 后台；复发布 `app_17mx1etqk2c`，release `7724738267116358865` finished。
 - 校验：`DESIGN_SYSTEM_VERIFY_PASS checks=328`；`TOKEN_CONSISTENCY_PASS diff=0`；`DOC_BASELINE_PASS`；`API_CONTRACT_PASS`；`verify_docs PASS 153`；`verify_selfdev PASS`；`check_matrix 332 行 0 警告`；Playwright 桌面 47 图 0 裂图 / 0 报错、26 组、16 热点、筛选 10 组、灯箱可开；移动端 390 无横向溢出；证据 `docs/99-assets/evidence/EVD-184/`。
 - 下一步：猛爷复核 v2.2 展示页并按需指示是否按同一设计图基准继续改造管理端 / 小程序实际页面；DCF-031~039 待复核；未改冻结文档 / 接口 / 数据库 / 业务代码。
+
+## 2026-12-29 最新：设计系统 v2.3 全端原生 UI Kit（EVD-185 / DCF-040）
+
+- 现状：设计系统 v2.3.0 已锁定全端原生语言与原生 UI Kit —— iOS Swift + UIKit（`tokens_and_code/iOSUIKit/` Swift Package，模拟器编译通过）、Android Kotlin + 原生 View/XML（`AndroidUIKit/` Gradle 库 `zhishan-uikit`，`assembleDebug` 通过）、HarmonyOS ArkTS + ArkUI（`ZhishanComponents.ets` 全量组件，无 SDK 未编译）、小程序原生 26 个组件 + `pages/design-system-gallery/index` 总览页、Web 管理端保持 Vue 3 + AntD + vxe-table。
+- 规范：01–05 + README 升 v2.3.0，新增 `06_原生UI_Kit组件开发规范（Native_UIKit_Implementation）.md`；`design-tokens.json` 升 2.3.0 色值不变；旧 `SwiftUI/`、`Android/` 已删除；`verify-tokens.py` / `verify-design-system.py` 已改新路径与新组件计数。
+- 校验：`TOKEN_CONSISTENCY_PASS diff=0 platforms=iOS-UIKit,Android-View,HarmonyOS-ArkUI,MiniProgram-Native,WebCSS`；`DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26`；iOS `BUILD SUCCEEDED`；Android `BUILD SUCCESSFUL`；小程序 26 组件 JS / JSON / 引用校验通过；`verify_docs PASS`、`verify_selfdev PASS`、`check_matrix 332 行 0 警告`；证据 `docs/99-assets/evidence/EVD-185/`。
+- 未验证：HarmonyOS 无 SDK 未编译；小程序未在微信开发者工具内实际编译（需猛爷重新编译后打开 `pages/design-system-gallery/index` 查看）；iOS / Android 仅库构建通过，未跑界面截图 / 真机。
+- 下一步：猛爷复核 v2.3 文档与组件总览；在微信开发者工具预览小程序 UIKit 总览页；按需把 `iOSUIKit` / `AndroidUIKit` 接入业务原生工程，并在 DevEco Studio 补鸿蒙编译与真机验收。

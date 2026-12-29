@@ -1,8 +1,10 @@
 # 智善心理在线 — 品牌与视觉设计系统（Brand & Visual Design System）
 
-> **文档版本**：v2.2.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS（SwiftUI）、Android（Jetpack Compose）、HarmonyOS（ArkUI）、微信/支付宝小程序（原生 WXML/WXSS/TS）、运营管理端 Web（Vue 3 + Ant Design Vue + vxe-table）
+> **文档版本**：v2.3.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS（Swift + UIKit）、Android（Kotlin + 原生 View/XML）、HarmonyOS（ArkTS + ArkUI）、微信/支付宝小程序（原生 WXML/WXSS/JS）、运营管理端 Web（Vue 3 + Ant Design Vue + vxe-table）
 >
 > **视觉基准**：项目根目录 `智善心理/` 的 255 张页面设计图（用户端 App 91 / 用户端小程序 71 / 咨询师端 93），逐页清单见 `assets/mockup_manifest.json`，可视化对照见 `智善心理在线_设计系统与UI_Kit规范_v2.2.html`。
+>
+> **原生技术栈（v2.3.0 锁定）**：各端均使用自身原生语言与系统 UI Kit，不用跨端框架替代 —— iOS 使用 Swift 5.9 + UIKit；Android 使用 Kotlin + Android View 体系（XML / 自定义 View，不使用 Compose）；HarmonyOS 使用 ArkTS + ArkUI；小程序使用原生 WXML/WXSS/JS；运营管理端继续使用 Vue 3 + Ant Design Vue + vxe-table。
 >
 > 本文档是「智善心理在线」品牌视觉与设计 Token 的最高权威；所有端实现必须以 `tokens_and_code/design-tokens.json` 为唯一 Token 源，不得在业务代码中硬编码规范外色值、字号、圆角和阴影。
 
@@ -134,8 +136,8 @@
 
 | 平台 | 中文 | 数字与英文 |
 | --- | --- | --- |
-| iOS SwiftUI | `PingFang SC` | `SF Pro Display`（`.monospacedDigit()`） |
-| Android Compose | `Noto Sans SC` | `Roboto`（`fontFeatureSettings = "tnum"`） |
+| iOS Swift + UIKit | `PingFang SC` / `UIFont.systemFont` | `SF Pro Display`（`monospacedDigitSystemFont`） |
+| Android 原生 View | `Noto Sans SC` / `sans-serif` | `Roboto`（`fontFeatureSettings = "tnum"`） |
 | HarmonyOS ArkUI | `HarmonyOS Sans SC` | 系统等宽数字特性 |
 | 小程序 | `-apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif` | `font-variant-numeric: tabular-nums` |
 | Web 后台 | `-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif` | `font-variant-numeric: tabular-nums` |
@@ -240,3 +242,4 @@
 - **v2.0.0（2026-12-29）**：建立品牌与视觉设计系统，补齐色彩无障碍对比度、字体、间距、圆角、阴影、动效、图标与 Token 规则。
 - **v2.1.0（2026-12-29）**：启用 2026-12-29 官方 Logo（金色圆环 + 浅橙 / 深橙花瓣拥抱造型），替换旧版双翼图形；新增 PNG 导出、App 图标、源图归档、各端落地规范与校验；品牌色值不变。
 - **v2.2.0（2026-12-29）**：以 `智善心理/` 255 张页面设计图为唯一视觉基准，新增 §1.2 设计图基准；按设计图像素重新校准页头渐变（`#FFE1CB/#FFEFE3`）、金刚区四组渐变、登录页渐变与主色 `#FF883D`；新增咨询师端 `bg.counselorData #F1F6FF`、`bg.counselorEarnings #FFF8F4`、`semantic.workOnline #55CD79` Token；标题字重 600 → 700；页边距按实测收口为 12pt；重做展示页 v2.2。
+- **v2.3.0（2026-12-29）**：锁定各端原生技术栈（Swift + UIKit / Kotlin + Android View / ArkTS + ArkUI / 原生小程序），Token 色值不变；新增 `06_原生UI_Kit组件开发规范` 与全量原生 UI Kit 实现。

@@ -1,0 +1,9 @@
+<view class="zs-bento-grid">
+  <view wx:for="{{list}}" wx:key="title" class="zs-bento-card zs-bento-card--{{item.key}}" data-index="{{index}}" bindtap="onTap">
+    <view class="zs-bento-card__text">
+      <text class="zs-bento-card__title">{{item.title}}</text>
+      <text class="zs-bento-card__subtitle">{{item.subtitle}}</text>
+    </view>
+    <text class="zs-bento-card__glyph">{{item.glyph}}</text>
+  </view>
+</view>

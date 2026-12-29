@@ -1,0 +1,35 @@
+<resources>
+    <declare-styleable name="ZsButton">
+        <attr name="zsStyle" format="enum">
+            <enum name="primary" value="0" />
+            <enum name="outline" value="1" />
+            <enum name="dark" value="2" />
+            <enum name="ghost" value="3" />
+            <enum name="small" value="4" />
+            <enum name="link" value="5" />
+        </attr>
+        <attr name="zsAccessible" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="ZsTagView">
+        <attr name="zsTagType" format="enum">
+            <enum name="specialty" value="0" />
+            <enum name="verified" value="1" />
+            <enum name="signature" value="2" />
+            <enum name="success" value="3" />
+            <enum name="warning" value="4" />
+            <enum name="danger" value="5" />
+            <enum name="info" value="6" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="ZsStatusView">
+        <attr name="zsStatusKind" format="enum">
+            <enum name="loading" value="0" />
+            <enum name="empty" value="1" />
+            <enum name="error" value="2" />
+            <enum name="forbidden" value="3" />
+            <enum name="submitting" value="4" />
+            <enum name="success" value="5" />
+            <enum name="readonly" value="6" />
+        </attr>
+    </declare-styleable>
+</resources>

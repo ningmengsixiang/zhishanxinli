@@ -1,6 +1,6 @@
 # 智善心理在线 — 多端差异化适配规范（Cross-Platform Spec）
 
-> **文档版本**：v2.2.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS / Android / HarmonyOS / 微信（支付宝）小程序 / 运营管理端 Web
+> **文档版本**：v2.3.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS / Android / HarmonyOS / 微信（支付宝）小程序 / 运营管理端 Web
 >
 > 本规范定义各端**原生 UI Kit 基线 + 品牌设计体系**的落地方案。原则：**原生交互遵循平台系统规范，视觉语言遵循品牌 Token，组件命名遵循 `ZS` 体系**。
 >
@@ -12,13 +12,13 @@
 
 | 端 | 技术栈（原生语言） | 必须遵循的原生 UI 基线 | 品牌落地方式 |
 | --- | --- | --- | --- |
-| 用户端 / 咨询师端 iOS | Swift 5.9+ / SwiftUI | Apple Human Interface Guidelines、UIKit/SwiftUI 控件、SF Symbols（仅系统图标可用，功能图标用品牌 SVG） | 使用 `ZhishanUIKit.swift` 的 Color/Font/Spacing/Radius 与 `ZS*` 组件 |
-| 用户端 / 咨询师端 Android | Kotlin / Jetpack Compose + Material 3 | Material Design 3：Scaffold、TopAppBar、NavigationBar、MaterialTheme、系统返回手势 | 通过 `ZhishanTheme.kt` 设置 `lightColorScheme` 与 `ZsColors/ZsTypography`，`Zs*` 组件封装 Material 3 |
-| 用户端 / 咨询师端 HarmonyOS | ArkTS / ArkUI | HarmonyOS Design：Navigation、Tabs、List、Button、系统安全区与返回手势 | 使用 `ZhishanTokens.ets` 与 `ZhishanComponents.ets` 的 `Zs*` 组件 |
-| 微信 / 支付宝小程序 | 原生 WXML + WXSS + TypeScript/JavaScript（不使用 uni-app/Taro） | 微信小程序设计指南与 WeUI 交互规范：自定义导航栏避让胶囊、`tabBar` 原生配置、`scroll-view`、`safe-area-inset-bottom` | 引入 `zhishan-tokens.wxss`，使用 `components/zs-*` 原生自定义组件 |
+| 用户端 / 咨询师端 iOS | Swift 5.9+ / **UIKit**（纯 UIKit，不使用 SwiftUI） | Apple Human Interface Guidelines、`UIViewController/UIView/UIButton/UITextField/UIScrollView`、SF Symbols（仅系统图标可用，功能图标用品牌 SVG） | 引入 `tokens_and_code/iOSUIKit/` Swift Package，使用 `UIColor.zs*`、`UIFont` Token 与 `ZS*` 原生 UIView/UIControl 组件 |
+| 用户端 / 咨询师端 Android | Kotlin / **Android 原生 View 体系 + XML 布局**（不使用 Jetpack Compose） | Android Design / Material 组件基线：`AppCompatActivity`、`View`、`LinearLayout/FrameLayout/RecyclerView`、系统返回手势与 `WindowInsets` | 引入 `tokens_and_code/AndroidUIKit/`（`zhishan-uikit` 库），使用 `ZsColors/ZsDimens` 与 `Zs*` 自定义 View |
+| 用户端 / 咨询师端 HarmonyOS | ArkTS / **ArkUI** | HarmonyOS Design：Navigation、Tabs、List、Button、系统安全区与返回手势 | 使用 `ZhishanTokens.ets` 与 `ZhishanComponents.ets` 的 `Zs*` 组件 |
+| 微信 / 支付宝小程序 | 原生 WXML + WXSS + JavaScript（不使用 uni-app/Taro） | 微信小程序设计指南与 WeUI 交互规范：自定义导航栏避让胶囊、`tabBar` 原生配置、`scroll-view`、`safe-area-inset-bottom` | 引入 `styles/zhishan-tokens.wxss`，使用 `miniprogram/components/zs-*` 共 26 个原生自定义组件；总览页 `pages/design-system-gallery/index` |
 | 运营管理端 Web | Vue 3 + TypeScript + Ant Design Vue + vxe-table（图灵标准） | 图灵后台规范：白底内容区、无页面标题、操作条左对齐、`base-modal-sm/md/lg`、`base-form-grid-1/2/3/4`、主表 vxe-table、`BaseStatusTag` | 以 `zhishan-tokens.css` 作为 CSS 变量层，映射 AntD theme token 与 admin-ui.css；禁止直接使用图灵紫 |
 
-> **明确边界**：当前仓库已有运营管理端完整业务代码与微信小程序原生原型（`miniprogram/`）；iOS / Android / HarmonyOS 原生工程尚未创建，本设计系统提供**可直接拷入原生工程的 Token 与参考 UI Kit 组件代码**，不冒充已在真机运行的业务页面。
+> **明确边界**：当前仓库已有运营管理端完整业务代码与微信小程序原生业务代码（`miniprogram/`，含 26 个原生组件与 UIKit 总览页）；iOS / Android / HarmonyOS 提供**可直接集成到原生工程的 Token 与 UI Kit 组件库**：`iOSUIKit/`（Swift Package，Xcode 模拟器编译通过）、`AndroidUIKit/`（Gradle 库，`assembleDebug` 构建通过）、`HarmonyOS/`（ArkTS 组件源码，本机暂无鸿蒙 SDK 未编译）。三端业务原生工程尚未创建，不冒充已在真机运行的业务页面。
 
 ---
 
@@ -26,8 +26,8 @@
 
 | 平台 | 设计稿 375pt 对应 | 单位 | 换算规则 | 实现说明 |
 | --- | --- | --- | --- | --- |
-| iOS SwiftUI | 375pt | pt | 1:1 | 设计稿数值直接作为 pt；支持 Dynamic Type（`Font.system`） |
-| Android Compose | 360–412dp | dp / sp | 设计稿 pt ≈ dp | 间距用 `dp`，字体用 `sp`；`fontScale` 放大至 1.3 倍不截断 |
+| iOS UIKit | 375pt | pt | 1:1 | 设计稿数值直接作为 pt；使用 `UIFont` + Dynamic Type（`UIFontMetrics`） |
+| Android 原生 View | 360–412dp | dp / sp | 设计稿 pt ≈ dp | 间距用 `dp`（`ZsDimens.*.dp`），字体用 `sp`；`fontScale` 放大至 1.3 倍不截断 |
 | HarmonyOS ArkUI | 360–412vp | vp / fp | 设计稿 pt ≈ vp | 间距用 `vp`，字体用 `fp`；使用 `expandSafeArea` 处理安全区 |
 | 小程序 | 750rpx | rpx | 1pt = 2rpx | 设计稿数值 ×2；胶囊按钮/底部安全区用 `env(safe-area-inset-*)` |
 | Web 后台 | 1440px | px | 1pt = 1px（后台密度） | 控件高 32px，卡片内边距 24px，表格行高 44px |
@@ -43,15 +43,15 @@
 
 ## 3. 安全区与系统区域
 
-### 3.1 iOS SwiftUI
-- 顶部使用 `NavigationStack` 或自定义 `ZSNavBar` 时，内容避开状态栏/灵动岛：`safeAreaInset(edge: .top)` / `.ignoresSafeArea(edges: .top)` 仅用于暖桃渐变背景。
-- 底部吸底栏使用 `.safeAreaInset(edge: .bottom)`，底部预留 `34pt` Home Indicator 安全区。
-- 页面使用 `ScrollView` + 键盘避让（`ignoresSafeArea(.keyboard)` 不作用于输入栏）。
+### 3.1 iOS Swift + UIKit
+- 顶部使用 `UINavigationController` 或自定义 `ZSNavBar` 时，内容避开状态栏/灵动岛：使用 `safeAreaLayoutGuide` / `additionalSafeAreaInsets`，仅让暖桃渐变背景视图延伸到屏幕顶部。
+- 底部吸底栏约束到 `view.safeAreaLayoutGuide.bottomAnchor`，底部预留 Home Indicator 安全区（约 34pt）。
+- 页面使用 `UIScrollView`/`UITableView` + `keyboardLayoutGuide` 做键盘避让，输入栏不贴键盘遮挡。
 
-### 3.2 Android Compose
-- 使用 `Scaffold` + `WindowInsets.systemBars` / `WindowInsets.navigationBars`；不要手写固定状态栏高度。
-- 底部 `NavigationBar` 自动处理手势导航条 inset；吸底按钮使用 `Modifier.navigationBarsPadding()`。
-- 输入页使用 `Modifier.imePadding()` + `WindowInsets.ime`。
+### 3.2 Android 原生 View（Kotlin + XML）
+- 使用 `AppCompatActivity` + `WindowCompat.setDecorFitsSystemWindows(window, false)`，通过 `ViewCompat.setOnApplyWindowInsetsListener` 读取 `WindowInsetsCompat.Type.systemBars()`；不要手写固定状态栏高度。
+- 底部导航使用原生 `BottomNavigationView` 或 `ZsTabBar` 并应用 `navigationBars` inset；吸底按钮使用 `ViewCompat.setOnApplyWindowInsetsListener` 添加底部 padding。
+- 输入页监听 `WindowInsetsCompat.Type.ime()`，软键盘弹起时为表单容器增加底部 padding。
 
 ### 3.3 HarmonyOS ArkUI
 - 页面根容器使用 `expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])` 仅扩展背景，交互控件保持在安全区内。
@@ -115,16 +115,16 @@
 
 ## 6. 品牌 Token 到各端原生 Theme 的映射
 
-### 6.1 iOS SwiftUI
-- `Color.zsPrimary` = `brand.primary`；`Color.zsPrimaryPressed` = `brand.primaryPressed`；`Color.zsPrimaryAccessible` = `stateColor.primaryAccessible`。
-- `ZSFont.display/h1/h2/h3/body/sub/caption/price` = `typography.*`。
-- `ZSSpacing` / `ZSRadius` / `ZSShadow` / `ZSMotion` / `ZSSize` / `ZSZIndex` / `ZSOpacity`。
-- 组件样式通过 `ButtonStyle` / `ViewModifier` 封装，业务页面不直接写颜色常量。
+### 6.1 iOS Swift + UIKit
+- `UIColor.zsPrimary` = `brand.primary`；`.zsPrimaryPressed` = `brand.primaryPressed`；`.zsPrimaryAccessible` = `stateColor.primaryAccessible`；全部颜色通过 `UIColor(zsHex:)` 从 `ZSTokens.swift` 读取。
+- `ZSFont.display/h1/h2/h3/body/sub/caption/price` = `typography.*`（`UIFont.systemFont(ofSize:weight:)`）。
+- `ZSSpacing` / `ZSRadius` / `ZSLineHeight` / `ZSShadow` / `ZSMotion` / `ZSSize` / `ZSZIndex` / `ZSOpacity` / `ZSIcon`。
+- 组件使用 `UIButton` / `UILabel` / `UITextField` / `UIView` / `UIControl` 原生控件封装，业务页面不直接写颜色常量。
 
-### 6.2 Android Compose（Material 3）
-- `ZhishanTheme()` 内部使用 `lightColorScheme(primary = ZsColors.primary, onPrimary = Color.White, surface = ZsColors.cardBg, onSurface = ZsColors.textPrimary, error = ZsColors.priceRed)`；**禁用 Material You 动态取色**（`dynamicColor = false`），保证品牌一致。
-- `ZsColors`、`ZsTypography`、`ZsDimens`、`ZsShadows`、`ZsMotion`、`ZsSizes`、`ZsZIndex` 与 JSON 一一对应。
-- Material 3 原生组件（`Button`、`OutlinedButton`、`FilterChip`、`Card`、`OutlinedTextField`、`NavigationBar`）通过 `CompositionLocal` 读取 `LocalZsColors/LocalZsTypography`。
+### 6.2 Android 原生 View（Kotlin + XML）
+- `ZsColors` 提供 `Int` ARGB 颜色（`0xFFFF883D.toInt()`），组件通过 `setTextColor` / `setBackgroundColor` / `GradientDrawable` 应用；不使用 Compose `Color` 或 MaterialTheme。
+- `ZsDimens`（`SpaceXs…SpaceXxl` / `RadiusXs…RadiusPill` / `Font*`）、`ZsOpacity`、`ZsSizes`、`ZsIcon` 与 `design-tokens.json` 一一对应；尺寸换算由 `Context.zsDp()` / `Context.zsSp()` 完成。
+- 原生控件（`TextView`、`EditText`、`ImageView`、`LinearLayout`、`FrameLayout`、`RecyclerView`、`Switch`）承载系统交互与无障碍，`Zs*` 自定义 View 负责品牌视觉与业务语义。
 
 ### 6.3 HarmonyOS ArkUI
 - `ZsColors` 颜色常量映射 `design-tokens.json`；`ZsDimens` 提供 spacing/radius/typography/sizes。
@@ -133,8 +133,9 @@
 
 ### 6.4 小程序原生 WXSS
 - `zhishan-tokens.wxss` 在 `app.wxss` 中 `@import`；所有颜色使用 `--zs-*` CSS 变量。
-- 自定义组件 `components/zs-*`：`zs-button`、`zs-tag`、`zs-card`、`zs-price`、`zs-search-bar`、`zs-state-view`；组件属性使用 properties 而不是外部覆盖样式。
-- 使用 `styleIsolation: 'apply-shared'` 或 `addGlobalClass` 使全局 Token 生效；避免内联硬编码色值。
+- 自定义组件 `components/zs-*` 共 26 个：基础 14 个（button/tag/card/price/search-bar/state-view/nav-bar/tab-bar/skeleton/progress/avatar/input/switch-row/segmented-tabs）与业务 12 个（test-option/counselor-card/listener-card/guarantee-bar/bento-grid/category-grid/guide-bar/data-card/quick-grid/order-card/chat-bubble/split-action-bar）；组件属性使用 properties 而不是外部覆盖样式。
+- 组件自身在 `index.wxss` `@import "../../styles/zhishan-tokens.wxss"`，确保自定义组件样式隔离下 Token 变量仍可用；避免内联硬编码色值。
+- 预览页：`miniprogram/pages/design-system-gallery/index` 覆盖 26 个组件与全部变体，可在微信开发者工具中直接编译查看。
 
 ### 6.5 Web 运营管理端
 - `frontend/apps/base-web/src/styles/zhishan-tokens.css` 是所有后台 CSS 变量的唯一入口；`admin-ui.css` 逐步替换为 `var(--zs-*)`。
@@ -149,8 +150,8 @@
 
 | 端 | 推荐资产 | 工程落位 | 规格与说明 |
 | --- | --- | --- | --- |
-| iOS SwiftUI | `zhishan-logo-mark.png` 导出 @1x/@2x/@3x 或 PDF 矢量 | `Assets.xcassets/BrandLogo.imageset`、`AppIcon.appiconset` | 登录页 / 关于页图形标 36–44pt；导航栏 24–28pt；AppIcon 用 `zhishan-app-icon.png` 1024×1024 |
-| Android Compose | `zhishan-logo-mark.png` 导出 drawable-mdpi~xxxhdpi 或 VectorDrawable | `res/drawable/`、`res/mipmap-anydpi-v26/` | 使用 `painterResource(R.drawable.ic_zhishan_logo)` + `Image`；深色底用 white 版 |
+| iOS UIKit | `zhishan-logo-mark.png` 导出 @1x/@2x/@3x 或 PDF 矢量 | `Assets.xcassets/BrandLogo.imageset`、`AppIcon.appiconset` | 登录页 / 关于页图形标 36–44pt；导航栏 24–28pt；AppIcon 用 `zhishan-app-icon.png` 1024×1024 |
+| Android 原生 View | `zhishan-logo-mark.png` 导出 drawable-mdpi~xxxhdpi 或 VectorDrawable | `res/drawable/`、`res/mipmap-anydpi-v26/` | 使用 `painterResource(R.drawable.ic_zhishan_logo)` + `Image`；深色底用 white 版 |
 | HarmonyOS ArkUI | `zhishan-logo-mark.png` / `svg` 放 `resources/base/media/` | `media/zhishan_logo`、`media/zhishan_logo_white` | `Image($r('app.media.zhishan_logo'))`；`objectFit(ImageFit.Contain)` |
 | 微信小程序 | `zhishan-logo-mark.png`（透明底）、`zhishan-logo-horizontal.png` | `miniprogram/assets/logo/` | `<image mode="aspectFit">`；登录页 120rpx 图形标，关于页 128rpx 图形标 / 横版组合 |
 | Web 运营管理端 | `zhishan-logo-mark.svg`（彩色 / 反白）、`zhishan-logo-horizontal.png` | `frontend/apps/base-web/public/brand/`、`public/home/` | 侧边栏 36px 图形标 + 平台名；登录页深色 / 品牌橙背景用反白版；`/home/logo.png` 同步替换为官方图形标 |
@@ -186,3 +187,4 @@
 
 - **v2.1.0（2026-12-29）**：补充官方新 Logo 在五端的落位规范（§6.6）。
 - **v2.2.0（2026-12-29）**：以 255 张页面设计图为基准，新增 §5.1 设计图实测规格，修正咨询师端按钮为 pill、补充浅蓝 / 浅橙数据卡与 3×2 快捷入口、4 项 TabBar、12pt 页边距与胶囊按钮换算；同步五端新增 Token（`bg.counselorData/#F1F6FF`、`bg.counselorEarnings/#FFF8F4`、`semantic.workOnline/#55CD79`）。
+- **v2.3.0（2026-12-29）**：锁定全端原生技术栈：iOS 改 Swift + UIKit、Android 改 Kotlin + 原生 View/XML、HarmonyOS 保持 ArkTS + ArkUI、小程序全量 26 个原生组件 + UIKit 总览页；同步 Token 路径与组件映射。

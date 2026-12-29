@@ -17,7 +17,8 @@
     "pages/orders/orders",
     "pages/order-detail/order-detail",
     "pages/profile/profile",
-    "pages/about/about"
+    "pages/about/about",
+    "pages/design-system-gallery/index"
   ],
   "window": {
     "backgroundTextStyle": "dark",

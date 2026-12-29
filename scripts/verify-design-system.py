@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify Zhishan design system v2.2 completeness across docs, assets, logos, tokens, design mockups and 5 native platforms.
+"""Verify Zhishan design system v2.3 completeness across docs, assets, logos, tokens, design mockups and 5 native platforms.
 
 Checks:
 1. design-tokens.json has all v2 top-level categories and AC-001 baseline colors/spacing/radius.
@@ -47,7 +47,8 @@ for key in [
     "shadow", "motion", "opacity", "zIndex", "size", "icon", "breakpoint",
 ]:
     check(key in tokens, f"tokens missing top-level key: {key}")
-check(tokens.get("meta", {}).get("version") == "2.2.0", "tokens meta.version must be 2.2.0")
+check(tokens.get("meta", {}).get("version") == "2.3.0", "tokens meta.version must be 2.3.0")
+check(tokens.get("meta", {}).get("platforms") == ["iOS-UIKit", "Android-View", "HarmonyOS-ArkUI", "MiniProgram-Native", "Web-Admin"], "tokens meta.platforms must declare native stacks")
 check(tokens["color"]["bg"]["brandGradientStart"]["$value"] == "#FFE1CB", "gradient start must be mockup-sampled #FFE1CB")
 check(tokens["color"]["bg"]["brandGradientMid"]["$value"] == "#FFEFE3", "gradient mid must be mockup-sampled #FFEFE3")
 check(tokens["color"]["bento"]["consultStart"]["$value"] == "#FF7DC2", "bento consult gradient must be mockup-sampled #FF7DC2")
@@ -62,12 +63,13 @@ docs = [
     "03_前端UI_Kit组件库规范（UI_Kit_Components）.md",
     "04_运营管理端UI_Kit规范（Web_Admin_UI_Kit）.md",
     "05_设计系统治理与验收规范（Design_System_Governance）.md",
+    "06_原生UI_Kit组件开发规范（Native_UIKit_Implementation）.md",
 ]
 for d in docs:
     p = DS / d
     t = read(p)
     check(bool(t), f"missing design doc: {d}")
-    check("2.2.0" in t, f"design doc not on v2.2.0: {d}")
+    check("2.3.0" in t, f"design doc not on v2.3.0: {d}")
 
 # Visual ground truth: 255 project design mockups + manifest + v2.2 HTML
 mock_root = ROOT / "智善心理"
@@ -159,9 +161,10 @@ for i in icons:
     check((DS / "assets" / "icons" / f"{i}.svg").exists(), f"missing icon asset: {i}.svg")
 
 # Token text on 5 platforms
-swift = read(DS / "tokens_and_code/SwiftUI/ZhishanUIKit.swift")
-android_theme = read(DS / "tokens_and_code/Android/ZhishanTheme.kt")
-android_comp = read(DS / "tokens_and_code/Android/ZhishanComponents.kt")
+swift = read(DS / "tokens_and_code/iOSUIKit/Sources/ZhishanUIKit/ZSTokens.swift")
+swift_components = "\n".join(p.read_text(encoding="utf-8") for p in (DS / "tokens_and_code/iOSUIKit/Sources/ZhishanUIKit").glob("*.swift"))
+android_theme = read(DS / "tokens_and_code/AndroidUIKit/zhishan-uikit/src/main/java/com/zhishan/uikit/theme/ZsTokens.kt")
+android_comp = "\n".join(p.read_text(encoding="utf-8") for p in (DS / "tokens_and_code/AndroidUIKit/zhishan-uikit/src/main/java/com/zhishan/uikit/widget").glob("*.kt"))
 harmony_tokens = read(DS / "tokens_and_code/HarmonyOS/ZhishanTokens.ets")
 harmony_comp = read(DS / "tokens_and_code/HarmonyOS/ZhishanComponents.ets")
 mini_tokens = read(DS / "tokens_and_code/MiniProgram/zhishan-tokens.wxss")
@@ -174,7 +177,7 @@ for cname in tokens["color"]:
     check(css_name.replace("--zs-color-", "--zs-") in mini_tokens or css_name in mini_tokens or f"--zs-{kebab(cname)}" in mini_tokens, f"MiniProgram tokens missing color {cname}")
 check("CsColor" in android_theme or "ZsColors" in android_theme, "Android theme missing ZsColors")
 check("ZsColors" in harmony_tokens, "Harmony tokens missing ZsColors")
-check("Color(" in swift or "Color." in swift, "SwiftUI missing Color tokens")
+check("UIColor(zsHex:" in swift, "iOS UIKit missing UIColor tokens")
 
 # Extended categories presence per platform (sampling canonical keys)
 samples = {
@@ -237,16 +240,25 @@ for cat, keys in samples.items():
         check(mini_ok, f"MiniProgram tokens likely missing token {cat}.{k}")
 
 # Five platform reference components
-check("struct ZSPrimaryButton" in swift and "struct ZSTag" in swift, "SwiftUI components missing")
-check("fun ZsPrimaryButton" in android_comp and "fun ZsTag" in android_comp, "Android components missing")
+check("final class ZSButton" in swift_components and "final class ZSTagView" in swift_components, "iOS UIKit components missing")
+check("class ZsButton" in android_comp and "class ZsTagView" in android_comp, "Android native View components missing")
 check("struct ZsPrimaryButton" in harmony_comp or "export struct ZsPrimaryButton" in harmony_comp, "Harmony components missing")
 check("export struct ZsTag" in harmony_comp or "struct ZsTag" in harmony_comp, "Harmony tag component missing")
 
-mini_components = ["zs-button", "zs-tag", "zs-card", "zs-price", "zs-search-bar", "zs-state-view"]
+mini_components = [
+    "zs-button", "zs-tag", "zs-card", "zs-price", "zs-search-bar", "zs-state-view",
+    "zs-nav-bar", "zs-tab-bar", "zs-skeleton", "zs-progress", "zs-avatar", "zs-test-option",
+    "zs-counselor-card", "zs-listener-card", "zs-guarantee-bar", "zs-bento-grid",
+    "zs-category-grid", "zs-guide-bar", "zs-data-card", "zs-quick-grid", "zs-order-card",
+    "zs-input", "zs-switch-row", "zs-segmented-tabs", "zs-chat-bubble", "zs-split-action-bar",
+]
 for c in mini_components:
-    d = DS / "tokens_and_code/MiniProgram/components" / c
-    for ext in ("json", "wxml", "wxss", "js"):
-        check((d / f"index.{ext}").exists() and (d / f"index.{ext}").stat().st_size > 0, f"MiniProgram component file missing/empty: {c}/index.{ext}")
+    for base in (DS / "tokens_and_code/MiniProgram/components", ROOT / "miniprogram/components"):
+        d = base / c
+        for ext in ("json", "wxml", "wxss", "js"):
+            check((d / f"index.{ext}").exists() and (d / f"index.{ext}").stat().st_size > 0, f"MiniProgram component file missing/empty: {base.parent.name}/{c}/index.{ext}")
+check((ROOT / "miniprogram/pages/design-system-gallery/index.wxml").exists(), "MiniProgram UIKit gallery page missing")
+check((ROOT / "miniprogram/styles/zhishan-tokens.wxss").read_text(encoding="utf-8") == mini_tokens, "miniprogram/styles/zhishan-tokens.wxss out of sync with design system v2.3 token file")
 
 # Web admin migration checks
 admin_css_path = ROOT / "frontend/apps/base-web/src/views/zhishan/admin/admin-ui.css"

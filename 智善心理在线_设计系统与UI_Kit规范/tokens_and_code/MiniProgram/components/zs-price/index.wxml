@@ -1,1 +1,5 @@
-<view class="zs-price"><text class="zs-price-symbol">¥</text><text class="zs-price-amount">{{amount}}</text><text wx:if="{{suffix}}" class="zs-price-suffix">{{suffix}}</text></view>
+<view class="zs-price zs-price--{{size}}">
+  <text wx:if="{{!isFree}}" class="zs-price__symbol">¥</text>
+  <text class="zs-price__amount">{{isFree ? freeText : amount}}</text>
+  <text wx:if="{{!isFree && suffix}}" class="zs-price__suffix">{{suffix}}</text>
+</view>

@@ -1,0 +1,7 @@
+<view class="zs-nav" style="padding-top: {{statusBarHeight}}px; background: {{background}};">
+  <view class="zs-nav__bar" style="height: {{navHeight}}px; padding-right: {{rightSpace}}px;">
+    <view wx:if="{{showBack}}" class="zs-nav__back" bindtap="onBack" aria-label="返回">‹</view>
+    <view class="zs-nav__title">{{title}}</view>
+    <view class="zs-nav__right" bindtap="onRight">{{rightText}}</view>
+  </view>
+</view>

@@ -1,8 +1,10 @@
 # 智善心理在线 — 前端 UI Kit 组件库规范
 
-> **文档版本**：v2.2.0 ｜ **更新日期**：2026-12-29
+> **文档版本**：v2.3.0 ｜ **更新日期**：2026-12-29
 >
-> 本规范定义品牌设计体系在 **iOS SwiftUI / Android Compose / HarmonyOS ArkUI / 微信小程序原生 / 运营管理端 Web** 五类端的组件清单、变体、状态、尺寸与验收标准。
+> 本规范定义品牌设计体系在 **iOS Swift + UIKit / Android Kotlin + 原生 View（XML）/ HarmonyOS ArkTS + ArkUI / 微信小程序原生 WXML/WXSS/JS / 运营管理端 Web** 五类端的组件清单、变体、状态、尺寸与验收标准。
+>
+> **原生实现（v2.3.0）**：全端统一为原生语言 + 原生 UI Kit —— iOS 使用纯 UIKit 自定义 UIView/UIControl；Android 使用 Android View 体系（不使用 Compose）；HarmonyOS 使用 ArkUI 结构体；小程序使用原生自定义组件（不使用 uni-app/Taro）。详细实现与验收见 `06_原生UI_Kit组件开发规范（Native_UIKit_Implementation）.md`。
 >
 > **视觉基准**：`智善心理/` 255 张页面设计图；v2.2.0 按设计图新增首页金刚区 / 分类入口 / TabBar 规范，修正咨询师工作台、咨询师横卡与测评选项尺寸；可视化还原见 `智善心理在线_设计系统与UI_Kit规范_v2.2.html` 第 06 章。原则：**原生组件承担系统交互与无障碍，品牌 UI Kit 负责视觉与业务语义，不允许绕开原生控件自造系统级交互。**
 
@@ -12,10 +14,10 @@
 
 | 端 | 命名规范 | 参考实现位置 |
 | --- | --- | --- |
-| iOS SwiftUI | `ZS*`（如 `ZSPrimaryButton`） | `tokens_and_code/SwiftUI/ZhishanUIKit.swift` |
-| Android Compose | `Zs*` / `Zs*Button()` | `tokens_and_code/Android/ZhishanTheme.kt` + `ZhishanComponents.kt` |
-| HarmonyOS ArkUI | `Zs*` struct | `tokens_and_code/HarmonyOS/ZhishanTokens.ets` + `ZhishanComponents.ets` |
-| 小程序原生 | `<zs-*>` 自定义组件 + `zs-*` 样式类 | `tokens_and_code/MiniProgram/zhishan-tokens.wxss` + `components/zs-*` |
+| iOS Swift + UIKit | `ZS*`（如 `ZSButton` / `ZSTagView` / `ZSCounselorCardView`） | `tokens_and_code/iOSUIKit/`（Swift Package：`ZSTokens.swift` + 组件 Swift 文件） |
+| Android 原生 View | `Zs*` 自定义 View（如 `ZsButton` / `ZsTagView` / `ZsCounselorCardView`） | `tokens_and_code/AndroidUIKit/`（`zhishan-uikit` 模块：`theme/ZsTokens.kt` + `widget/*.kt` + `res/values/attrs.xml`） |
+| HarmonyOS ArkUI | `Zs*` struct / `@Component` | `tokens_and_code/HarmonyOS/ZhishanTokens.ets` + `ZhishanComponents.ets` |
+| 小程序原生 | `<zs-*>` 自定义组件 + `zs-*` 样式类（共 26 个） | `miniprogram/components/zs-*` 与 `tokens_and_code/MiniProgram/components/zs-*` 同步；Token `zhishan-tokens.wxss` |
 | Web 后台 | `Base*`（图灵）+ `admin-*` 业务类 | `frontend/packages/@base/ui-kit` + `views/zhishan/admin/admin-ui.css` |
 
 **组件分层**：`foundation（Token）→ primitives（Button/Tag/Icon/Text）→ composites（Card/Form/Modal/Table）→ business（CounselorCard/OrderCard/Workbench）`。业务页面只使用 primitives/composites/business，不直接写色值。
@@ -209,19 +211,28 @@
 
 ## 7. 多端组件映射表（核心 P0）
 
-| 规范组件 | iOS SwiftUI | Android Compose | HarmonyOS ArkUI | 小程序原生 | Web 后台 |
+| 规范组件 | iOS Swift + UIKit | Android 原生 View | HarmonyOS ArkUI | 小程序原生 | Web 后台 |
 | --- | --- | --- | --- | --- | --- |
-| 按钮 | `ZSPrimaryButton / ZSOutlineButton / ZSSplitActionBar` | `ZsPrimaryButton / ZsOutlineButton / ZsSplitActionBar` | `ZsButton` | `<zs-button type="primary|outline|dark">` | `BaseStatusTag` 同级 AntD `<Button>` + `admin-*` |
-| 标签 | `ZSTagView` | `ZsTag` | `ZsTag` | `<zs-tag type="specialty|verified|signature|status">` | `BaseStatusTag` |
-| 卡片 | `.zsCard()` / `ZSCardModifier` | `ZsCard` | `ZsCard` | `<zs-card>` | `BaseCardPage` / `.admin-card` |
-| 价格 | `ZSPriceText` | `ZsPriceText` | `ZsPriceText` | `<zs-price>` | `.admin-money` + `tabular-nums` |
-| 搜索 | `ZSSearchBar` | `ZsSearchBar` | `ZsSearchBar` | `<zs-search-bar>` | AntD Input.Search / vxe 查询区 |
-| 状态容器 | `ZSStatusView` | `ZsStatusView` | `ZsStatusView` | `<zs-state-view>` | 空态/异常页组件 |
-| 导航栏 | `ZSNavBar` | `ZsTopBar` | `ZsNavBar` | `zs-nav-bar`（胶囊避让） | 后台顶栏/面包屑 |
-| 标签栏 | `ZSTabBar` | `ZsBottomBar` | `ZsTabBar` | `app.json` 原生 `tabBar` | 侧边菜单 |
-| 测评选项 | `ZSTestOptionRow` | `ZsTestOptionRow` | `ZsTestOptionRow` | `<zs-test-option>`（P1） | — |
-| 咨询师卡 | `ZSCounselorCard` | `ZsCounselorCard` | `ZsCounselorCard` | `<zs-counselor-card>`（P1） | 后台表格行 |
-| 倾诉师卡 | `ZSListenerCard` | `ZsListenerCard` | `ZsListenerCard` | `<zs-listener-card>`（P1） | — |
+| 按钮 | `ZSButton / ZSSplitActionBar` | `ZsButton / ZsSplitActionBar` | `ZsButton / ZsSplitActionBar` | `<zs-button type="primary|outline|dark|ghost|link">`、`<zs-split-action-bar>` | `BaseStatusTag` 同级 AntD `<Button>` + `admin-*` |
+| 标签 | `ZSTagView / ZSBadgeView` | `ZsTagView / ZsBadgeView` | `ZsTag / ZsBadge` | `<zs-tag type="specialty|verified|signature|success|warning|danger|info">` | `BaseStatusTag` |
+| 卡片 | `ZSCardView` | `ZsCardView` | `ZsCard` | `<zs-card>` | `BaseCardPage` / `.admin-card` |
+| 价格 | `ZSPriceLabel` | `ZsPriceView` | `ZsPriceText` | `<zs-price>` | `.admin-money` + `tabular-nums` |
+| 搜索 | `ZSSearchBar` | `ZsSearchBar` | `ZsSearchBar` | `<zs-search-bar surface="standard|onGradient">` | AntD Input.Search / vxe 查询区 |
+| 状态容器 | `ZSStatusView / ZSSkeletonView / ZSProgressBar` | `ZsStatusView / ZsSkeletonView / ZsProgressView` | `ZsStatusView / ZsSkeletonBar / ZsProgressBar` | `<zs-state-view>`、`<zs-skeleton>`、`<zs-progress>` | 空态/异常页组件 |
+| 导航栏 | `ZSNavBar` | `ZsNavBar` | `ZsNavBar` | `<zs-nav-bar>`（胶囊避让） | 后台顶栏/面包屑 |
+| 标签栏 | `ZSTabBar` | `ZsTabBar` | `ZsTabBar` | `app.json` 原生 `tabBar` + `<zs-tab-bar>` 预览组件 | 侧边菜单 |
+| 头像 | `ZSAvatarView` | `ZsAvatarView` | `ZsAvatar` | `<zs-avatar>` | 后台用户头像 |
+| 表单 | `ZSInputField / ZSSwitchRow / ZSSegmentedTabs` | `ZsInputView / ZsSwitchRow / ZsSegmentedTabs` | `ZsInputField / ZsSwitchRow / ZsSegmentedTabs` | `<zs-input> / <zs-switch-row> / <zs-segmented-tabs>` | AntD Form / Segmented |
+| 测评选项 | `ZSTestOptionView` | `ZsTestOptionView` | `ZsTestOptionRow` | `<zs-test-option>` | — |
+| 咨询师卡 | `ZSCounselorCardView` | `ZsCounselorCardView` | `ZsCounselorCard` | `<zs-counselor-card>` | 后台表格行 |
+| 倾诉师卡 | `ZSListenerCardView` | `ZsListenerCardView` | `ZsListenerCard` | `<zs-listener-card>` | — |
+| 交易保障 | `ZSGuaranteeBar` | `ZsGuaranteeBar` | `ZsGuaranteeBar` | `<zs-guarantee-bar>` | — |
+| 首页入口 | `ZSBentoGridView / ZSCategoryGridView / ZSGuideBarView` | `ZsBentoGridView / ZsCategoryGridView / ZsGuideBarView` | `ZsBentoGrid / ZsCategoryGrid / ZsGuideBar` | `<zs-bento-grid> / <zs-category-grid> / <zs-guide-bar>` | 工作台卡片 |
+| 咨询师工作台 | `ZSCounselorDataCardView / ZSQuickGridView` | `ZsCounselorDataCardView / ZsQuickGridView` | `ZsCounselorDataCard / ZsQuickGrid` | `<zs-data-card> / <zs-quick-grid>` | KpiCard / ChartCard |
+| 订单 | `ZSOrderCardView` | `ZsOrderCardView` | `ZsOrderCard` | `<zs-order-card>` | 后台表格 / 详情 |
+| 会话 | `ZSChatBubbleView` | `ZsChatBubbleView` | `ZsChatBubble` | `<zs-chat-bubble>` | — |
+
+> 小程序 26 个组件总览见 `miniprogram/pages/design-system-gallery/index`；Android 原生 View 组件总览见 `ZsUIKitGalleryView`；iOS 总览见 `ZSUIKitGalleryViewController`；ArkUI 以 `ZhishanComponents.ets` 导出组件为准。
 
 ---
 
@@ -239,3 +250,4 @@
 
 - **v2.1.0（2026-12-29）**：新增 / 更新 BrandHeader 官方 Logo 规范（§4.8）。
 - **v2.2.0（2026-12-29）**：以 255 张页面设计图为基准，新增 §4.9 首页金刚区 / 分类入口 / TabBar 规范；修正 SplitActionBar 比例（42% / 58%）、倾诉师行动钮 28pt、测评选项高 46pt、咨询师横卡肖像 106×126pt 与数据行 10.5pt、咨询师工作台浅蓝 / 浅橙标题条与 3×2 快捷入口及开关绿 `#55CD79`；配色与 Token 同步 v2.2.0。
+- **v2.3.0（2026-12-29）**：全端切换原生语言与原生 UI Kit（iOS Swift+UIKit、Android View/XML、HarmonyOS ArkUI、小程序原生 26 组件），重写 §7 多端组件映射并新增 `06_原生UI_Kit组件开发规范`；组件 API 与视觉规格向后兼容。

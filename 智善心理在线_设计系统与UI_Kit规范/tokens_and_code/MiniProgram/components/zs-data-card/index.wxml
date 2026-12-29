@@ -1,0 +1,13 @@
+<view class="zs-data-card zs-data-card--{{theme}}">
+  <view class="zs-data-card__head">
+    <text class="zs-data-card__icon">{{icon}}</text>
+    <text class="zs-data-card__title">{{title}}</text>
+  </view>
+  <view class="zs-data-card__metrics">
+    <view wx:for="{{metrics}}" wx:key="title" class="zs-data-card__metric">
+      <text class="zs-data-card__value">{{item.value}}</text>
+      <text class="zs-data-card__label">{{item.title}}</text>
+      <text wx:if="{{item.subtitle}}" class="zs-data-card__sub">{{item.subtitle}}</text>
+    </view>
+  </view>
+</view>

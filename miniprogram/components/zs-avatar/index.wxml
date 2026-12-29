@@ -1,0 +1,5 @@
+<view class="zs-avatar" style="width: {{size}}rpx; height: {{size}}rpx;">
+  <image wx:if="{{src}}" class="zs-avatar__img" src="{{src}}" mode="aspectFill"></image>
+  <text wx:else class="zs-avatar__text" style="font-size: {{size * 0.4}}rpx;">{{initial}}</text>
+  <view wx:if="{{status !== 'none'}}" class="zs-avatar__dot" style="background: {{status === 'online' ? '#55CD79' : '#FF3444'}};"></view>
+</view>

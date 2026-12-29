@@ -1,6 +1,6 @@
 Component({
   properties: {
     text: { type: String, value: '' },
-    type: { type: String, value: 'specialty' },
-  },
+    type: { type: String, value: 'specialty' }
+  }
 });

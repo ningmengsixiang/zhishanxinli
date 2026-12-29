@@ -1,0 +1,16 @@
+<view class="zs-order-card" bindtap="onTap">
+  <view class="zs-order-card__head">
+    <text class="zs-order-card__no">{{order.orderNo}}</text>
+    <text class="zs-order-card__status zs-order-card__status--{{order.statusType || 'info'}}">{{order.status}}</text>
+  </view>
+  <view class="zs-order-card__body">
+    <view class="zs-order-card__meta">
+      <text class="zs-order-card__title">{{order.title}}</text>
+      <text class="zs-order-card__detail">{{order.detail}}</text>
+    </view>
+    <zs-price amount="{{order.price}}" suffix="" size="sm"></zs-price>
+  </view>
+  <view wx:if="{{order.actions && order.actions.length}}" class="zs-order-card__actions">
+    <view wx:for="{{order.actions}}" wx:key="key" class="zs-order-card__action {{item.primary ? 'is-primary' : ''}}" data-key="{{item.key}}" catchtap="onAction">{{item.label}}</view>
+  </view>
+</view>

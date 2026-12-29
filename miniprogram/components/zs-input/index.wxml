@@ -1,0 +1,7 @@
+<view class="zs-input-field {{error ? 'is-error' : ''}}">
+  <view wx:if="{{label}}" class="zs-input-field__label">
+    <text>{{label}}</text><text wx:if="{{required}}" class="zs-input-field__required">*</text>
+  </view>
+  <input class="zs-input-field__control" type="{{password ? 'text' : type}}" password="{{password}}" value="{{value}}" placeholder="{{placeholder}}" placeholder-class="zs-input-field__placeholder" maxlength="{{maxlength}}" bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" />
+  <text wx:if="{{error}}" class="zs-input-field__error">{{error}}</text>
+</view>

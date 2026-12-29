@@ -1,0 +1,13 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-data-card { width: 100%; padding: 28rpx; border-radius: var(--zs-radius-md); box-sizing: border-box; }
+.zs-data-card--blue { background: var(--zs-bg-counselor-data); color: #1E40AF; }
+.zs-data-card--orange { background: var(--zs-bg-counselor-earnings); color: #9A4A1C; }
+.zs-data-card__head { display: flex; align-items: center; gap: 10rpx; margin-bottom: 20rpx; }
+.zs-data-card__icon { font-size: 32rpx; }
+.zs-data-card__title { font-size: var(--zs-font-h3); font-weight: 700; }
+.zs-data-card__metrics { display: flex; }
+.zs-data-card__metric { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.zs-data-card__value { font-size: 44rpx; line-height: 52rpx; font-weight: 800; color: var(--zs-text-primary); }
+.zs-data-card__label { font-size: 22rpx; color: var(--zs-text-secondary); }
+.zs-data-card__sub { font-size: 20rpx; color: var(--zs-text-tertiary); }

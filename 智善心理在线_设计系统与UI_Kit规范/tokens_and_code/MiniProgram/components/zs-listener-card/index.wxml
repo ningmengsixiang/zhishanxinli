@@ -1,0 +1,19 @@
+<view class="zs-listener-card" bindtap="onTap">
+  <view class="zs-listener-card__photo">
+    <image wx:if="{{item.avatar}}" class="zs-listener-card__img" src="{{item.avatar}}" mode="aspectFill"></image>
+    <text wx:else class="zs-listener-card__initial">{{initial}}</text>
+    <text class="zs-listener-card__status {{item.busy ? 'is-busy' : ''}}">{{item.busy ? '忙碌中' : '在线'}}</text>
+  </view>
+  <view class="zs-listener-card__info">
+    <view class="zs-listener-card__row">
+      <text class="zs-listener-card__name">{{item.name}}</text>
+      <zs-tag text="{{item.signature}}" type="signature"></zs-tag>
+    </view>
+    <text class="zs-listener-card__metrics">{{item.responseRate}}响应率 | {{item.services}}服务人次 | {{item.rating}}评分</text>
+    <text class="zs-listener-card__intro">{{item.intro}}</text>
+    <view class="zs-listener-card__bottom">
+      <text class="zs-listener-card__price">¥{{item.price}}/{{item.duration}}</text>
+      <view class="zs-listener-card__call {{item.busy ? 'is-busy' : ''}}" catchtap="onCall" aria-label="拨打">☎</view>
+    </view>
+  </view>
+</view>

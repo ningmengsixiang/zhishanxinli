@@ -1,4 +1,9 @@
-<button class="zs-button {{type === 'primary' && accessible ? 'is-accessible' : ''}} {{type}} {{disabled || loading ? 'is-disabled' : ''}}" hover-class="zs-button-hover" disabled="{{disabled || loading}}" bindtap="onTap">
-  <view wx:if="{{loading}}" class="zs-button-spinner"></view>
-  <text>{{loading ? loadingText : label}}</text>
+<button
+  class="zs-button zs-button--{{type}} {{small ? 'is-small' : ''}} {{accessible && type === 'primary' ? 'is-accessible' : ''}} {{disabled || loading ? 'is-disabled' : ''}}"
+  hover-class="zs-button--hover"
+  disabled="{{disabled || loading}}"
+  bindtap="onTap"
+  aria-label="{{loading ? loadingText : label}}">
+  <view wx:if="{{loading}}" class="zs-button__spinner"></view>
+  <text class="zs-button__label">{{loading ? loadingText : label}}</text>
 </button>

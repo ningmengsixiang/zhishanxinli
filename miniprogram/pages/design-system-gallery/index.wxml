@@ -1,0 +1,110 @@
+<view class="gallery-page">
+  <view class="gallery-hero">
+    <zs-nav-bar title="设计系统 UIKit" show-back="{{true}}" background="transparent" bind:back="onBack"></zs-nav-bar>
+    <view class="gallery-hero__body">
+      <text class="gallery-hero__eyebrow">ZHISHAN DESIGN SYSTEM · v2.3</text>
+      <text class="gallery-hero__title">智善心理在线</text>
+      <text class="gallery-hero__subtitle">原生小程序组件库 · 26 个基础与业务组件</text>
+      <view class="gallery-hero__search">
+        <zs-search-bar value="{{keyword}}" surface="onGradient" placeholder="搜索咨询师、情绪困扰、心理百科" bindinput="onKeywordInput"></zs-search-bar>
+      </view>
+    </view>
+  </view>
+
+  <view class="gallery-content">
+    <view class="gallery-section">
+      <text class="gallery-section__title">01 品牌与内容入口</text>
+      <zs-bento-grid bind:tap="noop"></zs-bento-grid>
+      <view class="gallery-gap"></view>
+      <zs-category-grid bind:tap="noop"></zs-category-grid>
+      <view class="gallery-gap"></view>
+      <zs-guide-bar bind:tap="noop"></zs-guide-bar>
+    </view>
+
+    <view class="gallery-section">
+      <text class="gallery-section__title">02 咨询师与倾诉师卡片</text>
+      <zs-counselor-card item="{{counselor}}" bind:tap="noop"></zs-counselor-card>
+      <view class="gallery-gap"></view>
+      <zs-listener-card item="{{listener}}" bind:tap="noop" bind:call="noop"></zs-listener-card>
+    </view>
+
+    <view class="gallery-section">
+      <text class="gallery-section__title">03 按钮 / 标签 / 价格</text>
+      <view class="gallery-row">
+        <zs-button label="立即预约" bind:tap="noop"></zs-button>
+        <zs-button label="咨询一下" type="outline" bind:tap="noop"></zs-button>
+        <zs-button label="深色操作" type="dark" bind:tap="noop"></zs-button>
+        <zs-button label="次要操作" type="ghost" small="{{true}}" bind:tap="noop"></zs-button>
+        <zs-button label="加载中" loading="{{true}}" bind:tap="noop"></zs-button>
+        <zs-button label="Powered by 智善" type="link" bind:tap="noop"></zs-button>
+      </view>
+      <view class="gallery-row gallery-row--wrap">
+        <zs-tag text="焦虑抑郁" type="specialty"></zs-tag>
+        <zs-tag text="年审" type="verified"></zs-tag>
+        <zs-tag text="暖心倾听" type="signature"></zs-tag>
+        <zs-tag text="已完成" type="success"></zs-tag>
+        <zs-tag text="待支付" type="warning"></zs-tag>
+        <zs-tag text="已取消" type="danger"></zs-tag>
+        <zs-tag text="进行中" type="info"></zs-tag>
+      </view>
+      <view class="gallery-row">
+        <zs-price amount="299" suffix="起"></zs-price>
+        <zs-price amount="0"></zs-price>
+        <zs-price amount="39" suffix="/30分钟" size="sm"></zs-price>
+      </view>
+    </view>
+
+    <view class="gallery-section">
+      <text class="gallery-section__title">04 测评选项 / 表单 / 控件</text>
+      <zs-test-option text="最近两周，我时常感到情绪低落" selected="{{selectedOption === 0}}" value="0" bind:change="onOptionChange"></zs-test-option>
+      <view class="gallery-gap"></view>
+      <zs-test-option text="我很难让自己放松下来" selected="{{selectedOption === 1}}" value="1" bind:change="onOptionChange"></zs-test-option>
+      <view class="gallery-gap"></view>
+      <zs-input label="手机号" required="{{true}}" placeholder="请输入手机号" value=""></zs-input>
+      <zs-input label="验证码" placeholder="请输入验证码" error="验证码不正确"></zs-input>
+      <zs-switch-row title="接收预约提醒" subtitle="服务开始前 30 分钟提醒" checked="{{switchOn}}" bind:change="onSwitchChange"></zs-switch-row>
+      <zs-segmented-tabs items="{{tabs}}" current="{{tabIndex}}" bind:change="onTabChange"></zs-segmented-tabs>
+    </view>
+
+    <view class="gallery-section">
+      <text class="gallery-section__title">05 数据卡片 / 快捷入口 / 订单</text>
+      <zs-data-card></zs-data-card>
+      <view class="gallery-gap"></view>
+      <zs-data-card title="我的收益" icon="¥" theme="orange"></zs-data-card>
+      <view class="gallery-gap"></view>
+      <zs-quick-grid bind:tap="noop"></zs-quick-grid>
+      <view class="gallery-gap"></view>
+      <zs-order-card order="{{order}}" bind:tap="noop" bind:action="noop"></zs-order-card>
+    </view>
+
+    <view class="gallery-section">
+      <text class="gallery-section__title">06 状态 / 加载 / 消息</text>
+      <zs-card>
+        <view class="gallery-row">
+          <zs-avatar name="李明" size="88" status="online"></zs-avatar>
+          <zs-avatar name="小暖" size="72" status="busy"></zs-avatar>
+          <zs-avatar name="智" size="64"></zs-avatar>
+        </view>
+        <view class="gallery-gap"></view>
+        <zs-progress percent="62"></zs-progress>
+        <view class="gallery-gap"></view>
+        <zs-skeleton></zs-skeleton>
+      </zs-card>
+      <view class="gallery-gap"></view>
+      <zs-chat-bubble text="你好，我最近总是睡不好，想找咨询师聊聊。" time="19:02"></zs-chat-bubble>
+      <view class="gallery-gap"></view>
+      <zs-chat-bubble text="你好，我在的。可以先和我说说最近的状态。" mine="{{true}}" time="19:03"></zs-chat-bubble>
+      <view class="gallery-gap"></view>
+      <zs-state-view kind="empty" message="暂时没有符合条件的咨询师" action-text="查看全部" bind:action="noop"></zs-state-view>
+    </view>
+
+    <view class="gallery-section">
+      <text class="gallery-section__title">07 底部栏 / 交易保障</text>
+      <zs-guarantee-bar></zs-guarantee-bar>
+      <view class="gallery-gap"></view>
+      <zs-split-action-bar left-text="咨询一下" right-text="立即预约" bind:left="noop" bind:right="noop"></zs-split-action-bar>
+      <view class="gallery-gap"></view>
+      <zs-tab-bar items="{{tabItems}}" current="{{tabIndex}}" bind:change="onTabChange"></zs-tab-bar>
+    </view>
+  </view>
+</view>

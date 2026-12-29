@@ -1,6 +1,6 @@
 # 智善心理在线 — 运营管理端 UI Kit 规范（Web Admin）
 
-> **文档版本**：v2.2.0 ｜ **更新日期**：2026-12-29 ｜ **技术栈**：Vue 3 + TypeScript + Ant Design Vue + vxe-table + 图灵软件工厂后台规范
+> **文档版本**：v2.3.0 ｜ **更新日期**：2026-12-29 ｜ **技术栈**：Vue 3 + TypeScript + Ant Design Vue + vxe-table + 图灵软件工厂后台规范
 >
 > 本规范把「智善心理在线」品牌 Token 接入运营管理端，确保后台既符合图灵后台交互标准，也保持与用户端/咨询师端/小程序一致的品牌视觉。v2.2.0 同步自 255 张页面设计图校准后的暖桃 / 金刚区 / 咨询师端 Token，主色与后台骨架不变。现有实现：`frontend/apps/base-web/src/views/zhishan/admin/`（15 个真实业务模块）+ `frontend/packages/@base/ui-kit`（图灵基础封装）。
 
@@ -136,3 +136,4 @@
 
 - **v2.1.0（2026-12-29）**：补充品牌 Logo 在后台的落位规范（§3.1）。
 - **v2.2.0（2026-12-29）**：以 255 张设计图校准后的品牌 Token 同步后台 CSS 变量层；补充 `bg.counselorData` / `bg.counselorEarnings` / `semantic.workOnline` 三个实测色及验收项；后台布局与图灵骨架不变。
+- **v2.3.0（2026-12-29）**：设计系统升级至原生全端版本（iOS UIKit / Android View / ArkUI / 原生小程序 / Web 后台），后台技术栈与品牌 Token 保持不变，同步版本号与跨端组件映射。

@@ -1,5 +1,5 @@
 /**
- * 智善心理在线 — 微信/支付宝小程序原生 Design Tokens & 通用样式库 v2.0.0
+ * 智善心理在线 — 微信/支付宝小程序原生 Design Tokens & 通用样式库 v2.2.0
  * 基准：750rpx 满屏宽（1pt = 2rpx）
  * 唯一源：tokens_and_code/design-tokens.json
  */
@@ -15,13 +15,15 @@ page {
   --zs-brand-tint-border: #FAB484;
 
   /* 背景与表面 */
-  --zs-bg-gradient-start: #FFE3CE;
-  --zs-bg-gradient-mid: #FFEFE4;
+  --zs-bg-gradient-start: #FFE1CB;
+  --zs-bg-gradient-mid: #FFEFE3;
   --zs-bg-page: #FFFFFF;
   --zs-bg-page-muted: #FAFAFA;
   --zs-bg-card: #FFFFFF;
   --zs-bg-input: #F7F7F7;
   --zs-bg-dark-action: #2B2B2B;
+  --zs-bg-counselor-data: #F1F6FF;
+  --zs-bg-counselor-earnings: #FFF8F4;
 
   /* 文字与边框 */
   --zs-text-primary: #1E1F23;
@@ -36,12 +38,13 @@ page {
   --zs-semantic-success: #34C759;
   --zs-semantic-info: #4A90E2;
   --zs-semantic-warning: #FF9F43;
+  --zs-semantic-work-online: #55CD79;
 
   /* 状态色 */
   --zs-state-focus-ring: #FF883D;
   --zs-state-primary-accessible: #BD5514;
   --zs-state-hover-bg: #FFF7F1;
-  --zs-state-pressed-bg: #FFEFE4;
+  --zs-state-pressed-bg: #FFEFE3;
   --zs-state-selected-bg: #FFF7F1;
   --zs-state-disabled-bg: #F0F0F0;
   --zs-state-disabled-text: #B3B3B3;
@@ -56,8 +59,8 @@ page {
   --zs-state-chart2: #4A90E2;
   --zs-state-chart3: #34C759;
   --zs-state-chart4: #E3B64A;
-  --zs-state-chart5: #7C6DFF;
-  --zs-state-chart6: #FF6EB4;
+  --zs-state-chart5: #9387FF;
+  --zs-state-chart6: #FF7DC2;
 
   /* 圆角与间距 */
   --zs-radius-xs: 8rpx;
@@ -117,14 +120,14 @@ page {
   --zs-z-toast: 300;
 
   /* 金刚区渐变 */
-  --zs-bento-consult-start: #FF6EB4;
-  --zs-bento-consult-end: #FF9AD0;
-  --zs-bento-test-start: #7C6DFF;
-  --zs-bento-test-end: #A79BFF;
-  --zs-bento-hotline-start: #FFA238;
-  --zs-bento-hotline-end: #FFC36B;
-  --zs-bento-wiki-start: #52A6FF;
-  --zs-bento-wiki-end: #8AC5FF;
+  --zs-bento-consult-start: #FF7DC2;
+  --zs-bento-consult-end: #FF92D4;
+  --zs-bento-test-start: #9387FF;
+  --zs-bento-test-end: #B19BFF;
+  --zs-bento-hotline-start: #FFA647;
+  --zs-bento-hotline-end: #FFBC4C;
+  --zs-bento-wiki-start: #5395FF;
+  --zs-bento-wiki-end: #8DB9FF;
 
   background-color: var(--zs-bg-page);
   color: var(--zs-text-body);
@@ -135,7 +138,7 @@ page {
 
 /* 顶部暖桃渐变背景 */
 .zs-warm-header-bg {
-  background: linear-gradient(180deg, #FFE3CE 0%, #FFEFE4 55%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #FFE1CB 0%, #FFEFE3 55%, #FFFFFF 100%);
 }
 
 /* 标准卡片容器 */

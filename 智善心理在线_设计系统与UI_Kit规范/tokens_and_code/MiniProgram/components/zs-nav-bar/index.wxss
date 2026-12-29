@@ -1,0 +1,7 @@
+@import "../../zhishan-tokens.wxss";
+
+.zs-nav { width: 100%; }
+.zs-nav__bar { display: flex; align-items: center; box-sizing: border-box; }
+.zs-nav__back { width: 88rpx; height: 88rpx; line-height: 84rpx; text-align: center; font-size: 56rpx; color: var(--zs-text-primary); }
+.zs-nav__title { flex: 1; text-align: center; font-size: var(--zs-font-h3); font-weight: 700; color: var(--zs-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zs-nav__right { min-width: 88rpx; height: 88rpx; line-height: 88rpx; text-align: right; font-size: var(--zs-font-body); color: var(--zs-brand-primary); }

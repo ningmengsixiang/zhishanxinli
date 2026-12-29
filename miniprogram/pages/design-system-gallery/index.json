@@ -1,0 +1,31 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "zs-nav-bar": "../../components/zs-nav-bar/index",
+    "zs-search-bar": "../../components/zs-search-bar/index",
+    "zs-button": "../../components/zs-button/index",
+    "zs-tag": "../../components/zs-tag/index",
+    "zs-card": "../../components/zs-card/index",
+    "zs-price": "../../components/zs-price/index",
+    "zs-skeleton": "../../components/zs-skeleton/index",
+    "zs-progress": "../../components/zs-progress/index",
+    "zs-avatar": "../../components/zs-avatar/index",
+    "zs-test-option": "../../components/zs-test-option/index",
+    "zs-counselor-card": "../../components/zs-counselor-card/index",
+    "zs-listener-card": "../../components/zs-listener-card/index",
+    "zs-guarantee-bar": "../../components/zs-guarantee-bar/index",
+    "zs-bento-grid": "../../components/zs-bento-grid/index",
+    "zs-category-grid": "../../components/zs-category-grid/index",
+    "zs-guide-bar": "../../components/zs-guide-bar/index",
+    "zs-data-card": "../../components/zs-data-card/index",
+    "zs-quick-grid": "../../components/zs-quick-grid/index",
+    "zs-order-card": "../../components/zs-order-card/index",
+    "zs-input": "../../components/zs-input/index",
+    "zs-switch-row": "../../components/zs-switch-row/index",
+    "zs-segmented-tabs": "../../components/zs-segmented-tabs/index",
+    "zs-chat-bubble": "../../components/zs-chat-bubble/index",
+    "zs-state-view": "../../components/zs-state-view/index",
+    "zs-tab-bar": "../../components/zs-tab-bar/index",
+    "zs-split-action-bar": "../../components/zs-split-action-bar/index"
+  }
+}

@@ -1,4 +1,8 @@
+@import "../../styles/zhishan-tokens.wxss";
+
 .zs-price { display: inline-flex; align-items: baseline; color: var(--zs-semantic-price); font-weight: 700; font-variant-numeric: tabular-nums; }
-.zs-price-symbol { font-size: var(--zs-font-h3); margin-right: 2rpx; }
-.zs-price-amount { font-size: var(--zs-font-price); line-height: var(--zs-line-price); }
-.zs-price-suffix { font-size: var(--zs-font-caption); margin-left: 2rpx; }
+.zs-price__symbol { font-size: .72em; margin-right: 2rpx; font-weight: 700; }
+.zs-price__amount { font-size: var(--zs-font-price); line-height: var(--zs-line-price); font-weight: 700; }
+.zs-price__suffix { font-size: var(--zs-font-caption); margin-left: 2rpx; }
+.zs-price--sm .zs-price__amount { font-size: var(--zs-font-h3); }
+.zs-price--lg .zs-price__amount { font-size: var(--zs-font-h2); }

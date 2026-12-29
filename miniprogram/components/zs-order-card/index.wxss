@@ -1,0 +1,16 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-order-card { width: 100%; padding: 28rpx; background: var(--zs-bg-card); border-radius: var(--zs-radius-md); box-shadow: var(--zs-shadow-card, 0 4rpx 24rpx rgba(0,0,0,.04)); box-sizing: border-box; }
+.zs-order-card__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18rpx; border-bottom: 1rpx solid var(--zs-border-card); }
+.zs-order-card__no { font-size: var(--zs-font-caption); color: var(--zs-text-tertiary); }
+.zs-order-card__status { font-size: var(--zs-font-sub); font-weight: 700; color: var(--zs-brand-primary); }
+.zs-order-card__status--success { color: var(--zs-semantic-success); }
+.zs-order-card__status--warning { color: var(--zs-semantic-warning); }
+.zs-order-card__status--danger { color: var(--zs-semantic-price); }
+.zs-order-card__body { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0; }
+.zs-order-card__meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8rpx; }
+.zs-order-card__title { font-size: var(--zs-font-h3); font-weight: 700; color: var(--zs-text-primary); }
+.zs-order-card__detail { font-size: var(--zs-font-sub); color: var(--zs-text-secondary); }
+.zs-order-card__actions { display: flex; justify-content: flex-end; gap: 16rpx; padding-top: 8rpx; }
+.zs-order-card__action { height: 60rpx; line-height: 56rpx; padding: 0 28rpx; border-radius: var(--zs-radius-pill); border: 2rpx solid var(--zs-border-card); font-size: var(--zs-font-sub); color: var(--zs-text-body); box-sizing: border-box; }
+.zs-order-card__action.is-primary { border-color: var(--zs-brand-primary); color: var(--zs-brand-primary); }

@@ -1,0 +1,39 @@
+> Task :zhishan-uikit:preBuild UP-TO-DATE
+> Task :zhishan-uikit:preDebugBuild UP-TO-DATE
+> Task :zhishan-uikit:mergeDebugJniLibFolders
+> Task :zhishan-uikit:mergeDebugNativeLibs NO-SOURCE
+> Task :zhishan-uikit:stripDebugDebugSymbols NO-SOURCE
+> Task :zhishan-uikit:checkKotlinGradlePluginConfigurationErrors
+> Task :zhishan-uikit:copyDebugJniLibsProjectAndLocalJars
+> Task :zhishan-uikit:generateDebugResValues
+> Task :zhishan-uikit:generateDebugResources
+> Task :zhishan-uikit:packageDebugResources
+> Task :zhishan-uikit:extractDeepLinksForAarDebug
+> Task :zhishan-uikit:javaPreCompileDebug
+> Task :zhishan-uikit:mergeDebugShaders
+> Task :zhishan-uikit:compileDebugShaders NO-SOURCE
+> Task :zhishan-uikit:generateDebugAssets UP-TO-DATE
+> Task :zhishan-uikit:parseDebugLocalResources
+> Task :zhishan-uikit:packageDebugAssets
+> Task :zhishan-uikit:prepareDebugArtProfile
+> Task :zhishan-uikit:prepareLintJarForPublish
+> Task :zhishan-uikit:generateDebugRFile
+> Task :zhishan-uikit:processDebugManifest
+> Task :zhishan-uikit:writeDebugAarMetadata
+
+> Task :zhishan-uikit:compileDebugKotlin
+w: file:///Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/%E6%99%BA%E5%96%84%E5%BF%83%E7%90%86%E5%9C%A8%E7%BA%BF_%E8%AE%BE%E8%AE%A1%E7%B3%BB%E7%BB%9F%E4%B8%8EUI_Kit%E8%A7%84%E8%8C%83/tokens_and_code/AndroidUIKit/zhishan-uikit/src/main/java/com/zhishan/uikit/widget/ZsHomeViews.kt:72:22 Parameter 'context' is never used
+w: file:///Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/%E6%99%BA%E5%96%84%E5%BF%83%E7%90%86%E5%9C%A8%E7%BA%BF_%E8%AE%BE%E8%AE%A1%E7%B3%BB%E7%BB%9F%E4%B8%8EUI_Kit%E8%A7%84%E8%8C%83/tokens_and_code/AndroidUIKit/zhishan-uikit/src/main/java/com/zhishan/uikit/widget/ZsUIKitGalleryView.kt:74:99 Parameter 'i' is never used, could be renamed to _
+
+> Task :zhishan-uikit:extractDebugAnnotations
+> Task :zhishan-uikit:compileDebugJavaWithJavac NO-SOURCE
+> Task :zhishan-uikit:mergeDebugGeneratedProguardFiles
+> Task :zhishan-uikit:mergeDebugConsumerProguardFiles
+> Task :zhishan-uikit:processDebugJavaRes
+> Task :zhishan-uikit:mergeDebugJavaResource
+> Task :zhishan-uikit:syncDebugLibJars
+> Task :zhishan-uikit:bundleDebugAar
+> Task :zhishan-uikit:assembleDebug
+
+BUILD SUCCESSFUL in 3s
+24 actionable tasks: 24 executed

@@ -1,0 +1,6 @@
+<view class="zs-guarantee-bar">
+  <view class="zs-guarantee-bar__title"><text class="zs-guarantee-bar__icon">✓</text><text>交易保障</text></view>
+  <view class="zs-guarantee-bar__items">
+    <text wx:for="{{items}}" wx:key="*this" class="zs-guarantee-bar__item">{{item}}</text>
+  </view>
+</view>

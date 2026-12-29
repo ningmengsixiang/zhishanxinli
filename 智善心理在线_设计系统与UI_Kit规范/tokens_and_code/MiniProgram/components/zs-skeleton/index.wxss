@@ -1,0 +1,6 @@
+@import "../../zhishan-tokens.wxss";
+
+.zs-skeleton-wrap { display: flex; flex-direction: column; gap: 20rpx; }
+.zs-skeleton__bar { background: var(--zs-state-skeleton); border-radius: 12rpx; animation: zs-skeleton-pulse 1.2s ease-in-out infinite; }
+.zs-skeleton__circle { background: var(--zs-state-skeleton); border-radius: 50%; animation: zs-skeleton-pulse 1.2s ease-in-out infinite; }
+@keyframes zs-skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }

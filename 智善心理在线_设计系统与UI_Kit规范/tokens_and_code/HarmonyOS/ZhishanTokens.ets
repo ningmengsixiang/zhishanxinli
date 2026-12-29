@@ -1,5 +1,5 @@
 /**
- * 智善心理在线 — HarmonyOS (ArkTS / ArkUI) Design Tokens v2.2.0
+ * 智善心理在线 — HarmonyOS (ArkTS / ArkUI) Design Tokens v2.3.0
  * 与 tokens_and_code/design-tokens.json 逐项一致。
  */
 

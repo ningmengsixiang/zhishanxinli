@@ -621,3 +621,17 @@ changelog:
 | 状态 | **按建议实施**（2026-12-29）；待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 设计图 255 张清零核对；checks=328 PASS；Token diff=0；全部文档门禁 PASS；HTML 桌面 / 移动端 0 报错 0 裂图；release `7724738267116358865` finished；EVD-184 |
+
+## DCF-040 · 品牌设计系统 v2.3：全端锁定原生语言与原生 UI Kit，并补齐全量组件（2026-12-29，按猛爷指令推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-040 |
+| 日期 | 2026-12-29 |
+| 类型 | design-system + native-ui-kit + cross-platform |
+| 发现 | ① v2.2 规范与参考实现仍写 iOS SwiftUI / Android Jetpack Compose；② iOS 参考实现是单文件 SwiftUI、Android 是单文件 Compose，不符合「各端用原生语言 + 原生 UI Kit」要求；③ 小程序仅有 6 个组件且设计系统副本与 `miniprogram/` 实际副本不同步（app 侧 Token 停在 v2.0.0、组件 `@import` 路径错误）；④ HarmonyOS 组件未覆盖全部基础 / 业务组件；⑤ 缺少 iOS UIKit 可编译包与 Android 原生 View Gradle 库。 |
+| 建议 | ① 锁定原生技术栈：iOS Swift 5.9 + UIKit（纯 UIKit，不用 SwiftUI）；Android Kotlin + 原生 View/XML（不用 Compose）；HarmonyOS ArkTS + ArkUI；小程序原生 WXML/WXSS/JS（不用 uni-app/Taro）；Web 管理端保持 Vue 3 + AntD + vxe；② 新建 `iOSUIKit/` Swift Package（Token + 基础/业务组件 + Gallery VC）并 `xcodebuild` 编译通过；③ 新建 `AndroidUIKit/` Gradle 库（Token + 原生 View 组件 + attrs/strings + Gallery View）并 `assembleDebug` 通过；④ 重写 HarmonyOS `ZhishanComponents.ets` 为全量组件（无 SDK 仅静态校验，如实标注未编译）；⑤ 小程序端补齐 26 个原生组件（兼顾既有 6 组件 API 兼容）、同步 dss/app 两处目录、修复 Token 副本与 `@import` 路径，并新增 `pages/design-system-gallery/index` 总览页；⑥ Token 升 2.3.0（色值不变，`meta.platforms` 改原生栈），文档 01–05 + README 升 2.3.0 并新增 `06_原生UI_Kit组件开发规范`；旧 `SwiftUI/`、`Android/` 目录删除；⑦ 校验脚本改新路径 / 新版本 / 26 组件计数；不改冻结文档 / 接口 / 数据库 / 业务页面。 |
+| 影响 | 设计系统 v2.3.0：01–06 + README、`design-tokens.json`、`tokens_and_code/{iOSUIKit,AndroidUIKit,HarmonyOS,MiniProgram}/`、`miniprogram/styles/zhishan-tokens.wxss`、`miniprogram/components/zs-*`（26 个）、`miniprogram/pages/design-system-gallery/`、`miniprogram/app.json`、`scripts/verify-tokens.py`、`scripts/verify-design-system.py`、EVD-185、任务卡 `task-design-system-v2.3-native-uikit.md`；未改冻结文档 / 接口 / 数据库 / 业务页面；未触碰微信开发者工具的 `project.config.json` / `project.private.config.json`。 |
+| 状态 | **按猛爷指令实施**（2026-12-29）；待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | `verify-tokens.py` diff=0（iOS-UIKit / Android-View / HarmonyOS-ArkUI / MiniProgram-Native / WebCSS）；`verify-design-system.py` checks=517 docs=6 mini_components=26 PASS；iOS `xcodebuild` BUILD SUCCEEDED；Android `assembleDebug` BUILD SUCCESSFUL；小程序 26 组件 JS 语法 / JSON / 引用校验通过；`DOC_BASELINE` 各项 PASS；HarmonyOS 无 SDK 未编译；EVD-185 |

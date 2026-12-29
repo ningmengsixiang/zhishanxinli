@@ -1,0 +1,7 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-guide-bar { display: flex; align-items: center; gap: 10rpx; width: 100%; height: 84rpx; padding: 0 24rpx; border-radius: var(--zs-radius-md); background: #FFFFFF; border: 2rpx solid var(--zs-brand-tint-border); box-sizing: border-box; }
+.zs-guide-bar__icon { font-size: 32rpx; color: var(--zs-brand-primary); }
+.zs-guide-bar__label { font-size: 26rpx; font-weight: 800; color: var(--zs-brand-primary); white-space: nowrap; }
+.zs-guide-bar__question { flex: 1; min-width: 0; font-size: 27rpx; font-weight: 500; color: var(--zs-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zs-guide-bar__arrow { font-size: 36rpx; color: var(--zs-text-tertiary); }

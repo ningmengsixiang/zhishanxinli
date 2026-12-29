@@ -5,7 +5,7 @@
     <view class="zs-skeleton zs-state-line" style="width: 480rpx;"></view>
   </block>
   <block wx:else>
-    <view class="zs-state-icon">{{icon}}</view>
+    <view class="zs-state-icon zs-state-icon--{{kind}}">{{icon}}</view>
     <view class="zs-state-title">{{title}}</view>
     <view wx:if="{{message}}" class="zs-state-message">{{message}}</view>
     <button wx:if="{{actionText}}" class="zs-state-action" bindtap="onAction">{{actionText}}</button>

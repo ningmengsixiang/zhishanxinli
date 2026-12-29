@@ -1,6 +1,6 @@
 # 智善心理在线 — 设计系统治理与验收规范
 
-> **文档版本**：v2.2.0 ｜ **更新日期**：2026-12-29 ｜ **适用范围**：品牌设计、设计 Token、五端 UI Kit、页面验收、版本发布
+> **文档版本**：v2.3.0 ｜ **更新日期**：2026-12-29 ｜ **适用范围**：品牌设计、设计 Token、五端 UI Kit、页面验收、版本发布
 
 ---
 
@@ -23,8 +23,8 @@
 2. **评审**：设计负责人 + 至少一个客户端/前端负责人确认；涉及无障碍或品牌主色变更须产品负责人确认。
 3. **更新顺序**：
    1) 修改 `tokens_and_code/design-tokens.json`（版本号按 semver：patch/minor/major）；
-   2) 更新 01–04 规范文档与 changelog；
-   3) 更新五端 Token 文件与参考组件代码（SwiftUI / Android / HarmonyOS / MiniProgram / Web CSS）；
+   2) 更新 01–06 规范文档与 changelog；
+   3) 更新五端 Token 文件与原生组件代码（iOS UIKit / Android View / HarmonyOS ArkUI / 小程序原生 / Web CSS）；
    4) 运行 `python3 scripts/verify-tokens.py`、`python3 scripts/verify-design-system.py`；
    5) 更新预览页/截图证据与 `docs/execution` 记录。
 4. **Breaking Change**：删除/重命名 Token 或组件、修改主色/语义色、修改核心组件 API 必须升 major，并提供迁移映射表与一个迭代的兼容期。
@@ -38,16 +38,17 @@
 ├── 03_前端UI_Kit组件库规范（UI_Kit_Components）.md
 ├── 04_运营管理端UI_Kit规范（Web_Admin_UI_Kit）.md
 ├── 05_设计系统治理与验收规范（Design_System_Governance）.md
+├── 06_原生UI_Kit组件开发规范（Native_UIKit_Implementation）.md
 ├── assets/logo/                 # Logo SVG（mark / horizontal / white）+ PNG / App 图标 / 源图归档
 ├── assets/mockup_manifest.json  # 255 张设计图压缩资产清单（关键页 / 裁剪素材 / 26 组图册 URL）
 ├── 智善心理在线_设计系统与UI_Kit规范_v2.2.html  # 以设计图为基准的可视化规范总览页
 ├── assets/icons/                # 24px 线性功能图标 SVG
 └── tokens_and_code/
     ├── design-tokens.json       # 唯一 Token 源
-    ├── SwiftUI/ZhishanUIKit.swift
-    ├── Android/ZhishanTheme.kt + ZhishanComponents.kt
-    ├── HarmonyOS/ZhishanTokens.ets + ZhishanComponents.ets
-    ├── MiniProgram/zhishan-tokens.wxss + components/zs-*
+    ├── iOSUIKit/                # Swift Package：Sources/ZhishanUIKit/ZSTokens.swift + ZS*.swift（纯 UIKit）
+    ├── AndroidUIKit/            # Gradle 库：zhishan-uikit/src/main/java/com/zhishan/uikit/{theme,widget}/（原生 View）
+    ├── HarmonyOS/               # ArkTS：ZhishanTokens.ets + ZhishanComponents.ets
+    ├── MiniProgram/             # zhishan-tokens.wxss + components/zs-*（26 个原生组件）
     └── Web/                     # 与外层 zhishan-tokens.css 同步的 Web 说明
 ```
 
@@ -84,13 +85,14 @@ python3 scripts/verify-tokens.py
 python3 scripts/verify-design-system.py
 ```
 
-- 必须输出 `TOKEN_CONSISTENCY_PASS: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS` 与 `DESIGN_SYSTEM_VERIFY_PASS`；设计图基准校验需覆盖：`智善心理/` 255 张 PNG、manifest 26 组 255 页、HTML 含设计图 URL 与热点拆解。
+- 必须输出 `TOKEN_CONSISTENCY_PASS: diff=0 platforms=iOS-UIKit,Android-View,HarmonyOS-ArkUI,MiniProgram-Native,WebCSS` 与 `DESIGN_SYSTEM_VERIFY_PASS: ... mini_components=26`；设计图基准校验需覆盖：`智善心理/` 255 张 PNG、manifest 26 组 255 页、HTML 含设计图 URL 与热点拆解。
+- iOS 编译验收：`cd tokens_and_code/iOSUIKit && xcodebuild -scheme ZhishanUIKit -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`；Android 构建验收：`cd tokens_and_code/AndroidUIKit && gradle :zhishan-uikit:assembleDebug`；小程序语法验收：`node --check miniprogram/components/*/index.js` 与 `node --check miniprogram/pages/design-system-gallery/index.js`；HarmonyOS 无本地 SDK 时至少静态校验 Token 一致性与组件导出完整性，并在证据中如实标注“未编译”。
 - 修改后台时追加：`pnpm lint`、`pnpm -F base-web typecheck`、`pnpm verify:turing`、`bash scripts/verify-doc-baseline.sh`。
 
 ### 5.2 人工/视觉验收
 
 - [ ] Token 全量覆盖：颜色、状态色、字体字号/行高/字重、间距、圆角、阴影、动效、透明度、层级、尺寸、断点、图标。
-- [ ] 五个端各自原生实现：SwiftUI / Compose / ArkUI / 小程序原生组件 / Web AntD+vxe 均有参考实现或已上线代码。
+- [ ] 五个端各自原生实现：iOS Swift+UIKit / Android Kotlin+原生 View / HarmonyOS ArkUI / 小程序原生 26 组件 / Web AntD+vxe 均有参考实现或已上线代码；不得引入 SwiftUI / Compose / uni-app / Taro。
 - [ ] 七状态（加载/空/错误/无权限/提交中/成功/只读）覆盖。
 - [ ] 无障碍：44pt/48dp/88rpx 触控、AA 对比度、焦点环、键盘、读屏、1.3 倍字体、减弱动效。
 - [ ] 资产包：官方 Logo SVG 三版（mark / horizontal / white）+ PNG 导出、App 图标、24px 线性图标集、插画导出规范。
@@ -105,7 +107,8 @@ python3 scripts/verify-design-system.py
 - 证据目录：`docs/99-assets/evidence/EVD-<编号>/`；执行日志：`docs/execution/dev-log-YYYY-MM-DD.md`；状态：`docs/execution/state.json`；交接：`docs/execution/handoff.md`。
 - 基线 v2.0.0 证据：EVD-180（设计系统与多端原生 UI Kit 完善）。
 - v2.1.0 证据：EVD-183（官方 Logo 更新与多端落地）。
-- 本版（v2.2.0）证据：EVD-184（以 255 张页面设计图为基准重做设计系统、Token 校准与展示页 v2.2）。
+- v2.2.0 证据：EVD-184（以 255 张页面设计图为基准重做设计系统、Token 校准与展示页 v2.2）。
+- 本版（v2.3.0）证据：EVD-185（全端原生语言技术栈锁定、iOS UIKit / Android 原生 View / ArkUI / 小程序 26 组件全量实现与规范同步）。
 
 ---
 
@@ -114,3 +117,4 @@ python3 scripts/verify-design-system.py
 - **v2.0.0（2026-12-29）**：设计系统与多端原生 UI Kit 完善；建立 01–05 规范、Token 扩展与五端参考实现（EVD-180）。
 - **v2.1.0（2026-12-29）**：启用 2026-12-29 官方新 Logo，替换三版 SVG 并新增 PNG / App 图标 / 源图归档；同步品牌规范、多端适配、BrandHeader、管理端 Logo 落位、校验脚本与管理端 / 小程序实际品牌位；Token 色值不变（EVD-183）。
 - **v2.2.0（2026-12-29）**：以 255 张页面设计图为唯一视觉基准，新增设计图基准与取色校准、3 个实测 Token、v2.2 文档修订与可视化总览页重做、校验脚本增加设计图 / manifest / HTML 校验（EVD-184）。
+- **v2.3.0（2026-12-29）**：规范升级为全端原生实现（Swift+UIKit / Kotlin+View / ArkUI / 原生小程序），新增 06 原生实现规范；Token 色值不变，校验脚本升级至新路径与新组件计数（EVD-185）。

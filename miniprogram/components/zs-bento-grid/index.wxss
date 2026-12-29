@@ -1,0 +1,12 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-bento-grid { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 20rpx; }
+.zs-bento-card { width: calc(50% - 10rpx); height: 152rpx; padding: 0 24rpx 0 24rpx; border-radius: var(--zs-radius-md); display: flex; align-items: center; box-sizing: border-box; overflow: hidden; }
+.zs-bento-card--consult { background: linear-gradient(135deg, var(--zs-bento-consult-start), var(--zs-bento-consult-end)); }
+.zs-bento-card--test { background: linear-gradient(135deg, var(--zs-bento-test-start), var(--zs-bento-test-end)); }
+.zs-bento-card--hotline { background: linear-gradient(135deg, var(--zs-bento-hotline-start), var(--zs-bento-hotline-end)); }
+.zs-bento-card--wiki { background: linear-gradient(135deg, var(--zs-bento-wiki-start), var(--zs-bento-wiki-end)); }
+.zs-bento-card__text { flex: 1; display: flex; flex-direction: column; gap: 6rpx; }
+.zs-bento-card__title { font-size: 34rpx; font-weight: 800; color: #FFFFFF; }
+.zs-bento-card__subtitle { font-size: 22rpx; font-weight: 600; color: rgba(255,255,255,.92); }
+.zs-bento-card__glyph { font-size: 72rpx; color: rgba(255,255,255,.86); }

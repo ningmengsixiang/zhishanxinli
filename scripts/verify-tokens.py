@@ -38,10 +38,10 @@ def detect_platform_issues():
     colors, spaces, radii = load_source()
     problems: list[str] = []
 
-    # ---------- SwiftUI ----------
-    swift = (TOKENS_DIR / "SwiftUI" / "ZhishanUIKit.swift").read_text(encoding="utf-8")
+    # ---------- iOS UIKit ----------
+    swift = (TOKENS_DIR / "iOSUIKit" / "Sources" / "ZhishanUIKit" / "ZSTokens.swift").read_text(encoding="utf-8")
     swift_colors = {}
-    for m in re.finditer(r"static let (zs\w+)\s*=\s*Color\(hex:\s*0x([0-9A-Fa-f]{6})\)", swift):
+    for m in re.finditer(r"static let (zs\w+)\s*=\s*UIColor\(zsHex:\s*0x([0-9A-Fa-f]{6})\)", swift):
         swift_colors[m.group(1)] = "#" + m.group(2).upper()
     swift_color_map = {
         "brand.primary": "zsPrimary", "brand.primaryPressed": "zsPrimaryPressed",
@@ -65,11 +65,11 @@ def detect_platform_issues():
         var = swift_color_map[key]
         got = swift_colors.get(var)
         if got != expected:
-            problems.append(f"SwiftUI color {key}: expected {expected}, got {got} ({var})")
+            problems.append(f"iOS-UIKit color {key}: expected {expected}, got {got} ({var})")
     swift_spaces = {m.group(1): float(m.group(2)) for m in re.finditer(r"public static let (\w+): CGFloat\s*=\s*([0-9.]+)", swift)}
     for key, val in spaces:
         if swift_spaces.get(key) != val:
-            problems.append(f"SwiftUI spacing.{key}: expected {val}, got {swift_spaces.get(key)}")
+            problems.append(f"iOS-UIKit spacing.{key}: expected {val}, got {swift_spaces.get(key)}")
     swift_radii = {}
     # radius enum region only
     rb = re.search(r"public enum ZSRadius \{(.*?)\}", swift, re.S)
@@ -78,12 +78,12 @@ def detect_platform_issues():
             swift_radii[m.group(1)] = float(m.group(2))
     for key, val in radii:
         if swift_radii.get(key) != val:
-            problems.append(f"SwiftUI radius.{key}: expected {val}, got {swift_radii.get(key)}")
+            problems.append(f"iOS-UIKit radius.{key}: expected {val}, got {swift_radii.get(key)}")
 
-    # ---------- Android ----------
-    android = (TOKENS_DIR / "Android" / "ZhishanTheme.kt").read_text(encoding="utf-8")
-    android_colors = {m.group(1): "#" + m.group(2).upper() for m in re.finditer(r"val (\w+): Color = Color\(0xFF([0-9A-Fa-f]{6})\)", android)}
-    for m in re.finditer(r"val (zsBento\w+) = Color\(0xFF([0-9A-Fa-f]{6})\)", android):
+    # ---------- Android native View ----------
+    android = (TOKENS_DIR / "AndroidUIKit" / "zhishan-uikit" / "src" / "main" / "java" / "com" / "zhishan" / "uikit" / "theme" / "ZsTokens.kt").read_text(encoding="utf-8")
+    android_colors = {m.group(1): "#" + m.group(2).upper() for m in re.finditer(r"val (\w+): Int = 0xFF([0-9A-Fa-f]{6})\.toInt\(\)", android)}
+    for m in re.finditer(r"val (zsBento\w+): Int = 0xFF([0-9A-Fa-f]{6})\.toInt\(\)", android):
         android_colors[m.group(1)] = "#" + m.group(2).upper()
     android_color_map = {
         "brand.primary": "primary", "brand.primaryPressed": "primaryPressed",
@@ -106,17 +106,17 @@ def detect_platform_issues():
     for key, expected in colors:
         got = android_colors.get(android_color_map[key])
         if got != expected:
-            problems.append(f"Android color {key}: expected {expected}, got {got}")
-    ad_spaces = {m.group(1): float(m.group(2)) for m in re.finditer(r"val (\w+) = ([0-9.]+)\.dp", android)}
+            problems.append(f"Android-View color {key}: expected {expected}, got {got}")
+    ad_spaces = {m.group(1): float(m.group(2)) for m in re.finditer(r"const val (\w+) = ([0-9.]+)f", android)}
     space_name = {"xs": "SpaceXs", "sm": "SpaceSm", "md": "SpaceMd", "lg": "SpaceLg", "xl": "SpaceXl", "xxl": "SpaceXxl"}
     for key, val in spaces:
         if ad_spaces.get(space_name[key]) != val:
-            problems.append(f"Android spacing.{key}: expected {val}, got {ad_spaces.get(space_name[key])}")
-    radius_name = {"xs": "XsShape", "sm": "SmallShape", "md": "CardShape", "lg": "LargeCardShape", "pill": "PillShape"}
-    ad_radii = {m.group(1): float(m.group(2)) for m in re.finditer(r"val (\w+) = RoundedCornerShape\(([0-9.]+)\.dp\)", android)}
+            problems.append(f"Android-View spacing.{key}: expected {val}, got {ad_spaces.get(space_name[key])}")
+    radius_name = {"xs": "RadiusXs", "sm": "RadiusSm", "md": "RadiusMd", "lg": "RadiusLg", "pill": "RadiusPill"}
+    ad_radii = {m.group(1): float(m.group(2)) for m in re.finditer(r"const val (\w+) = ([0-9.]+)f", android)}
     for key, val in radii:
         if ad_radii.get(radius_name[key]) != val:
-            problems.append(f"Android radius.{key}: expected {val}, got {ad_radii.get(radius_name[key])}")
+            problems.append(f"Android-View radius.{key}: expected {val}, got {ad_radii.get(radius_name[key])}")
 
     # ---------- HarmonyOS ----------
     harmony = (TOKENS_DIR / "HarmonyOS" / "ZhishanTokens.ets").read_text(encoding="utf-8")
@@ -219,7 +219,7 @@ def main() -> int:
     problems = detect_platform_issues()
     summary = {
         "source": str(SOURCE.relative_to(ROOT)),
-        "platforms": ["SwiftUI", "Android", "HarmonyOS", "MiniProgram", "WebCSS"],
+        "platforms": ["iOS-UIKit", "Android-View", "HarmonyOS-ArkUI", "MiniProgram-Native", "WebCSS"],
         "diff": len(problems),
         "problems": problems,
         "result": "pass" if not problems else "fail",

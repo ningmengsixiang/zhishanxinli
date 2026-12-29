@@ -2,13 +2,13 @@
   "$schema": "https://tr.designtokens.org/format/",
   "meta": {
     "brand": "智善心理在线",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "updatedAt": "2026-12-29",
     "baseWidthPt": 375,
     "baseWidthRpx": 750,
     "platforms": [
-      "iOS-SwiftUI",
-      "Android-Compose",
+      "iOS-UIKit",
+      "Android-View",
       "HarmonyOS-ArkUI",
       "MiniProgram-Native",
       "Web-Admin"

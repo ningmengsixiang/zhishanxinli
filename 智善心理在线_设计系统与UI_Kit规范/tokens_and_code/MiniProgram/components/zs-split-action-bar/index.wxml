@@ -1,0 +1,4 @@
+<view class="zs-split-action-bar">
+  <view wx:if="{{leftText}}" class="zs-split-action-bar__left" bindtap="onLeft">{{leftText}}</view>
+  <view class="zs-split-action-bar__right" bindtap="onRight">{{rightText}}</view>
+</view>

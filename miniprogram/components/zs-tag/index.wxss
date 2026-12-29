@@ -1,8 +1,10 @@
-.zs-tag { display: inline-flex; align-items: center; padding: 4rpx 14rpx; font-size: var(--zs-font-caption); line-height: var(--zs-line-caption); border-radius: var(--zs-radius-pill); }
-.zs-tag-specialty { background: #fff; color: var(--zs-brand-primary); border: 1rpx solid var(--zs-brand-tint-border); }
-.zs-tag-verified { background: var(--zs-brand-tint-bg); color: var(--zs-brand-primary); border: 1rpx solid var(--zs-brand-tint-border); border-radius: var(--zs-radius-xs); }
-.zs-tag-signature { background: var(--zs-state-info-bg); color: var(--zs-semantic-info); border: 1rpx solid var(--zs-semantic-info); }
-.zs-tag-success { background: var(--zs-state-success-bg); color: var(--zs-semantic-success); }
-.zs-tag-warning { background: var(--zs-state-warning-bg); color: var(--zs-semantic-warning); }
-.zs-tag-danger { background: var(--zs-state-error-bg); color: var(--zs-semantic-price); }
-.zs-tag-info { background: var(--zs-state-info-bg); color: var(--zs-semantic-info); }
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-tag { display: inline-flex; align-items: center; justify-content: center; font-size: var(--zs-font-caption); line-height: 1.3; white-space: nowrap; }
+.zs-tag--specialty { padding: 6rpx 16rpx; border-radius: var(--zs-radius-pill); border: 1rpx solid var(--zs-brand-tint-border); background: #FFFFFF; color: var(--zs-brand-primary); }
+.zs-tag--verified { padding: 4rpx 12rpx; border-radius: var(--zs-radius-xs); border: 1rpx solid var(--zs-brand-tint-border); background: var(--zs-brand-tint-bg); color: var(--zs-brand-primary); }
+.zs-tag--signature { padding: 4rpx 14rpx; border-radius: var(--zs-radius-pill); border: 1rpx solid var(--zs-semantic-info); background: var(--zs-state-info-bg); color: var(--zs-semantic-info); }
+.zs-tag--success { padding: 4rpx 14rpx; border-radius: var(--zs-radius-pill); background: var(--zs-state-success-bg); color: var(--zs-semantic-success); }
+.zs-tag--warning { padding: 4rpx 14rpx; border-radius: var(--zs-radius-pill); background: var(--zs-state-warning-bg); color: var(--zs-semantic-warning); }
+.zs-tag--danger { padding: 4rpx 14rpx; border-radius: var(--zs-radius-pill); background: var(--zs-state-error-bg); color: var(--zs-semantic-price); }
+.zs-tag--info { padding: 4rpx 14rpx; border-radius: var(--zs-radius-pill); background: var(--zs-state-info-bg); color: var(--zs-semantic-info); }
