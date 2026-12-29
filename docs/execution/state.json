@@ -38,7 +38,6 @@
   },
   "blockers": [],
   "next_action": [
-    "待 PR #22 CI 全绿回填 run id",
     "持续维护；待猛爷复核 DCF-031~035"
   ],
   "validations": {
@@ -47,19 +46,19 @@
     "check_matrix_draft": "PASS 332 rows 0 warnings",
     "check_matrix_frozen_preflight": "PASS 332 rows 0 warnings (preflight only, not frozen)",
     "log": "docs/execution/l0-validation-2026-12-17.log",
-    "github_actions_docs_check": "success run 49998828480 (6b30b53)",
-    "github_actions_latest": "acd1c32: docs-check success; m0-smoke success (2026-12-18 check)"
+    "github_actions_docs_check": "success run 52424878780 (02d0e68)",
+    "github_actions_latest": "02d0e68: docs-check success; m0-smoke success run 52424878824"
   },
-  "git_commit": "b9c85794d480e132841008eaea60df70fa2b6dee",
+  "git_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
-  "push_status": "pushed: origin/main = 8e0a984",
-  "remote_sha": "b9c85794d480e132841008eaea60df70fa2b6dee",
+  "push_status": "pushed: origin/feat/S1-persistence = 02d0e68",
+  "remote_sha": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "github_actions": {
-    "run_id": "52341073112",
+    "run_id": "52424878824",
     "conclusion": "success",
-    "head_sha": "b9c85794d480e132841008eaea60df70fa2b6dee",
-    "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52341073112",
-    "checks": "backend/docs/frontend/s1-persistence-it/api-contract 全 pass"
+    "head_sha": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
+    "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52424878824",
+    "checks": "api-contract/docs-check/frontend/backend/s1-persistence-it 全 pass"
   },
   "frozen_at": "2026-12-17",
   "wp2_migration": "executed 2026-12-17: MySQL 8.0.46 temporary instance; 48 tables/490 columns; rollback+re-run OK; log docs/execution/wp2-migration-2026-12-17.log; type heuristic un-reviewed; PII not signed",
@@ -68,7 +67,7 @@
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
   "evd_count": 179,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
-  "github_actions_success_commit": "b9c85794d480e132841008eaea60df70fa2b6dee",
+  "github_actions_success_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "acceptance_snapshot": {
     "date": "2026-12-18",
     "verdict": "不通过（未满足验收条件）",
@@ -779,7 +778,7 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK062 完成；等待 PR #22 提交推送与 CI 全绿回填",
+  "current_step": "M11-TK062 完成；PR #22 CI 全绿（02d0e68：TK-062 + SecurityPerfIT 日志捕获自检确定性修复）；待猛爷复核 DCF-031~035",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
