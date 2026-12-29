@@ -27,13 +27,15 @@ data class ZsColors(
     val tintBg: Color = Color(0xFFFFF7F1),
     val tintBorder: Color = Color(0xFFFAB484),
 
-    val gradientStart: Color = Color(0xFFFFE3CE),
-    val gradientMid: Color = Color(0xFFFFEFE4),
+    val gradientStart: Color = Color(0xFFFFE1CB),
+    val gradientMid: Color = Color(0xFFFFEFE3),
     val pageBg: Color = Color(0xFFFFFFFF),
     val pageMutedBg: Color = Color(0xFFFAFAFA),
     val cardBg: Color = Color(0xFFFFFFFF),
     val inputBg: Color = Color(0xFFF7F7F7),
     val darkAction: Color = Color(0xFF2B2B2B),
+    val counselorData: Color = Color(0xFFF1F6FF),
+    val counselorEarnings: Color = Color(0xFFFFF8F4),
 
     val textPrimary: Color = Color(0xFF1E1F23),
     val textBody: Color = Color(0xFF333333),
@@ -46,12 +48,13 @@ data class ZsColors(
     val success: Color = Color(0xFF34C759),
     val info: Color = Color(0xFF4A90E2),
     val warning: Color = Color(0xFFFF9F43),
+    val workOnline: Color = Color(0xFF55CD79),
 
     // stateColor
     val focusRing: Color = Color(0xFFFF883D),
     val primaryAccessible: Color = Color(0xFFBD5514),
     val hoverBg: Color = Color(0xFFFFF7F1),
-    val pressedBg: Color = Color(0xFFFFEFE4),
+    val pressedBg: Color = Color(0xFFFFEFE3),
     val selectedBg: Color = Color(0xFFFFF7F1),
     val disabledBg: Color = Color(0xFFF0F0F0),
     val disabledText: Color = Color(0xFFB3B3B3),
@@ -65,8 +68,8 @@ data class ZsColors(
     val chart2: Color = Color(0xFF4A90E2),
     val chart3: Color = Color(0xFF34C759),
     val chart4: Color = Color(0xFFE3B64A),
-    val chart5: Color = Color(0xFF7C6DFF),
-    val chart6: Color = Color(0xFFFF6EB4),
+    val chart5: Color = Color(0xFF9387FF),
+    val chart6: Color = Color(0xFFFF7DC2),
 ) {
     val warmHeaderBrush: Brush
         get() = Brush.verticalGradient(listOf(gradientStart, gradientMid, pageBg))
@@ -75,9 +78,9 @@ data class ZsColors(
 @Immutable
 data class ZsTypography(
     val display: TextStyle = TextStyle(fontSize = 26.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
-    val h1: TextStyle = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
-    val h2: TextStyle = TextStyle(fontSize = 18.sp, lineHeight = 25.sp, fontWeight = FontWeight.SemiBold),
-    val h3: TextStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+    val h1: TextStyle = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
+    val h2: TextStyle = TextStyle(fontSize = 18.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold),
+    val h3: TextStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold),
     val body: TextStyle = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal),
     val sub: TextStyle = TextStyle(fontSize = 12.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal),
     val caption: TextStyle = TextStyle(fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium),
@@ -200,11 +203,11 @@ fun ZhishanTheme(content: @Composable () -> Unit) {
 }
 
 // bento tokens synced from design-tokens.json
-val zsBentoConsultStart = Color(0xFFFF6EB4)
-val zsBentoConsultEnd = Color(0xFFFF9AD0)
-val zsBentoTestStart = Color(0xFF7C6DFF)
-val zsBentoTestEnd = Color(0xFFA79BFF)
-val zsBentoHotlineStart = Color(0xFFFFA238)
-val zsBentoHotlineEnd = Color(0xFFFFC36B)
-val zsBentoWikiStart = Color(0xFF52A6FF)
-val zsBentoWikiEnd = Color(0xFF8AC5FF)
+val zsBentoConsultStart = Color(0xFFFF7DC2)
+val zsBentoConsultEnd = Color(0xFFFF92D4)
+val zsBentoTestStart = Color(0xFF9387FF)
+val zsBentoTestEnd = Color(0xFFB19BFF)
+val zsBentoHotlineStart = Color(0xFFFFA647)
+val zsBentoHotlineEnd = Color(0xFFFFBC4C)
+val zsBentoWikiStart = Color(0xFF5395FF)
+val zsBentoWikiEnd = Color(0xFF8DB9FF)

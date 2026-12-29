@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from design-tokens.json v2.0.0 — 请改 Token 源后重新生成，勿手改 */
+/* AUTO-GENERATED from design-tokens.json v2.2.0 — 请改 Token 源后重新生成，勿手改 */
 :root {
   /* color */
   --zs-color-brand-primary: #ff883d;
@@ -8,13 +8,15 @@
   --zs-color-brand-gold: #e3b64a;
   --zs-color-brand-tint-bg: #fff7f1;
   --zs-color-brand-tint-border: #fab484;
-  --zs-color-bg-brand-gradient-start: #ffe3ce;
-  --zs-color-bg-brand-gradient-mid: #ffefe4;
+  --zs-color-bg-brand-gradient-start: #FFE1CB;
+  --zs-color-bg-brand-gradient-mid: #FFEFE3;
   --zs-color-bg-page: #ffffff;
   --zs-color-bg-page-muted: #fafafa;
   --zs-color-bg-card: #ffffff;
   --zs-color-bg-input: #f7f7f7;
   --zs-color-bg-dark-action: #2b2b2b;
+  --zs-color-bg-counselor-data: #F1F6FF;
+  --zs-color-bg-counselor-earnings: #FFF8F4;
   --zs-color-text-primary: #1e1f23;
   --zs-color-text-body: #333333;
   --zs-color-text-secondary: #666666;
@@ -25,20 +27,21 @@
   --zs-color-semantic-success: #34c759;
   --zs-color-semantic-info: #4a90e2;
   --zs-color-semantic-warning: #ff9f43;
-  --zs-color-bento-consult-start: #ff6eb4;
-  --zs-color-bento-consult-end: #ff9ad0;
-  --zs-color-bento-test-start: #7c6dff;
-  --zs-color-bento-test-end: #a79bff;
-  --zs-color-bento-hotline-start: #ffa238;
-  --zs-color-bento-hotline-end: #ffc36b;
-  --zs-color-bento-wiki-start: #52a6ff;
-  --zs-color-bento-wiki-end: #8ac5ff;
+  --zs-color-semantic-work-online: #55CD79;
+  --zs-color-bento-consult-start: #FF7DC2;
+  --zs-color-bento-consult-end: #FF92D4;
+  --zs-color-bento-test-start: #9387FF;
+  --zs-color-bento-test-end: #B19BFF;
+  --zs-color-bento-hotline-start: #FFA647;
+  --zs-color-bento-hotline-end: #FFBC4C;
+  --zs-color-bento-wiki-start: #5395FF;
+  --zs-color-bento-wiki-end: #8DB9FF;
 
   /* stateColor */
   --zs-state-focus-ring: #ff883d;
   --zs-state-primary-accessible: #bd5514;
   --zs-state-hover-bg: #fff7f1;
-  --zs-state-pressed-bg: #ffefe4;
+  --zs-state-pressed-bg: #FFEFE3;
   --zs-state-selected-bg: #fff7f1;
   --zs-state-disabled-bg: #f0f0f0;
   --zs-state-disabled-text: #b3b3b3;
@@ -53,8 +56,8 @@
   --zs-state-chart2: #4a90e2;
   --zs-state-chart3: #34c759;
   --zs-state-chart4: #e3b64a;
-  --zs-state-chart5: #7c6dff;
-  --zs-state-chart6: #ff6eb4;
+  --zs-state-chart5: #9387FF;
+  --zs-state-chart6: #FF7DC2;
 
   /* spacing / radius */
   --zs-space-xs: 4px;

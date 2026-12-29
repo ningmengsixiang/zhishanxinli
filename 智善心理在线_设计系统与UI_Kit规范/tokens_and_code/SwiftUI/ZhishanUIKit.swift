@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: - 1. Brand & Semantic Color Tokens (design-tokens.json v2.0.0)
+// MARK: - 1. Brand & Semantic Color Tokens (design-tokens.json v2.2.0)
 public extension Color {
     init(hex: UInt32, alpha: Double = 1.0) {
         let r = Double((hex >> 16) & 0xFF) / 255.0
@@ -19,12 +19,14 @@ public extension Color {
     static let zsTintBorder        = Color(hex: 0xFAB484)
 
     // 背景色
-    static let zsGradientStart     = Color(hex: 0xFFE3CE)
-    static let zsGradientMid       = Color(hex: 0xFFEFE4)
+    static let zsGradientStart     = Color(hex: 0xFFE1CB)
+    static let zsGradientMid       = Color(hex: 0xFFEFE3)
     static let zsPageBg            = Color(hex: 0xFFFFFF)
     static let zsPageMutedBg       = Color(hex: 0xFAFAFA)
     static let zsInputBg           = Color(hex: 0xF7F7F7)
     static let zsDarkAction        = Color(hex: 0x2B2B2B)
+    static let zsCounselorData     = Color(hex: 0xF1F6FF)
+    static let zsCounselorEarnings = Color(hex: 0xFFF8F4)
 
     // 文字与边框
     static let zsTextPrimary       = Color(hex: 0x1E1F23)
@@ -39,12 +41,13 @@ public extension Color {
     static let zsSuccess           = Color(hex: 0x34C759)
     static let zsInfo              = Color(hex: 0x4A90E2)
     static let zsWarning           = Color(hex: 0xFF9F43)
+    static let zsWorkOnline        = Color(hex: 0x55CD79)
 
     // 状态色 (stateColor)
     static let zsFocusRing         = Color(hex: 0xFF883D)
     static let zsPrimaryAccessible = Color(hex: 0xBD5514)
     static let zsHoverBg           = Color(hex: 0xFFF7F1)
-    static let zsPressedBg         = Color(hex: 0xFFEFE4)
+    static let zsPressedBg         = Color(hex: 0xFFEFE3)
     static let zsSelectedBg        = Color(hex: 0xFFF7F1)
     static let zsDisabledBg        = Color(hex: 0xF0F0F0)
     static let zsDisabledText      = Color(hex: 0xB3B3B3)
@@ -61,16 +64,16 @@ public extension Color {
     static let zsChart2            = Color(hex: 0x4A90E2)
     static let zsChart3            = Color(hex: 0x34C759)
     static let zsChart4            = Color(hex: 0xE3B64A)
-    static let zsChart5            = Color(hex: 0x7C6DFF)
-    static let zsChart6            = Color(hex: 0xFF6EB4)
-    static let zsBentoConsultStart = Color(hex: 0xFF6EB4)
-    static let zsBentoConsultEnd   = Color(hex: 0xFF9AD0)
-    static let zsBentoTestStart    = Color(hex: 0x7C6DFF)
-    static let zsBentoTestEnd      = Color(hex: 0xA79BFF)
-    static let zsBentoHotlineStart = Color(hex: 0xFFA238)
-    static let zsBentoHotlineEnd   = Color(hex: 0xFFC36B)
-    static let zsBentoWikiStart    = Color(hex: 0x52A6FF)
-    static let zsBentoWikiEnd      = Color(hex: 0x8AC5FF)
+    static let zsChart5            = Color(hex: 0x9387FF)
+    static let zsChart6            = Color(hex: 0xFF7DC2)
+    static let zsBentoConsultStart = Color(hex: 0xFF7DC2)
+    static let zsBentoConsultEnd   = Color(hex: 0xFF92D4)
+    static let zsBentoTestStart    = Color(hex: 0x9387FF)
+    static let zsBentoTestEnd      = Color(hex: 0xB19BFF)
+    static let zsBentoHotlineStart = Color(hex: 0xFFA647)
+    static let zsBentoHotlineEnd   = Color(hex: 0xFFBC4C)
+    static let zsBentoWikiStart    = Color(hex: 0x5395FF)
+    static let zsBentoWikiEnd      = Color(hex: 0x8DB9FF)
 }
 
 // MARK: - 2. Spacing, Radius, Size, Icon (Layout Tokens)
@@ -111,9 +114,9 @@ public enum ZSIcon {
 // MARK: - 3. Typography Tokens
 public enum ZSFont {
     public static let display = Font.system(size: 26, weight: .bold).monospacedDigit()
-    public static let h1      = Font.system(size: 20, weight: .semibold)
-    public static let h2      = Font.system(size: 18, weight: .semibold)
-    public static let h3      = Font.system(size: 16, weight: .semibold)
+    public static let h1      = Font.system(size: 20, weight: .bold)
+    public static let h2      = Font.system(size: 18, weight: .bold)
+    public static let h3      = Font.system(size: 16, weight: .bold)
     public static let body    = Font.system(size: 14, weight: .regular)
     public static let sub     = Font.system(size: 12, weight: .regular)
     public static let caption = Font.system(size: 11, weight: .medium)
@@ -133,9 +136,9 @@ public enum ZSLineHeight {
 
 public enum ZSFontWeight {
     public static let display: Font.Weight = .bold
-    public static let h1: Font.Weight = .semibold
-    public static let h2: Font.Weight = .semibold
-    public static let h3: Font.Weight = .semibold
+    public static let h1: Font.Weight = .bold
+    public static let h2: Font.Weight = .bold
+    public static let h3: Font.Weight = .bold
     public static let body: Font.Weight = .regular
     public static let sub: Font.Weight = .regular
     public static let caption: Font.Weight = .medium

@@ -1,0 +1,778 @@
+{
+  "version": "2.2.0",
+  "source": "智善心理/",
+  "total": 255,
+  "key": {
+    "home": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z7WRbiA9xoLIe9xKzz2cWkVenvc",
+      "src": "用户端（app）/心理咨询首页2.png",
+      "size": [
+        480,
+        1039
+      ]
+    },
+    "login": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ci1sbSryaozCEox9dsnc5xahnId",
+      "src": "用户端（app）/心理咨询登录.png",
+      "size": [
+        480,
+        1039
+      ]
+    },
+    "consult": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FBPtbwoB5o6xD7xj7tscARaPnnc",
+      "src": "用户端（app）/心理咨询咨询.png",
+      "size": [
+        360,
+        780
+      ]
+    },
+    "listen": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ODlhbn1oVoUnf2xhGGRcnM1gnTh",
+      "src": "用户端（app）/心理咨询倾诉.png",
+      "size": [
+        360,
+        780
+      ]
+    },
+    "assess": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NRlobeir2owYsUx1V4acf29in0f",
+      "src": "用户端（app）/心理咨询在线测评.png",
+      "size": [
+        360,
+        780
+      ]
+    },
+    "mine": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IqzZbpat4obNO6x6WYvcuVXinOh",
+      "src": "用户端（app）/心理咨询我的.png",
+      "size": [
+        360,
+        780
+      ]
+    },
+    "mini_home": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PIkLb8lh9oTIQHxm6UScPMUznlc",
+      "src": "用户端（小程序）/心理咨询首页2.png",
+      "size": [
+        360,
+        780
+      ]
+    },
+    "c_home": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1oubMYX1ofOM7xSQeVc65U1nCh",
+      "src": "咨询师端/心理咨询首页.png",
+      "size": [
+        480,
+        1039
+      ]
+    },
+    "c_login": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OTH1bQfhuoSXFtxNGjZcshRin4e",
+      "src": "咨询师端/心理咨询登录.png",
+      "size": [
+        360,
+        780
+      ]
+    },
+    "c_mine": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M5Zhbrr5vo35tZxOSI6csyeGncf",
+      "src": "咨询师端/心理咨询我的.png",
+      "size": [
+        360,
+        869
+      ]
+    },
+    "admin": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UXmHbRA5xoczthxr6Gtc9Qdfn0g",
+      "src": "docs/99-assets/evidence/EVD-183/admin-dashboard.png",
+      "size": [
+        1100,
+        688
+      ]
+    }
+  },
+  "crops": {
+    "bento_pink": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RFx5b7lAsoQ1gnx61eucSL7Xnfc",
+      "src": "用户端（app）/心理咨询首页2.png",
+      "size": [
+        170,
+        184
+      ],
+      "box": [
+        190,
+        724,
+        360,
+        908
+      ]
+    },
+    "bento_purple": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XBLGbuESsoRMmXxb4U9cQXf9nHd",
+      "src": "用户端（app）/心理咨询首页2.png",
+      "size": [
+        176,
+        184
+      ],
+      "box": [
+        548,
+        724,
+        724,
+        908
+      ]
+    },
+    "bento_orange": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NI06bmyD0oKaA3x8UQCcnCD9n1d",
+      "src": "用户端（app）/心理咨询首页2.png",
+      "size": [
+        184,
+        184
+      ],
+      "box": [
+        178,
+        938,
+        362,
+        1122
+      ]
+    },
+    "bento_blue": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YpwAbx3WroOSmcxH34kc2huinqc",
+      "src": "用户端（app）/心理咨询首页2.png",
+      "size": [
+        164,
+        184
+      ],
+      "box": [
+        560,
+        938,
+        724,
+        1122
+      ]
+    },
+    "guide_icon": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nfp5bpyDgobDmRxEz1hcP2yUnih",
+      "src": "用户端（app）/心理咨询首页2.png",
+      "size": [
+        74,
+        66
+      ],
+      "box": [
+        36,
+        1192,
+        110,
+        1258
+      ]
+    },
+    "counselor_photo": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TR89bO9IgoH3qxxiXZbcj2HynAg",
+      "src": "用户端（app）/心理咨询咨询.png",
+      "size": [
+        220,
+        218
+      ],
+      "box": [
+        24,
+        786,
+        272,
+        1032
+      ]
+    },
+    "listener_photo": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PjkAbEUSYoD3JVxXbD3cLHHSnWe",
+      "src": "用户端（app）/心理咨询倾诉.png",
+      "size": [
+        220,
+        284
+      ],
+      "box": [
+        22,
+        378,
+        276,
+        706
+      ]
+    },
+    "hero_girl": {
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UcItbU5mRoQsUMx4D6ScOihkn9d",
+      "src": "用户端（app）/心理咨询首页2.png",
+      "size": [
+        330,
+        308
+      ],
+      "box": [
+        410,
+        150,
+        740,
+        458
+      ]
+    }
+  },
+  "sheets": [
+    {
+      "title": "app · 倾诉 / 启动图标 / 启动图标216",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wmr3bwE0ao59OsxxeS0c09SjnUb",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询bg.png",
+        "心理咨询icon.png",
+        "心理咨询倾诉.png",
+        "心理咨询启动图标-2.png",
+        "心理咨询启动图标-3.png",
+        "心理咨询启动图标.png",
+        "心理咨询启动图标108.png",
+        "心理咨询启动图标216-2.png",
+        "心理咨询启动图标216.png",
+        "心理咨询启动图标256.png"
+      ]
+    },
+    {
+      "title": "app · 启动图标 / 启动页 / 咨询",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRy2bahv2oYEMaxQrK5cYdWln1f",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询启动图标28.png",
+        "心理咨询启动图标512.png",
+        "心理咨询启动页.png",
+        "心理咨询咨询-2.png",
+        "心理咨询咨询.png",
+        "心理咨询咨询指南-详情.png",
+        "心理咨询在线测评.png",
+        "心理咨询容器 476.png",
+        "心理咨询封面.png",
+        "心理咨询心理咨询首页.png"
+      ]
+    },
+    {
+      "title": "app · 我的 / 搜索 / 消息",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QKVlbLRhVoJ4uDxY3XkcXWVbnFh",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询我的.png",
+        "心理咨询搜索-2.png",
+        "心理咨询搜索.png",
+        "心理咨询消息.png",
+        "心理咨询消息详情-2.png",
+        "心理咨询消息详情.png",
+        "心理咨询登录-2.png",
+        "心理咨询登录-3.png",
+        "心理咨询登录.png",
+        "心理咨询等待咨询师确认.png"
+      ]
+    },
+    {
+      "title": "app · 首页 / 下单 / 下单（暂时不做）",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q7L3bdcVeoissyxkD8GcGv28n2g",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询组 460.png",
+        "心理咨询组件 6.png",
+        "心理咨询组件 9.png",
+        "心理咨询首页2.png",
+        "下单.png",
+        "下单（暂时不做）.png",
+        "吸顶.png",
+        "筛选-2.png",
+        "筛选-3.png",
+        "筛选.png"
+      ]
+    },
+    {
+      "title": "app · 订单详情 / 详情 / 语音",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HafybPXc3oeIhBxnx6EcV4NAn2e",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "订单详情.png",
+        "详情.png",
+        "语音.png",
+        "评价.png",
+        "视频.png",
+        "订单详情-2.png",
+        "订单详情-3.png",
+        "订单详情.png",
+        "订单详情1次.png",
+        "订单详情多次.png"
+      ]
+    },
+    {
+      "title": "app · 详情 / 选择服务 / 评价",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Flf8bLHBGojE3DxTkUMctModn3f",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "详情-2.png",
+        "详情-3.png",
+        "详情.png",
+        "选择服务.png",
+        "评价.png",
+        "预约.png",
+        "服务详情.png",
+        "支付.png",
+        "测试结果.png",
+        "测试题-2.png"
+      ]
+    },
+    {
+      "title": "app · 测试题 / 详情 / 输入密码",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Pf2pbvDN6ow8euxIaWVcDj3vnJh",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "测试题.png",
+        "详情.png",
+        "输入密码.png",
+        "全部.png",
+        "冥想.png",
+        "冥想详情.png",
+        "百科.png",
+        "视频.png",
+        "详情.png",
+        "课程.png"
+      ]
+    },
+    {
+      "title": "app · 练习 / 详情 / 关于我们",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FRK6bizwqoNZ1sxWi3lcffBmnYn",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "练习.png",
+        "详情.png",
+        "关于我们-2.png",
+        "关于我们.png",
+        "红包.png",
+        "订单列表-2.png",
+        "订单列表-3.png",
+        "订单列表.png",
+        "课程.png",
+        "账号设置.png"
+      ]
+    },
+    {
+      "title": "app · 通知 / 咨询人信息 / 微信支付",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W2lwbFDQTolp3NxlenvcdJ3BnWd",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "通知.png",
+        "咨询人信息-2.png",
+        "咨询人信息.png",
+        "微信支付-2.png",
+        "微信支付.png",
+        "支付.png",
+        "确认-2.png",
+        "确认-3.png",
+        "确认.png",
+        "输入密码.png"
+      ]
+    },
+    {
+      "title": "app · 等待咨询师确认 / 倾诉 / 咨询",
+      "count": 10,
+      "end": "用户端（app）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Njctbg91woPGurx1pyZcmzfVnmd",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "等待咨询师确认.png",
+        "心理咨询倾诉.png",
+        "心理咨询咨询.png",
+        "心理咨询咨询指南-详情.png",
+        "心理咨询在线测评.png",
+        "心理咨询容器 476.png",
+        "心理咨询心理咨询首页.png",
+        "心理咨询我的.png",
+        "心理咨询搜索-2.png",
+        "心理咨询搜索.png"
+      ]
+    },
+    {
+      "title": "小程序 · 消息 / 消息详情 / 登录",
+      "count": 10,
+      "end": "用户端（小程序）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MtJMbKSt8o4QHkxGpALcGIv7nPf",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询消息.png",
+        "心理咨询消息详情-2.png",
+        "心理咨询消息详情.png",
+        "心理咨询登录-2.png",
+        "心理咨询登录-3.png",
+        "心理咨询登录-4.png",
+        "心理咨询登录.png",
+        "心理咨询等待咨询师确认.png",
+        "心理咨询组 460.png",
+        "心理咨询组件 6.png"
+      ]
+    },
+    {
+      "title": "小程序 · 首页2 / 首页 / 下单",
+      "count": 10,
+      "end": "用户端（小程序）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XpRfb7iKkoHaDNxrK6tcWhH6nGc",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询组件 9.png",
+        "心理咨询首页2-2.png",
+        "心理咨询首页2.png",
+        "下单.png",
+        "下单（暂时不做）.png",
+        "吸顶.png",
+        "筛选-2.png",
+        "筛选-3.png",
+        "筛选.png",
+        "订单详情.png"
+      ]
+    },
+    {
+      "title": "小程序 · 详情 / 语音 / 评价",
+      "count": 10,
+      "end": "用户端（小程序）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UX3wbUnVaoTHE4xVaXFcu5sBnwb",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "详情.png",
+        "语音.png",
+        "评价.png",
+        "视频.png",
+        "订单详情-2.png",
+        "订单详情-3.png",
+        "订单详情.png",
+        "订单详情1次.png",
+        "订单详情多次.png",
+        "详情-2.png"
+      ]
+    },
+    {
+      "title": "小程序 · 详情 / 选择服务 / 评价",
+      "count": 10,
+      "end": "用户端（小程序）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E8kObf8K8o8WjmxC6G5c5Mt9nqf",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "详情.png",
+        "选择服务.png",
+        "评价.png",
+        "预约.png",
+        "服务详情.png",
+        "支付.png",
+        "测试结果.png",
+        "测试题-2.png",
+        "测试题.png",
+        "详情.png"
+      ]
+    },
+    {
+      "title": "小程序 · 输入密码 / 全部 / 百科",
+      "count": 10,
+      "end": "用户端（小程序）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JqP7bPeeNoNhVuxJFrFcZ7YInZc",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "输入密码.png",
+        "全部.png",
+        "百科.png",
+        "视频.png",
+        "详情.png",
+        "课程.png",
+        "详情.png",
+        "关于我们.png",
+        "红包.png",
+        "订单列表-2.png"
+      ]
+    },
+    {
+      "title": "小程序 · 订单列表 / 课程 / 账号设置",
+      "count": 10,
+      "end": "用户端（小程序）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RqOnbJo3soWYLqxTeIZcHu75nEc",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "订单列表-3.png",
+        "订单列表.png",
+        "课程.png",
+        "账号设置.png",
+        "通知.png",
+        "咨询人信息-2.png",
+        "咨询人信息.png",
+        "支付.png",
+        "确认-2.png",
+        "确认.png"
+      ]
+    },
+    {
+      "title": "小程序 · 输入密码 / 等待咨询师确认 / 下载二维码",
+      "count": 10,
+      "end": "用户端（小程序）",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRvhbXajMoiKwUxWMTEcDwVln1b",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "输入密码.png",
+        "等待咨询师确认.png",
+        "心理咨询下载二维码.png",
+        "心理咨询下载页.png",
+        "心理咨询公益解答师认证.png",
+        "心理咨询启动图标.png",
+        "心理咨询启动页.png",
+        "心理咨询审核中.png",
+        "心理咨询审核成功.png",
+        "心理咨询我的-2.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 我的 / 我的相册 / 我的认证",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Su7QbwK6SobQSBxDSOgclBxOnrh",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询我的.png",
+        "心理咨询我的相册-2.png",
+        "心理咨询我的相册.png",
+        "心理咨询我的认证-2.png",
+        "心理咨询我的认证.png",
+        "心理咨询我的钱包.png",
+        "心理咨询日程.png",
+        "心理咨询时间设置.png",
+        "心理咨询服务评价.png",
+        "心理咨询来访管理.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 派单记录 / 消息设置 / 特殊约定",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CgzmbLktnokGQRxVHmrcHjhWnlh",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询派单记录.png",
+        "心理咨询消息设置.png",
+        "心理咨询特殊约定.png",
+        "心理咨询登录-2.png",
+        "心理咨询登录.png",
+        "心理咨询组件 7.png",
+        "心理咨询聊天设置.png",
+        "心理咨询订单列表-2.png",
+        "心理咨询订单列表.png",
+        "心理咨询订单详情-2.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 订单详情 / 证书认证 / 首页",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRJ1bwXRYo2JtUxUJvmcJ54Rn2b",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "心理咨询订单详情.png",
+        "心理咨询证书认证.png",
+        "心理咨询首页-2.png",
+        "心理咨询首页-3.png",
+        "心理咨询首页.png",
+        "视频.png",
+        "待上架.png",
+        "销售中.png",
+        "待上架.png",
+        "销售中.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 专业信息 / 专业受训 / 个人主页",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K4CCbuMLMowiAwxH1iKcCHNyngc",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "专业信息-2.png",
+        "专业信息.png",
+        "专业受训.png",
+        "个人主页.png",
+        "个人体验.png",
+        "个人头衔.png",
+        "关于我们-2.png",
+        "关于我们.png",
+        "意见反馈.png",
+        "执业档案.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 擅长方向 / 服务时长 / 督导经历",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ki1Sbw8wCoMidBxCkhcccIpwnDd",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "擅长方向.png",
+        "服务时长.png",
+        "督导经历.png",
+        "专利著作.png",
+        "个人体验.png",
+        "咨询流派.png",
+        "咨询经历.png",
+        "咨询风格.png",
+        "工作经历.png",
+        "擅长方向.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 擅长的服务 / 擅长群体 / 教育经历",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CaqAbefANoZ9qGx1Zmucsxsunzh",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "擅长的服务.png",
+        "擅长群体.png",
+        "教育经历.png",
+        "督导经历.png",
+        "荣誉.png",
+        "语言能力.png",
+        "资质证书.png",
+        "默认-2.png",
+        "默认.png",
+        "个人介绍.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 咨询场地 / 咨询师寄语 / 基本信息",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fs2FbA6oeoM23lxGakfcVWp9npb",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "咨询场地.png",
+        "咨询师寄语.png",
+        "基本信息.png",
+        "上传.png",
+        "分享.png",
+        "提现-2.png",
+        "提现.png",
+        "收支明细.png",
+        "财务小二.png",
+        "添加时间.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 选择日期 / 回复评价 / 倾诉",
+      "count": 10,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XPrqb7lDZoFBwWxSzjqcWe42nAh",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "选择日期-2.png",
+        "选择日期.png",
+        "回复评价.png",
+        "倾诉.png",
+        "咨询.png",
+        "私聊-2.png",
+        "私聊.png",
+        "通知.png",
+        "新增约定.png",
+        "预览.png"
+      ]
+    },
+    {
+      "title": "咨询师端 · 修改封面 / 咨询记录 / 查看日程",
+      "count": 5,
+      "end": "咨询师端",
+      "url": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GfKCbcTvlom1bBxmSIIczSAsnnb",
+      "size": [
+        1300,
+        1252
+      ],
+      "files": [
+        "修改封面.png",
+        "咨询记录.png",
+        "查看日程.png",
+        "查看评价.png",
+        "选择时间.png"
+      ]
+    }
+  ]
+}

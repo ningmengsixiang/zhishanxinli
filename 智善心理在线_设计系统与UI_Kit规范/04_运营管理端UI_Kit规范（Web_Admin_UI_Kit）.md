@@ -1,15 +1,15 @@
 # 智善心理在线 — 运营管理端 UI Kit 规范（Web Admin）
 
-> **文档版本**：v2.1.0 ｜ **更新日期**：2026-12-29 ｜ **技术栈**：Vue 3 + TypeScript + Ant Design Vue + vxe-table + 图灵软件工厂后台规范
+> **文档版本**：v2.2.0 ｜ **更新日期**：2026-12-29 ｜ **技术栈**：Vue 3 + TypeScript + Ant Design Vue + vxe-table + 图灵软件工厂后台规范
 >
-> 本规范把「智善心理在线」品牌 Token 接入运营管理端，确保后台既符合图灵后台交互标准，也保持与用户端/咨询师端/小程序一致的品牌视觉。现有实现：`frontend/apps/base-web/src/views/zhishan/admin/`（15 个真实业务模块）+ `frontend/packages/@base/ui-kit`（图灵基础封装）。
+> 本规范把「智善心理在线」品牌 Token 接入运营管理端，确保后台既符合图灵后台交互标准，也保持与用户端/咨询师端/小程序一致的品牌视觉。v2.2.0 同步自 255 张页面设计图校准后的暖桃 / 金刚区 / 咨询师端 Token，主色与后台骨架不变。现有实现：`frontend/apps/base-web/src/views/zhishan/admin/`（15 个真实业务模块）+ `frontend/packages/@base/ui-kit`（图灵基础封装）。
 
 ---
 
 ## 1. 与图灵规范的关系（不可冲突）
 
 - **布局与密度**：遵循图灵后台标准——白底内容区、无页面标题、操作条左对齐、统计卡 `#extra`、弹窗 `base-modal-sm/md/lg`、表单 `base-form-grid-1/2/3/4`、主表 `vxe-table`、`BaseStatusTag`。
-- **品牌覆盖**：主色由品牌 `brand.primary #FF883D` 替换图灵紫；语义色采用品牌语义（success `#34C759`、warning `#FF9F43`、error/price `#FF3444`、info `#4A90E2`）；中性文字/背景沿用品牌 `text.*` / `bg.*`。
+- **品牌覆盖**：主色由品牌 `brand.primary #FF883D` 替换图灵紫；语义色采用品牌语义（success `#34C759`、warning `#FF9F43`、error/price `#FF3444`、info `#4A90E2`、workOnline `#55CD79`）；中性文字/背景沿用品牌 `text.*` / `bg.*`（含 v2.2.0 新增 `bg.counselorData #F1F6FF`、`bg.counselorEarnings #FFF8F4`）。
 - **不修改通用库**：`@base/theme`、`@base/ui-kit` 是图灵通用基线，不在通用库内写智善专属色值；智善主题在 `frontend/apps/base-web/src/styles/zhishan-tokens.css` 与 `admin-ui.css` 层覆写。
 
 ---
@@ -113,7 +113,7 @@
 | 项 | 现状 | 目标 |
 | --- | --- | --- |
 | 15 个模块页面 | 已全部接入真实 `/admin/*` 接口（EVD-179） | 保持功能，不回退 |
-| 品牌 token CSS | `zhishan-tokens.css` 已存在但仅覆盖基础色/字号/间距 | 扩展为 v2.0 全量 token（颜色/状态/字体/阴影/动效/尺寸/断点） |
+| 品牌 token CSS | `zhishan-tokens.css` 已存在并同步 v2.2.0 全部颜色 / 状态 / 字体 / 阴影 / 动效 / 尺寸 / 断点；新增 3 个设计图实测色 | 保持与 `design-tokens.json` v2.2.0 一致，无常量漂移 |
 | `admin-ui.css` | 存在大量硬编码色值（如 `#1f2329`、`#f5f6f8`、`#ff883d`） | 逐项替换为 `var(--zs-*)`，至少覆盖品牌色、背景、文字、边框、圆角、阴影 |
 | `@base/ui-kit` | 通用图灵封装（`BasePage`、`BaseStatusTag`、3 个页面模板） | 不修改通用库；由应用层主题/令牌覆写 |
 | 七状态 | PDD 验收页已覆盖四端；后台 15 模块通过真实错误/空态验收 | 新增页面按同一口径实现 |
@@ -129,3 +129,10 @@
 - [ ] 键盘可操作：Tab 顺序、Enter 提交、Esc 关闭弹窗、焦点可见。
 - [ ] 无权限菜单裁剪 + 403 页面正常。
 - [ ] `pnpm lint`、typecheck、verify:turing、verify-tokens、verify-design-system 全部通过。
+- [ ] 新增 Token（`bg.counselorData`、`bg.counselorEarnings`、`semantic.workOnline`）可在 `zhishan-tokens.css` 中以 `--zs-color-*` 取到。
+---
+
+## 7. 版本记录
+
+- **v2.1.0（2026-12-29）**：补充品牌 Logo 在后台的落位规范（§3.1）。
+- **v2.2.0（2026-12-29）**：以 255 张设计图校准后的品牌 Token 同步后台 CSS 变量层；补充 `bg.counselorData` / `bg.counselorEarnings` / `semantic.workOnline` 三个实测色及验收项；后台布局与图灵骨架不变。

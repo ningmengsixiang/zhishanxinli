@@ -1,5 +1,5 @@
 /**
- * 智善心理在线 — HarmonyOS (ArkTS / ArkUI) Design Tokens v2.0.0
+ * 智善心理在线 — HarmonyOS (ArkTS / ArkUI) Design Tokens v2.2.0
  * 与 tokens_and_code/design-tokens.json 逐项一致。
  */
 
@@ -14,13 +14,15 @@ export class ZsColors {
   static readonly TINT_BORDER: string = '#FAB484';
 
   // 背景色
-  static readonly GRADIENT_START: string = '#FFE3CE';
-  static readonly GRADIENT_MID: string = '#FFEFE4';
+  static readonly GRADIENT_START: string = '#FFE1CB';
+  static readonly GRADIENT_MID: string = '#FFEFE3';
   static readonly PAGE_BG: string = '#FFFFFF';
   static readonly PAGE_MUTED_BG: string = '#FAFAFA';
   static readonly CARD_BG: string = '#FFFFFF';
   static readonly INPUT_BG: string = '#F7F7F7';
   static readonly DARK_ACTION: string = '#2B2B2B';
+  static readonly COUNSELOR_DATA: string = '#F1F6FF';
+  static readonly COUNSELOR_EARNINGS: string = '#FFF8F4';
 
   // 文字与边框
   static readonly TEXT_PRIMARY: string = '#1E1F23';
@@ -35,12 +37,13 @@ export class ZsColors {
   static readonly SUCCESS: string = '#34C759';
   static readonly INFO: string = '#4A90E2';
   static readonly WARNING: string = '#FF9F43';
+  static readonly WORK_ONLINE: string = '#55CD79';
 
   // 状态色
   static readonly FOCUS_RING: string = '#FF883D';
   static readonly PRIMARY_ACCESSIBLE: string = '#BD5514';
   static readonly HOVER_BG: string = '#FFF7F1';
-  static readonly PRESSED_BG: string = '#FFEFE4';
+  static readonly PRESSED_BG: string = '#FFEFE3';
   static readonly SELECTED_BG: string = '#FFF7F1';
   static readonly DISABLED_BG: string = '#F0F0F0';
   static readonly DISABLED_TEXT: string = '#B3B3B3';
@@ -54,18 +57,18 @@ export class ZsColors {
   static readonly CHART_2: string = '#4A90E2';
   static readonly CHART_3: string = '#34C759';
   static readonly CHART_4: string = '#E3B64A';
-  static readonly CHART_5: string = '#7C6DFF';
-  static readonly CHART_6: string = '#FF6EB4';
+  static readonly CHART_5: string = '#9387FF';
+  static readonly CHART_6: string = '#FF7DC2';
 
   // 金刚区渐变（Bento，仅用户端首页）
-  static readonly BENTO_CONSULT_START: string = '#FF6EB4';
-  static readonly BENTO_CONSULT_END: string = '#FF9AD0';
-  static readonly BENTO_TEST_START: string = '#7C6DFF';
-  static readonly BENTO_TEST_END: string = '#A79BFF';
-  static readonly BENTO_HOTLINE_START: string = '#FFA238';
-  static readonly BENTO_HOTLINE_END: string = '#FFC36B';
-  static readonly BENTO_WIKI_START: string = '#52A6FF';
-  static readonly BENTO_WIKI_END: string = '#8AC5FF';
+  static readonly BENTO_CONSULT_START: string = '#FF7DC2';
+  static readonly BENTO_CONSULT_END: string = '#FF92D4';
+  static readonly BENTO_TEST_START: string = '#9387FF';
+  static readonly BENTO_TEST_END: string = '#B19BFF';
+  static readonly BENTO_HOTLINE_START: string = '#FFA647';
+  static readonly BENTO_HOTLINE_END: string = '#FFBC4C';
+  static readonly BENTO_WIKI_START: string = '#5395FF';
+  static readonly BENTO_WIKI_END: string = '#8DB9FF';
 }
 
 export class ZsDimens {

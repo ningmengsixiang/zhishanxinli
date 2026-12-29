@@ -606,3 +606,18 @@ changelog:
 | 状态 | **按建议实施**（2026-12-29）；待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | checks=278 PASS、Token diff=0、base-web typecheck PASS、SecurityConfigTest PASS、DOC_BASELINE_PASS、HTML / 管理端 Playwright 无报错、静态 Logo HTTP 200；EVD-183 |
+
+
+## DCF-039 · 品牌设计系统 v2.2：以 255 张页面设计图为唯一视觉基准重构规范、Token 与展示页（2026-12-29，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-039 |
+| 日期 | 2026-12-29 |
+| 类型 | design-system + visual-baseline + token-calibration + showcase-html |
+| 发现 | ① v2.1 展示页与 `智善心理/` 项目设计图差距大、样式不一致；② 设计图实测页头暖桃渐变为 `#FFE1CB/#FFEFE3`、金刚区四组渐变为 `#FF7DC2→#FF92D4` / `#9387FF→#B19BFF` / `#FFA647→#FFBC4C` / `#5395FF→#8DB9FF`，旧 Token 色值偏差；③ 设计图咨询师端有浅蓝 `#F1F6FF` / 浅橙 `#FFF8F4` 标题数据卡与 `#55CD79` 工作开关，Token 未覆盖；④ 标题字重实际为 700–800，旧规范写 600；⑤ 设计图页边距 22–24px→12pt、卡片间距 20px→10pt，旧规范写 16pt/20–24pt；⑥ 咨询师端按钮为 pill，旧规范写 8–12pt；⑦ 设计图共 255 张（App 91 / 小程序 71 / 咨询师端 93），此前未建立索引与展示。
+| 建议 | ① 以 `智善心理/` 255 张设计图为唯一视觉基准，建立 `assets/mockup_manifest.json`（45 个托管 URL：11 关键页 + 8 裁剪 + 26 联系表）与 26 组全量图册；② Token 升 2.2.0 校准渐变与 bento，新增 `bg.counselorData` / `bg.counselorEarnings` / `semantic.workOnline`，标题字重 700，五端 Token 与校验映射同步；③ 01–05 + README 升 v2.2.0；④ 用 `scripts/build-design-system-html.py` 按设计图视觉重做展示页 v2.2（暖桃渐变 Hero、原稿拆解热点、取色、字体、12 组按图组件、26 组图册筛选灯箱），删除 v2.1；⑤ `verify-design-system.py` 升 2.2.0 并新增设计图 / manifest / HTML 校验；⑥ 复发布 `app_17mx1etqk2c`；⑦ 不改冻结文档 / 接口 / 数据库 / 业务代码 |
+| 影响 | 设计系统 v2.2.0：01–05 + README、`design-tokens.json`、5 端 Token 文件、`zhishan-tokens.css`、`verify-tokens.py`、`verify-design-system.py`、`build-design-system-html.py`、`mockup_manifest.json`、v2.2 HTML（删 v2.1）、EVD-184、任务卡 `task-design-system-v2.2.md`；未改冻结文档 / 接口 / 数据库 / 业务代码 |
+| 状态 | **按建议实施**（2026-12-29）；待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 设计图 255 张清零核对；checks=328 PASS；Token diff=0；全部文档门禁 PASS；HTML 桌面 / 移动端 0 报错 0 裂图；release `7724738267116358865` finished；EVD-184 |

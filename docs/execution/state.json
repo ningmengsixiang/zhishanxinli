@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 180,
+    "EVD": 184,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -38,8 +38,9 @@
   },
   "blockers": [],
   "next_action": [
+    "猛爷复核设计系统 v2.2 展示页（app_17mx1etqk2c）与 DCF-039；确认是否按同一视觉基准继续改造管理端 / 小程序实际页面",
     "猛爷在微信开发者工具重新编译小程序查看新 Logo（EVD-181 / EVD-183）；上线前替换真实微信 AppID、wx.login 与微信支付，关闭 DEV_MOCK_PAY",
-    "持续维护；待猛爷复核 DCF-031~038"
+    "持续维护；待猛爷复核 DCF-031~039"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -66,7 +67,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 183,
+  "evd_count": 184,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "acceptance_snapshot": {
@@ -1229,5 +1230,18 @@
     ],
     "verify": "DESIGN_SYSTEM_VERIFY_PASS checks=278; TOKEN_CONSISTENCY_PASS diff=0; base-web typecheck rc=0; SecurityConfigTest PASS; DOC_BASELINE_PASS; Playwright HTML/admin 0 console error; static logo HTTP 200",
     "boundary": "未改冻结文档/Token 色值/接口字段/固定错误码/数据库；小程序未在开发者工具真实编译；iOS/Android/HarmonyOS 仅规范与资产落位"
+  },
+  "design_system_v2_2": {
+    "date": "2026-12-29",
+    "evidence": "EVD-184",
+    "dcf": "DCF-039",
+    "design_system_version": "2.2.0",
+    "source": "智善心理/ 255 张页面设计图（App 91 / 小程序 71 / 咨询师端 93）",
+    "tokens": "bg.brandGradientStart/Mid #FFE1CB/#FFEFE3; bento 四组渐变校准; +bg.counselorData #F1F6FF, bg.counselorEarnings #FFF8F4, semantic.workOnline #55CD79; h1/h2/h3 700",
+    "docs": "01-05 + README v2.2.0（新增设计图基准、§5.1 实测规格、§4.9 金刚区/TabBar、治理设计图门禁）",
+    "assets": "assets/mockup_manifest.json（45 托管 URL：11 关键页 + 8 裁剪 + 26 联系表，覆盖 255 张）",
+    "html": "智善心理在线_设计系统与UI_Kit规范_v2.2.html（scripts/build-design-system-html.py 生成）复发布 app_17mx1etqk2c (release 7724738267116358865 finished)",
+    "verify": "DESIGN_SYSTEM_VERIFY_PASS checks=328; TOKEN_CONSISTENCY_PASS diff=0; DOC_BASELINE_PASS; API_CONTRACT_PASS; verify_docs PASS 153; verify_selfdev PASS; check_matrix 332 rows 0 warnings; Playwright 47 imgs 0 broken 0 errors, mobile 390 no overflow",
+    "boundary": "未改冻结文档/接口字段/错误码/数据库/业务代码；iOS/Android/HarmonyOS 未建原生工程；设计图旧双翼 Logo 按官方新 Logo 替换口径"
   }
 }

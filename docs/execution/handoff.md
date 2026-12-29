@@ -435,3 +435,11 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 
 - 已闭合：WBS 61/61；DCF-001 改号 T-91-01–05；API 字段级草稿；DATA schema JSON + PII 候选 + 迁移设计；api_id 294/332；CI workflow / PR 模板 / verify.sh。
 - 仍阻断：CLAR-030 冻结；G3 schema 评审与类型化 DDL；0 条执行 / 0 EVD；无应用代码；已通过 SSH 推送 GitHub main（4a2be5c）。
+
+## 2026-12-29 最新：设计系统 v2.2（EVD-184 / DCF-039）
+
+- 现状：品牌设计系统 v2.2.0 已按 `智善心理/` 255 张页面设计图（App 91 / 小程序 71 / 咨询师端 93）重做；01–05 + README、`design-tokens.json`、五端 Token、`mockup_manifest.json`（45 个托管 URL、26 组图册）、v2.2 HTML 全部完成；旧 v2.1 HTML 已删除。
+- Token：校准首页暖桃渐变 `#FFE1CB/#FFEFE3`、登录页渐变 `#FFE8D5→#FFFDFC`、四组 `bento.*`；新增 `bg.counselorData #F1F6FF`、`bg.counselorEarnings #FFF8F4`、`semantic.workOnline #55CD79`；`h1/h2/h3` 字重 700。
+- 展示页：`智善心理在线_设计系统与UI_Kit规范_v2.2.html`（由 `scripts/build-design-system-html.py` 生成），暖桃渐变 Hero + 6 张关键原稿 + 3 页 16 热点拆解 + 取色 / 字体 / 12 组组件还原 + 26 组图册筛选灯箱 + 多端 / 后台；复发布 `app_17mx1etqk2c`，release `7724738267116358865` finished。
+- 校验：`DESIGN_SYSTEM_VERIFY_PASS checks=328`；`TOKEN_CONSISTENCY_PASS diff=0`；`DOC_BASELINE_PASS`；`API_CONTRACT_PASS`；`verify_docs PASS 153`；`verify_selfdev PASS`；`check_matrix 332 行 0 警告`；Playwright 桌面 47 图 0 裂图 / 0 报错、26 组、16 热点、筛选 10 组、灯箱可开；移动端 390 无横向溢出；证据 `docs/99-assets/evidence/EVD-184/`。
+- 下一步：猛爷复核 v2.2 展示页并按需指示是否按同一设计图基准继续改造管理端 / 小程序实际页面；DCF-031~039 待复核；未改冻结文档 / 接口 / 数据库 / 业务代码。

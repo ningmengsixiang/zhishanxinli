@@ -1,8 +1,10 @@
 # 智善心理在线 — 前端 UI Kit 组件库规范
 
-> **文档版本**：v2.1.0 ｜ **更新日期**：2026-12-29
+> **文档版本**：v2.2.0 ｜ **更新日期**：2026-12-29
 >
-> 本规范定义品牌设计体系在 **iOS SwiftUI / Android Compose / HarmonyOS ArkUI / 微信小程序原生 / 运营管理端 Web** 五类端的组件清单、变体、状态、尺寸与验收标准。原则：**原生组件承担系统交互与无障碍，品牌 UI Kit 负责视觉与业务语义，不允许绕开原生控件自造系统级交互。**
+> 本规范定义品牌设计体系在 **iOS SwiftUI / Android Compose / HarmonyOS ArkUI / 微信小程序原生 / 运营管理端 Web** 五类端的组件清单、变体、状态、尺寸与验收标准。
+>
+> **视觉基准**：`智善心理/` 255 张页面设计图；v2.2.0 按设计图新增首页金刚区 / 分类入口 / TabBar 规范，修正咨询师工作台、咨询师横卡与测评选项尺寸；可视化还原见 `智善心理在线_设计系统与UI_Kit规范_v2.2.html` 第 06 章。原则：**原生组件承担系统交互与无障碍，品牌 UI Kit 负责视觉与业务语义，不允许绕开原生控件自造系统级交互。**
 
 ---
 
@@ -71,9 +73,9 @@
 | Primary | 46pt / 92rpx | pill | `brand.primary`（默认）或 `primaryAccessible`（AA 模式） | 白色 16pt Semibold | 登录、提交、预约、支付 |
 | Outline | 46pt / 92rpx | pill | 白底 + 1pt `brand.primary` 描边 | `brand.primary` 16pt Medium | 上一题、次行动 |
 | Dark | 32–44pt | pill | `bg.darkAction` | 白色 13–15pt Medium | 先聊聊、去预约 |
-| SplitActionBar | 44pt | 顶部圆角 22pt | 左 38% `darkAction` + 右 62% `brand.primary` | 白色 | 咨询师详情底部双拼 |
+| SplitActionBar | 44pt | pill | 左 42% `darkAction` + 右 58% `brand.primary` | 白色 | 咨询师 / 倾诉详情底部双拼（按设计图修正） |
 | Ghost/Small | 30pt | pill | 白底 + 1pt `border.card` | `text.primary` 13pt | 钱包提现、小操作 |
-| Circle Icon | 32pt | 圆形 | 在线 `brand.primary` / 忙碌 `semantic.priceRed` | 白色图标 | 倾诉列表电话/声波 |
+| Circle Icon | 28–32pt（列表卡内 28pt） | 圆形 | 在线 `brand.primary` / 忙碌 `semantic.priceRed` | 白色图标 | 倾诉列表电话 / 声波 |
 | Text/Link | ≥44pt 触控区 | — | 透明 | `semantic.info` 14pt | 协议、查看全部、跳过 |
 
 **状态**：default / pressed（`brand.primaryPressed` 或 92% 透明度）/ disabled（`opacity.disabled 0.45` 或 `disabledBg + disabledText`）/ loading（内置 spinner，文案保留，禁止重复点击）/ focus（`shadow.focus`）。
@@ -110,7 +112,7 @@
 
 ### 3.5 TestOptionRow 测评选项
 
-- 高 52pt；胶囊圆角 26pt；左右内边距 20pt；未选中白底 + `border.card` 1pt + 空心灰圈；选中 `brand.tintBg` + `brand.tintBorder` 1pt + 品牌橙实心对勾。
+- 高 46pt；胶囊圆角 pill；左右内边距 16pt；未选中白底 + `border.card` 1pt + 空心灰圈；选中 `brand.tintBg` + `brand.tintBorder` 1pt + 品牌橙实心圆点（按设计图修正）。
 - 点击整行响应；选中/未选中必须同时有颜色 + 图标变化；支持读屏播报选中状态。
 
 ### 3.6 PriceText 价格
@@ -130,14 +132,14 @@
 
 ### 4.1 ZSCounselorCard 咨询师推荐横卡
 
-- 容器：白底、圆角 12pt、内边距 12pt、卡片间距 10pt；左侧 104×132pt 圆角 8pt 肖像，底部「今天17点 | 可约」双色条。
-- 右侧 5 行：姓名 16pt Semibold + 年审标签 → 资质摘要 12pt `text.secondary` → 数据指标 12pt `text.body`（3219h经验 | 1183条口碑 | 11年从业）→ 最多 3 个擅长标签 → 定位城市 11pt `text.tertiary` + 价格 `¥200起`。
+- 容器：白底、圆角 12pt（实测近似 12–14pt）、阴影 `0 6 18 rgba(0,0,0,.07)`、卡片间距 10pt；左侧 106×126pt 肖像（无圆角，贴卡片左缘），底部「今天17点 | 可约」双色条（左品牌橙、右深色半透明）。
+- 右侧 5 行：姓名 16pt/800 + 年审标签 → 资质摘要 12pt `text.secondary` → 数据指标 10.5pt `text.body`（`3219h` 经验 | `1183` 条口碑）→ 最多 3 个擅长标签（橙描边 pill）→ 定位城市 10pt `text.tertiary` + 价格 `¥200起` 16pt/800 `semantic.priceRed`。
 - 点击整卡进入详情；卡片内按钮（如有）阻止冒泡。
 
 ### 4.2 ZSListenerCard 倾诉师推荐横卡
 
-- 左头像 100×124pt 圆角 8pt，左上角「在线/忙碌中」角标（在线 `brand.primary`，忙碌 `semantic.priceRed` 或深半透明底）。
-- 右侧：姓名 16pt + 蓝色签名标签 → 橙色数据行 `100%响应率 | 1183服务人次 | 4.9评分` → 简介两行省略 → 底部价格 `50元/25分钟` + 右侧 32pt 圆形行动钮。
+- 左头像 104×126pt，左上角「在线/忙碌中」角标（白底胶囊 + 在线橙字 / 忙碌红字或红色底），照片贴卡片左缘。
+- 右侧：姓名 16pt/800 + 蓝色签名标签（`stateColor.infoBg` 底 + `semantic.info` 描边）→ 橙色数据行 `100%响应率 | 1183服务人次 | 4.9评分` → 简介两行省略 → 底部价格 `50元/25分钟`（15pt `semantic.priceRed`）+ 右侧 28pt 圆形行动钮（在线橙、忙碌红）。
 
 ### 4.3 GuaranteeBar 交易保障条
 
@@ -149,9 +151,9 @@
 
 ### 4.5 咨询师工作台卡片组
 
-- 工作状态总控卡：白底圆角 12pt，三行开关（咨询/倾诉/派单），右侧绿色 `Switch #34C759`；切换失败回滚并 Toast 提示。
-- 3 列数据看板：浅蓝/浅橙标题小圆标 + 3 列等宽指标（20pt 数字 + 11pt 副标题）。
-- 快捷入口网格：3 列圆角白卡，上方 40×40pt 浅色圆底 + 线性彩色图标。
+- 工作状态总控卡：白底圆角 12pt，三行开关（咨询 / 倾诉 / 派单），右侧绿色开关 `semantic.workOnline #55CD79`（由 #34C759 校准为设计图实测色）；切换失败回滚并 Toast 提示。
+- 3 列数据看板（2 张卡）：白底圆角 16pt；标题条分别为 `bg.counselorData #F1F6FF`（咨询数据，蓝图标）与 `bg.counselorEarnings #FFF8F4`（今日预计收益，橙图标）；3 列等宽指标，咨询数据数值 22pt/800 + 排名 11pt 橙字，收益大数字 26pt/800 + 11pt 副标题。
+- 快捷入口网格（3×2）：6 张白卡圆角 14pt、间距 10pt；上方 36–40pt 浅色圆底（橙 / 蓝 / 红 / 绿 / 紫 / 黄）+ 彩色线性图标 + 12pt/700 文案：待付款 / 待咨询 / 待评价 / 全部订单 / 来访管理 / 派单记录。
 
 ### 4.6 OrderCard 订单卡片
 
@@ -172,6 +174,15 @@
 - **尺寸**：小程序登录页图形标 `120rpx × 120rpx`、关于页 `128rpx × 128rpx`；App 页面品牌栏 `24–36pt`；Web 后台侧边栏 `36px × 36px`、登录页品牌区 `44px × 44px`；Logo 容器保持 `1:1`，`aspectFit / ContentScale.Fit`。
 - **禁止**：用文字“善”、纯色方块、旧版双翼图形或模板默认 Logo 替代；禁止拉伸、加投影、描边、叠加渐变。
 - **参考实现**：小程序 `pages/login`、`pages/about`；Web 管理端 `Login.vue`、`AdminShell.vue`、`DesignPreview.vue`、`PddWalkthrough.vue`。
+
+### 4.9 HomeBentoGrid 首页金刚区与分类入口
+
+- **容器顺序**：渐变页头 → 白底 pill 搜索框 → 5 列白色分类卡 → 2×2 彩色金刚区 → 咨询指南描边条 → 列表内容。
+- **搜索框**：高 36pt、pill、白底 + `shadow.card`；左 16pt 放大镜 `text.tertiary`，占位 14pt `text.tertiary`。
+- **5 列分类入口**：白卡圆角 12pt、内边距 14pt × 6pt；5 项均分，线性图标 24–26pt、描边 1.6pt、`text.body`，下方 12pt/600 文案；示例：恋爱情感 / 婚姻家庭 / 情绪压力 / 人际关系 / 个人成长。
+- **2×2 金刚区**：两列两行、间距 10pt、圆角 12pt；背景分别用 `bento.consult/test/hotline/wiki` 渐变；主标题 17pt/800 白字 + 副标题 11pt/600 92% 白字；右侧放 3D 暖调插画（透明底），插画不得压住文字。
+- **咨询指南条**：白底 + 1px `brand.tintBorder`（实测 `#FFCFAE` 近似值，统一用 `#FAB484` 系列描边）+ 圆角 12pt + 高 42pt；3D 小图标 24pt + 橙色 13pt/800 标签「咨询指南」+ 深色 13.5pt 问题文案 + 右箭头。
+- **TabBar**：用户端 5 项（首页 / 倾诉 / 咨询 / 消息 / 我的），咨询师端 4 项（工作台 / 消息 / 日程 / 我的）；高 50pt + 安全区，白底，选中项 24pt 橙色实心圆角图标 + 10pt 橙字，未选中 24pt 灰色线性图标 + `#8A8A8A` 文案。
 
 ## 5. 表单、筛选与弹窗规范
 
@@ -222,3 +233,9 @@
 4. **无障碍**：触控目标达标、对比度达标、读屏标签、键盘焦点、1.3 倍字体不截断。
 5. **多端一致**：同一组件在 iOS/Android/HarmonyOS/小程序/后台的命名、尺寸、颜色和文案一致（平台差异仅在规范允许范围）。
 6. **可验收**：有对应预览/测试证据（截图或组件预览页），并在组件清单登记状态。
+---
+
+## 9. 版本记录
+
+- **v2.1.0（2026-12-29）**：新增 / 更新 BrandHeader 官方 Logo 规范（§4.8）。
+- **v2.2.0（2026-12-29）**：以 255 张页面设计图为基准，新增 §4.9 首页金刚区 / 分类入口 / TabBar 规范；修正 SplitActionBar 比例（42% / 58%）、倾诉师行动钮 28pt、测评选项高 46pt、咨询师横卡肖像 106×126pt 与数据行 10.5pt、咨询师工作台浅蓝 / 浅橙标题条与 3×2 快捷入口及开关绿 `#55CD79`；配色与 Token 同步 v2.2.0。

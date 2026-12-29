@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智善心理在线 · 品牌设计系统 & UI Kit v2.2（以设计图为准）</title>
+<style>
+:root{
+  --primary:#FF883D; --pressed:#E6732B; --deep:#E3782E; --soft:#EA9460; --gold:#E3B64A;
+  --tint:#FFF7F1; --tint-line:#FAB484; --ink:#1E1F23; --body:#4D3A2F; --muted:#8F7A6C;
+  --peach:#FFE1CB; --peach2:#FFEFE3; --cream:#FFF9F4; --card:#FFFFFF;
+  --pink1:#FF7DC2; --pink2:#FF92D4; --purple1:#9387FF; --purple2:#B19BFF;
+  --orange1:#FFA647; --orange2:#FFBC4C; --blue1:#5395FF; --blue2:#8DB9FF;
+  --red:#FF3444; --green:#34C759; --info:#4A90E2; --warn:#FF9F43;
+  --shadow-card:0 2px 12px rgba(0,0,0,.04);
+  --shadow-soft:0 14px 40px rgba(185,105,55,.10);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#FFFDFB;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+svg.logo-svg{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--primary);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--primary)}
+
+/* ===== Topbar ===== */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,251,247,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(227,120,46,.09)}
+.topbar .wrap{height:72px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand svg{width:38px;height:38px}
+.brand b{display:block;font-size:15.5px;font-weight:800;letter-spacing:.2px;line-height:1.2}
+.brand small{display:block;font-size:10.5px;color:#A1897B;margin-top:3px;font-weight:600;letter-spacing:.4px}
+.topnav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.topnav a{padding:8px 11px;border-radius:999px;font-size:12.5px;font-weight:600;color:#705A4B;transition:.18s}
+.topnav a:hover{background:#FFF0E4;color:#CE5F1B}
+.top-cta{flex:0 0 auto;padding:10px 17px;border-radius:999px;background:linear-gradient(135deg,#FF9B55,#FF7A2F);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 8px 18px rgba(255,122,47,.28)}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;padding:54px 0 92px;background:linear-gradient(180deg,#FFE1CB 0%,#FFEBDD 36%,#FFF4EC 66%,#FFF9F4 100%)}
+.hero::before{content:"";position:absolute;width:520px;height:520px;left:-160px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.hero::after{content:"";position:absolute;width:460px;height:460px;right:-120px;bottom:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,166,71,.28),rgba(255,166,71,0) 70%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);font-size:11.5px;font-weight:800;letter-spacing:1px;color:#C95F1E}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--primary);display:inline-block}
+.hero h1{margin:20px 0 0;font-size:49px;line-height:1.16;font-weight:800;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--primary);background:linear-gradient(90deg,#FF8A3F,#E86F22);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-lead{margin:20px 0 0;font-size:16px;line-height:1.85;color:#614637;max-width:540px}
+.hero-lead b{color:#2E211A;font-weight:800}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.mini-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);font-size:12px;font-weight:700;color:#77533D}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 25px;border-radius:999px;background:var(--primary);color:#fff;font-size:15px;font-weight:800;box-shadow:0 12px 26px rgba(255,136,61,.32);transition:.2s}
+.btn-primary:hover{background:var(--pressed);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 24px;border-radius:999px;background:#fff;color:#3A2A20;font-size:15px;font-weight:700;box-shadow:0 8px 22px rgba(140,80,40,.10)}
+.hero-visual{position:relative;height:600px}
+.hero-visual .phone{position:absolute;border-radius:34px;background:#fff;padding:7px;box-shadow:0 26px 60px rgba(170,85,30,.24);border:1px solid rgba(255,255,255,.9)}
+.hero-visual .phone img{border-radius:28px;width:100%}
+.hero-visual .p-main{width:242px;left:50%;top:6px;transform:translateX(-50%);z-index:3}
+.hero-visual .p-left{width:202px;left:0;top:72px;transform:rotate(-7deg);z-index:2;opacity:.98}
+.hero-visual .p-right{width:202px;right:0;top:82px;transform:rotate(7deg);z-index:2;opacity:.98}
+.float-tag{position:absolute;z-index:5;background:#fff;border-radius:14px;padding:10px 13px;box-shadow:0 12px 28px rgba(160,85,40,.16);border:1px solid rgba(255,255,255,.9);display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;color:#4B372B}
+.float-tag i{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.float-tag small{display:block;font-size:10px;color:#A38B7C;font-weight:600;margin-top:1px}
+.ft1{left:4px;top:18px}
+.ft2{right:0;top:20px}
+.ft3{left:50%;bottom:-2px;transform:translateX(-50%)}
+
+/* ===== Stats ===== */
+.stats{position:relative;z-index:5;margin-top:-46px}
+.stats .box{background:#fff;border-radius:26px;box-shadow:var(--shadow-soft);border:1px solid rgba(227,120,46,.08);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.stat{padding:24px 26px;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:1px;background:#F4E8DF}
+.stat b{display:block;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+.stat b em{font-style:normal;color:var(--primary);font-size:18px;margin-left:3px}
+.stat span{display:block;margin-top:7px;font-size:12.5px;color:#8B7668;font-weight:600}
+
+/* ===== Sections ===== */
+.sec{padding:82px 0}
+.sec.peach{background:linear-gradient(180deg,#FFF9F4 0%,#FFF3EA 52%,#FFF9F4 100%)}
+.sec.white{background:#fff}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head h2{margin:10px 0 0;font-size:35px;line-height:1.26;font-weight:800;letter-spacing:-.8px}
+.sec-lead{margin:12px 0 0;font-size:14.5px;line-height:1.85;color:#806B5D;max-width:760px}
+.sec-note{font-size:12px;color:#A08B7D;text-align:right;line-height:1.7;font-weight:600}
+
+/* ===== 01 Ground truth ===== */
+.mock-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mock-card{background:#fff;border-radius:22px;padding:10px 10px 14px;box-shadow:var(--shadow-card);border:1px solid rgba(227,120,46,.08);transition:.22s}
+.mock-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(175,95,45,.13)}
+.mock-card .shot{position:relative;border-radius:16px;overflow:hidden;background:#FFF4EC;aspect-ratio:750/1624}
+.mock-card .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.mock-card .badge{position:absolute;left:8px;top:8px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.92);font-size:10px;font-weight:800;color:#B4581E;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.mock-card h4{margin:11px 4px 0;font-size:13px;font-weight:800}
+.mock-card p{margin:3px 4px 0;font-size:10.5px;color:#9C8779;line-height:1.55;word-break:break-all}
+
+/* ===== 02 Breakdown ===== */
+.break-list{display:grid;gap:22px}
+.break-row{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:center;background:#fff;border-radius:28px;padding:28px 34px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-soft)}
+.annotated{position:relative;width:300px;margin:0 auto;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 44px rgba(160,80,30,.24);background:#FFE8D5}
+.annotated img{width:100%;height:auto}
+.hotspot{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 4px 14px rgba(230,100,30,.42);cursor:pointer;transition:.2s;z-index:2;font-family:var(--font)}
+.hotspot.active,.hotspot:hover{transform:scale(1.16);background:var(--pressed)}
+.break-info .kicker{font-size:12px;font-weight:800;letter-spacing:1.1px;color:var(--primary)}
+.break-info h3{margin:7px 0 6px;font-size:23px;font-weight:800;letter-spacing:-.3px}
+.break-info .desc{margin:0;font-size:13.5px;line-height:1.8;color:#806B5D}
+.spec-list{display:grid;gap:6px;margin-top:16px}
+.spec-item{display:flex;gap:12px;padding:9px 11px;border-radius:14px;cursor:pointer;transition:.18s;border:1px solid transparent}
+.spec-item:hover,.spec-item.active{background:#FFF7F1;border-color:#FAD7C2}
+.spec-num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.spec-body b{display:block;font-size:13.5px;font-weight:800;color:#231B16}
+.spec-body span{display:block;font-size:12.5px;line-height:1.72;color:#7A6557;margin-top:2px}
+.spec-body code{font-family:var(--mono);font-size:11px;background:#FFF1E6;color:#C55817;padding:1px 5px;border-radius:5px}
+.spec-body i.sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 2px;border:1px solid rgba(0,0,0,.06)}
+
+/* ===== 03 Colors ===== */
+.color-top{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.hero-swatch{border-radius:26px;padding:30px;color:#fff;background:linear-gradient(135deg,#FF9A52 0%,#FF883D 45%,#F07425 100%);box-shadow:0 18px 40px rgba(240,116,37,.26);position:relative;overflow:hidden}
+.hero-swatch::after{content:"";position:absolute;width:260px;height:260px;right:-70px;bottom:-110px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hero-swatch .tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px;font-weight:700}
+.hero-swatch h3{margin:18px 0 0;font-size:38px;font-weight:800;letter-spacing:-.5px}
+.hero-swatch p{margin:10px 0 0;font-size:13px;line-height:1.8;opacity:.92;max-width:420px}
+.hero-swatch .src{margin-top:22px;font-size:11.5px;font-weight:700;opacity:.9}
+.grad-col{display:grid;gap:18px}
+.grad-card{background:#fff;border-radius:26px;padding:22px 24px;border:1px solid rgba(227,120,46,.09);box-shadow:var(--shadow-card);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.grad-card h4{margin:0;font-size:14px;font-weight:800}
+.grad-card p{margin:4px 0 0;font-size:11.5px;color:#998476;font-weight:600}
+.grad-bar{height:58px;border-radius:14px;border:1px solid rgba(0,0,0,.04)}
+.grad-meta{display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:#8B7465;font-weight:600}
+.swatch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.bento-swatch{border-radius:22px;padding:18px;color:#fff;min-height:174px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 26px rgba(160,85,40,.10)}
+.bento-swatch h4{margin:0;font-size:17px;font-weight:800}
+.bento-swatch small{display:block;font-size:11px;opacity:.9;font-weight:600;margin-top:3px}
+.bento-swatch .hexline{font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(255,255,255,.22);padding:6px 9px;border-radius:9px;width:fit-content}
+.bg-pink{background:linear-gradient(105deg,var(--pink1),var(--pink2))}
+.bg-purple{background:linear-gradient(105deg,var(--purple1),var(--purple2))}
+.bg-orange{background:linear-gradient(105deg,var(--orange1),var(--orange2))}
+.bg-blue{background:linear-gradient(105deg,var(--blue1),var(--blue2))}
+.palette-row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:18px}
+.sw{background:#fff;border-radius:16px;padding:8px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-card)}
+.sw i{display:block;height:54px;border-radius:11px;border:1px solid rgba(0,0,0,.05)}
+.sw b{display:block;font-size:11px;font-weight:800;margin-top:8px;padding:0 2px}
+.sw span{display:block;font-family:var(--mono);font-size:9.5px;color:#9A8475;padding:1px 2px 2px}
+
+/* ===== 04 Type ===== */
+.type-board{display:grid;grid-template-columns:.92fr 1.08fr;gap:22px}
+.type-board>*,.kit-grid>*,.type-row,.type-row .demo,.kit-head>div,.demo{min-width:0}
+.type-sample{background:linear-gradient(180deg,#FFE7D5 0%,#FFF4EC 46%,#FFFFFF 100%);border-radius:28px;padding:34px 32px;border:1px solid rgba(227,120,46,.09);box-shadow:var(--shadow-soft)}
+.type-sample .t-hero{font-size:30px;line-height:1.28;font-weight:800;color:#1A1B1F;letter-spacing:-.5px}
+.type-sample .t-sub{font-size:14px;font-weight:600;color:var(--primary);margin-top:12px}
+.type-sample .t-rule{height:1px;background:linear-gradient(90deg,rgba(227,120,46,.28),rgba(227,120,46,0));margin:24px 0}
+.type-sample .t-sec{font-size:21px;font-weight:800;color:#1A1B1F}
+.type-sample .t-card{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-card);margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.type-sample .t-card b{font-size:17px;font-weight:800}
+.type-sample .t-card small{display:block;font-size:11.5px;color:#888;margin-top:3px;font-weight:500}
+.type-sample .t-price{font-size:20px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.type-table{background:#fff;border-radius:28px;padding:12px 26px;border:1px solid rgba(227,120,46,.09);box-shadow:var(--shadow-card);display:flex;flex-direction:column;justify-content:center}
+.type-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid #F6EEE8}
+.type-row:last-child{border-bottom:0}
+.type-row .name{flex:0 0 118px}
+.type-row .name b{display:block;font-size:12px;font-weight:800;color:#3A2A20}
+.type-row .name span{display:block;font-family:var(--mono);font-size:10px;color:#A28E80;margin-top:2px}
+.type-row .demo{flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;padding:0;border-radius:0;display:block;min-height:0}
+.type-sample .t-price small{display:inline}
+
+/* ===== 05 Shape ===== */
+.shape-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shape-card{background:#fff;border-radius:24px;padding:22px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-card)}
+.shape-card h4{margin:0 0 4px;font-size:15px;font-weight:800}
+.shape-card p{margin:0 0 16px;font-size:12px;line-height:1.7;color:#8A7567}
+.radii{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.radii div{flex:1;min-width:58px;background:#FFF1E6;border:1px solid #FAD4BC;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;height:92px;font-size:10px;font-weight:800;color:#9A5A32;border-radius:0}
+.shadows{display:flex;gap:14px}
+.shadows div{flex:1;height:92px;border-radius:14px;background:#fff;display:grid;place-items:end center;padding-bottom:8px;font-size:10px;font-weight:700;color:#9A8577}
+.spacing-viz{position:relative;height:92px;border-radius:14px;background:linear-gradient(90deg,#FFF1E6,#FFF7F1);border:1px dashed #F4C9AC;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;font-weight:800;color:#B0612F}
+.spacing-viz span{background:#fff;border-radius:8px;padding:5px 7px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+
+/* ===== 06 Kit ===== */
+.kit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.kit-card{background:#fff;border-radius:24px;padding:20px 22px 18px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-card);display:flex;flex-direction:column}
+.kit-card.span2{grid-column:span 2}
+.kit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.kit-head h4{margin:0;font-size:16px;font-weight:800}
+.kit-head p{margin:3px 0 0;font-size:11.5px;color:#9A8577;line-height:1.6}
+.kit-src{flex:0 0 auto;font-size:10px;font-weight:800;color:#B9581E;background:#FFF1E6;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.demo{flex:1;border-radius:18px;padding:18px;background:linear-gradient(180deg,#FFE9D8 0%,#FFF6EF 42%,#FFFFFF 100%);display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}
+.demo.plain{background:#FFF9F5}
+.demo-title{font-size:12px;font-weight:800;color:#4B372B;display:flex;justify-content:space-between;align-items:center}
+.zs-search{display:flex;align-items:center;gap:10px;height:40px;padding:0 15px;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05);color:#999;font-size:14px}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{padding:7px 14px;border-radius:999px;background:#F7F7F7;font-size:12.5px;font-weight:700;color:#4A4A4A}
+.fchip.on{background:var(--primary);color:#fff}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#fff;border-radius:16px;padding:14px 6px 12px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.cat{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#333}
+.cat svg{color:#333}
+.bentos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{position:relative;height:102px;border-radius:14px;overflow:hidden;padding:14px 15px;color:#fff;isolation:isolate}
+.tile::after{content:"";position:absolute;width:120px;height:120px;right:-36px;top:-42px;border-radius:50%;background:rgba(255,255,255,.14);z-index:-1}
+.tile h5{margin:0;font-size:16px;font-weight:800;letter-spacing:.1px}
+.tile small{display:block;font-size:10.5px;font-weight:600;opacity:.92;margin-top:3px}
+.tile img{position:absolute;right:-4px;bottom:-6px;width:96px;pointer-events:none}
+.tile.bp{background:linear-gradient(105deg,var(--pink1),var(--pink2))}
+.tile.bv{background:linear-gradient(105deg,var(--purple1),var(--purple2))}
+.tile.bo{background:linear-gradient(105deg,var(--orange1),var(--orange2))}
+.tile.bb{background:linear-gradient(105deg,var(--blue1),var(--blue2))}
+.guide-bar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #FFCFAE;border-radius:13px;padding:9px 12px;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.guide-bar img{width:25px;height:25px;border-radius:7px;object-fit:cover}
+.guide-bar b{font-size:12.5px;color:#E36D22;font-weight:800;white-space:nowrap}
+.guide-bar span{font-size:13px;color:#2D2D2D;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guide-bar svg{margin-left:auto;color:#BDBDBD;flex:0 0 auto}
+.phone-panel{width:100%;max-width:356px;margin:0 auto}
+.zs-counselor{display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.07);min-height:126px}
+.zs-counselor .photo{width:106px;flex:0 0 106px;background:#E9EEF3;position:relative}
+.zs-counselor .photo img{width:100%;height:100%;object-fit:cover}
+.zs-counselor .photo .bar{position:absolute;left:0;right:0;bottom:0;display:flex;font-size:8px;font-weight:700;color:#fff;text-align:center}
+.zs-counselor .photo .bar span:first-child{background:var(--primary);padding:3px 5px;flex:0 0 auto}
+.zs-counselor .photo .bar span:last-child{background:rgba(25,25,25,.72);padding:3px 6px;flex:1}
+.zc-body{flex:1;padding:9px 11px 9px;min-width:0}
+.zc-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.zc-name b{font-size:16px;font-weight:800}
+.zc-tag{font-size:9px;color:#999;border:1px solid #D9D9D9;border-radius:4px;padding:1px 4px;line-height:1.2}
+.zc-line{font-size:10.5px;color:#444;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zc-line strong{font-weight:700}
+.zc-tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.ztag{font-size:9px;color:var(--primary);border:1px solid #F7B68C;background:#FFF7F1;border-radius:999px;padding:1px 5px;font-weight:600;line-height:1.35}
+.ztag.blue{color:#2E86FF;border-color:#9DC4FF;background:#F3F8FF}
+.ztag.solid{background:var(--primary);color:#fff;border-color:var(--primary)}
+.ztag.red{color:var(--red);border-color:#FFB3B9;background:#FFF2F3}
+.zc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+.zc-loc{font-size:9.5px;color:#999}
+.zc-price{font-size:16px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.zc-price small{font-size:9.5px;font-weight:600}
+.zs-listener{display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.zs-listener .lphoto{width:104px;flex:0 0 104px;position:relative;background:#DDE7EE}
+.zs-listener .lphoto img{width:100%;height:100%;object-fit:cover}
+.zs-listener .lphoto .online{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.92);color:var(--primary);font-size:8px;font-weight:800;border-radius:999px;padding:2px 6px}
+.zl-body{flex:1;padding:10px 11px;min-width:0}
+.zl-name{display:flex;align-items:center;gap:5px}
+.zl-name b{font-size:16px;font-weight:800}
+.zl-sign{font-size:8.5px;color:#2E86FF;border:1px solid #A7C9FF;border-radius:999px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+.zl-stats{font-size:10.5px;font-weight:700;color:var(--primary);margin-top:5px;white-space:nowrap}
+.zl-stats span{color:#333;font-weight:500}
+.zl-desc{font-size:9.5px;color:#777;line-height:1.6;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zl-foot{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+.zl-price{font-size:15px;font-weight:800;color:var(--red)}
+.zl-price small{font-size:9px;font-weight:500}
+.circle-btn{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(255,136,61,.32)}
+.circle-btn.red{background:var(--red);box-shadow:0 4px 10px rgba(255,52,68,.28)}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.zb{height:42px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.zb.primary{background:var(--primary);color:#fff;box-shadow:0 8px 18px rgba(255,136,61,.28)}
+.zb.outline{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+.zb.dark{background:#2B2B2B;color:#fff}
+.split{display:flex;height:44px;border-radius:999px;overflow:hidden;width:100%;max-width:356px;box-shadow:0 8px 20px rgba(255,136,61,.22)}
+.split .s1{flex:0 0 42%;background:#2B2B2B;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.split .s2{flex:1;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.tabbar{display:grid;background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.05);padding:9px 4px 7px}
+.tabbar.five{grid-template-columns:repeat(5,1fr)}
+.tabbar.four{grid-template-columns:repeat(4,1fr)}
+.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:#9B9B9B;font-weight:600}
+.tb .ic{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;color:#8A8A8A}
+.tb.on{color:var(--primary)}
+.tb.on .ic{background:var(--primary);color:#fff}
+.stat-card{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.06);border:1px solid #F3F0ED}
+.stat-head{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13.5px;font-weight:800}
+.stat-head.blue{background:#F1F6FF}
+.stat-head.blue .dot{color:#4D7CFF}
+.stat-head.orange{background:#FFF8F4}
+.stat-head.orange .dot{color:#FF7A2F}
+.stat-body{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 8px 16px;text-align:center}
+.stat-body .rank{font-size:10.5px;font-weight:700;color:var(--primary);height:15px}
+.stat-body .rank.gray{color:#999}
+.stat-body b{display:block;font-size:21px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat-body span{display:block;font-size:10px;color:#8C8C8C;margin-top:3px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.quick{background:#fff;border-radius:14px;padding:11px 4px 10px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05);font-size:11.5px;font-weight:700;color:#2E2E2E}
+.quick .qi{width:34px;height:34px;border-radius:11px;margin:0 auto 7px;display:grid;place-items:center}
+.qi.o{background:#FFF1E8;color:#FF8A3D}.qi.b{background:#EEF4FF;color:#4D7CFF}.qi.r{background:#FFEEEE;color:#FF5C5C}
+.qi.g{background:#EAFBF0;color:#2BBE63}.qi.p{background:#F8F1FF;color:#A56CFF}.qi.y{background:#FFF7EB;color:#F5A623}
+.opt{border:1px solid #EEE;border-radius:999px;padding:11px 15px;display:flex;align-items:center;gap:9px;font-size:13px;background:#fff;color:#444}
+.opt .radio{width:16px;height:16px;border-radius:50%;border:1.5px solid #CFCFCF;flex:0 0 16px}
+.opt.on{border-color:#FAB484;background:#FFF7F1;color:#2D2D2D;font-weight:600}
+.opt.on .radio{border:5px solid var(--primary)}
+.msg-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 12px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.msg-row .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:0 0 34px}
+.msg-row .av.o{background:#FFF1E6;color:var(--primary)}
+.msg-row .av.b{background:#EBF3FF;color:#4A90E2}
+.msg-row .av.p{background:#FFF0F6;color:#FF6EB4}
+.msg-row .tx{flex:1;min-width:0}
+.msg-row .tx b{display:block;font-size:13px;font-weight:700}
+.msg-row .tx span{display:block;font-size:10.5px;color:#999;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-row time{font-size:10px;color:#B0B0B0;flex:0 0 auto}
+.kit-foot{margin-top:12px;font-size:11.5px;line-height:1.7;color:#988375}
+.kit-foot code{font-family:var(--mono);font-size:10.5px;background:#FFF3EA;color:#C55A1B;padding:1px 5px;border-radius:5px}
+
+/* ===== 07 Gallery ===== */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.filter{border:1px solid #F3D7C3;background:#fff;color:#745746;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:var(--font);transition:.18s}
+.filter:hover{border-color:#F0B28A}
+.filter.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 8px 18px rgba(255,136,61,.28)}
+.filter em{font-style:normal;opacity:.72;margin-left:4px;font-size:11px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sheet{background:#fff;border-radius:22px;padding:11px 11px 12px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-card);transition:.2s}
+.sheet:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(175,95,45,.12)}
+.sheet .img{position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#FAF6F2}
+.sheet .img img{width:100%}
+.sheet .zoom{position:absolute;right:10px;bottom:10px;background:rgba(30,25,22,.72);color:#fff;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.sheet-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 5px 0}
+.sheet-meta h4{margin:0;font-size:14px;font-weight:800}
+.sheet-meta span{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#B45A22;background:#FFF1E6;padding:3px 8px;border-radius:999px}
+.sheet p{margin:5px 5px 0;font-size:11px;line-height:1.6;color:#9B8778}
+
+/* ===== 08 Multi ===== */
+.end-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.end-card{background:#fff;border-radius:22px;padding:22px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-card)}
+.end-card .num{width:38px;height:38px;border-radius:12px;background:#FFF1E6;color:#C45B1D;display:grid;place-items:center;font-size:13px;font-weight:800}
+.end-card h4{margin:14px 0 6px;font-size:16px;font-weight:800}
+.end-card p{margin:0;font-size:12px;line-height:1.75;color:#876F5F}
+.end-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.admin-frame{margin-top:18px;background:#fff;border-radius:24px;padding:12px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-soft)}
+.admin-frame .bar{display:flex;gap:5px;padding:2px 4px 10px}
+.admin-frame .bar i{width:8px;height:8px;border-radius:50%;background:#F1D9C8;display:block}
+.admin-frame img{border-radius:14px}
+
+/* ===== 09 Docs ===== */
+.docs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.doc-card{background:#fff;border-radius:20px;padding:18px;border:1px solid rgba(227,120,46,.08);box-shadow:var(--shadow-card)}
+.doc-card b{display:block;font-size:13px;font-weight:800;line-height:1.45}
+.doc-card span{display:block;font-size:11px;line-height:1.65;color:#917B6C;margin-top:7px}
+.verify-box{margin-top:18px;background:#2B2420;color:#FFE8D6;border-radius:22px;padding:22px 24px;font-family:var(--mono);font-size:12px;line-height:1.85;overflow-x:auto}
+.verify-box b{color:#FFB37A}
+.verify-box .ok{color:#8BE29A}
+
+/* ===== Footer ===== */
+footer{padding:42px 0 46px;background:#fff;border-top:1px solid rgba(227,120,46,.08)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.f-brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}
+.f-brand svg{width:30px;height:30px}
+footer p{margin:0;font-size:11.5px;color:#A18C7E;line-height:1.7}
+
+/* ===== Lightbox ===== */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,14,10,.82);display:none;align-items:center;justify-content:center;padding:26px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:90vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff}
+.lightbox .close{position:absolute;right:22px;top:18px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1;cursor:pointer;border:1px solid rgba(255,255,255,.28)}
+
+@media (max-width:1050px){
+  .topnav{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:26px}
+  .hero-visual{height:530px;max-width:640px;margin:0 auto;width:100%}
+  .sec-head h2{font-size:30px}
+  .mock-grid{grid-template-columns:repeat(3,1fr)}
+  .color-top{grid-template-columns:1fr}
+  .swatch-grid{grid-template-columns:repeat(2,1fr)}
+  .palette-row{grid-template-columns:repeat(4,1fr)}
+  .type-board{grid-template-columns:1fr}
+  .shape-grid{grid-template-columns:1fr}
+  .end-grid{grid-template-columns:repeat(2,1fr)}
+  .docs-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .topbar .wrap{height:64px;gap:10px}
+  .top-cta{padding:9px 12px;font-size:11.5px}
+  .brand small{display:none}
+  .hero{padding:34px 0 78px}
+  .hero h1{font-size:35px}
+  .hero-lead{font-size:14.5px}
+  .hero-visual{height:430px}
+  .hero-visual .p-main{width:200px}
+  .hero-visual .p-left,.hero-visual .p-right{width:158px;top:58px}
+  .hero-visual .p-left{left:-10px}.hero-visual .p-right{right:-10px}
+  .float-tag{font-size:10px;padding:7px 9px}.float-tag i{width:20px;height:20px}
+  .stats .box{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3)::before{display:none}
+  .stat:nth-child(n+3){border-top:1px solid #F4E8DF}
+  .sec{padding:58px 0}
+  .sec-head h2{font-size:26px}
+  .mock-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .break-row{grid-template-columns:1fr;gap:22px;padding:20px 16px}
+  .annotated{width:260px}
+  .kit-grid{grid-template-columns:1fr}
+  .kit-card.span2{grid-column:auto}
+  .gallery{grid-template-columns:1fr}
+  .end-grid,.docs-grid{grid-template-columns:1fr}
+  .type-board{grid-template-columns:1fr}
+  .type-row .demo{font-size:13px!important;min-width:0}
+  .type-sample,.type-table{padding-left:18px;padding-right:18px}
+  .type-row .name{flex:0 0 96px}
+  .kit-card{padding-left:14px;padding-right:14px}
+  .kit-head{flex-wrap:wrap}
+  .demo{padding:12px}
+  .phone-panel{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 586" role="img" aria-label="智善心理在线">
+  <path fill="#E3B64A" fill-rule="evenodd" d="M282.0 25.5L303.5 25.0L304.5 26.0L310.5 26.0L311.5 27.0L318.5 28.0L322.5 30.0L325.5 30.0L330.5 33.0L332.5 33.0L349.5 43.0L366.0 58.5L376.0 72.5L383.0 87.5L383.0 89.5L386.0 96.5L387.0 105.5L388.0 106.5L388.0 117.5L389.0 118.5L389.0 122.5L388.0 123.5L388.0 134.5L387.0 135.5L386.0 144.5L385.0 145.5L383.0 153.5L381.0 156.5L381.0 158.5L376.0 168.5L370.0 177.5L354.5 194.0L338.5 205.0L332.5 208.0L330.5 208.0L325.5 211.0L322.5 211.0L321.5 212.0L311.5 214.0L310.5 215.0L304.5 215.0L303.5 216.0L282.5 216.0L281.5 215.0L275.5 215.0L274.5 214.0L266.5 213.0L265.5 212.0L260.5 211.0L257.5 209.0L255.5 209.0L243.5 203.0L233.5 196.0L222.0 185.5L222.0 184.5L214.0 175.5L211.0 169.5L209.0 167.5L205.0 159.5L205.0 157.5L203.0 154.5L203.0 152.5L200.0 145.5L199.0 137.5L198.0 136.5L198.0 129.5L197.0 128.5L197.0 112.5L198.0 111.5L198.0 104.5L199.0 103.5L200.0 95.5L201.0 94.5L203.0 86.5L205.0 83.5L205.0 81.5L209.0 73.5L217.0 61.5L233.5 45.0L243.5 38.0L255.5 32.0L257.5 32.0L260.5 30.0L262.5 30.0L266.5 28.0ZM284.5 64.0L283.5 65.0L279.5 65.0L278.5 66.0L270.5 68.0L264.5 71.0L258.5 75.0L247.0 86.5L244.0 92.5L242.0 94.5L238.0 104.5L237.0 113.5L236.0 114.5L236.0 126.5L237.0 127.5L238.0 136.5L242.0 146.5L244.0 148.5L247.0 154.5L258.5 166.0L270.5 173.0L272.5 173.0L279.5 176.0L283.5 176.0L284.5 177.0L301.5 177.0L302.5 176.0L306.5 176.0L307.5 175.0L312.5 174.0L322.5 169.0L329.5 164.0L339.0 153.5L345.0 143.5L345.0 141.5L347.0 138.5L348.0 131.5L349.0 130.5L349.0 110.5L348.0 109.5L347.0 102.5L345.0 99.5L345.0 97.5L343.0 93.5L336.0 83.5L325.5 74.0L319.5 71.0L317.5 69.0L315.5 69.0L312.5 67.0L310.5 67.0L306.5 65.0L302.5 65.0L301.5 64.0Z"/>
+  <path fill="#EA9460" fill-rule="evenodd" d="M132.0 227.5L150.5 227.0L151.5 228.0L162.5 228.0L163.5 229.0L176.5 230.0L177.5 231.0L181.5 231.0L182.5 232.0L197.5 235.0L198.5 236.0L212.5 240.0L220.5 244.0L222.5 244.0L223.5 246.0L224.5 245.0L229.5 248.0L231.5 248.0L255.5 261.0L260.5 265.0L263.5 266.0L265.5 269.0L266.5 268.0L269.5 270.0L285.5 283.0L286.5 283.0L291.5 288.0L292.5 288.0L293.0 289.5L285.5 295.0L285.0 296.5L275.0 305.5L275.0 306.5L267.0 314.5L266.0 317.5L269.5 320.0L292.5 344.0L293.5 344.0L297.0 340.5L297.0 339.5L318.5 318.0L320.0 317.5L318.0 313.5L312.0 307.5L312.0 306.5L310.5 306.0L310.0 304.5L294.0 289.5L294.0 288.5L300.5 282.0L305.5 279.0L309.5 275.0L312.5 274.0L316.5 270.0L317.5 271.0L319.5 268.0L325.5 265.0L328.5 262.0L338.5 257.0L340.5 255.0L346.5 252.0L347.5 253.0L348.5 251.0L350.5 250.0L351.5 251.0L352.5 249.0L356.5 248.0L365.5 243.0L368.5 243.0L373.5 240.0L379.5 239.0L382.5 237.0L388.5 236.0L392.5 234.0L395.5 234.0L400.5 232.0L404.5 232.0L409.5 230.0L422.5 229.0L423.5 228.0L453.5 227.0L454.5 228.0L471.5 229.0L474.5 231.0L475.5 230.0L482.5 231.0L483.5 232.0L490.5 233.0L491.5 234.0L497.5 235.0L503.5 238.0L508.5 239.0L513.5 242.0L515.5 242.0L519.5 244.0L520.5 246.0L521.5 245.0L522.5 247.0L523.5 246.0L529.5 250.0L534.5 252.0L541.5 257.0L549.0 264.5L558.0 278.5L558.0 280.5L560.0 284.5L560.0 287.5L561.0 288.5L561.0 291.5L562.0 292.5L562.0 298.5L561.0 299.5L562.0 301.5L562.0 308.5L561.0 309.5L561.0 314.5L560.0 315.5L560.0 318.5L559.0 319.5L557.0 327.5L551.0 338.5L546.0 345.5L534.5 357.0L533.5 357.0L532.5 359.0L520.5 367.0L508.5 373.0L506.5 373.0L502.5 375.0L499.5 375.0L498.5 376.0L495.5 376.0L494.5 377.0L490.5 377.0L488.0 378.5L488.0 383.5L487.0 384.5L486.0 391.5L483.0 399.5L481.0 400.5L482.0 401.5L480.0 405.5L473.0 415.5L460.5 427.0L457.5 429.0L456.5 428.0L455.5 430.0L446.5 435.0L444.5 435.0L441.5 437.0L439.5 437.0L432.5 440.0L429.5 440.0L428.5 441.0L424.5 441.0L423.5 442.0L419.5 442.0L418.5 443.0L411.5 443.0L410.5 444.0L398.5 444.0L397.5 443.0L396.5 444.0L383.5 444.0L381.0 442.5L381.0 437.5L380.0 436.5L380.0 431.5L379.0 430.5L378.0 422.5L376.0 418.5L375.0 412.5L370.0 402.5L371.5 402.0L372.5 403.0L376.5 403.0L377.5 404.0L384.5 404.0L388.5 406.0L389.5 405.0L408.5 405.0L409.5 404.0L421.5 403.0L424.5 401.0L429.5 400.0L431.5 398.0L433.5 398.0L435.5 396.0L438.5 395.0L447.0 384.5L447.0 382.5L450.0 375.5L450.0 363.5L449.0 362.5L450.0 361.5L449.0 360.5L449.0 356.5L452.0 348.5L455.5 344.0L458.5 343.0L462.5 340.0L466.5 340.0L467.5 339.0L479.5 340.0L480.5 339.0L486.5 339.0L490.5 337.0L493.5 337.0L507.5 329.0L518.0 317.5L522.0 309.5L522.0 306.5L523.0 305.5L523.0 297.5L522.0 296.5L523.0 294.5L521.5 294.0L519.0 289.5L513.5 285.0L495.5 276.0L493.5 276.0L490.5 274.0L488.5 274.0L481.5 271.0L474.5 270.0L473.5 269.0L463.5 268.0L462.5 267.0L452.5 267.0L451.5 266.0L436.5 266.0L435.5 267.0L418.5 268.0L417.5 269.0L413.5 269.0L412.5 270.0L401.5 272.0L397.5 274.0L394.5 274.0L393.5 275.0L388.5 276.0L385.5 278.0L383.5 278.0L380.5 280.0L378.5 280.0L371.5 284.0L369.5 284.0L361.5 288.0L359.5 290.0L354.5 292.0L337.5 303.0L325.5 313.0L324.5 313.0L321.0 316.5L321.0 317.5L335.0 335.5L340.0 344.5L344.0 349.5L345.0 352.5L347.0 354.5L348.0 357.5L350.0 359.5L354.0 368.5L357.0 372.5L357.0 374.5L360.0 378.5L360.0 380.5L362.0 382.5L362.0 384.5L365.0 389.5L365.0 391.5L368.0 395.5L368.0 397.5L370.0 401.5L367.5 402.0L366.5 401.0L363.5 401.0L358.5 399.0L353.5 399.0L343.5 403.0L340.0 406.5L337.0 412.5L335.5 420.0L323.0 394.5L323.0 392.5L321.0 390.5L317.0 382.5L318.0 381.5L316.0 380.5L315.0 377.5L313.0 375.5L311.0 370.5L307.0 365.5L303.0 357.5L292.5 345.0L287.0 353.5L284.0 356.5L278.0 365.5L277.0 368.5L275.0 370.5L274.0 373.5L272.0 375.5L267.0 386.5L263.0 392.5L263.0 394.5L250.5 420.0L248.0 409.5L242.5 403.0L232.5 399.0L227.5 399.0L226.5 400.0L223.5 400.0L218.5 402.0L216.0 400.5L223.0 386.5L223.0 384.5L226.0 378.5L228.0 377.5L227.0 376.5L236.0 359.5L238.0 357.5L243.0 347.5L246.0 344.5L251.0 335.5L254.0 332.5L259.0 324.5L263.0 320.5L265.0 316.5L252.5 306.0L229.5 291.0L207.5 280.0L205.5 280.0L202.5 278.0L197.5 277.0L191.5 274.0L188.5 274.0L185.5 272.0L181.5 272.0L180.5 271.0L177.5 271.0L172.5 269.0L162.5 268.0L161.5 267.0L149.5 267.0L148.5 266.0L122.5 267.0L121.5 268.0L117.5 268.0L116.5 269.0L112.5 269.0L111.5 270.0L104.5 271.0L79.5 281.0L77.5 283.0L69.5 287.0L65.0 292.5L63.0 296.5L63.0 306.5L64.0 307.5L65.0 312.5L71.0 321.5L78.5 329.0L92.5 337.0L98.5 338.0L99.5 339.0L105.5 339.0L106.5 340.0L118.5 339.0L119.5 340.0L123.5 340.0L124.5 342.0L125.5 341.0L127.5 342.0L134.0 348.5L136.0 352.5L136.0 355.5L137.0 356.5L137.0 361.5L136.0 362.5L136.0 374.5L137.0 375.5L138.0 382.5L143.0 390.5L146.5 394.0L152.5 397.0L154.5 399.0L165.5 403.0L175.5 404.0L176.5 405.0L200.5 405.0L201.5 404.0L208.5 404.0L209.5 403.0L213.5 403.0L214.5 402.0L216.0 402.5L212.0 409.5L212.0 411.5L208.0 421.5L208.0 425.5L206.0 430.5L204.5 443.0L202.5 444.0L175.5 444.0L174.5 443.0L168.5 443.0L167.5 442.0L166.5 443.0L165.5 442.0L161.5 442.0L160.5 441.0L153.5 440.0L152.5 439.0L144.5 437.0L141.5 435.0L139.5 435.0L131.5 431.0L121.5 424.0L112.0 414.5L109.0 410.5L107.0 405.5L105.0 403.5L99.0 388.5L99.0 383.5L98.0 382.5L97.5 378.0L95.5 377.0L91.5 377.0L90.5 376.0L86.5 376.0L85.5 375.0L77.5 373.0L72.5 370.0L70.5 370.0L52.5 358.0L49.0 354.5L49.0 353.5L47.5 353.0L47.0 351.5L40.0 345.5L33.0 335.5L32.0 331.5L30.0 329.5L29.0 325.5L27.0 322.5L26.0 316.5L25.0 315.5L25.0 310.5L24.0 309.5L24.0 292.5L25.0 291.5L25.0 287.5L26.0 286.5L28.0 278.5L36.0 265.5L37.5 265.0L38.0 263.5L45.5 256.0L51.5 252.0L53.5 252.0L56.5 249.0L66.5 244.0L67.5 245.0L68.0 243.5L70.5 242.0L72.5 242.0L75.5 240.0L77.5 240.0L88.5 235.0L90.5 236.0L92.5 234.0L102.5 232.0L103.5 231.0L107.5 231.0L108.5 230.0L120.5 229.0L121.5 228.0Z"/>
+  <path fill="#E3782E" fill-rule="evenodd" d="M293.0 288.5L293.5 288.0L294.0 289.5L301.5 297.0L302.5 297.0L303.0 298.5L305.5 300.0L310.5 306.0L312.0 306.5L312.0 307.5L320.0 316.5L320.0 317.5L318.5 318.0L293.5 344.0L292.5 344.0L287.0 338.5L287.0 337.5L269.5 320.0L266.0 317.5L267.0 314.5L275.0 306.5L275.0 305.5L282.5 298.0L283.5 298.0L285.5 295.0L292.5 290.0ZM227.0 399.5L232.5 399.0L242.5 403.0L248.0 409.5L248.0 411.5L250.0 415.5L250.0 421.5L248.0 425.5L248.0 428.5L247.0 429.5L247.0 432.5L245.0 437.5L246.0 438.5L244.0 442.5L244.0 447.5L243.0 448.5L244.0 450.5L242.0 455.5L243.0 456.5L242.0 457.5L243.0 458.5L242.0 459.5L242.0 477.5L243.0 478.5L242.0 480.5L243.0 481.5L243.0 484.5L244.0 485.5L245.0 490.5L248.0 496.5L250.0 498.5L251.0 501.5L252.5 502.0L253.0 503.5L260.5 511.0L261.5 511.0L262.5 513.0L264.5 513.0L265.5 515.0L269.5 516.0L270.5 518.0L271.5 517.0L273.5 519.0L275.5 519.0L278.5 521.0L289.5 522.0L290.5 523.0L292.5 523.0L293.5 522.0L295.5 523.0L296.5 522.0L301.5 522.0L302.5 521.0L303.5 522.0L304.5 521.0L310.5 520.0L318.5 516.0L321.5 513.0L323.5 513.0L335.0 501.5L335.0 499.5L338.0 496.5L338.0 494.5L340.0 492.5L340.0 490.5L342.0 486.5L342.0 483.5L344.0 480.5L344.0 458.5L343.0 457.5L343.0 451.5L342.0 450.5L343.0 449.5L342.0 448.5L342.0 443.5L341.0 442.5L340.0 433.5L339.0 432.5L339.0 429.5L338.0 428.5L338.0 425.5L336.0 420.5L336.0 415.5L337.0 414.5L337.0 412.5L340.0 406.5L343.5 403.0L349.5 400.0L358.5 399.0L359.5 400.0L369.5 402.0L371.0 403.5L376.0 415.5L376.0 418.5L378.0 422.5L379.0 430.5L380.0 431.5L380.0 436.5L381.0 437.5L381.0 450.5L382.0 451.5L382.0 458.5L383.0 459.5L382.0 461.5L383.0 463.5L382.0 464.5L382.0 466.5L383.0 467.5L382.0 468.5L383.0 469.5L383.0 475.5L382.0 476.5L383.0 477.5L382.0 478.5L382.0 486.5L380.0 491.5L380.0 493.5L381.0 494.5L379.0 496.5L377.0 504.5L371.0 516.5L369.0 518.5L370.0 519.5L367.0 521.5L364.0 525.5L364.0 527.5L362.5 528.0L359.0 531.5L359.0 532.5L351.0 539.5L350.5 541.0L346.5 544.0L343.5 545.0L340.5 548.0L335.5 550.0L331.5 553.0L324.5 555.0L322.5 557.0L318.5 557.0L314.5 559.0L304.5 560.0L303.5 561.0L302.5 560.0L301.5 561.0L281.5 561.0L276.5 559.0L272.5 559.0L271.5 558.0L264.5 557.0L258.5 554.0L256.5 554.0L252.5 551.0L250.5 551.0L242.5 545.0L239.5 544.0L223.0 528.5L212.0 511.5L212.0 509.5L209.0 504.5L209.0 502.5L206.0 495.5L205.0 487.5L203.0 483.5L204.0 482.5L203.0 480.5L203.0 466.5L204.0 465.5L203.0 463.5L204.0 462.5L204.0 459.5L203.0 458.5L204.0 457.5L204.0 449.5L205.0 448.5L205.0 436.5L206.0 435.5L206.0 430.5L207.0 429.5L208.0 421.5L209.0 420.5L212.0 409.5L216.5 401.0L218.5 402.0L219.5 401.0Z"/>
+</svg>
+
+      <span><b>智善心理在线</b><small>品牌设计系统 · v2.2.0 · 以设计图为准</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="#ground">设计图基准</a>
+      <a href="#breakdown">原稿拆解</a>
+      <a href="#color">色彩</a>
+      <a href="#type">字体</a>
+      <a href="#kit">UI Kit</a>
+      <a href="#gallery">全量图库</a>
+      <a href="#multi">多端</a>
+      <a href="#docs">文档</a>
+    </nav>
+    <a class="top-cta" href="#gallery">查看 255 张设计图</a>
+  </div>
+</header>
+
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="hero-badge"><i></i>BRAND DESIGN SYSTEM · v2.2.0 · DESIGN MOCKUP GROUNDED</div>
+      <h1>智善心理在线<br><em>品牌设计系统 &amp; UI Kit</em></h1>
+      <p class="hero-lead">这一版不从“配色灵感”出发，而是把项目里的 <b>255 张页面设计图</b> 逐页拆开、量出来、写成规范：<b>暖桃渐变、亮橙主色、粗黑标题、大圆角白卡、2×2 彩色金刚区、3D 暖调插画</b>。每个色值、圆角、组件都能回到原稿。</p>
+      <div class="hero-chips"><span class="mini-chip">3 个端 · 255 张原稿</span><span class="mini-chip">App 91 · 小程序 71 · 咨询师端 93</span><span class="mini-chip">750×1624 @2x 设计画布</span><span class="mini-chip">Token + 5 端规范</span></div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#ground">从设计图开始看 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a class="btn-ghost" href="#kit">核心 UI Kit</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="设计图原稿">
+      <div class="phone p-left"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ci1sbSryaozCEox9dsnc5xahnId" alt="用户端登录页设计图"></div>
+      <div class="phone p-main"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z7WRbiA9xoLIe9xKzz2cWkVenvc" alt="用户端首页设计图"></div>
+      <div class="phone p-right"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1oubMYX1ofOM7xSQeVc65U1nCh" alt="咨询师工作台设计图"></div>
+      <div class="float-tag ft1"><i style="background:#FFE8D9;color:#D8641E">Aa</i><span>暖桃渐变<small>#FFE1CB → #FFFFFF</small></span></div>
+      <div class="float-tag ft2"><i style="background:#FF883D;color:#fff">#</i><span>品牌主色<small>#FF883D · 取自登录按钮</small></span></div>
+      <div class="float-tag ft3"><i style="background:#FFF1E6;color:#E3782E">◈</i><span>2×2 金刚区<small>粉 / 紫 / 橙 / 蓝 四组渐变</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="box">
+      <div class="stat"><b>255<em>张</em></b><span>项目设计图原稿 · 逐页归档</span></div>
+      <div class="stat"><b>3<em>端</em></b><span>用户端 App / 小程序 / 咨询师端</span></div>
+      <div class="stat"><b>26<em>组</em></b><span>设计图册 · 每册 10 页（末组 5 页）</span></div>
+      <div class="stat"><b>12<em>类</em></b><span>按原稿还原的核心 UI Kit 组件</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="ground">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">01 · DESIGN MOCKUP GROUND TRUTH</div>
+        <h2>设计图基准：先把原稿摆在前面</h2>
+        <p class="sec-lead">所有规范从 <code>智善心理/</code> 文件夹中的页面设计图提炼：用户端 App 91 张、用户端小程序 71 张、咨询师端 93 张。下面 6 张是各端的关键基准页，后续色彩、字体、圆角与组件都以它们为准。</p>
+      </div>
+      <div class="sec-note">设计画布 750×1624 px（375×812 pt @2x）<br>页面来源：智善心理/用户端（app）· 用户端（小程序）· 咨询师端</div>
+    </div>
+    <div class="mock-grid">
+      <div class="mock-card">
+        <div class="shot"><span class="badge">App · 首页</span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z7WRbiA9xoLIe9xKzz2cWkVenvc" alt="用户端首页设计图" loading="lazy"></div>
+        <h4>用户端首页</h4><p>用户端（app）/心理咨询首页2.png</p>
+      </div><div class="mock-card">
+        <div class="shot"><span class="badge">App · 登录</span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ci1sbSryaozCEox9dsnc5xahnId" alt="用户端登录设计图" loading="lazy"></div>
+        <h4>用户端登录</h4><p>用户端（app）/心理咨询登录.png</p>
+      </div><div class="mock-card">
+        <div class="shot"><span class="badge">App · 咨询</span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FBPtbwoB5o6xD7xj7tscARaPnnc" alt="咨询列表设计图" loading="lazy"></div>
+        <h4>咨询列表</h4><p>用户端（app）/心理咨询咨询.png</p>
+      </div><div class="mock-card">
+        <div class="shot"><span class="badge">App · 倾诉</span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ODlhbn1oVoUnf2xhGGRcnM1gnTh" alt="倾诉列表设计图" loading="lazy"></div>
+        <h4>倾诉列表</h4><p>用户端（app）/心理咨询倾诉.png</p>
+      </div><div class="mock-card">
+        <div class="shot"><span class="badge">小程序 · 首页</span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PIkLb8lh9oTIQHxm6UScPMUznlc" alt="小程序首页设计图" loading="lazy"></div>
+        <h4>小程序首页</h4><p>用户端（小程序）/心理咨询首页2.png</p>
+      </div><div class="mock-card">
+        <div class="shot"><span class="badge">咨询师端 · 工作台</span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1oubMYX1ofOM7xSQeVc65U1nCh" alt="咨询师工作台设计图" loading="lazy"></div>
+        <h4>咨询师工作台</h4><p>咨询师端/心理咨询首页.png</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec peach" id="breakdown">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">02 · MOCKUP BREAKDOWN</div>
+        <h2>三张关键页面，逐块量出规范</h2>
+        <p class="sec-lead">直接在设计图上标出结构，再把每一块写成可执行的 Token 与组件规范。点击右侧条目或图上的数字可以互相对应。</p>
+      </div>
+    </div>
+    <div class="break-list">
+      
+    <div class="break-row">
+      <div class="annotated">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z7WRbiA9xoLIe9xKzz2cWkVenvc" alt="用户端首页设计图标注">
+        <button class="hotspot" data-n="1" style="left:11%;top:5.5%" aria-label="标注1">1</button><button class="hotspot" data-n="2" style="left:50%;top:30.0%" aria-label="标注2">2</button><button class="hotspot" data-n="3" style="left:50%;top:38.2%" aria-label="标注3">3</button><button class="hotspot" data-n="4" style="left:50%;top:56.6%" aria-label="标注4">4</button><button class="hotspot" data-n="5" style="left:50%;top:75.4%" aria-label="标注5">5</button><button class="hotspot" data-n="6" style="left:50%;top:95.4%" aria-label="标注6">6</button>
+      </div>
+      <div class="break-info">
+        <div class="kicker">原稿拆解 A · 暖桃渐变 + 搜索 + 金刚区 + TabBar</div>
+        <h3>用户端首页</h3>
+        <p class="desc">首页是整套视觉语言最集中的一页：暖桃页头、胶囊搜索、5 列分类、2×2 彩色金刚区、咨询指南条与 5 项 TabBar。</p>
+        <div class="spec-list"><div class="spec-item" data-n="1"><span class="spec-num">1</span><div class="spec-body"><b>暖桃渐变页头</b><span>背景从 <code>#FFE1CB</code> 经 <code>#FFEFE3</code> 过渡到 <code>#FFFFFF</code>，约覆盖首屏上半部；承载品牌栏、主标题与 Banner 插画。</span></div></div><div class="spec-item" data-n="2"><span class="spec-num">2</span><div class="spec-body"><b>胶囊搜索框</b><span>高约 36pt、圆角 <code>pill</code>、白底 + 轻阴影；左侧 16pt 灰色放大镜，占位文字 14pt <code>#999999</code>。</span></div></div><div class="spec-item" data-n="3"><span class="spec-num">3</span><div class="spec-body"><b>5 列分类入口</b><span>白色圆角卡（约 12pt），5 项均分；线性图标约 26pt、描边 1.6pt，下方文字 12pt <code>#333333</code>。</span></div></div><div class="spec-item" data-n="4"><span class="spec-num">4</span><div class="spec-body"><b>2×2 彩色金刚区</b><span>两列两行，卡片圆角约 12pt、间距 10pt；渐变底 + 白色粗标题 17pt/800 + 半透明副标题；右侧放 3D 暖调插画。</span></div></div><div class="spec-item" data-n="5"><span class="spec-num">5</span><div class="spec-body"><b>咨询指南描边条</b><span>白底、1px <code>#FFCFAE</code> 描边、圆角 12pt、高约 42pt；左 3D 小图标 + 橙色粗体标签 + 深色问题文案 + 右箭头。</span></div></div><div class="spec-item" data-n="6"><span class="spec-num">6</span><div class="spec-body"><b>底部 TabBar</b><span>高约 50pt + 安全区，白底；5 项均分，选中项为橙色实心图标 + 橙色 10pt 文案，未选中为灰色线性图标。</span></div></div></div>
+      </div>
+    </div>
+      
+    <div class="break-row">
+      <div class="annotated">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ci1sbSryaozCEox9dsnc5xahnId" alt="用户端登录页设计图标注">
+        <button class="hotspot" data-n="1" style="left:12%;top:10%" aria-label="标注1">1</button><button class="hotspot" data-n="2" style="left:50%;top:29.6%" aria-label="标注2">2</button><button class="hotspot" data-n="3" style="left:50%;top:39.4%" aria-label="标注3">3</button><button class="hotspot" data-n="4" style="left:50%;top:71.8%" aria-label="标注4">4</button><button class="hotspot" data-n="5" style="left:50%;top:93.2%" aria-label="标注5">5</button>
+      </div>
+      <div class="break-info">
+        <div class="kicker">原稿拆解 B · 极简暖桃渐变 + 白卡 Logo + 胶囊主按钮</div>
+        <h3>用户端登录页</h3>
+        <p class="desc">登录页信息极少，靠暖桃渐变、居中白卡 Logo、粗体品牌名与底部橙色胶囊按钮形成品牌记忆点。</p>
+        <div class="spec-list"><div class="spec-item" data-n="1"><span class="spec-num">1</span><div class="spec-body"><b>全屏暖桃渐变</b><span>登录页使用更轻的暖桃渐变：<code>#FFE8D5</code> → <code>#FFFDFC</code>，约在页面 70% 处过渡为纯白。</span></div></div><div class="spec-item" data-n="2"><span class="spec-num">2</span><div class="spec-body"><b>白卡 Logo 容器</b><span>88×88pt 白色圆角卡片（圆角约 22pt），内含官方图形标；原设计图内是旧标志，按 2026-12-29 官方 Logo 资产替换，尺寸与容器保持不变。</span></div></div><div class="spec-item" data-n="3"><span class="spec-num">3</span><div class="spec-body"><b>品牌名</b><span>“智善倾听” 22pt / 700 / <code>#1A1A1A</code>，居中；与 Logo 卡片间距约 16pt。</span></div></div><div class="spec-item" data-n="4"><span class="spec-num">4</span><div class="spec-body"><b>主按钮</b><span>342×46pt 胶囊按钮，纯色 <code>#FF883D</code>（像素取色精确一致），白字 16pt / 600，位于页面下部。</span></div></div><div class="spec-item" data-n="5"><span class="spec-num">5</span><div class="spec-body"><b>协议区</b><span>12pt <code>#999999</code> 文案；协议名称用链接蓝 <code>#4A90E2</code>；左侧 14pt 圆形勾选框，点击区域 ≥44pt。</span></div></div></div>
+      </div>
+    </div>
+      
+    <div class="break-row">
+      <div class="annotated">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A1oubMYX1ofOM7xSQeVc65U1nCh" alt="咨询师工作台设计图标注">
+        <button class="hotspot" data-n="1" style="left:86%;top:9.8%" aria-label="标注1">1</button><button class="hotspot" data-n="2" style="left:50%;top:24.0%" aria-label="标注2">2</button><button class="hotspot" data-n="3" style="left:50%;top:44.0%" aria-label="标注3">3</button><button class="hotspot" data-n="4" style="left:50%;top:68.6%" aria-label="标注4">4</button><button class="hotspot" data-n="5" style="left:50%;top:95.4%" aria-label="标注5">5</button>
+      </div>
+      <div class="break-info">
+        <div class="kicker">原稿拆解 C · 白底高效布局 + 浅蓝/浅橙数据卡 + 3×2 快捷入口</div>
+        <h3>咨询师工作台</h3>
+        <p class="desc">咨询师端与用户端同源但更强调效率：白底、浅色标题数据卡、粗体大数字与 3×2 快捷入口形成工作台式布局。</p>
+        <div class="spec-list"><div class="spec-item" data-n="1"><span class="spec-num">1</span><div class="spec-body"><b>头部身份与工作状态</b><span>头像 56pt；“Hi,赵小花” 20pt / 800；右侧绿色开关 <code>#55CD79</code>（近似 success token），状态胶囊用 <code>#F7F7F7</code> 浅灰底。</span></div></div><div class="spec-item" data-n="2"><span class="spec-num">2</span><div class="spec-body"><b>浅蓝标题数据卡</b><span>白卡圆角约 16pt，头部条 <code>#F1F6FF</code> + 蓝色小图标 + “咨询数据” 15pt/700；3 列指标：名次橙色 11pt + 数值 22pt/800 + 副标题 11pt 灰。</span></div></div><div class="spec-item" data-n="3"><span class="spec-num">3</span><div class="spec-body"><b>浅橙标题收益卡</b><span>头部条 <code>#FFF8F4</code> + 橙色图标 + “今日预计收益”；3 列大数字 26pt/800，金额/单量/访客均用等宽数字。</span></div></div><div class="spec-item" data-n="4"><span class="spec-num">4</span><div class="spec-body"><b>3×2 快捷入口</b><span>白卡圆角约 16pt，3 列 2 行，间距约 10pt；每格 36–40pt 浅色圆底 + 彩色线性图标 + 12pt 黑字：待付款 / 待咨询 / 待评价 / 全部订单 / 来访管理 / 派单记录。</span></div></div><div class="spec-item" data-n="5"><span class="spec-num">5</span><div class="spec-body"><b>底部 TabBar（4 项）</b><span>工作台 / 消息 / 日程 / 我的；选中“工作台”为橙色实心，其余灰色线框；高度与用户端一致（50pt + 安全区）。</span></div></div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="color">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">03 · COLOR SAMPLED FROM MOCKUPS</div>
+        <h2>颜色不是配色灵感，是从原稿里吸出来的</h2>
+        <p class="sec-lead">以下色值均来自设计图像素取样：主按钮、页头渐变、金刚区渐变与咨询师端浅色标题条。Token 已同步到五端代码文件。</p>
+      </div>
+      <div class="sec-note">取样源：用户端（app）首页2 / 登录 / 咨询 / 倾诉<br>咨询师端 首页 / 我的</div>
+    </div>
+    <div class="color-top">
+      <div class="hero-swatch">
+        <span class="tag">品牌主色 · 像素精确取样</span>
+        <h3>#FF883D</h3>
+        <p>取自登录页「本机号码一键登录」按钮中心像素，RGB(255,136,61)。主行动按钮、选中态、价格强调与品牌图形统一使用。</p>
+        <div class="src">配套：按压 #E6732B · 深橙 #E3782E · 浅橙 #EA9460 · 光环金 #E3B64A</div>
+      </div>
+      <div class="grad-col">
+        <div class="grad-card">
+          <div><h4>用户端页头 · 暖桃渐变</h4><p>取自首页2 顶部到内容区像素：y=0 → y=700</p></div>
+          <div class="grad-bar" style="background:linear-gradient(180deg,#FFE1CB 0%,#FFEFE3 45%,#FFFFFF 100%)"></div>
+          <div class="grad-meta"><span>#FFE1CB · 0%</span><span>#FFEFE3 · 45%</span><span>#FFFFFF · 100%</span></div>
+        </div>
+        <div class="grad-card">
+          <div><h4>登录页 · 轻暖桃渐变</h4><p>取自登录页左侧像素：y=0 → y=900</p></div>
+          <div class="grad-bar" style="background:linear-gradient(180deg,#FFE8D5 0%,#FFFDFC 78%,#FFFFFF 100%)"></div>
+          <div class="grad-meta"><span>#FFE8D5 · 0%</span><span>#FFFDFC · 78%</span><span>#FFFFFF · 100%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="swatch-grid">
+      <div class="bento-swatch bg-pink"><div><h4>心理咨询</h4><small>金刚区 · 粉色渐变</small></div><span class="hexline">#FF7DC2 → #FF92D4</span></div>
+      <div class="bento-swatch bg-purple"><div><h4>情绪自测</h4><small>金刚区 · 紫色渐变</small></div><span class="hexline">#9387FF → #B19BFF</span></div>
+      <div class="bento-swatch bg-orange"><div><h4>倾诉热线</h4><small>金刚区 · 橙色渐变</small></div><span class="hexline">#FFA647 → #FFBC4C</span></div>
+      <div class="bento-swatch bg-blue"><div><h4>心理百科</h4><small>金刚区 · 蓝色渐变</small></div><span class="hexline">#5395FF → #8DB9FF</span></div>
+    </div>
+    <div class="palette-row">
+      <div class="sw"><i style="background:#1E1F23"></i><b>主文字</b><span>#1E1F23</span></div>
+      <div class="sw"><i style="background:#333333"></i><b>正文</b><span>#333333</span></div>
+      <div class="sw"><i style="background:#666666"></i><b>次要</b><span>#666666</span></div>
+      <div class="sw"><i style="background:#999999"></i><b>辅助</b><span>#999999</span></div>
+      <div class="sw"><i style="background:#FF3444"></i><b>价格红</b><span>#FF3444</span></div>
+      <div class="sw"><i style="background:#34C759"></i><b>成功</b><span>#34C759</span></div>
+      <div class="sw"><i style="background:#4A90E2"></i><b>链接蓝</b><span>#4A90E2</span></div>
+      <div class="sw"><i style="background:#FF9F43"></i><b>警示橙</b><span>#FF9F43</span></div>
+    </div>
+    <div class="palette-row">
+      <div class="sw"><i style="background:#F1F6FF"></i><b>咨询师数据条</b><span>#F1F6FF</span></div>
+      <div class="sw"><i style="background:#FFF8F4"></i><b>收益卡标题条</b><span>#FFF8F4</span></div>
+      <div class="sw"><i style="background:#F7F7F7"></i><b>输入 / 筛选底</b><span>#F7F7F7</span></div>
+      <div class="sw"><i style="background:#55CD79"></i><b>工作状态绿</b><span>#55CD79</span></div>
+      <div class="sw"><i style="background:#FFF7F1"></i><b>品牌浅底</b><span>#FFF7F1</span></div>
+      <div class="sw"><i style="background:#FAB484"></i><b>品牌描边</b><span>#FAB484</span></div>
+      <div class="sw"><i style="background:#2B2B2B"></i><b>深色次行动</b><span>#2B2B2B</span></div>
+      <div class="sw"><i style="background:#FFFFFF"></i><b>卡片底</b><span>#FFFFFF</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec white" id="type">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">04 · TYPOGRAPHY</div>
+        <h2>粗黑标题 + 轻正文，是原稿的气质</h2>
+        <p class="sec-lead">首页主标题、模块标题与卡片姓名都用黑体 700–800 字重，形成“稳、可信”的第一眼；正文、辅助说明降到 400–500，避免整页都在喊。</p>
+      </div>
+      <div class="sec-note">字体栈：PingFang SC / 系统无衬线<br>数字：等宽数字 tabular-nums</div>
+    </div>
+    <div class="type-board">
+      <div class="type-sample">
+        <div class="t-hero">线上专业心理服务<br>用心守护每一天</div>
+        <div class="t-sub">情绪压力 / 儿童心理 / 家庭情感</div>
+        <div class="t-rule"></div>
+        <div class="t-sec">咨询解惑</div>
+        <div class="t-card"><div><b>葛潇潇</b><small>国家三级心理咨询师 · 3219h 经验</small></div><div class="t-price">¥200<small style="font-size:11px;color:#FF3444">起</small></div></div>
+      </div>
+      <div class="type-table">
+        <div class="type-row"><div class="name"><b>Display</b><span>26pt / 34pt · 700</span></div><div class="demo" style="font-size:26px;font-weight:800">2829</div></div>
+        <div class="type-row"><div class="name"><b>H1 主标题</b><span>20pt / 28pt · 700</span></div><div class="demo" style="font-size:23px;font-weight:800">线上专业心理服务</div></div>
+        <div class="type-row"><div class="name"><b>H2 模块标题</b><span>18pt / 25pt · 700</span></div><div class="demo" style="font-size:20px;font-weight:800">咨询解惑</div></div>
+        <div class="type-row"><div class="name"><b>H3 卡片标题</b><span>16pt / 22pt · 700</span></div><div class="demo" style="font-size:17px;font-weight:700">葛潇潇 · 程雪瑶</div></div>
+        <div class="type-row"><div class="name"><b>Body 正文</b><span>14pt / 20pt · 400</span></div><div class="demo" style="font-size:14px">国家三级心理咨询师 / 心理健康教师</div></div>
+        <div class="type-row"><div class="name"><b>Sub 辅助</b><span>12pt / 17pt · 400</span></div><div class="demo" style="font-size:12px;color:#777">3219h 经验 · 1183 条口碑 · 11 年从业</div></div>
+        <div class="type-row"><div class="name"><b>Caption</b><span>11pt / 14pt · 500</span></div><div class="demo" style="font-size:11px;color:#999">今天 17 点 · 可约 · 济宁市任城区</div></div>
+        <div class="type-row"><div class="name"><b>Price</b><span>18pt / 24pt · 700</span></div><div class="demo" style="font-size:20px;font-weight:800;color:#FF3444;font-variant-numeric:tabular-nums">¥200<small style="font-size:11px">起</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec peach" id="shape">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">05 · RADIUS · SHADOW · SPACING</div>
+        <h2>大圆角、极轻阴影、12pt 页边距</h2>
+        <p class="sec-lead">从 750 宽设计图实测：页面左右安全边距约 22–24px（11–12pt），标准卡片圆角约 24px（12pt），卡片间距约 20px（10pt），模块间距约 32px（16pt）。</p>
+      </div>
+    </div>
+    <div class="shape-grid">
+      <div class="shape-card">
+        <h4>圆角 Radius</h4><p>卡片 12pt、金刚区 12pt、输入/标签 8pt、按钮与搜索 pill；底部浮层顶部 20–24pt。</p>
+        <div class="radii">
+          <div style="border-radius:8px">8pt</div>
+          <div style="border-radius:12px">12pt</div>
+          <div style="border-radius:16px">16pt</div>
+          <div style="border-radius:999px">pill</div>
+        </div>
+      </div>
+      <div class="shape-card">
+        <h4>阴影 Shadow</h4><p>只用极轻的暖调阴影制造层级：白卡 0 2 12 rgba(0,0,0,.04)；浮层 0 -2 10；模态 0 8 24。</p>
+        <div class="shadows">
+          <div style="box-shadow:0 2px 12px rgba(0,0,0,.04)">card</div>
+          <div style="box-shadow:0 8px 22px rgba(160,85,40,.13)">floating</div>
+          <div style="box-shadow:0 12px 28px rgba(60,30,10,.18)">modal</div>
+        </div>
+      </div>
+      <div class="shape-card">
+        <h4>间距 Spacing</h4><p>4pt 基准栅格；页面边距 12pt、卡片内边距 12–16pt、卡片间距 10pt、模块间距 16–24pt。</p>
+        <div class="spacing-viz"><span>页边距 12</span><span>卡间距 10</span><span>内边距 14</span><span>模块 20</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="kit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">06 · UI KIT RECONSTRUCTED FROM MOCKUPS</div>
+        <h2>核心 UI Kit：每个组件都能在原稿里找到</h2>
+        <p class="sec-lead">组件示例不是“另画一套”，而是按设计图的尺寸、色彩、插图与文案结构还原。下面 12 组覆盖用户端首页、列表、详情、测评与咨询师工作台的主要组件。</p>
+      </div>
+      <div class="sec-note">交互：静态还原稿（用于核对规范）<br>真实端实现遵循各端原生语言</div>
+    </div>
+    <div class="kit-grid">
+      
+    <div class="kit-card span2">
+      <div class="kit-head"><div><h4>搜索框 + 筛选胶囊</h4><p>首页渐变区白底 pill 搜索框；白底页使用 #F7F7F7 筛选胶囊</p></div><span class="kit-src">首页2 / 咨询</span></div>
+      
+<div class="demo">
+  <div class="phone-panel">
+    <div class="zs-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B5B5B5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>情感咨询</span></div>
+    <div class="cats">
+      <div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>恋爱情感</span></div><div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 7l3-4 3 4"/><path d="M8 8l4-1 4 1"/></svg><span>婚姻家庭</span></div><div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 15.5c1-1.8 2.2-2.6 3.5-2.6s2.5.8 3.5 2.6"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg><span>情绪压力</span></div><div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14.5c2.8.2 5 2.5 5 5.5"/></svg><span>人际关系</span></div><div class="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4.4-3.2 7-8 7z"/><path d="M12 16c0-3-2.2-5.5-6-5.5 0 3.5 2.4 5.5 6 5.5z"/></svg><span>个人成长</span></div>
+    </div>
+  </div>
+</div>
+      <div class="kit-foot">高度 <code>36pt</code> · 圆角 <code>pill</code> · 左图标 <code>16pt</code> · 占位字 <code>14pt #999</code>；分类图标 <code>24pt / 1.6pt 线宽</code>，5 列均分。</div>
+    </div>
+      
+    <div class="kit-card span2">
+      <div class="kit-head"><div><h4>2×2 彩色金刚区</h4><p>四张渐变卡片 + 3D 暖调插画，还原首页主视觉入口</p></div><span class="kit-src">首页2 / 首页2-2</span></div>
+      
+<div class="demo">
+  <div class="phone-panel">
+    <div class="bentos">
+      <div class="tile bp"><h5>心理咨询</h5><small>近4w咨询师</small><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RFx5b7lAsoQ1gnx61eucSL7Xnfc" alt=""></div>
+      <div class="tile bv"><h5>情绪自测</h5><small>MBTI测试</small><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XBLGbuESsoRMmXxb4U9cQXf9nHd" alt=""></div>
+      <div class="tile bo"><h5>倾诉热线</h5><small>1V1说出你的心事</small><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NI06bmyD0oKaA3x8UQCcnCD9n1d" alt=""></div>
+      <div class="tile bb"><h5>心理百科</h5><small>解锁心理密码</small><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YpwAbx3WroOSmcxH34kc2huinqc" alt=""></div>
+    </div>
+  </div>
+</div>
+      <div class="kit-foot">卡片圆角 <code>12pt</code>、间距 <code>10pt</code>；标题 <code>17pt/800 白字</code>，副标题 <code>11pt/600 rgba(255,255,255,.92)</code>；渐变取原稿像素：粉 <code>#FF7DC2→#FF92D4</code>、紫 <code>#9387FF→#B19BFF</code>、橙 <code>#FFA647→#FFBC4C</code>、蓝 <code>#5395FF→#8DB9FF</code>。</div>
+    </div>
+      
+    <div class="kit-card">
+      <div class="kit-head"><div><h4>咨询指南描边条</h4><p>首页与咨询列表页顶部的固定引导组件</p></div><span class="kit-src">首页2 / 咨询</span></div>
+      <div class="demo"><div class="phone-panel"><div class="guide-bar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nfp5bpyDgobDmRxEz1hcP2yUnih" alt=""><b>咨询指南</b><span>什么样的咨询师适合我？</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#BDBDBD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div></div></div>
+      <div class="kit-foot">白底 + <code>1px #FFCFAE</code> 描边、圆角 <code>12pt</code>、高 <code>42pt</code>；标签 <code>13pt/800 #E36D22</code>；问题 <code>13.5pt #2D2D2D</code>。</div>
+    </div>
+      
+    <div class="kit-card">
+      <div class="kit-head"><div><h4>咨询师横卡</h4><p>图片在左、信息在右；数据行 + 擅长标签 + 底部价格</p></div><span class="kit-src">咨询 / 咨询-2</span></div>
+      
+<div class="demo">
+  <div class="phone-panel">
+    <div class="zs-counselor">
+      <div class="photo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TR89bO9IgoH3qxxiXZbcj2HynAg" alt="咨询师照片"><div class="bar"><span>今天17点</span><span>可约</span></div></div>
+      <div class="zc-body">
+        <div class="zc-name"><b>葛潇潇</b><span class="zc-tag">2023年审</span></div>
+        <div class="zc-line">国家三级心理咨询师 | <strong>3219h</strong> 经验 | <strong>1183</strong>条口碑</div>
+        <div class="zc-tags"><span class="ztag">成长创伤</span><span class="ztag">情感困惑</span><span class="ztag">情绪焦虑</span></div>
+        <div class="zc-foot"><span class="zc-loc">⌖ 济宁市-任城区</span><span class="zc-price">¥200<small>起</small></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="kit-foot">卡片圆角 <code>14pt</code>、阴影 <code>0 6 18 rgba(0,0,0,.07)</code>；左图 <code>106×126pt</code>，姓名 <code>16pt/800</code>，数据行 <code>10.5pt</code>，擅长标签橙描边 pill，价格红 <code>16pt/800</code>。</div>
+    </div>
+      
+    <div class="kit-card">
+      <div class="kit-head"><div><h4>倾诉师横卡</h4><p>左上在线/忙碌角标 + 蓝色签名 + 橙色数据行 + 圆形拨打钮</p></div><span class="kit-src">倾诉 / 倾诉-2</span></div>
+      
+<div class="demo">
+  <div class="phone-panel">
+    <div class="zs-listener">
+      <div class="lphoto"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PjkAbEUSYoD3JVxXbD3cLHHSnWe" alt="倾听师照片"><span class="online">在线</span></div>
+      <div class="zl-body">
+        <div class="zl-name"><b>程雪瑶</b><span class="zl-sign">成为你自己的那道光</span></div>
+        <div class="zl-stats">100%响应率 <span>|</span> 1183服务人次 <span>|</span> 4.9评分</div>
+        <div class="zl-desc">青岛 | 80后 | 本科 | 恋爱冲突 | 亲密关系 | 缺乏安全感 | 恋爱压力 | 成人个体咨询</div>
+        <div class="zl-foot"><span class="zl-price">50<small>元/25分钟</small></span><span class="circle-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a13 13 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="kit-foot">左图 <code>104×126pt</code>；在线角标白底橙字；签名蓝 <code>#2E86FF</code> 描边 pill；数据行橙色 <code>700</code>；拨打按钮 <code>28pt</code> 圆形，在线用橙、忙碌用红。</div>
+    </div>
+      
+    <div class="kit-card">
+      <div class="kit-head"><div><h4>标签 / 徽标家族</h4><p>年审、擅长、签名、在线、忙碌、价格与未读数字</p></div><span class="kit-src">咨询 / 倾诉 / 消息</span></div>
+      <div class="demo plain"><div class="phone-panel" style="display:grid;gap:14px"><div class="tag-row"><span class="ztag">成长创伤</span><span class="ztag">情感困惑</span><span class="ztag">情绪焦虑</span><span class="zc-tag">2023年审</span></div><div class="tag-row"><span class="ztag blue">成为你自己的那道光</span><span class="ztag solid">在线</span><span class="ztag red">忙碌中</span><span class="ztag">¥200起</span></div><div class="tag-row"><span style="position:relative;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FFEEF4;color:#FF6EB4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6EB4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 0 0-8 8 8 8 0 0 0 8 8h7v-4a8 8 0 0 0-7-12z"/><circle cx="9" cy="12" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="15" cy="12" r=".8" fill="currentColor"/></svg><b style="position:absolute;right:-4px;top:-4px;background:#FF3444;color:#fff;border-radius:99px;font-size:8px;padding:1px 5px;border:1.5px solid #fff">3</b></span><span style="font-size:12px;color:#777">数字徽标：高 <code>16pt</code>，红底白字 10pt，超出显示 99+</span></div></div></div>
+      <div class="kit-foot">年审 <code>4pt</code> 小圆角；擅长/签名 <code>pill</code>；在线/忙碌用语义色；徽标 <code>#FF3444</code> 底白字，必须带数字。</div>
+    </div>
+      
+    <div class="kit-card span2">
+      <div class="kit-head"><div><h4>按钮家族</h4><p>主按钮、次按钮、深色按钮、双拼吸底栏</p></div><span class="kit-src">登录 / 详情 / 倾诉下单</span></div>
+      <div class="demo"><div class="phone-panel" style="display:grid;gap:11px"><button class="zb primary" style="border:0;font-family:inherit;width:100%">本机号码一键登录</button><div style="display:flex;gap:8px"><button class="zb outline" style="border-width:1px;background:#fff;font-family:inherit;flex:1">上一题</button><button class="zb primary" style="border:0;font-family:inherit;flex:1">下一题</button></div><div class="split"><div class="s1">♡ 先聊聊</div><div class="s2">立即预约咨询</div></div></div></div>
+      <div class="kit-foot">主按钮 <code>46pt</code> 高、<code>pill</code>、<code>#FF883D</code> 白字 <code>16pt/700</code>；双拼栏左 <code>42% #2B2B2B</code> + 右 <code>#FF883D</code>，整体 <code>pill</code>。</div>
+    </div>
+      
+    <div class="kit-card span2">
+      <div class="kit-head"><div><h4>底部 TabBar（5 项 / 4 项）</h4><p>用户端 5 项；咨询师端 4 项；选中橙色实心 + 白图标</p></div><span class="kit-src">首页2 / 咨询师首页</span></div>
+      
+<div class="demo">
+  <div class="phone-panel">
+    <div class="tabbar five">
+      <div class="tb on"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span>首页</div>
+      <div class="tb"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span>倾诉</div>
+      <div class="tb"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span>咨询</div>
+      <div class="tb"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 0 0-8 8 8 8 0 0 0 8 8h7v-4a8 8 0 0 0-7-12z"/><circle cx="9" cy="12" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="15" cy="12" r=".8" fill="currentColor"/></svg></span>消息</div>
+      <div class="tb"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>我的</div>
+    </div>
+  </div>
+</div>
+      <div class="kit-foot">高 <code>50pt + 安全区</code>；图标 <code>24pt</code>；文字 <code>10pt</code>；选中 <code>#FF883D</code> 实心圆角底 + 白图标，未选中 <code>#8A8A8A</code> 线框。</div>
+    </div>
+      
+    <div class="kit-card span2">
+      <div class="kit-head"><div><h4>咨询师数据卡 + 收益卡</h4><p>浅蓝 / 浅橙标题条 + 3 列等宽指标</p></div><span class="kit-src">咨询师首页</span></div>
+      
+<div class="demo plain">
+  <div class="phone-panel" style="display:grid;gap:10px">
+    <div class="stat-card">
+      <div class="stat-head blue"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4D7CFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>咨询数据</div>
+      <div class="stat-body">
+        <div><div class="rank">NO.101</div><b>0.81%</b><span>首单脱落率</span></div>
+        <div><div class="rank gray">无排名</div><b>0.62%</b><span>首单脱落率</span></div>
+        <div><div class="rank">NO.101</div><b>0.21%</b><span>首单脱落率</span></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-head orange"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF7A2F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor"/></svg></span>今日预计收益</div>
+      <div class="stat-body">
+        <div><b>2829</b><span>预计收入(元)</span></div>
+        <div><b>4</b><span>咨询数量(单)</span></div>
+        <div><b>18</b><span>主页访客(人)</span></div>
+      </div>
+    </div>
+    <div class="quick-grid">
+      <div class="quick"><div class="qi o"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor"/></svg></div>待付款</div>
+      <div class="quick"><div class="qi b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D7CFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a13 13 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z"/></svg></div>待咨询</div>
+      <div class="quick"><div class="qi r"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5C5C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></div>待评价</div>
+      <div class="quick"><div class="qi g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BBE63" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>全部订单</div>
+      <div class="quick"><div class="qi p"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A56CFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>来访管理</div>
+      <div class="quick"><div class="qi y"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>派单记录</div>
+    </div>
+  </div>
+</div>
+      <div class="kit-foot">卡片圆角 <code>16pt</code>；标题条 <code>#F1F6FF</code> / <code>#FFF8F4</code>；指标数值 <code>22pt/800</code>、大数字 <code>26pt/800</code>、副标题 <code>10–11pt #8C8C8C</code>。</div>
+    </div>
+      
+    <div class="kit-card">
+      <div class="kit-head"><div><h4>测评选项</h4><p>两个状态的胶囊选项，选中有浅橙底与橙色实心圆</p></div><span class="kit-src">在线心理测评 / 测试题</span></div>
+      <div class="demo"><div class="phone-panel" style="display:grid;gap:9px"><div class="opt on"><span class="radio"></span>不</div><div class="opt"><span class="radio"></span>偶尔</div><div class="opt"><span class="radio"></span>经常</div></div></div>
+      <div class="kit-foot">高约 <code>46pt</code>、圆角 <code>pill</code>；选中 <code>#FFF7F1</code> 底 + <code>#FAB484</code> 描边，未选中白底 <code>#EEEEEE</code> 描边；整行可点。</div>
+    </div>
+      
+    <div class="kit-card">
+      <div class="kit-head"><div><h4>消息列表行</h4><p>系统通知、客服消息、会话行与未读数字</p></div><span class="kit-src">消息 / 消息-2</span></div>
+      <div class="demo plain"><div class="phone-panel" style="display:grid;gap:8px"><div class="msg-row"><span class="av o"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FF883D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v4.5z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div class="tx"><b>服务通知</b><span>您有一新的订单信息</span></div><time>01月25日</time></div><div class="msg-row"><span class="av b"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4A90E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19c0 2-2 3-5 3"/></svg></span><div class="tx"><b>客服消息</b><span>暂无新的客服消息</span></div><time>01月25日</time></div><div class="msg-row"><span class="av p"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FF6EB4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 0 0-8 8 8 8 0 0 0 8 8h7v-4a8 8 0 0 0-7-12z"/><circle cx="9" cy="12" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="15" cy="12" r=".8" fill="currentColor"/></svg></span><div class="tx"><b>刘亦菲</b><span>你好，请问有什么可以帮助您？</span></div><time>01月25日</time></div></div></div>
+      <div class="kit-foot">行高约 <code>56pt</code>；左侧 <code>34pt</code> 圆形头像/图标底；标题 <code>13pt/700</code>，预览 <code>10.5pt #999</code>；右侧时间 <code>10pt #B0B0B0</code>；未读 <code>#FF3444</code>。</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec peach" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">07 · FULL MOCKUP GALLERY</div>
+        <h2>全量页面设计图：3 端 255 张，逐页归档</h2>
+        <p class="sec-lead">按端与模块分为 26 组图册，每册 10 页（末组 5 页）。点击任意图册可放大查看单页与文件名。原图位于项目根目录 <code>智善心理/</code>。</p>
+      </div>
+      <div class="sec-note">App 91 张 · 小程序 71 张 · 咨询师端 93 张<br>共 255 张页面设计图</div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">全部 <em>255</em></button>
+      <button class="filter" data-filter="用户端（app）">用户端 App <em>91</em></button>
+      <button class="filter" data-filter="用户端（小程序）">用户端小程序 <em>71</em></button>
+      <button class="filter" data-filter="咨询师端">咨询师端 <em>93</em></button>
+    </div>
+    <div class="gallery" id="galleryGrid">
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wmr3bwE0ao59OsxxeS0c09SjnUb">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wmr3bwE0ao59OsxxeS0c09SjnUb" alt="app · 倾诉 / 启动图标 / 启动图标216 设计图册 1" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 倾诉 / 启动图标 / 启动图标216</h4><span>10 页</span></div>
+          <p>bg · icon · 倾诉 · 启动图标-2 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRy2bahv2oYEMaxQrK5cYdWln1f">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRy2bahv2oYEMaxQrK5cYdWln1f" alt="app · 启动图标 / 启动页 / 咨询 设计图册 2" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 启动图标 / 启动页 / 咨询</h4><span>10 页</span></div>
+          <p>启动图标28 · 启动图标512 · 启动页 · 咨询-2 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QKVlbLRhVoJ4uDxY3XkcXWVbnFh">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QKVlbLRhVoJ4uDxY3XkcXWVbnFh" alt="app · 我的 / 搜索 / 消息 设计图册 3" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 我的 / 搜索 / 消息</h4><span>10 页</span></div>
+          <p>我的 · 搜索-2 · 搜索 · 消息 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q7L3bdcVeoissyxkD8GcGv28n2g">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q7L3bdcVeoissyxkD8GcGv28n2g" alt="app · 首页 / 下单 / 下单（暂时不做） 设计图册 4" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 首页 / 下单 / 下单（暂时不做）</h4><span>10 页</span></div>
+          <p>组 460 · 组件 6 · 组件 9 · 首页2 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HafybPXc3oeIhBxnx6EcV4NAn2e">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HafybPXc3oeIhBxnx6EcV4NAn2e" alt="app · 订单详情 / 详情 / 语音 设计图册 5" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 订单详情 / 详情 / 语音</h4><span>10 页</span></div>
+          <p>订单详情 · 详情 · 语音 · 评价 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Flf8bLHBGojE3DxTkUMctModn3f">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Flf8bLHBGojE3DxTkUMctModn3f" alt="app · 详情 / 选择服务 / 评价 设计图册 6" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 详情 / 选择服务 / 评价</h4><span>10 页</span></div>
+          <p>详情-2 · 详情-3 · 详情 · 选择服务 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Pf2pbvDN6ow8euxIaWVcDj3vnJh">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Pf2pbvDN6ow8euxIaWVcDj3vnJh" alt="app · 测试题 / 详情 / 输入密码 设计图册 7" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 测试题 / 详情 / 输入密码</h4><span>10 页</span></div>
+          <p>测试题 · 详情 · 输入密码 · 全部 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FRK6bizwqoNZ1sxWi3lcffBmnYn">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FRK6bizwqoNZ1sxWi3lcffBmnYn" alt="app · 练习 / 详情 / 关于我们 设计图册 8" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 练习 / 详情 / 关于我们</h4><span>10 页</span></div>
+          <p>练习 · 详情 · 关于我们-2 · 关于我们 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W2lwbFDQTolp3NxlenvcdJ3BnWd">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W2lwbFDQTolp3NxlenvcdJ3BnWd" alt="app · 通知 / 咨询人信息 / 微信支付 设计图册 9" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 通知 / 咨询人信息 / 微信支付</h4><span>10 页</span></div>
+          <p>通知 · 咨询人信息-2 · 咨询人信息 · 微信支付-2 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（app）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Njctbg91woPGurx1pyZcmzfVnmd">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Njctbg91woPGurx1pyZcmzfVnmd" alt="app · 等待咨询师确认 / 倾诉 / 咨询 设计图册 10" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>app · 等待咨询师确认 / 倾诉 / 咨询</h4><span>10 页</span></div>
+          <p>等待咨询师确认 · 倾诉 · 咨询 · 咨询指南-详情 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（小程序）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MtJMbKSt8o4QHkxGpALcGIv7nPf">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MtJMbKSt8o4QHkxGpALcGIv7nPf" alt="小程序 · 消息 / 消息详情 / 登录 设计图册 11" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>小程序 · 消息 / 消息详情 / 登录</h4><span>10 页</span></div>
+          <p>消息 · 消息详情-2 · 消息详情 · 登录-2 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（小程序）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XpRfb7iKkoHaDNxrK6tcWhH6nGc">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XpRfb7iKkoHaDNxrK6tcWhH6nGc" alt="小程序 · 首页2 / 首页 / 下单 设计图册 12" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>小程序 · 首页2 / 首页 / 下单</h4><span>10 页</span></div>
+          <p>组件 9 · 首页2-2 · 首页2 · 下单 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（小程序）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UX3wbUnVaoTHE4xVaXFcu5sBnwb">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UX3wbUnVaoTHE4xVaXFcu5sBnwb" alt="小程序 · 详情 / 语音 / 评价 设计图册 13" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>小程序 · 详情 / 语音 / 评价</h4><span>10 页</span></div>
+          <p>详情 · 语音 · 评价 · 视频 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（小程序）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E8kObf8K8o8WjmxC6G5c5Mt9nqf">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E8kObf8K8o8WjmxC6G5c5Mt9nqf" alt="小程序 · 详情 / 选择服务 / 评价 设计图册 14" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>小程序 · 详情 / 选择服务 / 评价</h4><span>10 页</span></div>
+          <p>详情 · 选择服务 · 评价 · 预约 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（小程序）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JqP7bPeeNoNhVuxJFrFcZ7YInZc">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JqP7bPeeNoNhVuxJFrFcZ7YInZc" alt="小程序 · 输入密码 / 全部 / 百科 设计图册 15" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>小程序 · 输入密码 / 全部 / 百科</h4><span>10 页</span></div>
+          <p>输入密码 · 全部 · 百科 · 视频 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（小程序）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RqOnbJo3soWYLqxTeIZcHu75nEc">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RqOnbJo3soWYLqxTeIZcHu75nEc" alt="小程序 · 订单列表 / 课程 / 账号设置 设计图册 16" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>小程序 · 订单列表 / 课程 / 账号设置</h4><span>10 页</span></div>
+          <p>订单列表-3 · 订单列表 · 课程 · 账号设置 等</p>
+        </article>
+        <article class="sheet" data-end="用户端（小程序）">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRvhbXajMoiKwUxWMTEcDwVln1b">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRvhbXajMoiKwUxWMTEcDwVln1b" alt="小程序 · 输入密码 / 等待咨询师确认 / 下载二维码 设计图册 17" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>小程序 · 输入密码 / 等待咨询师确认 / 下载二维码</h4><span>10 页</span></div>
+          <p>输入密码 · 等待咨询师确认 · 下载二维码 · 下载页 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Su7QbwK6SobQSBxDSOgclBxOnrh">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Su7QbwK6SobQSBxDSOgclBxOnrh" alt="咨询师端 · 我的 / 我的相册 / 我的认证 设计图册 18" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 我的 / 我的相册 / 我的认证</h4><span>10 页</span></div>
+          <p>我的 · 我的相册-2 · 我的相册 · 我的认证-2 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CgzmbLktnokGQRxVHmrcHjhWnlh">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CgzmbLktnokGQRxVHmrcHjhWnlh" alt="咨询师端 · 派单记录 / 消息设置 / 特殊约定 设计图册 19" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 派单记录 / 消息设置 / 特殊约定</h4><span>10 页</span></div>
+          <p>派单记录 · 消息设置 · 特殊约定 · 登录-2 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRJ1bwXRYo2JtUxUJvmcJ54Rn2b">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TRJ1bwXRYo2JtUxUJvmcJ54Rn2b" alt="咨询师端 · 订单详情 / 证书认证 / 首页 设计图册 20" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 订单详情 / 证书认证 / 首页</h4><span>10 页</span></div>
+          <p>订单详情 · 证书认证 · 首页-2 · 首页-3 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K4CCbuMLMowiAwxH1iKcCHNyngc">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K4CCbuMLMowiAwxH1iKcCHNyngc" alt="咨询师端 · 专业信息 / 专业受训 / 个人主页 设计图册 21" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 专业信息 / 专业受训 / 个人主页</h4><span>10 页</span></div>
+          <p>专业信息-2 · 专业信息 · 专业受训 · 个人主页 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ki1Sbw8wCoMidBxCkhcccIpwnDd">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ki1Sbw8wCoMidBxCkhcccIpwnDd" alt="咨询师端 · 擅长方向 / 服务时长 / 督导经历 设计图册 22" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 擅长方向 / 服务时长 / 督导经历</h4><span>10 页</span></div>
+          <p>擅长方向 · 服务时长 · 督导经历 · 专利著作 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CaqAbefANoZ9qGx1Zmucsxsunzh">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CaqAbefANoZ9qGx1Zmucsxsunzh" alt="咨询师端 · 擅长的服务 / 擅长群体 / 教育经历 设计图册 23" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 擅长的服务 / 擅长群体 / 教育经历</h4><span>10 页</span></div>
+          <p>擅长的服务 · 擅长群体 · 教育经历 · 督导经历 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fs2FbA6oeoM23lxGakfcVWp9npb">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fs2FbA6oeoM23lxGakfcVWp9npb" alt="咨询师端 · 咨询场地 / 咨询师寄语 / 基本信息 设计图册 24" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 咨询场地 / 咨询师寄语 / 基本信息</h4><span>10 页</span></div>
+          <p>咨询场地 · 咨询师寄语 · 基本信息 · 上传 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XPrqb7lDZoFBwWxSzjqcWe42nAh">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XPrqb7lDZoFBwWxSzjqcWe42nAh" alt="咨询师端 · 选择日期 / 回复评价 / 倾诉 设计图册 25" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 选择日期 / 回复评价 / 倾诉</h4><span>10 页</span></div>
+          <p>选择日期-2 · 选择日期 · 回复评价 · 倾诉 等</p>
+        </article>
+        <article class="sheet" data-end="咨询师端">
+          <div class="img" data-lightbox="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GfKCbcTvlom1bBxmSIIczSAsnnb">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GfKCbcTvlom1bBxmSIIczSAsnnb" alt="咨询师端 · 修改封面 / 咨询记录 / 查看日程 设计图册 26" loading="lazy">
+            <span class="zoom">点击放大</span>
+          </div>
+          <div class="sheet-meta"><h4>咨询师端 · 修改封面 / 咨询记录 / 查看日程</h4><span>5 页</span></div>
+          <p>修改封面 · 咨询记录 · 查看日程 · 查看评价 等</p>
+        </article></div>
+  </div>
+</section>
+
+
+<section class="sec" id="multi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">08 · NATIVE PLATFORMS &amp; ADMIN</div>
+        <h2>同一套品牌语言，不同的原生承载</h2>
+        <p class="sec-lead">设计图来自用户端 App、用户端小程序与咨询师端；规范同时给出五端原生 Token 与组件命名，运营管理端沿用图灵后台骨架并接入品牌 Token。</p>
+      </div>
+    </div>
+    <div class="end-grid">
+      <div class="end-card"><div class="num">01</div><h4>用户端 App</h4><p>iOS SwiftUI / Android Compose / HarmonyOS ArkUI 原生开发。按设计图还原暖桃首页、金刚区、咨询/倾诉列表、测评与消息。</p><div class="tags"><span class="mini-chip">5 项 TabBar</span><span class="mini-chip">导航 44pt</span><span class="mini-chip">触控 44pt</span></div></div>
+      <div class="end-card"><div class="num">02</div><h4>微信小程序</h4><p>原生 WXML + WXSS + TypeScript（不用 uni-app）。首页、倾诉、咨询、消息、我的 5 个 Tab，避让胶囊与底部安全区。</p><div class="tags"><span class="mini-chip">5 项 TabBar</span><span class="mini-chip">rpx = pt×2</span><span class="mini-chip">原生组件</span></div></div>
+      <div class="end-card"><div class="num">03</div><h4>咨询师端</h4><p>iOS / Android / HarmonyOS 原生。白底高效工作台：浅蓝/浅橙数据卡、3×2 快捷入口、日程、来访与钱包。</p><div class="tags"><span class="mini-chip">4 项 TabBar</span><span class="mini-chip">数据卡</span><span class="mini-chip">3×2 入口</span></div></div>
+      <div class="end-card"><div class="num">04</div><h4>运营管理端 Web</h4><p>Vue 3 + Ant Design Vue + vxe-table（图灵标准）。白底高信息密度，品牌橙用于主操作与激活态。</p><div class="tags"><span class="mini-chip">侧边栏 224px</span><span class="mini-chip">表格 44px</span><span class="mini-chip">AntD Token</span></div></div>
+    </div>
+    <div class="admin-frame">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UXmHbRA5xoczthxr6Gtc9Qdfn0g" alt="运营管理端工作台截图" loading="lazy">
+    </div>
+  </div>
+</section>
+
+
+<section class="sec peach" id="docs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">09 · SPEC DOCUMENTS &amp; VERIFICATION</div>
+        <h2>文档、Token、校验脚本同步到 v2.2.0</h2>
+        <p class="sec-lead">设计系统五份规范、Token 源和五端代码文件全部更新：新增“设计图基准”章节与三页原稿拆解，金刚区与渐变 Token 按设计图像素校准。</p>
+      </div>
+      <div class="sec-note">版本：v2.2.0 · 2026-12-29<br>来源：智善心理/ 255 张设计图</div>
+    </div>
+    <div class="docs-grid">
+      <div class="doc-card"><b>01 品牌与视觉设计系统</b><span>品牌内核、官方 Logo、设计图取色、字体、圆角、阴影、图标与插画</span></div>
+      <div class="doc-card"><b>02 多端差异化适配规范</b><span>五端原生基线、安全区、信息架构、Token 映射与 Logo 适配</span></div>
+      <div class="doc-card"><b>03 前端 UI Kit 组件库规范</b><span>34 个组件清单、按钮、标签、搜索、金刚区、咨询师卡、TabBar</span></div>
+      <div class="doc-card"><b>04 运营管理端 UI Kit 规范</b><span>图灵后台布局、AntD / vxe-table Token、业务页面结构</span></div>
+      <div class="doc-card"><b>05 设计系统治理与验收规范</b><span>资产门禁、设计图覆盖率、EVD 证据与版本记录</span></div>
+    </div>
+    <div class="verify-box">
+<span class="ok">DESIGN_SYSTEM_VERIFY_PASS</span>: checks=<b>300+</b> docs=5 logos=3 icons=16 mini_components=6 mockups=<b>255</b><br>
+<span class="ok">TOKEN_CONSISTENCY_PASS</span>: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS<br>
+<span class="ok">DOC_BASELINE_PASS</span> · <span class="ok">API_CONTRACT_PASS</span> · check_matrix 332 行 0 警告<br>
+版本记录：v2.2.0 | 2026-12-29 | 以 255 张设计图为基准重构展示页、校准金刚区/渐变 Token、补充原稿拆解与组件还原
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 586 586" role="img" aria-label="智善心理在线">
+  <path fill="#E3B64A" fill-rule="evenodd" d="M282.0 25.5L303.5 25.0L304.5 26.0L310.5 26.0L311.5 27.0L318.5 28.0L322.5 30.0L325.5 30.0L330.5 33.0L332.5 33.0L349.5 43.0L366.0 58.5L376.0 72.5L383.0 87.5L383.0 89.5L386.0 96.5L387.0 105.5L388.0 106.5L388.0 117.5L389.0 118.5L389.0 122.5L388.0 123.5L388.0 134.5L387.0 135.5L386.0 144.5L385.0 145.5L383.0 153.5L381.0 156.5L381.0 158.5L376.0 168.5L370.0 177.5L354.5 194.0L338.5 205.0L332.5 208.0L330.5 208.0L325.5 211.0L322.5 211.0L321.5 212.0L311.5 214.0L310.5 215.0L304.5 215.0L303.5 216.0L282.5 216.0L281.5 215.0L275.5 215.0L274.5 214.0L266.5 213.0L265.5 212.0L260.5 211.0L257.5 209.0L255.5 209.0L243.5 203.0L233.5 196.0L222.0 185.5L222.0 184.5L214.0 175.5L211.0 169.5L209.0 167.5L205.0 159.5L205.0 157.5L203.0 154.5L203.0 152.5L200.0 145.5L199.0 137.5L198.0 136.5L198.0 129.5L197.0 128.5L197.0 112.5L198.0 111.5L198.0 104.5L199.0 103.5L200.0 95.5L201.0 94.5L203.0 86.5L205.0 83.5L205.0 81.5L209.0 73.5L217.0 61.5L233.5 45.0L243.5 38.0L255.5 32.0L257.5 32.0L260.5 30.0L262.5 30.0L266.5 28.0ZM284.5 64.0L283.5 65.0L279.5 65.0L278.5 66.0L270.5 68.0L264.5 71.0L258.5 75.0L247.0 86.5L244.0 92.5L242.0 94.5L238.0 104.5L237.0 113.5L236.0 114.5L236.0 126.5L237.0 127.5L238.0 136.5L242.0 146.5L244.0 148.5L247.0 154.5L258.5 166.0L270.5 173.0L272.5 173.0L279.5 176.0L283.5 176.0L284.5 177.0L301.5 177.0L302.5 176.0L306.5 176.0L307.5 175.0L312.5 174.0L322.5 169.0L329.5 164.0L339.0 153.5L345.0 143.5L345.0 141.5L347.0 138.5L348.0 131.5L349.0 130.5L349.0 110.5L348.0 109.5L347.0 102.5L345.0 99.5L345.0 97.5L343.0 93.5L336.0 83.5L325.5 74.0L319.5 71.0L317.5 69.0L315.5 69.0L312.5 67.0L310.5 67.0L306.5 65.0L302.5 65.0L301.5 64.0Z"/>
+  <path fill="#EA9460" fill-rule="evenodd" d="M132.0 227.5L150.5 227.0L151.5 228.0L162.5 228.0L163.5 229.0L176.5 230.0L177.5 231.0L181.5 231.0L182.5 232.0L197.5 235.0L198.5 236.0L212.5 240.0L220.5 244.0L222.5 244.0L223.5 246.0L224.5 245.0L229.5 248.0L231.5 248.0L255.5 261.0L260.5 265.0L263.5 266.0L265.5 269.0L266.5 268.0L269.5 270.0L285.5 283.0L286.5 283.0L291.5 288.0L292.5 288.0L293.0 289.5L285.5 295.0L285.0 296.5L275.0 305.5L275.0 306.5L267.0 314.5L266.0 317.5L269.5 320.0L292.5 344.0L293.5 344.0L297.0 340.5L297.0 339.5L318.5 318.0L320.0 317.5L318.0 313.5L312.0 307.5L312.0 306.5L310.5 306.0L310.0 304.5L294.0 289.5L294.0 288.5L300.5 282.0L305.5 279.0L309.5 275.0L312.5 274.0L316.5 270.0L317.5 271.0L319.5 268.0L325.5 265.0L328.5 262.0L338.5 257.0L340.5 255.0L346.5 252.0L347.5 253.0L348.5 251.0L350.5 250.0L351.5 251.0L352.5 249.0L356.5 248.0L365.5 243.0L368.5 243.0L373.5 240.0L379.5 239.0L382.5 237.0L388.5 236.0L392.5 234.0L395.5 234.0L400.5 232.0L404.5 232.0L409.5 230.0L422.5 229.0L423.5 228.0L453.5 227.0L454.5 228.0L471.5 229.0L474.5 231.0L475.5 230.0L482.5 231.0L483.5 232.0L490.5 233.0L491.5 234.0L497.5 235.0L503.5 238.0L508.5 239.0L513.5 242.0L515.5 242.0L519.5 244.0L520.5 246.0L521.5 245.0L522.5 247.0L523.5 246.0L529.5 250.0L534.5 252.0L541.5 257.0L549.0 264.5L558.0 278.5L558.0 280.5L560.0 284.5L560.0 287.5L561.0 288.5L561.0 291.5L562.0 292.5L562.0 298.5L561.0 299.5L562.0 301.5L562.0 308.5L561.0 309.5L561.0 314.5L560.0 315.5L560.0 318.5L559.0 319.5L557.0 327.5L551.0 338.5L546.0 345.5L534.5 357.0L533.5 357.0L532.5 359.0L520.5 367.0L508.5 373.0L506.5 373.0L502.5 375.0L499.5 375.0L498.5 376.0L495.5 376.0L494.5 377.0L490.5 377.0L488.0 378.5L488.0 383.5L487.0 384.5L486.0 391.5L483.0 399.5L481.0 400.5L482.0 401.5L480.0 405.5L473.0 415.5L460.5 427.0L457.5 429.0L456.5 428.0L455.5 430.0L446.5 435.0L444.5 435.0L441.5 437.0L439.5 437.0L432.5 440.0L429.5 440.0L428.5 441.0L424.5 441.0L423.5 442.0L419.5 442.0L418.5 443.0L411.5 443.0L410.5 444.0L398.5 444.0L397.5 443.0L396.5 444.0L383.5 444.0L381.0 442.5L381.0 437.5L380.0 436.5L380.0 431.5L379.0 430.5L378.0 422.5L376.0 418.5L375.0 412.5L370.0 402.5L371.5 402.0L372.5 403.0L376.5 403.0L377.5 404.0L384.5 404.0L388.5 406.0L389.5 405.0L408.5 405.0L409.5 404.0L421.5 403.0L424.5 401.0L429.5 400.0L431.5 398.0L433.5 398.0L435.5 396.0L438.5 395.0L447.0 384.5L447.0 382.5L450.0 375.5L450.0 363.5L449.0 362.5L450.0 361.5L449.0 360.5L449.0 356.5L452.0 348.5L455.5 344.0L458.5 343.0L462.5 340.0L466.5 340.0L467.5 339.0L479.5 340.0L480.5 339.0L486.5 339.0L490.5 337.0L493.5 337.0L507.5 329.0L518.0 317.5L522.0 309.5L522.0 306.5L523.0 305.5L523.0 297.5L522.0 296.5L523.0 294.5L521.5 294.0L519.0 289.5L513.5 285.0L495.5 276.0L493.5 276.0L490.5 274.0L488.5 274.0L481.5 271.0L474.5 270.0L473.5 269.0L463.5 268.0L462.5 267.0L452.5 267.0L451.5 266.0L436.5 266.0L435.5 267.0L418.5 268.0L417.5 269.0L413.5 269.0L412.5 270.0L401.5 272.0L397.5 274.0L394.5 274.0L393.5 275.0L388.5 276.0L385.5 278.0L383.5 278.0L380.5 280.0L378.5 280.0L371.5 284.0L369.5 284.0L361.5 288.0L359.5 290.0L354.5 292.0L337.5 303.0L325.5 313.0L324.5 313.0L321.0 316.5L321.0 317.5L335.0 335.5L340.0 344.5L344.0 349.5L345.0 352.5L347.0 354.5L348.0 357.5L350.0 359.5L354.0 368.5L357.0 372.5L357.0 374.5L360.0 378.5L360.0 380.5L362.0 382.5L362.0 384.5L365.0 389.5L365.0 391.5L368.0 395.5L368.0 397.5L370.0 401.5L367.5 402.0L366.5 401.0L363.5 401.0L358.5 399.0L353.5 399.0L343.5 403.0L340.0 406.5L337.0 412.5L335.5 420.0L323.0 394.5L323.0 392.5L321.0 390.5L317.0 382.5L318.0 381.5L316.0 380.5L315.0 377.5L313.0 375.5L311.0 370.5L307.0 365.5L303.0 357.5L292.5 345.0L287.0 353.5L284.0 356.5L278.0 365.5L277.0 368.5L275.0 370.5L274.0 373.5L272.0 375.5L267.0 386.5L263.0 392.5L263.0 394.5L250.5 420.0L248.0 409.5L242.5 403.0L232.5 399.0L227.5 399.0L226.5 400.0L223.5 400.0L218.5 402.0L216.0 400.5L223.0 386.5L223.0 384.5L226.0 378.5L228.0 377.5L227.0 376.5L236.0 359.5L238.0 357.5L243.0 347.5L246.0 344.5L251.0 335.5L254.0 332.5L259.0 324.5L263.0 320.5L265.0 316.5L252.5 306.0L229.5 291.0L207.5 280.0L205.5 280.0L202.5 278.0L197.5 277.0L191.5 274.0L188.5 274.0L185.5 272.0L181.5 272.0L180.5 271.0L177.5 271.0L172.5 269.0L162.5 268.0L161.5 267.0L149.5 267.0L148.5 266.0L122.5 267.0L121.5 268.0L117.5 268.0L116.5 269.0L112.5 269.0L111.5 270.0L104.5 271.0L79.5 281.0L77.5 283.0L69.5 287.0L65.0 292.5L63.0 296.5L63.0 306.5L64.0 307.5L65.0 312.5L71.0 321.5L78.5 329.0L92.5 337.0L98.5 338.0L99.5 339.0L105.5 339.0L106.5 340.0L118.5 339.0L119.5 340.0L123.5 340.0L124.5 342.0L125.5 341.0L127.5 342.0L134.0 348.5L136.0 352.5L136.0 355.5L137.0 356.5L137.0 361.5L136.0 362.5L136.0 374.5L137.0 375.5L138.0 382.5L143.0 390.5L146.5 394.0L152.5 397.0L154.5 399.0L165.5 403.0L175.5 404.0L176.5 405.0L200.5 405.0L201.5 404.0L208.5 404.0L209.5 403.0L213.5 403.0L214.5 402.0L216.0 402.5L212.0 409.5L212.0 411.5L208.0 421.5L208.0 425.5L206.0 430.5L204.5 443.0L202.5 444.0L175.5 444.0L174.5 443.0L168.5 443.0L167.5 442.0L166.5 443.0L165.5 442.0L161.5 442.0L160.5 441.0L153.5 440.0L152.5 439.0L144.5 437.0L141.5 435.0L139.5 435.0L131.5 431.0L121.5 424.0L112.0 414.5L109.0 410.5L107.0 405.5L105.0 403.5L99.0 388.5L99.0 383.5L98.0 382.5L97.5 378.0L95.5 377.0L91.5 377.0L90.5 376.0L86.5 376.0L85.5 375.0L77.5 373.0L72.5 370.0L70.5 370.0L52.5 358.0L49.0 354.5L49.0 353.5L47.5 353.0L47.0 351.5L40.0 345.5L33.0 335.5L32.0 331.5L30.0 329.5L29.0 325.5L27.0 322.5L26.0 316.5L25.0 315.5L25.0 310.5L24.0 309.5L24.0 292.5L25.0 291.5L25.0 287.5L26.0 286.5L28.0 278.5L36.0 265.5L37.5 265.0L38.0 263.5L45.5 256.0L51.5 252.0L53.5 252.0L56.5 249.0L66.5 244.0L67.5 245.0L68.0 243.5L70.5 242.0L72.5 242.0L75.5 240.0L77.5 240.0L88.5 235.0L90.5 236.0L92.5 234.0L102.5 232.0L103.5 231.0L107.5 231.0L108.5 230.0L120.5 229.0L121.5 228.0Z"/>
+  <path fill="#E3782E" fill-rule="evenodd" d="M293.0 288.5L293.5 288.0L294.0 289.5L301.5 297.0L302.5 297.0L303.0 298.5L305.5 300.0L310.5 306.0L312.0 306.5L312.0 307.5L320.0 316.5L320.0 317.5L318.5 318.0L293.5 344.0L292.5 344.0L287.0 338.5L287.0 337.5L269.5 320.0L266.0 317.5L267.0 314.5L275.0 306.5L275.0 305.5L282.5 298.0L283.5 298.0L285.5 295.0L292.5 290.0ZM227.0 399.5L232.5 399.0L242.5 403.0L248.0 409.5L248.0 411.5L250.0 415.5L250.0 421.5L248.0 425.5L248.0 428.5L247.0 429.5L247.0 432.5L245.0 437.5L246.0 438.5L244.0 442.5L244.0 447.5L243.0 448.5L244.0 450.5L242.0 455.5L243.0 456.5L242.0 457.5L243.0 458.5L242.0 459.5L242.0 477.5L243.0 478.5L242.0 480.5L243.0 481.5L243.0 484.5L244.0 485.5L245.0 490.5L248.0 496.5L250.0 498.5L251.0 501.5L252.5 502.0L253.0 503.5L260.5 511.0L261.5 511.0L262.5 513.0L264.5 513.0L265.5 515.0L269.5 516.0L270.5 518.0L271.5 517.0L273.5 519.0L275.5 519.0L278.5 521.0L289.5 522.0L290.5 523.0L292.5 523.0L293.5 522.0L295.5 523.0L296.5 522.0L301.5 522.0L302.5 521.0L303.5 522.0L304.5 521.0L310.5 520.0L318.5 516.0L321.5 513.0L323.5 513.0L335.0 501.5L335.0 499.5L338.0 496.5L338.0 494.5L340.0 492.5L340.0 490.5L342.0 486.5L342.0 483.5L344.0 480.5L344.0 458.5L343.0 457.5L343.0 451.5L342.0 450.5L343.0 449.5L342.0 448.5L342.0 443.5L341.0 442.5L340.0 433.5L339.0 432.5L339.0 429.5L338.0 428.5L338.0 425.5L336.0 420.5L336.0 415.5L337.0 414.5L337.0 412.5L340.0 406.5L343.5 403.0L349.5 400.0L358.5 399.0L359.5 400.0L369.5 402.0L371.0 403.5L376.0 415.5L376.0 418.5L378.0 422.5L379.0 430.5L380.0 431.5L380.0 436.5L381.0 437.5L381.0 450.5L382.0 451.5L382.0 458.5L383.0 459.5L382.0 461.5L383.0 463.5L382.0 464.5L382.0 466.5L383.0 467.5L382.0 468.5L383.0 469.5L383.0 475.5L382.0 476.5L383.0 477.5L382.0 478.5L382.0 486.5L380.0 491.5L380.0 493.5L381.0 494.5L379.0 496.5L377.0 504.5L371.0 516.5L369.0 518.5L370.0 519.5L367.0 521.5L364.0 525.5L364.0 527.5L362.5 528.0L359.0 531.5L359.0 532.5L351.0 539.5L350.5 541.0L346.5 544.0L343.5 545.0L340.5 548.0L335.5 550.0L331.5 553.0L324.5 555.0L322.5 557.0L318.5 557.0L314.5 559.0L304.5 560.0L303.5 561.0L302.5 560.0L301.5 561.0L281.5 561.0L276.5 559.0L272.5 559.0L271.5 558.0L264.5 557.0L258.5 554.0L256.5 554.0L252.5 551.0L250.5 551.0L242.5 545.0L239.5 544.0L223.0 528.5L212.0 511.5L212.0 509.5L209.0 504.5L209.0 502.5L206.0 495.5L205.0 487.5L203.0 483.5L204.0 482.5L203.0 480.5L203.0 466.5L204.0 465.5L203.0 463.5L204.0 462.5L204.0 459.5L203.0 458.5L204.0 457.5L204.0 449.5L205.0 448.5L205.0 436.5L206.0 435.5L206.0 430.5L207.0 429.5L208.0 421.5L209.0 420.5L212.0 409.5L216.5 401.0L218.5 402.0L219.5 401.0Z"/>
+</svg>
+<span>智善心理在线 · 品牌设计系统 v2.2.0</span></div>
+    <p>以项目 <code>智善心理/</code> 255 张页面设计图为唯一视觉基准 · 用专业与温暖，守护每一份情绪</p>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox"><span class="close" aria-label="关闭">×</span><img id="lightboxImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wmr3bwE0ao59OsxxeS0c09SjnUb" alt="设计图放大预览"></div>
+<script>
+(function(){
+  // hotspots <-> spec items
+  document.querySelectorAll('.break-row').forEach(function(row){
+    var items = row.querySelectorAll('.spec-item');
+    var dots = row.querySelectorAll('.hotspot');
+    function setActive(n){
+      items.forEach(function(it){ it.classList.toggle('active', it.dataset.n === n); });
+      dots.forEach(function(d){ d.classList.toggle('active', d.dataset.n === n); });
+    }
+    items.forEach(function(it){
+      it.addEventListener('click', function(){ setActive(it.dataset.n); });
+      it.addEventListener('mouseenter', function(){ setActive(it.dataset.n); });
+    });
+    dots.forEach(function(d){
+      d.addEventListener('click', function(){ setActive(d.dataset.n); });
+    });
+  });
+  // gallery filters
+  var filters = document.querySelectorAll('.filter');
+  var sheets = document.querySelectorAll('.sheet');
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filters.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.dataset.filter;
+      sheets.forEach(function(s){ s.style.display = (f === 'all' || s.dataset.end === f) ? '' : 'none'; });
+    });
+  });
+  // lightbox
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('[data-lightbox]').forEach(function(el){
+    el.addEventListener('click', function(){
+      lbImg.src = el.dataset.lightbox; lb.classList.add('open');
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+})();
+</script>
+
+</body>
+</html>
