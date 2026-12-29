@@ -1,0 +1,289 @@
+.booking-page {
+  padding-bottom: 40rpx;
+}
+
+.booking-skeleton {
+  height: 500rpx;
+  margin-top: 24rpx;
+}
+
+.state-box {
+  margin-top: 80rpx;
+}
+
+.counselor-brief {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10rpx 30rpx rgba(190, 108, 52, 0.1);
+}
+
+.brief-main {
+  margin-left: 20rpx;
+}
+
+.brief-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.brief-meta {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #888888;
+}
+
+.brief-badge {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #FFF7F1;
+  color: #D96820;
+  font-size: 21rpx;
+}
+
+.section .section-title {
+  margin-bottom: 18rpx;
+}
+
+.option-card {
+  padding: 24rpx 26rpx;
+  margin-bottom: 14rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #F3EDE8;
+}
+
+.option-active {
+  border-color: #FF883D;
+  background: #FFF9F4;
+}
+
+.option-title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.option-desc {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #888888;
+}
+
+.option-price {
+  color: #FF3444;
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.y {
+  font-size: 22rpx;
+}
+
+.qi {
+  font-size: 20rpx;
+  color: #999999;
+  font-weight: 400;
+}
+
+.mode-row {
+  margin-bottom: -14rpx;
+}
+
+.mode-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 28rpx;
+  margin: 0 14rpx 14rpx 0;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #F3EDE8;
+  font-size: 26rpx;
+  color: #444444;
+}
+
+.mode-active {
+  border-color: #FF883D;
+  background: #FFF7F1;
+  color: #B44F16;
+  font-weight: 600;
+}
+
+.mode-price {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #FF3444;
+}
+
+.slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.slot-card {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-radius: 22rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #F3EDE8;
+}
+
+.slot-active {
+  border-color: #FF883D;
+  background: #FFF9F4;
+}
+
+.slot-date {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.slot-week {
+  font-size: 21rpx;
+  color: #999999;
+  margin-top: 2rpx;
+}
+
+.slot-time {
+  margin-left: 36rpx;
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+}
+
+.slot-check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #FF883D;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.slot-active .slot-check {
+  opacity: 1;
+}
+
+.empty-inline {
+  padding: 28rpx;
+  border-radius: 22rpx;
+  background: #FAFAFA;
+  font-size: 25rpx;
+  color: #999999;
+  text-align: center;
+}
+
+.form-card {
+  padding: 26rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #F2ECE7;
+}
+
+.field {
+  margin-bottom: 24rpx;
+}
+
+.field-input {
+  background: #F8F5F3;
+}
+
+.field-textarea {
+  background: #F8F5F3;
+}
+
+.word-count {
+  margin-top: 6rpx;
+  text-align: right;
+  font-size: 21rpx;
+  color: #AAAAAA;
+}
+
+.quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.step-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #F5F3F2;
+  color: #444444;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-disabled {
+  color: #CCCCCC;
+}
+
+.step-num {
+  width: 72rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.notice-card {
+  margin-top: 28rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 22rpx;
+  background: #FAFAFA;
+}
+
+.notice-title {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #666666;
+  margin-bottom: 10rpx;
+}
+
+.notice-line {
+  font-size: 22rpx;
+  line-height: 36rpx;
+  color: #999999;
+}
+
+.total-wrap {
+  flex: 1;
+}
+
+.total-price {
+  color: #FF3444;
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 48rpx;
+}
+
+.total-y {
+  font-size: 24rpx;
+  margin-right: 2rpx;
+}
+
+.submit-btn {
+  flex: 1.2;
+  padding: 0;
+}

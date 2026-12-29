@@ -1,0 +1,60 @@
+<view class="page page-warm messages-page">
+  <view class="container">
+    <view class="msg-head">消息中心</view>
+    <view class="seg-tabs">
+      <view class="seg-tab {{tab === 'sessions' ? 'seg-active' : ''}}" data-tab="sessions" bindtap="onTab">
+        会话 <text class="seg-badge" wx:if="{{sessionUnread}}">{{sessionUnread}}</text>
+      </view>
+      <view class="seg-tab {{tab === 'notifications' ? 'seg-active' : ''}}" data-tab="notifications" bindtap="onTab">
+        通知 <text class="seg-badge" wx:if="{{unreadTotal}}">{{unreadTotal}}</text>
+      </view>
+    </view>
+
+    <block wx:if="{{tab === 'sessions'}}">
+      <view wx:if="{{loadingSessions && !sessions.length}}" class="skeleton-block msg-skeleton"></view>
+      <view wx:elif="{{!sessions.length}}" class="state-box">
+        <zs-state-view kind="empty" message="还没有会话，预约咨询或私聊咨询师后会出现在这里" actionText="去找咨询师" bind:action="goConsult"></zs-state-view>
+      </view>
+      <view class="session-item" wx:for="{{sessions}}" wx:key="sessionId" data-id="{{item.sessionId}}" data-title="{{item.title}}" bindtap="openChat">
+        <view class="avatar">
+          <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+          <text wx:else>{{item.initial}}</text>
+        </view>
+        <view class="flex-1 session-main">
+          <view class="row-between">
+            <view class="row">
+              <text class="session-name">{{item.title}}</text>
+              <text class="tag session-type">{{item.typeLabel}}</text>
+            </view>
+            <text class="session-time">{{item.timeText}}</text>
+          </view>
+          <view class="row-between session-bottom">
+            <text class="session-preview ellipsis">{{item.lastText}}</text>
+            <text wx:if="{{item.unread}}" class="unread-badge">{{item.unread > 99 ? '99+' : item.unread}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="row-between notif-toolbar" wx:if="{{notifications.length}}">
+        <text class="tertiary">{{unreadTotal}} 条未读通知</text>
+        <text class="mark-read" bindtap="markAllRead">全部已读</text>
+      </view>
+      <view wx:if="{{loadingNotifications && !notifications.length}}" class="skeleton-block msg-skeleton"></view>
+      <view wx:elif="{{!notifications.length}}" class="state-box">
+        <zs-state-view kind="empty" message="暂时没有新通知" actionText="刷新" bind:action="loadNotifications"></zs-state-view>
+      </view>
+      <view class="notif-item {{item.read ? '' : 'notif-unread'}}" wx:for="{{notifications}}" wx:key="notificationId" data-id="{{item.notificationId}}" bindtap="openNotification">
+        <view class="row-between">
+          <view class="row">
+            <view class="notif-dot" wx:if="{{!item.read}}"></view>
+            <text class="notif-title">{{item.title}}</text>
+          </view>
+          <text class="notif-time">{{item.timeText}}</text>
+        </view>
+        <view class="notif-body">{{item.body}}</view>
+      </view>
+    </block>
+  </view>
+</view>

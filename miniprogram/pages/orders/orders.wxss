@@ -1,0 +1,134 @@
+.orders-page {
+  padding-bottom: 48rpx;
+}
+
+.type-switch {
+  display: flex;
+  padding: 8rpx;
+  margin-top: 12rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.type-tab {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  color: #777777;
+}
+
+.type-active {
+  background: #FFFFFF;
+  color: #1E1F23;
+  font-weight: 700;
+  box-shadow: 0 4rpx 16rpx rgba(190, 108, 52, 0.12);
+}
+
+.status-chips {
+  white-space: nowrap;
+  padding: 20rpx 0 8rpx;
+}
+
+.chip-count {
+  margin-left: 6rpx;
+  font-size: 20rpx;
+  opacity: 0.85;
+}
+
+.orders-skeleton {
+  height: 320rpx;
+  margin-top: 12rpx;
+}
+
+.state-box {
+  margin-top: 60rpx;
+}
+
+.order-card {
+  margin-top: 18rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+  border: 1rpx solid #F4F0ED;
+}
+
+.order-no {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.order-status {
+  font-size: 24rpx;
+  color: #D96820;
+  font-weight: 600;
+}
+
+.status-CANCELED, .status-REFUNDED {
+  color: #999999;
+}
+
+.status-COMPLETED {
+  color: #34A853;
+}
+
+.order-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.order-meta {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #888888;
+}
+
+.order-counselor {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #A07A61;
+}
+
+.order-amount {
+  text-align: right;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.amount-num {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #FF3444;
+}
+
+.amount-num .y {
+  font-size: 22rpx;
+}
+
+.amount-label {
+  font-size: 20rpx;
+  color: #AAAAAA;
+}
+
+.order-bottom {
+  margin-top: 20rpx;
+}
+
+.order-time {
+  font-size: 21rpx;
+  color: #AAAAAA;
+}
+
+.pay-btn {
+  margin-right: 12rpx;
+  padding: 0 24rpx;
+}
+
+.detail-btn {
+  padding: 0 24rpx;
+}

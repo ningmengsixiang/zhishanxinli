@@ -1,0 +1,42 @@
+<view class="chat-page">
+  <view class="chat-top">
+    <view class="row">
+      <view class="chat-avatar">{{initial}}</view>
+      <view class="flex-1 chat-top-main">
+        <view class="chat-name">{{title}}</view>
+        <view class="chat-status">{{session.typeLabel || '咨询会话'}} · {{session.statusLabel || '进行中'}}</view>
+      </view>
+      <view wx:if="{{session.order}}" class="order-link" bindtap="openOrder">查看订单</view>
+    </view>
+  </view>
+
+  <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{scrollTarget}}" enhanced show-scrollbar="{{false}}">
+    <view class="chat-list">
+      <view wx:if="{{loading}}" class="loading-tip">正在加载消息…</view>
+      <view wx:elif="{{!messages.length}}" class="chat-empty">
+        <view class="empty-mark">善</view>
+        <view class="empty-title">开始一段安心的对话</view>
+        <view class="empty-desc">在这里，你可以慢慢说，对方会认真听</view>
+      </view>
+      <block wx:for="{{messages}}" wx:key="messageId">
+        <view wx:if="{{item.isTip}}" class="system-tip">{{item.displayText}}</view>
+        <view wx:else id="msg-{{index}}" class="msg-row {{item.isSelf ? 'msg-self' : 'msg-peer'}}">
+          <view wx:if="{{!item.isSelf}}" class="msg-avatar">{{item.initial}}</view>
+          <view class="msg-main">
+            <view class="msg-bubble {{item.isSelf ? 'bubble-self' : 'bubble-peer'}}">{{item.displayText}}</view>
+            <view class="msg-time {{item.isSelf ? 'time-self' : ''}}">{{item.timeText}}</view>
+          </view>
+        </view>
+      </block>
+      <view id="msg-bottom" class="chat-bottom-space"></view>
+    </view>
+  </scroll-view>
+
+  <view class="chat-input-bar">
+    <view wx:if="{{!session.inputEnabled}}" class="input-disabled">{{session.inputDisabledReason || '当前会话为只读状态'}}</view>
+    <block wx:else>
+      <input class="chat-input" value="{{draft}}" placeholder="说点什么…" maxlength="500" confirm-type="send" adjust-position="{{true}}" bindinput="onDraftInput" bindconfirm="sendMessage" />
+      <button class="send-btn {{sending || !draft ? 'send-disabled' : ''}}" hover-class="btn-hover" disabled="{{sending}}" bindtap="sendMessage">发送</button>
+    </block>
+  </view>
+</view>

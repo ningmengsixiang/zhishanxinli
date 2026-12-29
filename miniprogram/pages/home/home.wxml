@@ -1,0 +1,119 @@
+<view class="page page-warm home-page">
+  <view class="container">
+    <view class="home-head">
+      <view class="flex-1">
+        <view class="home-greet">{{greeting}}，{{nickname}}</view>
+        <view class="home-title">今天也要好好照顾自己</view>
+      </view>
+      <view class="avatar avatar-sm home-avatar" bindtap="goMine">{{initial}}</view>
+    </view>
+
+    <view class="search-shell">
+      <zs-search-bar value="{{keyword}}" placeholder="搜索咨询师、情绪困扰、心理百科" bindinput="onKeywordInput" bindsearch="onSearch"></zs-search-bar>
+    </view>
+
+    <block wx:if="{{loading}}">
+      <view class="skeleton-block home-skeleton"></view>
+      <view class="skeleton-block home-skeleton-sm"></view>
+    </block>
+
+    <block wx:else>
+      <view wx:if="{{error}}" class="error-box">
+        <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+      </view>
+
+      <swiper wx:if="{{banners.length}}" class="banner-swiper" autoplay interval="4500" circular indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#FFFFFF">
+        <swiper-item wx:for="{{banners}}" wx:key="slotId">
+          <view class="banner banner-{{index % 2}}" data-link="{{item.linkValue}}" bindtap="goLink">
+            <view class="banner-kicker">ZHISHAN MIND CARE</view>
+            <view class="banner-title">{{item.title}}</view>
+            <view class="banner-desc">{{index % 2 === 0 ? '严选专业咨询师，陪你慢慢梳理情绪' : '阅读、聆听与练习，给自己一点温柔空间'}}</view>
+            <view class="banner-btn">立即了解</view>
+            <view class="banner-orbit orbit-a"></view>
+            <view class="banner-orbit orbit-b"></view>
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <view class="services-grid">
+        <view class="service-card service-consult" data-link="/counselors" bindtap="goLink">
+          <view class="service-glyph">咨</view>
+          <view class="service-title">心理咨询</view>
+          <view class="service-desc">一对一专业咨询</view>
+        </view>
+        <view class="service-card service-test" data-link="/assessments" bindtap="goLink">
+          <view class="service-glyph">测</view>
+          <view class="service-title">情绪自测</view>
+          <view class="service-desc">了解当下情绪状态</view>
+        </view>
+        <view class="service-card service-listen" data-link="/listen" bindtap="goLink">
+          <view class="service-glyph">听</view>
+          <view class="service-title">倾诉热线</view>
+          <view class="service-desc">随时说说心里话</view>
+        </view>
+        <view class="service-card service-wiki" data-link="/meditations" bindtap="goLink">
+          <view class="service-glyph">阅</view>
+          <view class="service-title">心理百科</view>
+          <view class="service-desc">文章 · 视频 · 课程</view>
+        </view>
+      </view>
+
+      <view wx:if="{{guide}}" class="tint-card guide-card" bindtap="openGuide">
+        <view class="guide-mark">?</view>
+        <view class="flex-1">
+          <view class="guide-title">{{guide.title}}</view>
+          <view class="guide-desc">3 分钟了解如何挑选适合自己的咨询师</view>
+        </view>
+        <view class="guide-arrow">→</view>
+      </view>
+
+      <view class="section" wx:if="{{contents.length}}">
+        <view class="section-head">
+          <view class="section-title">心理百科</view>
+          <view class="section-more" bindtap="goContent">查看全部 →</view>
+        </view>
+        <scroll-view scroll-x class="content-scroll" enhanced show-scrollbar="{{false}}">
+          <view class="content-row">
+            <view class="content-card" wx:for="{{contents}}" wx:key="contentId" data-id="{{item.contentId}}" data-mode="list" bindtap="openContent">
+              <view class="content-cover" style="background: {{item.tone.bg}}">
+                <text class="content-type-tag">{{item.tone.label}}</text>
+                <text class="content-cover-char">{{item.coverChar}}</text>
+                <text wx:if="{{item.durationMin}}" class="content-duration">{{item.durationMin}} 分钟</text>
+              </view>
+              <view class="content-title ellipsis-2">{{item.title}}</view>
+              <view class="content-summary ellipsis">{{item.summary}}</view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="section" wx:if="{{counselors.length}}">
+        <view class="section-head">
+          <view class="section-title">推荐咨询师</view>
+          <view class="section-more" bindtap="goConsult">查看更多 →</view>
+        </view>
+        <view class="counselor-card" wx:for="{{counselors}}" wx:key="id" data-id="{{item.id}}" bindtap="openCounselor">
+          <view class="avatar">
+            <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+            <text wx:else>{{item.initial}}</text>
+          </view>
+          <view class="flex-1 counselor-main">
+            <view class="row-between">
+              <view class="row">
+                <text class="counselor-name">{{item.name}}</text>
+                <text class="online-dot"></text>
+              </view>
+              <text class="counselor-price" wx:if="{{item.priceFromCent !== null}}">¥{{item.priceText}}<text class="counselor-price-unit"> 起</text></text>
+            </view>
+            <view class="counselor-meta">{{item.yearsExp || '资深'}}经验 · {{item.city || '线上'}} · {{item.specialtiesText}}</view>
+            <view class="row counselor-bottom">
+              <text class="tag">{{item.firstSpecialty}}</text>
+              <text class="counselor-avail" wx:if="{{item.availability.bookable}}">{{item.availability.nextSlotText}} 可约</text>
+              <text class="counselor-avail muted" wx:else>{{item.availability.message || '暂无可约时间'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,67 @@
+<view class="page page-warm listen-page">
+  <view class="container">
+    <view class="listen-hero">
+      <view class="hero-kicker">倾听热线</view>
+      <view class="hero-title">有些话，想找个人听听</view>
+      <view class="hero-desc">公益倾诉 · 专业倾听 · 全程保密</view>
+    </view>
+
+    <scroll-view scroll-x class="chips sort-chips" enhanced show-scrollbar="{{false}}">
+      <view class="chip {{sort === item.value ? 'chip-active' : ''}}" wx:for="{{sortOptions}}" wx:key="value" data-value="{{item.value}}" bindtap="onSort">{{item.label}}</view>
+    </scroll-view>
+    <scroll-view scroll-x class="chips gender-chips" enhanced show-scrollbar="{{false}}">
+      <view class="chip chip-sm {{gender === item.value ? 'chip-active' : ''}}" wx:for="{{genderOptions}}" wx:key="value" data-value="{{item.value}}" bindtap="onGender">{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="container list-wrap">
+    <view wx:if="{{loading && !items.length}}" class="skeleton-block listen-skeleton"></view>
+    <view wx:elif="{{error}}" class="state-box">
+      <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
+    </view>
+    <view wx:elif="{{!items.length}}" class="state-box">
+      <zs-state-view kind="empty" message="暂时没有符合条件的倾听师" actionText="查看全部" bind:action="clearFilter"></zs-state-view>
+    </view>
+
+    <view class="listener-card" wx:for="{{items}}" wx:key="counselorId" data-id="{{item.counselorId}}" bindtap="openDetail">
+      <view class="row-between">
+        <view class="row flex-1">
+          <view class="avatar listener-avatar">
+            <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+            <text wx:else>{{item.initial}}</text>
+            <view class="online-ring {{item.workStatus === 'ONLINE' ? '' : 'offline'}}"></view>
+          </view>
+          <view class="flex-1 listener-main">
+            <view class="row">
+              <text class="l-name">{{item.name}}</text>
+              <text class="tag tag-green l-status" wx:if="{{item.workStatus === 'ONLINE'}}">{{item.workStatusLabel || '在线'}}</text>
+            </view>
+            <view class="l-meta">{{item.city || '线上'}} · {{item.genderLabel}} · {{item.education || '专业倾听师'}}</view>
+            <view class="row l-rating">
+              <text class="star">★</text>
+              <text class="rating">{{item.ratingText}}</text>
+              <text class="rating-sub">· {{item.serviceCount || 0}} 次陪伴</text>
+            </view>
+          </view>
+        </view>
+        <view class="l-price-side">
+          <view wx:if="{{item.isFree}}" class="free-badge">公益免费</view>
+          <view wx:else class="l-price"><text class="y">¥</text>{{item.priceText}}</view>
+          <view class="l-duration" wx:if="{{item.durationMin}}">{{item.durationMin}} 分钟</view>
+        </view>
+      </view>
+
+      <view class="l-bio ellipsis">{{item.bio || '温柔倾听每一份情绪，陪你慢慢整理心里的感受。'}}</view>
+      <view class="row-between l-bottom">
+        <view class="row l-tags">
+          <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="btn btn-sm listen-btn">立即倾诉</view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading && items.length}}" class="loading-tip">加载中…</view>
+    <view wx:elif="{{items.length && !hasMore}}" class="loading-tip">已经到底啦</view>
+    <view wx:elif="{{items.length}}" class="load-more" bindtap="loadMore">加载更多</view>
+  </view>
+</view>

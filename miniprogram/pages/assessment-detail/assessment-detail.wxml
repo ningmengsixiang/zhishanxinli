@@ -1,0 +1,112 @@
+<view class="page page-warm assess-page">
+  <view class="container" wx:if="{{loading}}">
+    <view class="skeleton-block assess-skeleton"></view>
+  </view>
+  <view class="container state-box" wx:elif="{{error}}">
+    <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="loadDetail"></zs-state-view>
+  </view>
+
+  <block wx:elif="{{stage === 'intro'}}">
+    <view class="container">
+      <view class="intro-hero">
+        <view class="intro-kicker">心理测评</view>
+        <view class="intro-title">{{assessment.title}}</view>
+        <view class="intro-desc">{{assessment.description}}</view>
+        <view class="row intro-meta">
+          <view class="intro-meta-item"><text class="num">{{assessment.questionCount}}</text><text class="lab">道题目</text></view>
+          <view class="intro-meta-divider"></view>
+          <view class="intro-meta-item"><text class="num">{{assessment.estimatedMinutes}}</text><text class="lab">分钟</text></view>
+          <view class="intro-meta-divider"></view>
+          <view class="intro-meta-item"><text class="num">{{assessment.isFree ? '免费' : '¥' + assessment.priceText}}</text><text class="lab">测评费用</text></view>
+        </view>
+      </view>
+
+      <view class="guide-card">
+        <view class="guide-title">测评须知</view>
+        <view class="guide-line">1. 请根据最近两周的真实感受作答，没有对错之分。</view>
+        <view class="guide-line">2. 测评过程中会自动保存答题进度，可随时继续。</view>
+        <view class="guide-line">3. 结果仅用于自我了解，不构成医疗诊断。</view>
+      </view>
+
+      <view class="disclaimer">{{assessment.disclaimer}}</view>
+      <view class="bottom-placeholder"></view>
+    </view>
+    <view class="bottom-bar">
+      <button class="btn btn-block {{starting ? 'btn-disabled' : ''}}" hover-class="btn-hover" disabled="{{starting}}" bindtap="startAssessment">
+        {{starting ? '准备中…' : '开始测评'}}
+      </button>
+    </view>
+  </block>
+
+  <block wx:elif="{{stage === 'answering'}}">
+    <view class="container">
+      <view class="progress-head">
+        <view class="row-between">
+          <text class="progress-text">第 {{currentIndex + 1}} / {{questions.length}} 题</text>
+          <text class="progress-percent">{{percent}}%</text>
+        </view>
+        <view class="progress-track"><view class="progress-fill" style="width: {{percent}}%"></view></view>
+      </view>
+
+      <view class="question-card">
+        <view class="question-seq">Q{{currentQuestion.seq}}</view>
+        <view class="question-title">{{currentQuestion.title}}</view>
+        <view class="option-item {{item.selected ? 'option-selected' : ''}}" wx:for="{{currentOptions}}" wx:key="key" data-key="{{item.key}}" bindtap="selectOption">
+          <view class="option-radio {{item.selected ? 'radio-selected' : ''}}">
+            <view wx:if="{{item.selected}}" class="radio-dot"></view>
+          </view>
+          <text class="option-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="question-tip">答案没有对错之分，请选择最符合你真实感受的一项</view>
+    </view>
+    <view class="bottom-bar">
+      <button class="btn btn-gray prev-btn" disabled="{{currentIndex === 0 || saving}}" bindtap="prevQuestion">上一题</button>
+      <button class="btn next-btn {{saving || !currentAnswer ? 'btn-disabled' : ''}}" hover-class="btn-hover" disabled="{{saving || !currentAnswer}}" bindtap="nextQuestion">
+        {{saving ? '保存中…' : (isLast ? '提交并查看报告' : '下一题')}}
+      </button>
+    </view>
+  </block>
+
+  <block wx:elif="{{stage === 'report'}}">
+    <view class="container">
+      <view class="report-hero">
+        <view class="report-kicker">测评报告</view>
+        <view class="report-title">{{report.title}}</view>
+        <view class="report-score"><text class="score-num">{{report.totalScore}}</text><text class="score-max"> / {{report.maxScore}} 分</text></view>
+        <view class="report-level">{{report.level}}</view>
+      </view>
+
+      <view class="report-card">
+        <view class="report-section-title">结果解读</view>
+        <view class="report-interpretation">{{report.interpretation}}</view>
+      </view>
+
+      <view class="report-card">
+        <view class="report-section-title">调适建议</view>
+        <view class="suggestion-item" wx:for="{{report.suggestions}}" wx:key="*this">
+          <text class="suggestion-dot">{{index + 1}}</text>
+          <text class="suggestion-text">{{item}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{report.helpEntry}}" class="help-card">
+        <view class="help-title">{{report.helpEntry.title || '寻求专业帮助'}}</view>
+        <view class="help-line">心理援助热线：{{report.helpEntry.hotline || '12356'}}</view>
+        <view class="help-line">紧急情况请拨打：{{report.helpEntry.emergency || '120 / 110'}}</view>
+      </view>
+
+      <view class="report-card">
+        <view class="report-section-title">免责声明</view>
+        <view class="report-note">{{report.disclaimer}}</view>
+      </view>
+
+      <view class="report-actions">
+        <button class="btn btn-ghost report-btn" bindtap="goConsult">找咨询师聊聊</button>
+        <button class="btn report-btn" hover-class="btn-hover" bindtap="restartAssessment">重新测评</button>
+      </view>
+      <view class="safe-bottom"></view>
+    </view>
+  </block>
+</view>

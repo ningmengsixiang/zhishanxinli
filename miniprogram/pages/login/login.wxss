@@ -1,0 +1,175 @@
+.login-page {
+  min-height: 100vh;
+  padding: 0 40rpx;
+  background: linear-gradient(180deg, #FFE3CE 0%, #FFF2E7 46%, #FFFFFF 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  padding: 80rpx 8rpx 64rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brand-mark {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(145deg, #FF9A55, #FF7A2C);
+  box-shadow: 0 16rpx 36rpx rgba(255, 136, 61, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 58rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.brand-name {
+  margin-top: 32rpx;
+  font-size: 52rpx;
+  line-height: 68rpx;
+  font-weight: 800;
+  color: #1E1F23;
+  letter-spacing: 2rpx;
+}
+
+.brand-slogan {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #8A5A3A;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 36rpx;
+  padding: 44rpx 36rpx 36rpx;
+  box-shadow: 0 20rpx 60rpx rgba(190, 108, 52, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.login-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.login-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.phone-input-wrap {
+  margin-top: 36rpx;
+  height: 100rpx;
+  border-radius: 24rpx;
+  background: #F8F5F3;
+  display: flex;
+  align-items: center;
+  padding: 0 28rpx;
+  border: 2rpx solid transparent;
+}
+
+.phone-prefix {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  padding-right: 20rpx;
+  margin-right: 20rpx;
+  border-right: 1rpx solid #E5E0DC;
+}
+
+.phone-input {
+  flex: 1;
+  height: 100rpx;
+  font-size: 32rpx;
+  color: #1E1F23;
+}
+
+.phone-placeholder {
+  color: #B3ABA6;
+}
+
+.agree-row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 28rpx;
+  padding: 4rpx 0;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 2rpx solid #CCA98F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+  background: #FFFFFF;
+}
+
+.checkbox.checked {
+  background: #FF883D;
+  border-color: #FF883D;
+}
+
+.check-mark {
+  color: #FFFFFF;
+  font-size: 22rpx;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.agree-text {
+  font-size: 24rpx;
+  line-height: 36rpx;
+  color: #888888;
+}
+
+.link {
+  color: #D96820;
+}
+
+.login-btn {
+  margin-top: 36rpx;
+  width: 100%;
+}
+
+.dev-tip {
+  margin-top: 28rpx;
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 22rpx;
+  border-radius: 18rpx;
+  background: #FFF7F1;
+}
+
+.dev-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #FF883D;
+  margin: 12rpx 12rpx 0 0;
+  flex-shrink: 0;
+}
+
+.dev-tip text {
+  font-size: 22rpx;
+  line-height: 36rpx;
+  color: #A46A42;
+}
+
+.login-footer {
+  margin-top: auto;
+  padding: 48rpx 0 60rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #B7ADA6;
+}

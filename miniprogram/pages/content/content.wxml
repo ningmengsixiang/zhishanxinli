@@ -1,0 +1,44 @@
+<view class="page page-warm content-page">
+  <view class="container">
+    <view class="content-head">
+      <view class="content-title-main">心理百科</view>
+      <view class="content-desc">用科学、温柔的方式，读懂自己的情绪</view>
+    </view>
+    <scroll-view scroll-x class="chips type-chips" enhanced show-scrollbar="{{false}}">
+      <view class="chip {{type === item.type ? 'chip-active' : ''}}" wx:for="{{tabs}}" wx:key="type" data-type="{{item.type}}" bindtap="onType">
+        {{item.typeLabel}} <text class="chip-count" wx:if="{{item.count}}">{{item.count}}</text>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{loading && !items.length}}" class="skeleton-block content-skeleton"></view>
+    <view wx:elif="{{error}}" class="state-box">
+      <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
+    </view>
+    <view wx:elif="{{!items.length}}" class="state-box">
+      <zs-state-view kind="empty" message="这个分类下暂时还没有内容" actionText="查看全部" bind:action="resetType"></zs-state-view>
+    </view>
+
+    <view class="article-card" wx:for="{{items}}" wx:key="contentId" data-id="{{item.contentId}}" bindtap="openDetail">
+      <view class="article-main">
+        <view class="row article-top">
+          <text class="article-type">{{item.typeLabel}}</text>
+          <text class="article-cat">{{item.category}}</text>
+        </view>
+        <view class="article-title ellipsis-2">{{item.title}}</view>
+        <view class="article-summary ellipsis-2">{{item.summary}}</view>
+        <view class="row article-foot">
+          <text wx:if="{{item.durationMin}}">{{item.durationMin}} 分钟</text>
+          <text wx:if="{{item.durationMin}}" class="dot">·</text>
+          <text>{{item.publishedDate}}</text>
+        </view>
+      </view>
+      <view class="article-cover" style="background: {{item.tone.bg}}">
+        <text class="cover-char">{{item.coverChar}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading && items.length}}" class="loading-tip">加载中…</view>
+    <view wx:elif="{{items.length && !hasMore}}" class="loading-tip">已经到底啦</view>
+    <view wx:elif="{{items.length}}" class="load-more" bindtap="loadMore">加载更多</view>
+  </view>
+</view>

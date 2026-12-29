@@ -1,0 +1,200 @@
+.about-page {
+  padding-bottom: 56rpx;
+}
+
+.about-title {
+  padding: 20rpx 0 6rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1E1F23;
+}
+
+.about-desc {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #9B6A49;
+}
+
+.form-card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border-radius: 26rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.04);
+}
+
+.field {
+  margin-bottom: 26rpx;
+}
+
+.field-last {
+  margin-bottom: 0;
+}
+
+.field-input, .field-textarea {
+  background: #F8F5F3;
+}
+
+.type-pill {
+  padding: 14rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #F5F3F2;
+  color: #666666;
+  font-size: 25rpx;
+  border: 2rpx solid transparent;
+}
+
+.type-on {
+  background: #FFF7F1;
+  color: #D96820;
+  border-color: #FF883D;
+  font-weight: 600;
+}
+
+.word-count {
+  margin-top: 6rpx;
+  text-align: right;
+  font-size: 21rpx;
+  color: #AAAAAA;
+}
+
+.submit-fb {
+  margin-top: 28rpx;
+}
+
+.doc-card {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border-radius: 26rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.04);
+}
+
+.doc-h {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.doc-h:first-child {
+  margin-top: 0;
+}
+
+.doc-p {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 42rpx;
+  color: #666666;
+  text-align: justify;
+}
+
+.brand-card {
+  margin-top: 24rpx;
+  padding: 40rpx 32rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14rpx 40rpx rgba(190, 108, 52, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-logo {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(145deg, #FF9A55, #FF7A2C);
+  color: #FFFFFF;
+  font-size: 56rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  margin-top: 24rpx;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #1E1F23;
+}
+
+.brand-version {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #B4551C;
+}
+
+.brand-intro {
+  margin-top: 20rpx;
+  font-size: 25rpx;
+  line-height: 42rpx;
+  color: #777777;
+}
+
+.about-list {
+  margin-top: 24rpx;
+  padding: 4rpx 28rpx;
+  border-radius: 26rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.04);
+}
+
+.about-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #F4F0ED;
+}
+
+.about-row:last-child {
+  border-bottom: none;
+}
+
+.about-label {
+  font-size: 26rpx;
+  color: #888888;
+}
+
+.about-value {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.about-links {
+  margin-top: 24rpx;
+  padding: 4rpx 28rpx;
+  border-radius: 26rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.04);
+}
+
+.about-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #F4F0ED;
+  font-size: 27rpx;
+  color: #333333;
+}
+
+.about-link:last-child {
+  border-bottom: none;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #C8C2BD;
+}
+
+.crisis-note {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #AAAAAA;
+}

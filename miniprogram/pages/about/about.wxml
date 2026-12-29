@@ -1,0 +1,90 @@
+<view class="page page-warm about-page">
+  <view class="container">
+    <block wx:if="{{mode === 'feedback'}}">
+      <view class="about-title">意见反馈</view>
+      <view class="about-desc">你的每一条建议，都会帮助我们做得更好</view>
+      <view class="form-card">
+        <view class="field">
+          <view class="field-label">反馈类型</view>
+          <view class="row">
+            <view class="type-pill {{fbType === 'FEEDBACK' ? 'type-on' : ''}}" data-type="FEEDBACK" bindtap="onFbType">意见反馈</view>
+            <view class="type-pill {{fbType === 'COMPLAINT' ? 'type-on' : ''}}" data-type="COMPLAINT" bindtap="onFbType">投诉建议</view>
+          </view>
+        </view>
+        <view class="field">
+          <view class="field-label">反馈内容</view>
+          <textarea class="field-textarea" value="{{content}}" placeholder="请描述你遇到的问题或建议…" maxlength="500" bindinput="onContent"></textarea>
+          <view class="word-count">{{content.length}} / 500</view>
+        </view>
+        <view class="field-last">
+          <view class="field-label">联系方式（选填）</view>
+          <input class="field-input" value="{{contact}}" placeholder="手机号或微信号，方便我们回复你" maxlength="100" bindinput="onContact" />
+        </view>
+      </view>
+      <button class="btn btn-block submit-fb {{submitting ? 'btn-disabled' : ''}}" hover-class="btn-hover" disabled="{{submitting}}" bindtap="submitFeedback">
+        {{submitting ? '提交中…' : '提交反馈'}}
+      </button>
+    </block>
+
+    <block wx:elif="{{mode === 'agreement' || mode === 'privacy'}}">
+      <view class="about-title">{{mode === 'agreement' ? '用户服务协议' : '隐私政策'}}</view>
+      <view class="about-desc">更新日期：2026 年 12 月 · 版本 2026-12</view>
+      <view class="doc-card">
+        <view class="doc-h">一、总则</view>
+        <view class="doc-p">欢迎使用智善心理在线。在使用心理咨询、倾诉、在线测评、心理百科等服务前，请你认真阅读并理解本{{mode === 'agreement' ? '协议' : '隐私政策'}}。你勾选同意并登录，即表示你已阅读并接受相关约定。</view>
+        <block wx:if="{{mode === 'agreement'}}">
+          <view class="doc-h">二、服务内容</view>
+          <view class="doc-p">平台提供心理咨询预约、公益与付费倾诉、在线心理测评、心理百科内容及消息沟通等服务。平台不提供医疗诊断或处方服务，测评结果仅作为自我了解参考。</view>
+          <view class="doc-h">三、用户行为规范</view>
+          <view class="doc-p">你应尊重咨询师与其他用户，不得发布违法违规、骚扰、辱骂或危害他人安全的内容。如遇紧急危机，请优先联系当地急救机构或拨打心理援助热线 12356。</view>
+          <view class="doc-h">四、订单与退款</view>
+          <view class="doc-p">预约成功后请在规定时间内完成支付；咨询开始前 24 小时以上可自助取消并全额退款。具体以订单页面展示的取消规则为准。</view>
+          <view class="doc-h">五、账号与注销</view>
+          <view class="doc-p">你可以随时在“个人资料”中申请注销账号。注销后无法恢复登录，交易与咨询记录将按法律法规要求留存。</view>
+        </block>
+        <block wx:else>
+          <view class="doc-h">二、我们收集的信息</view>
+          <view class="doc-p">为完成登录注册、预约咨询和倾听服务，我们会收集你的手机号、昵称、头像、性别、年龄段、城市，以及你在使用服务过程中填写的咨询人称呼和问题描述。</view>
+          <view class="doc-h">三、信息使用与保护</view>
+          <view class="doc-p">你的手机号等敏感信息会加密存储，展示时会进行脱敏处理。我们仅在提供服务、保障安全和履行法定义务所必需的范围内使用这些信息。</view>
+          <view class="doc-h">四、你的权利</view>
+          <view class="doc-p">你可以在“个人资料”中查询、更正你的资料，也可以申请注销账号。如需进一步了解或行使权利，可通过意见反馈联系我们。</view>
+          <view class="doc-h">五、未成年人保护</view>
+          <view class="doc-p">如你未满 18 周岁，请在监护人陪同和同意下使用本服务。涉及付费服务时，应由监护人确认并完成支付。</view>
+        </block>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="brand-card">
+        <view class="brand-logo">善</view>
+        <view class="brand-name">{{about.brandName || '智善心理在线'}}</view>
+        <view class="brand-version">{{about.versionNumber || 'V1.0'}} · 专业、温暖、可信赖</view>
+        <view class="brand-intro">{{about.brandIntro || '智善心理在线提供心理咨询、在线倾听、情绪自测、心理百科等一站式心理健康服务，连接专业咨询师与每一位需要陪伴的人。'}}</view>
+      </view>
+
+      <view class="about-list">
+        <view class="about-row">
+          <text class="about-label">客服电话</text>
+          <text class="about-value">{{about.servicePhone || '0537-2215666'}}</text>
+        </view>
+        <view class="about-row">
+          <text class="about-label">服务时间</text>
+          <text class="about-value">{{about.workdays || '工作日 9:00–17:00'}}</text>
+        </view>
+        <view class="about-row">
+          <text class="about-label">版本</text>
+          <text class="about-value">{{about.version || '心理咨询 V1.0'}}</text>
+        </view>
+      </view>
+
+      <view class="about-links">
+        <view class="about-link" data-url="/pages/about/about?type=agreement" bindtap="goPage"><text>用户服务协议</text><text class="arrow">›</text></view>
+        <view class="about-link" data-url="/pages/about/about?type=privacy" bindtap="goPage"><text>隐私政策</text><text class="arrow">›</text></view>
+        <view class="about-link" data-url="/pages/about/about?type=feedback" bindtap="goPage"><text>意见反馈</text><text class="arrow">›</text></view>
+      </view>
+
+      <view class="crisis-note">全国心理援助热线：12356 · 紧急情况请拨打 120 / 110</view>
+    </block>
+  </view>
+</view>

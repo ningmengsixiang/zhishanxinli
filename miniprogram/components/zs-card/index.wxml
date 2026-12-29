@@ -1,0 +1,1 @@
+<view class="zs-card"><slot></slot></view>

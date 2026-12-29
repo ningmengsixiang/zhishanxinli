@@ -1,0 +1,104 @@
+.profile-page {
+  padding-bottom: 56rpx;
+}
+
+.profile-head-card {
+  margin-top: 20rpx;
+  padding: 36rpx 32rpx;
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12rpx 36rpx rgba(190, 108, 52, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.head-name {
+  margin-top: 16rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.head-phone {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #999999;
+}
+
+.form-card {
+  margin-top: 24rpx;
+  padding: 30rpx 28rpx;
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.04);
+}
+
+.field {
+  margin-bottom: 28rpx;
+}
+
+.field-last {
+  margin-bottom: 0;
+}
+
+.field-input {
+  background: #F8F5F3;
+}
+
+.option-pill {
+  padding: 12rpx 26rpx;
+  margin: 0 14rpx 14rpx 0;
+  border-radius: 999rpx;
+  background: #F5F3F2;
+  color: #666666;
+  font-size: 25rpx;
+  border: 2rpx solid transparent;
+}
+
+.option-on {
+  background: #FFF7F1;
+  color: #D96820;
+  border-color: #FF883D;
+  font-weight: 600;
+}
+
+.save-btn {
+  margin-top: 32rpx;
+}
+
+.danger-zone {
+  margin-top: 44rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 24rpx;
+  background: #FFF8F8;
+  border: 1rpx solid #FBE0E0;
+}
+
+.danger-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #666666;
+}
+
+.danger-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 36rpx;
+  color: #999999;
+}
+
+.danger-btn {
+  margin-top: 20rpx;
+  height: 76rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #F3C4C4;
+  background: #FFFFFF;
+  color: #D64545;
+  font-size: 26rpx;
+  line-height: 76rpx;
+}
+
+.danger-btn::after {
+  border: none;
+}

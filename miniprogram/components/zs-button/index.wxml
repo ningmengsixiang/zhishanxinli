@@ -1,0 +1,4 @@
+<button class="zs-button {{type === 'primary' && accessible ? 'is-accessible' : ''}} {{type}} {{disabled || loading ? 'is-disabled' : ''}}" hover-class="zs-button-hover" disabled="{{disabled || loading}}" bindtap="onTap">
+  <view wx:if="{{loading}}" class="zs-button-spinner"></view>
+  <text>{{loading ? loadingText : label}}</text>
+</button>

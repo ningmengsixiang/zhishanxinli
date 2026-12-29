@@ -1,0 +1,115 @@
+<view class="page page-warm detail-page">
+  <block wx:if="{{loading}}">
+    <view class="container"><view class="skeleton-block detail-skeleton"></view></view>
+  </block>
+  <block wx:elif="{{error}}">
+    <view class="container state-box">
+      <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="container">
+      <view class="profile-card">
+        <view class="row">
+          <view class="avatar avatar-lg">
+            <image wx:if="{{counselor.avatarUrl}}" class="avatar-img" src="{{counselor.avatarUrl}}" mode="aspectFill"></image>
+            <text wx:else>{{counselor.initial}}</text>
+          </view>
+          <view class="flex-1 profile-main">
+            <view class="row-between">
+              <view class="row">
+                <text class="profile-name">{{counselor.name}}</text>
+                <text class="tag tag-green status-pill" wx:if="{{counselor.workStatus === 'ONLINE'}}">在线</text>
+              </view>
+              <view class="follow-btn {{counselor.followed ? 'followed' : ''}}" bindtap="toggleFollow">{{counselor.followed ? '已关注' : '+ 关注'}}</view>
+            </view>
+            <view class="profile-meta">{{counselor.yearsExp}}经验 · {{counselor.city}}{{counselor.district ? ' · ' + counselor.district : ''}}</view>
+            <view class="row profile-rating">
+              <text class="star">★</text>
+              <text class="rating">{{counselor.ratingText}}</text>
+              <text class="muted rating-sub">· {{counselor.serviceCount || 0}} 次服务 · {{counselor.followerCount || 0}} 人关注</text>
+            </view>
+          </view>
+        </view>
+        <view class="profile-bio">{{counselor.bio || '专注、温和地倾听你的困扰，陪你找到内在的力量。'}}</view>
+        <view class="row wrap profile-tags">
+          <text class="tag" wx:for="{{counselor.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <view class="section-title">擅长领域</view>
+        </view>
+        <view class="row wrap">
+          <text class="specialty-chip" wx:for="{{counselor.specialties}}" wx:key="*this">{{item}}</text>
+          <text class="specialty-chip specialty-empty" wx:if="{{!counselor.specialties.length}}">心理支持与情绪疏导</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <view class="section-title">可预约时间</view>
+          <view class="section-sub">共 {{slots.length}} 个可约时段</view>
+        </view>
+        <view wx:if="{{slots.length}}" class="slot-grid">
+          <view class="slot-item {{selectedSlot === item.id ? 'slot-active' : ''}}" wx:for="{{slots}}" wx:key="id" data-id="{{item.id}}" bindtap="onSelectSlot">
+            <view class="slot-date">{{item.dateLabel}}</view>
+            <view class="slot-time">{{item.startTime}} - {{item.endTime}}</view>
+          </view>
+        </view>
+        <view wx:else class="empty-inline">{{counselor.availability.message || '暂无可约时段，可先关注或私聊咨询师'}}</view>
+      </view>
+
+      <view class="section" wx:if="{{services.length}}">
+        <view class="section-head">
+          <view class="section-title">服务与价格</view>
+        </view>
+        <view class="service-item" wx:for="{{services}}" wx:key="id" data-id="{{item.id}}" bindtap="onSelectService">
+          <view class="row-between">
+            <view class="flex-1">
+              <view class="service-name">{{item.title}}</view>
+              <view class="service-desc">{{item.modesText}} · {{item.durationText}}</view>
+            </view>
+            <view class="service-price"><text class="y">¥</text>{{item.priceText}}<text class="qi"> 起</text></view>
+          </view>
+          <view class="row wrap service-tags">
+            <text class="tag tag-gray" wx:for="{{item.topicTags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <view class="section-title">来访者评价</view>
+          <view class="section-sub" wx:if="{{evaluation.total}}">{{evaluation.averageRating || '-'}} 分 · {{evaluation.total}} 条</view>
+        </view>
+        <view wx:if="{{evaluation.items.length}}">
+          <view class="eval-item" wx:for="{{evaluation.items}}" wx:key="evaluationId">
+            <view class="row-between">
+              <text class="eval-name">{{item.userName}}</text>
+              <text class="eval-stars">{{item.starText}}</text>
+            </view>
+            <view class="eval-content">{{item.content}}</view>
+            <view class="row wrap eval-tags" wx:if="{{item.tags.length}}">
+              <text class="tag tag-gray" wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+            </view>
+            <view wx:if="{{item.replyContent}}" class="eval-reply">咨询师回复：{{item.replyContent}}</view>
+          </view>
+        </view>
+        <view wx:else class="empty-inline">暂时还没有评价，成为第一位分享感受的来访者吧</view>
+      </view>
+
+      <view class="bottom-placeholder"></view>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="bar-icon-btn" bindtap="openPresale">
+        <view class="bar-icon">聊</view>
+        <text>私聊</text>
+      </view>
+      <button class="btn btn-ghost bar-book" hover-class="btn-hover" bindtap="startBooking">先预约时段</button>
+      <button class="btn bar-go" hover-class="btn-hover" bindtap="startBooking">立即预约</button>
+    </view>
+  </block>
+</view>

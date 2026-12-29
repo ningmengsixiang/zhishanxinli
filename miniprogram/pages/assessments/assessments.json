@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "在线心理测评",
+  "navigationBarBackgroundColor": "#FFE3CE",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

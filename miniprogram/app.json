@@ -1,0 +1,70 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/listen/listen",
+    "pages/consult/consult",
+    "pages/messages/messages",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/counselor/counselor",
+    "pages/booking/booking",
+    "pages/listener/listener",
+    "pages/assessments/assessments",
+    "pages/assessment-detail/assessment-detail",
+    "pages/content/content",
+    "pages/content-detail/content-detail",
+    "pages/chat/chat",
+    "pages/orders/orders",
+    "pages/order-detail/order-detail",
+    "pages/profile/profile",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFE7D6",
+    "navigationBarTitleText": "智善心理在线",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFFFF"
+  },
+  "tabBar": {
+    "color": "#8A8A8A",
+    "selectedColor": "#FF883D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/listen/listen",
+        "text": "倾诉",
+        "iconPath": "assets/tabbar/listen.png",
+        "selectedIconPath": "assets/tabbar/listen-active.png"
+      },
+      {
+        "pagePath": "pages/consult/consult",
+        "text": "咨询",
+        "iconPath": "assets/tabbar/consult.png",
+        "selectedIconPath": "assets/tabbar/consult-active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "assets/tabbar/message.png",
+        "selectedIconPath": "assets/tabbar/message-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tabbar/mine.png",
+        "selectedIconPath": "assets/tabbar/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

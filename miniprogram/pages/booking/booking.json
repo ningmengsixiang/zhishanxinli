@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "预约咨询",
+  "navigationBarBackgroundColor": "#FFE3CE",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

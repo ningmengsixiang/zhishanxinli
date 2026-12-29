@@ -576,3 +576,18 @@ changelog:
 | 状态 | **按建议实施**（2026-12-29）；待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 五端 Token diff=0、design-system checks=255 PASS、Swift typecheck PASS、base-web typecheck PASS、DOC_BASELINE_PASS；EVD-180 |
+
+
+## DCF-037 · 微信小程序端（原生）快速开发：本地 Mock 登录/支付回调、占位 CDN 降级与内容正文兜底（2026-12-29，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-037 |
+| 日期 | 2026-12-29 |
+| 类型 | miniprogram-implementation + local-integration + fallback |
+| 发现 | ① 微信小程序端业务工程尚未开始（仅有设计系统参考 Token/组件）；② 本地后端短信登录为随机码且无日志回显，不便于开发者工具直接调试；③ 本地无真实微信支付，无法完成订单支付后的状态联调；④ 后端无内容详情接口、种子数据头像/封面多为 `cdn.example.com` 占位域；⑤ 暂无真实小程序 AppID 与可用媒体地址 |
+| 建议 | ① 新建 `miniprogram/` 原生 WXML/WXSS/JS 工程（不用 uni-app/Taro），5 Tab + 18 页覆盖登录/首页/咨询预约/倾诉/测评/百科/消息/订单/我的/资料/关于反馈；② 调试期登录使用已有 `POST /api/v1/app/auth/login/miniapp-phone`，`phoneCode` 传手机号、任意非空 `code`，默认手机号 13800138000；③ `config.js` 置 `DEV_MOCK_PAY:true`，订单页先调 `/orders/{id}/pay`，再由 `utils/dev-pay.js` 按后端 `PaymentSigner` 口径生成 HMAC-SHA256 并调公开回调 `/api/v1/payments/callback/WECHAT` 模拟入账，页面明示“本地联调·模拟支付”，上线前必须改回 `false` 并移除 secret；④ `format.assetUrl()` 过滤占位域，页面降级为首字渐变头像/封面；内容详情用列表缓存/重新拉列表 + 本地导读段落兜底，媒体按钮提示暂未接入；⑤ `project.config.json` 暂用 `touristappid`、`urlCheck:false`，README 说明导入 `miniprogram` 目录、模拟器 `127.0.0.1:8080`、真机改 `config.js` 为局域网 IP；⑥ 不改后端接口/数据库/冻结文档 |
+| 影响 | 新增 `miniprogram/`（18 页 + 工具层 + 官方组件/Token + 10 个 TabBar PNG + README）；新增 EVD-181、任务卡；本地测试库新增测试用户、测试订单（990052~990056）、测评单、反馈、会话数据 |
+| 状态 | **按建议实施**（2026-12-29）；待猛爷在微信开发者工具调试并复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 小程序原生工程可导入调试；18 页加载联调、下单→支付→测评→反馈→资料动作链路与 HMAC 对照通过；EVD-181；上线前待替换真实登录/支付与 AppID |

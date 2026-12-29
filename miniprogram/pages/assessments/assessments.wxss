@@ -1,0 +1,124 @@
+.assessments-page {
+  padding-bottom: 56rpx;
+}
+
+.quiz-hero {
+  position: relative;
+  margin-top: 20rpx;
+  padding: 36rpx 32rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7C6DFF 0%, #9A88FF 60%, #B7A7FF 100%);
+  color: #FFFFFF;
+}
+
+.quiz-hero-kicker {
+  font-size: 22rpx;
+  letter-spacing: 3rpx;
+  opacity: 0.85;
+}
+
+.quiz-hero-title {
+  margin-top: 10rpx;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.quiz-hero-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  opacity: 0.9;
+  max-width: 78%;
+}
+
+.quiz-hero-orbit {
+  position: absolute;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  border: 22rpx solid rgba(255, 255, 255, 0.14);
+  right: -70rpx;
+  top: -50rpx;
+}
+
+.quiz-skeleton {
+  height: 300rpx;
+  margin-top: 24rpx;
+}
+
+.state-box {
+  margin-top: 60rpx;
+}
+
+.quiz-card {
+  margin-top: 20rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+  border: 1rpx solid #F4F0ED;
+}
+
+.quiz-cover {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.quiz-cover-0 { background: linear-gradient(135deg, #FF9A55, #FFC36B); }
+.quiz-cover-1 { background: linear-gradient(135deg, #7C6DFF, #A79BFF); }
+.quiz-cover-2 { background: linear-gradient(135deg, #52A6FF, #8AC5FF); }
+
+.quiz-main {
+  margin-left: 22rpx;
+}
+
+.quiz-title {
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #1E1F23;
+}
+
+.quiz-desc {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 34rpx;
+  color: #888888;
+}
+
+.quiz-meta {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #A07A61;
+}
+
+.quiz-meta-dot {
+  margin: 0 8rpx;
+}
+
+.quiz-price {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #FF3444;
+}
+
+.quiz-price .y {
+  font-size: 22rpx;
+}
+
+.quiz-disclaimer {
+  margin-top: 32rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 20rpx;
+  background: #FAFAFA;
+  font-size: 22rpx;
+  line-height: 36rpx;
+  color: #999999;
+}
