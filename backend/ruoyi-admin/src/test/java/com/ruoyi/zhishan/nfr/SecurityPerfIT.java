@@ -257,6 +257,8 @@ class SecurityPerfIT {
         ListAppender<ILoggingEvent> logs = new ListAppender<>();
         logs.start();
         root.addAppender(logs);
+        // 显式写入一条自检日志，确保日志捕获链路可用（不以业务路径是否恰好打印 INFO 为依赖）
+        root.info("selfcheck-log-capture-ready");
         ExecutorService pool = Executors.newFixedThreadPool(128);
         try {
             JdbcTemplate j = jdbc();
