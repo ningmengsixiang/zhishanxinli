@@ -1,0 +1,52 @@
+BASELINE_SYNTAX_PASS 5
+PASS
+{
+  "checks": 153,
+  "prd_h1": 12,
+  "prd_whiteboards": 8,
+  "prd_tables": 16,
+  "ai_h1": 17,
+  "ai_whiteboards": 3,
+  "pdd_page_ids": 17,
+  "bdd_features": 26,
+  "bdd_scenarios": 85,
+  "tdd_mermaid": 2,
+  "sdd_mermaid": 4,
+  "sdd_ddl": 5
+}
+PASS
+{
+ "markdown_total": 290,
+ "yaml_ok": 284,
+ "reqs": 61,
+ "nfrs": 34,
+ "us": 19,
+ "tcs": 134,
+ "scs": 100,
+ "features": 39,
+ "api_operations": 127,
+ "api_ids": 120,
+ "matrix_rows": 332,
+ "result": {
+  "通过": 332
+ },
+ "core": {
+  "是": 298,
+  "否": 34
+ },
+ "evidence_rows": 332,
+ "passed_rows": 332,
+ "api_rows_filled": 294,
+ "check_matrix_draft_exit": 0
+}
+
+通过：332 行，0 个警告
+
+通过：332 行，0 个警告
+API_CONTRACT_CHECK scope=API-001+ErrorCode+MATRIX+waivers
+api_operations=127 api_ids=120 error_codes=30 error_codes_used=30 code_literals=8
+per_operation_error_codes min=4 max=16 avg=9.9
+matrix_rows=332 api_rows_filled=294 api_rows_waived=38 waiver_categories={"NFR_NO_API": 34, "NO_API_IN_CONTRACT": 1, "UI_DESIGN_SYSTEM": 3}
+API_CONTRACT_PASS
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS
+DOC_BASELINE_PASS

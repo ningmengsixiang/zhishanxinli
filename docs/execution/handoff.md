@@ -50,6 +50,13 @@ changelog:
 
 # handoff.md · 交接
 
+## 最新状态（2026-12-29 · 小程序登录修复 · EVD-182）
+
+- 猛爷反馈微信开发者工具内小程序登录失败：后端 `user_login_log.ua` 为 `VARCHAR(255)`，微信开发者工具 UA 超长导致登录接口 500。
+- 修复：`AppAuthService.appendLog` 入库前将 UA 截断到 255 字符；新增单测 `miniappPhoneLoginTruncatesLongUserAgentForLoginLog`；重建 jar 并重启本地 8080（PID 见 `/tmp/zhishan-backend.pid`）。
+- 验证：单测通过；422 字符 UA 登录 `code=0` 返回 token；DB 最新 ua 长度 255；管理端 5778 代理登录正常。证据 `docs/99-assets/evidence/EVD-182/`。
+- 本机服务：后端 8080、管理端 Vite 5778、MySQL 3307、Redis 6380 在线；微信开发者工具已打开小程序（AppID 已由工具改为 `wx3947ea104526301f`，`urlCheck:false`）。
+
 ## 最新状态（2026-12-29 · 微信小程序端原生快速开发完成 · EVD-181 / DCF-037）
 
 - 新增 `miniprogram/` 原生微信小程序工程（WXML/WXSS/JS，不用 uni-app/Taro）：5 个 Tab（首页/倾听/咨询/消息/我的）+ 18 个页面，覆盖登录、首页、咨询师/预约/订单/支付（本地模拟）、倾诉、测评答题与报告、心理百科、消息聊天、我的、个人资料、关于/协议/隐私/意见反馈。

@@ -201,6 +201,21 @@ class AppAuthServiceTest {
         assertEquals("COMMON_PARAM_INVALID", invalid.errorCode());
     }
 
+    @Test void miniappPhoneLoginTruncatesLongUserAgentForLoginLog() {
+        String longUa = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) MicroMessenger/8.0.50 "
+                + "x".repeat(400);
+        assertTrue(longUa.length() > 255);
+
+        var result = service.loginByMiniappPhone("mini-ua", PHONE, true, null, "127.0.0.1", longUa);
+        assertTrue(result.isNew());
+        assertEquals(1, result.loginLogCount());
+
+        LoginLog saved = loginLogs.byUserId(result.user().id()).get(0);
+        assertEquals(LoginLog.RESULT_SUCCESS, saved.result());
+        assertEquals(255, saved.userAgent().length(), "UA 应截断到 user_login_log.ua 的 255 字符上限");
+        assertEquals(longUa.substring(0, 255), saved.userAgent());
+    }
+
     @Test void logoutRevokesTokenAndRejectsBlankToken() {
         var login = service.loginByWechat("wx-logout", true, null, "127.0.0.1", "junit");
         assertTrue(service.isValidToken(login.token()));

@@ -26,6 +26,8 @@ public final class AppAuthService {
     private static final String MSG_PHONE_INVALID = "请输入正确的手机号";
     private static final String MSG_FROZEN = "账号已被限制，请联系客服";
     private static final String MSG_CANCELED = "账号已注销";
+    /** user_login_log.ua 列为 VARCHAR(255)；微信开发者工具等客户端的 User-Agent 常超长，入库前按字符截断。 */
+    private static final int UA_MAX_LENGTH = 255;
 
     private final SmsCodeService smsCodes;
     private final UserStore users;
@@ -159,7 +161,15 @@ public final class AppAuthService {
 
     private void appendLog(long userId, String phoneHash, String loginType, String ip, String userAgent,
                            String result, String reason) {
-        loginLogs.append(new LoginLog(0, userId, phoneHash, loginType, ip, userAgent, result, reason, clock.instant()));
+        loginLogs.append(new LoginLog(0, userId, phoneHash, loginType, ip, truncateUa(userAgent), result, reason,
+                clock.instant()));
+    }
+
+    private static String truncateUa(String userAgent) {
+        if (userAgent == null || userAgent.length() <= UA_MAX_LENGTH) {
+            return userAgent;
+        }
+        return userAgent.substring(0, UA_MAX_LENGTH);
     }
 
     private static void requireAgreed(boolean agreed) {
