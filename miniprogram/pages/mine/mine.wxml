@@ -1,72 +1,35 @@
-<view class="page page-warm mine-page">
-  <view class="container">
-    <view class="mine-hero">
-      <view class="row">
-        <view class="avatar avatar-lg mine-avatar">
-          <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"></image>
-          <text wx:else>{{initial}}</text>
-        </view>
-        <view class="flex-1 hero-main">
-          <view class="hero-name">{{user.nickname || '善友'}}</view>
-          <view class="hero-phone">{{user.phoneMasked || '欢迎来到智善心理在线'}}</view>
-          <view class="hero-tag">每一次照顾自己，都值得被温柔看见</view>
-        </view>
-        <view class="edit-btn" bindtap="goProfile">编辑资料</view>
+<view class="mine-page">
+  <view class="mine-hero">
+    <view class="mine-user" bindtap="goProfile">
+      <image class="mine-avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <text class="mine-name">{{nickname}}</text>
+    </view>
+  </view>
+
+  <view class="mine-body">
+    <view class="mine-orders">
+      <view class="mine-order-item" data-type="CONSULT" bindtap="goOrders">
+        <image class="mine-order-icon" src="/assets/design/mine-order-consult.jpg" mode="aspectFit"></image>
+        <text class="mine-order-label">咨询订单</text>
+      </view>
+      <view class="mine-order-item" data-type="LISTENING" bindtap="goOrders">
+        <image class="mine-order-icon" src="/assets/design/mine-order-listen.jpg" mode="aspectFit"></image>
+        <text class="mine-order-label">倾诉订单</text>
+      </view>
+      <view class="mine-order-item" data-type="ASSESSMENT" bindtap="goOrders">
+        <image class="mine-order-icon" src="/assets/design/mine-order-assess.jpg" mode="aspectFit"></image>
+        <text class="mine-order-label">测评订单</text>
       </view>
     </view>
 
-    <view class="quick-grid">
-      <view class="quick-item" data-url="/pages/orders/orders" bindtap="goPage">
-        <view class="quick-icon quick-orange">单</view>
-        <view class="quick-label">我的订单</view>
-      </view>
-      <view class="quick-item" data-url="/pages/assessments/assessments" bindtap="goPage">
-        <view class="quick-icon quick-purple">测</view>
-        <view class="quick-label">心理测评</view>
-      </view>
-      <view class="quick-item" bindtap="goListen">
-        <view class="quick-icon quick-gold">听</view>
-        <view class="quick-label">倾诉热线</view>
-      </view>
-      <view class="quick-item" data-url="/pages/about/about?type=feedback" bindtap="goPage">
-        <view class="quick-icon quick-blue">言</view>
-        <view class="quick-label">意见反馈</view>
+    <view class="mine-menu">
+      <view wx:for="{{menus}}" wx:key="key" class="mine-menu-row" data-key="{{item.key}}" bindtap="onMenu">
+        <image class="mine-menu-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="mine-menu-title">{{item.title}}</text>
+        <text class="mine-menu-arrow">›</text>
       </view>
     </view>
 
-    <view class="menu-card">
-      <view class="menu-item" data-url="/pages/profile/profile" bindtap="goPage">
-        <view class="menu-icon">人</view>
-        <text class="menu-text">个人资料</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" data-url="/pages/orders/orders" bindtap="goPage">
-        <view class="menu-icon">单</view>
-        <text class="menu-text">我的订单</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" data-url="/pages/about/about?type=feedback" bindtap="goPage">
-        <view class="menu-icon">言</view>
-        <text class="menu-text">意见反馈与投诉建议</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" data-url="/pages/about/about" bindtap="goPage">
-        <view class="menu-icon">关</view>
-        <text class="menu-text">关于智善心理在线</text>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" data-url="/pages/about/about?type=agreement" bindtap="goPage">
-        <view class="menu-icon">约</view>
-        <text class="menu-text">用户协议与隐私政策</text>
-        <text class="menu-arrow">›</text>
-      </view>
-    </view>
-
-    <view class="service-card">
-      <view class="service-title">需要帮助吗？</view>
-      <view class="service-desc">如遇紧急情绪困扰，可拨打全国心理援助热线 12356；紧急情况请拨打 120 或 110。</view>
-    </view>
-
-    <button class="logout-btn" bindtap="logout">退出登录</button>
+    <view class="mine-logout" bindtap="logout">退出登录</view>
   </view>
 </view>

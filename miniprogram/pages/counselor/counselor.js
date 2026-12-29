@@ -1,12 +1,16 @@
 const { get, post, del, showError } = require('../../utils/request');
 const fmt = require('../../utils/format');
+const design = require('../../utils/design');
 
 Page({
   data: {
     id: null,
     loading: true,
     error: '',
+    activeTab: 'eval',
+    tabs: [],
     counselor: {},
+    stats: [],
     slots: [],
     selectedSlot: null,
     services: [],
@@ -26,31 +30,10 @@ Page({
         get(`/api/v1/app/counselors/${this.data.id}/evaluations`, {}).catch(() => null)
       ]);
       const exp = detail.serviceExperience || {};
-      const counselor = {
-        id: detail.id,
-        name: detail.name,
-        avatarUrl: fmt.assetUrl(detail.avatar),
-        initial: fmt.initial(detail.name),
-        bio: detail.bio,
-        city: detail.city,
-        district: detail.district,
-        yearsExp: exp.yearsExp || '',
-        auditBadgeYear: exp.auditBadgeYear || '',
-        serviceCount: exp.serviceCount || detail.serviceCount,
-        ratingText: detail.rating !== null && detail.rating !== undefined ? Number(detail.rating).toFixed(1) : '暂无',
-        workStatus: detail.workStatus,
-        followed: Boolean(detail.followed),
-        followerCount: detail.followerCount || 0,
-        specialties: detail.specialties || [],
-        tags: (detail.titleTags || detail.tags || []).concat((detail.specialties || []).slice(0, 1)),
-        availability: detail.availability || {}
-      };
-      const slots = (detail.nextSlots || []).map((s) => ({
-        id: s.id,
-        dateLabel: (s.date || '').slice(5),
-        startTime: s.startTime,
-        endTime: s.endTime
-      }));
+      const specialties = detail.specialties || [];
+      const titleTags = detail.titleTags || [];
+      const serviceCount = exp.serviceCount || detail.serviceCount || 0;
+      const ratingText = detail.rating !== null && detail.rating !== undefined ? Number(detail.rating).toFixed(1) : '暂无';
       const services = (detail.services || []).map((s) => ({
         id: s.id,
         title: s.title,
@@ -61,14 +44,21 @@ Page({
         priceFromCent: s.priceFromCent,
         priceText: fmt.price(s.priceFromCent)
       }));
+      const slots = (detail.nextSlots || []).map((s) => ({
+        id: s.id,
+        dateLabel: (s.date || '').slice(5),
+        startTime: s.startTime,
+        endTime: s.endTime
+      }));
       let evaluation = { total: 0, averageRating: null, items: [] };
       if (evalData) {
         evaluation = {
           total: evalData.total || 0,
           averageRating: evalData.averageRating,
-          items: (evalData.items || []).slice(0, 3).map((ev) => ({
+          items: (evalData.items || []).slice(0, 5).map((ev) => ({
             evaluationId: ev.evaluationId,
             userName: ev.userName || '匿名用户',
+            initial: fmt.initial(ev.userName || '匿'),
             rating: ev.rating,
             starText: '★'.repeat(ev.rating || 5),
             content: ev.content || '',
@@ -77,10 +67,60 @@ Page({
           }))
         };
       }
-      this.setData({ loading: false, counselor, slots, services, evaluation });
+      const counselor = {
+        id: detail.id,
+        name: detail.name,
+        avatarUrl: design.counselorAvatar(detail.avatar, detail.id),
+        initial: fmt.initial(detail.name),
+        bio: detail.bio || '专注倾听与陪伴，帮助你看见情绪背后的需要，找到属于自己的力量。',
+        city: detail.city || '',
+        district: detail.district || '',
+        yearsExp: exp.yearsExp || '多年',
+        auditBadgeYear: exp.auditBadgeYear || '',
+        serviceCount,
+        ratingText,
+        workStatus: detail.workStatus,
+        followed: Boolean(detail.followed),
+        followerCount: detail.followerCount || 0,
+        specialties,
+        titleTags,
+        credentialText: titleTags.length ? titleTags.join(' / ') : '专业心理咨询师 · 严选认证',
+        priceText: fmt.price((detail.priceFromCent !== null && detail.priceFromCent !== undefined) ? detail.priceFromCent : (services[0] ? services[0].priceFromCent : 0)),
+        availability: detail.availability || {},
+        availabilityText: (detail.availability && (detail.availability.nextSlotText || detail.availability.message)) || '可预约时间以预约页为准',
+        modeSummary: services.length ? services[0].modesText : '视频 / 语音',
+        locationText: [detail.city, detail.district].filter(Boolean).join(' · ') || '线上咨询'
+      };
+      const stats = [
+        { value: `${serviceCount}+`, label: '服务经验' },
+        { value: counselor.yearsExp, label: '从业年限' },
+        { value: `${specialties.length}个`, label: '擅长方向' },
+        { value: ratingText, label: '用户评分' }
+      ];
+      const tabs = [
+        { key: 'eval', label: `咨询感受(${evaluation.total})` },
+        { key: 'intro', label: '个人介绍' },
+        { key: 'specialty', label: '擅长方向' },
+        { key: 'services', label: '服务项目' }
+      ];
+      wx.setNavigationBarTitle({ title: counselor.name || '咨询师主页' });
+      this.setData({
+        loading: false,
+        counselor,
+        stats,
+        slots,
+        services,
+        evaluation,
+        tabs,
+        activeTab: evaluation.total > 0 ? 'eval' : 'intro'
+      });
     } catch (e) {
       this.setData({ loading: false, error: e.message || '加载失败' });
     }
+  },
+
+  onTab(e) {
+    this.setData({ activeTab: e.currentTarget.dataset.key });
   },
 
   onSelectSlot(e) {

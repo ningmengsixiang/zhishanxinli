@@ -19,6 +19,7 @@ Page({
     saving: false,
     starting: false,
     isLast: false,
+    nextLabel: '下一题',
     report: null
   },
 
@@ -34,12 +35,12 @@ Page({
       const assessment = {
         assessmentId: detail.assessmentId,
         title: detail.title,
-        description: detail.description,
+        description: detail.description || '通过一组轻量题目，帮助你更好地了解当下的状态。',
         priceCent: detail.priceCent,
         priceText: fmt.price(detail.priceCent),
         isFree: Number(detail.priceCent || 0) === 0,
-        questionCount: detail.questionCount,
-        estimatedMinutes: detail.estimatedMinutes,
+        questionCount: detail.questionCount || (detail.questions || []).length,
+        estimatedMinutes: detail.estimatedMinutes || Math.max(1, Math.ceil((detail.questions || []).length / 3)),
         disclaimer: detail.disclaimer || '本测评不替代专业医疗诊断，如有需要请寻求专业医生或心理咨询师帮助'
       };
       const questions = (detail.questions || []).map((q) => ({
@@ -68,6 +69,7 @@ Page({
     Object.keys(rawAnswers).forEach((k) => { answers[Number(k)] = rawAnswers[k]; });
     let target = this.data.questions.findIndex((q) => !answers[q.seq]);
     if (target < 0) target = 0;
+    wx.setNavigationBarTitle({ title: '心理健康测评' });
     this.setData({ stage: 'answering', order, answers }, () => this.renderQuestion(target));
   },
 
@@ -84,13 +86,15 @@ Page({
     }));
     const answeredCount = Object.keys(answers).length;
     const percent = questions.length ? Math.round((answeredCount / questions.length) * 100) : 0;
+    const isLast = index === questions.length - 1;
     this.setData({
       currentIndex: index,
       currentQuestion: question,
       currentOptions: options,
       currentAnswer,
       percent,
-      isLast: index === questions.length - 1
+      isLast,
+      nextLabel: isLast ? '提交测试' : '下一题'
     });
   },
 
@@ -161,14 +165,20 @@ Page({
     const suggestions = Array.isArray(report.suggestions)
       ? report.suggestions
       : (report.suggestions ? [String(report.suggestions)] : []);
+    const totalScore = Number(report.totalScore) || 0;
+    const maxScore = Number(report.maxScore) || 0;
+    const scorePercent = maxScore > 0 ? Math.max(0, Math.min(100, Math.round((totalScore / maxScore) * 100))) : 0;
+    wx.setNavigationBarTitle({ title: '心理健康测评' });
     this.setData({
       stage: 'report',
       report: {
         title: report.title || this.data.assessment.title,
         totalScore: report.totalScore,
         maxScore: report.maxScore,
-        level: report.level,
-        interpretation: report.interpretation,
+        scorePercent,
+        scoreText: `${report.totalScore !== undefined && report.totalScore !== null ? report.totalScore : '--'} / ${report.maxScore !== undefined && report.maxScore !== null ? report.maxScore : '--'}`,
+        level: report.level || '',
+        interpretation: report.interpretation || '',
         suggestions,
         disclaimer: report.disclaimer || this.data.assessment.disclaimer,
         helpEntry: report.helpEntry || null

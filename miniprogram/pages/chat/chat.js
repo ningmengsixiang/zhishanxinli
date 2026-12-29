@@ -1,5 +1,6 @@
 const { get, post, showError } = require('../../utils/request');
 const fmt = require('../../utils/format');
+const design = require('../../utils/design');
 
 Page({
   data: {
@@ -7,6 +8,7 @@ Page({
     title: '会话',
     initial: '善',
     session: {},
+    profileCard: null,
     messages: [],
     draft: '',
     loading: true,
@@ -18,7 +20,19 @@ Page({
 
   onLoad(query) {
     const title = query.title ? decodeURIComponent(query.title) : '会话';
-    this.setData({ sessionId: Number(query.sessionId), title, initial: fmt.initial(title) });
+    this.setData({
+      sessionId: Number(query.sessionId),
+      title,
+      initial: fmt.initial(title),
+      profileCard: {
+        avatarUrl: design.counselorAvatar(null, Number(query.sessionId)),
+        name: title,
+        metaText: '专业心理咨询师',
+        stats: [],
+        credentialText: '',
+        bio: ''
+      }
+    });
     wx.setNavigationBarTitle({ title });
     this.loadAll();
   },
@@ -63,23 +77,65 @@ Page({
         statusLabel: detail.statusLabel,
         inputEnabled: detail.inputEnabled !== false,
         inputDisabledReason: detail.inputDisabledReason,
-        order: detail.order || null
+        order: detail.order || null,
+        peer: detail.peer || {}
       };
+      const title = detail.title || this.data.title;
       this.setData({
         session,
         viewerRole: detail.viewerRole || 'USER',
-        title: detail.title || this.data.title,
-        initial: fmt.initial(detail.title || this.data.title)
+        title,
+        initial: fmt.initial(title),
+        profileCard: {
+          avatarUrl: design.counselorAvatar(detail.avatar, (session.peer && session.peer.counselorId) || this.data.sessionId),
+          name: title,
+          metaText: session.typeLabel || '专业心理咨询师',
+          stats: [],
+          credentialText: '',
+          bio: ''
+        }
       });
-      wx.setNavigationBarTitle({ title: detail.title || this.data.title });
+      wx.setNavigationBarTitle({ title });
       this.applyMessages(msgData);
       this.setData({ loading: false });
       if (msgData.latestSeq) {
         post(`/api/v1/app/sessions/${this.data.sessionId}/read`, { lastSeq: msgData.latestSeq }).catch(() => {});
       }
+      this.loadCounselorCard(session.peer || {});
     } catch (e) {
       this.setData({ loading: false });
       showError(e);
+    }
+  },
+
+  async loadCounselorCard(peer) {
+    const cid = peer.counselorId;
+    if (!cid) return;
+    try {
+      const c = await get(`/api/v1/app/counselors/${cid}`, { tab: 'PROFILE' });
+      if (!c) return;
+      const exp = c.serviceExperience || {};
+      const specialties = c.specialties || [];
+      const titleTags = c.titleTags || [];
+      const metaParts = [c.city, exp.yearsExp ? `${exp.yearsExp}从业` : '', titleTags[0] || ''].filter(Boolean);
+      const ratingText = c.rating !== null && c.rating !== undefined ? `${Number(c.rating).toFixed(1)}分` : '暂无';
+      this.setData({
+        profileCard: {
+          avatarUrl: design.counselorAvatar(c.avatar, cid),
+          name: this.data.title || c.name,
+          metaText: metaParts.join('  |  ') || '专业心理咨询师',
+          stats: [
+            { value: ratingText, label: '评分' },
+            { value: exp.yearsExp || '多年', label: '从业年限' },
+            { value: `${c.serviceCount || 0}`, label: '服务人次' },
+            { value: `${specialties.length}`, label: '擅长方向' }
+          ],
+          credentialText: titleTags.length ? `专业资质  ${titleTags.join('，')}` : '专业资质  严选认证心理咨询师',
+          bio: c.bio || ''
+        }
+      });
+    } catch (e) {
+      // 非咨询师会话或详情不可用时，保留基础名片
     }
   },
 

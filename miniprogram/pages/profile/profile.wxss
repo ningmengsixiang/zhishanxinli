@@ -1,104 +1,178 @@
 .profile-page {
-  padding-bottom: 56rpx;
+  min-height: 100vh;
+  padding: 20rpx 20rpx 60rpx;
+  box-sizing: border-box;
+  background: #F5F5F5;
 }
 
-.profile-head-card {
-  margin-top: 20rpx;
-  padding: 36rpx 32rpx;
-  border-radius: 30rpx;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 12rpx 36rpx rgba(190, 108, 52, 0.1);
+.pf-card {
+  margin-bottom: 20rpx;
+  padding: 0 26rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+}
+
+.pf-row {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  min-height: 104rpx;
+  border-bottom: 1rpx solid #F2F2F2;
 }
 
-.head-name {
-  margin-top: 16rpx;
-  font-size: 34rpx;
-  font-weight: 700;
+.pf-card .pf-row:last-child {
+  border-bottom: none;
+}
+
+.pf-row-avatar {
+  min-height: 128rpx;
+}
+
+.pf-row-label {
+  font-size: 30rpx;
   color: #1E1F23;
+  flex-shrink: 0;
 }
 
-.head-phone {
-  margin-top: 6rpx;
-  font-size: 23rpx;
+.pf-row-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12rpx;
+  flex: 1;
+  min-width: 0;
+  margin-left: 30rpx;
+}
+
+.pf-avatar {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  background: #EEEEEE;
+}
+
+.pf-arrow {
+  font-size: 38rpx;
+  color: #BBBBBB;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.pf-arrow.is-open {
+  transform: rotate(90deg);
+}
+
+.pf-nickname-wrap {
+  flex: 1;
+}
+
+.pf-nickname-input {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: 30rpx;
+  color: #333333;
+  height: 60rpx;
+}
+
+.pf-panel {
+  padding: 20rpx 0 26rpx;
+  border-top: 1rpx solid #F7F7F7;
+}
+
+.pf-panel-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #333333;
+  padding: 10rpx 0 18rpx;
+}
+
+.pf-panel-row text:last-child {
+  color: #666666;
+}
+
+.pf-panel-link {
+  display: inline-block;
+  padding: 10rpx 0;
+  font-size: 25rpx;
+  color: #E3782E;
+}
+
+.pf-panel-title {
+  display: block;
+  margin: 8rpx 0 14rpx;
+  font-size: 24rpx;
   color: #999999;
 }
 
-.form-card {
-  margin-top: 24rpx;
-  padding: 30rpx 28rpx;
-  border-radius: 28rpx;
-  background: #FFFFFF;
-  box-shadow: 0 8rpx 26rpx rgba(0, 0, 0, 0.04);
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
 }
 
-.field {
-  margin-bottom: 28rpx;
-}
-
-.field-last {
-  margin-bottom: 0;
-}
-
-.field-input {
-  background: #F8F5F3;
-}
-
-.option-pill {
-  padding: 12rpx 26rpx;
-  margin: 0 14rpx 14rpx 0;
+.pf-chip {
+  padding: 12rpx 24rpx;
   border-radius: 999rpx;
-  background: #F5F3F2;
+  background: #F7F7F7;
   color: #666666;
-  font-size: 25rpx;
+  font-size: 24rpx;
   border: 2rpx solid transparent;
 }
 
-.option-on {
+.pf-chip.is-active {
   background: #FFF7F1;
-  color: #D96820;
   border-color: #FF883D;
+  color: #E3782E;
   font-weight: 600;
 }
 
-.save-btn {
-  margin-top: 32rpx;
-}
-
-.danger-zone {
-  margin-top: 44rpx;
-  padding: 26rpx 28rpx;
-  border-radius: 24rpx;
-  background: #FFF8F8;
-  border: 1rpx solid #FBE0E0;
-}
-
-.danger-title {
-  font-size: 26rpx;
-  font-weight: 700;
-  color: #666666;
-}
-
-.danger-desc {
-  margin-top: 8rpx;
-  font-size: 22rpx;
-  line-height: 36rpx;
+.pf-panel-text {
+  display: block;
+  font-size: 23rpx;
   color: #999999;
+  line-height: 1.6;
+  margin-top: 10rpx;
 }
 
-.danger-btn {
-  margin-top: 20rpx;
+.pf-city-input {
   height: 76rpx;
-  border-radius: 999rpx;
-  border: 1rpx solid #F3C4C4;
-  background: #FFFFFF;
-  color: #D64545;
-  font-size: 26rpx;
-  line-height: 76rpx;
+  padding: 0 22rpx;
+  background: #F7F7F7;
+  border-radius: 16rpx;
+  font-size: 27rpx;
+  color: #1E1F23;
 }
 
-.danger-btn::after {
-  border: none;
+.pf-save-btn {
+  margin-top: 30rpx;
+  height: 92rpx;
+  border-radius: 999rpx;
+  background: #FF883D;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-save-btn.is-disabled {
+  opacity: 0.6;
+}
+
+.pf-logout {
+  margin-top: 100rpx;
+  height: 92rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #DADADA;
+  background: #FFFFFF;
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

@@ -1,4 +1,6 @@
 {
-  "navigationBarTitleText": "个人资料",
-  "navigationBarBackgroundColor": "#FFE3CE"
+  "navigationBarTitleText": "账号设置",
+  "navigationBarBackgroundColor": "#F5F5F5",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {}
 }

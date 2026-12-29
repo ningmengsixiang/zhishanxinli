@@ -1,0 +1,18 @@
+== verify-tokens ==
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=iOS-UIKit,Android-View,HarmonyOS-ArkUI,MiniProgram-Native,WebCSS
+== verify-design-system ==
+DESIGN_SYSTEM_VERIFY_PASS: checks=517 docs=6 logos=3 icons=16 mini_components=26
+== mini static ==
+MINI_STATIC_PAGES=19 bad=0
+== verify_docs ==
+  "sdd_ddl": 5
+}
+verify_docs_exit=0
+== verify_selfdev ==
+ "check_matrix_draft_exit": 0
+}
+verify_selfdev_exit=0
+== check_matrix ==
+通过：332 行，0 个警告
+== package size ==
+miniprogram_size=1.5M

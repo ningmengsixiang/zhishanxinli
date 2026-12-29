@@ -1,6 +1,7 @@
 {
-  "navigationBarTitleText": "心理咨询",
-  "navigationBarBackgroundColor": "#FFE3CE",
+  "navigationBarTitleText": "咨询",
+  "navigationBarBackgroundColor": "#FFE5D2",
+  "navigationBarTextStyle": "black",
   "enablePullDownRefresh": true,
   "usingComponents": {
     "zs-search-bar": "../../components/zs-search-bar/index",

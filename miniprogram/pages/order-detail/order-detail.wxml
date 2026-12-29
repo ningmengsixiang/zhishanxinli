@@ -1,151 +1,82 @@
-<view class="page page-warm order-detail-page">
-  <view class="container" wx:if="{{loading}}">
-    <view class="skeleton-block od-skeleton"></view>
-  </view>
-  <view class="container state-box" wx:elif="{{error}}">
-    <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="loadDetail"></zs-state-view>
-  </view>
+<view class="od-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadDetail"></zs-state-view>
+
   <block wx:else>
-    <view class="container">
-      <view class="status-card">
-        <view class="status-top">
-          <view>
-            <view class="status-title">{{order.statusLabel}}</view>
-            <view class="status-sub">{{order.subStatusLabel || order.statusHint}}</view>
-          </view>
-          <view class="status-badge">{{order.type === 'LISTENING' ? '倾诉订单' : '咨询订单'}}</view>
-        </view>
-        <view class="steps" wx:if="{{order.steps.length}}">
-          <view class="step-item {{item.current ? 'step-current' : ''}}" wx:for="{{order.steps}}" wx:key="key">
-            <view class="step-dot">{{item.current ? '●' : '○'}}</view>
-            <view class="step-label">{{item.label}}</view>
-          </view>
-        </view>
-      </view>
-
-      <view class="info-card">
-        <view class="row-between">
-          <view class="card-title">服务信息</view>
-          <view class="order-no">{{order.orderNo}}</view>
-        </view>
-        <view class="divider"></view>
-        <view class="info-row">
-          <text class="info-label">服务名称</text>
-          <text class="info-value">{{order.productTitle}}</text>
-        </view>
-        <view class="info-row" wx:if="{{order.serviceModeLabel}}">
-          <text class="info-label">咨询方式</text>
-          <text class="info-value">{{order.serviceModeLabel}}</text>
-        </view>
-        <view class="info-row" wx:if="{{order.quantity}}">
-          <text class="info-label">预约次数</text>
-          <text class="info-value">{{order.quantity}} 次（已使用 {{order.usedCount || 0}} 次）</text>
-        </view>
-        <view class="info-row" wx:if="{{order.durationMin}}">
-          <text class="info-label">单次时长</text>
-          <text class="info-value">{{order.durationMin}} 分钟</text>
-        </view>
-        <view class="info-row">
-          <text class="info-label">咨询师</text>
-          <text class="info-value">{{order.counselorName}}</text>
-        </view>
-      </view>
-
-      <view class="info-card" wx:if="{{order.appointment}}">
-        <view class="card-title">预约时间</view>
-        <view class="appointment-box">
-          <view class="appointment-date">{{order.appointmentText}}</view>
-          <view class="appointment-note">{{order.appointmentHint}}</view>
-        </view>
-      </view>
-
-      <view class="info-card" wx:if="{{order.type === 'LISTENING' && order.status === 'PENDING_SERVE'}}">
-        <view class="card-title">派单状态</view>
-        <view class="waiting-box">
-          <view class="waiting-dot"></view>
-          <view class="flex-1">
-            <view class="waiting-title">正在为你匹配倾听师</view>
-            <view class="waiting-desc">倾听师接单后即可进入会话，请稍后刷新查看</view>
-          </view>
-        </view>
-      </view>
-
-      <view class="info-card" wx:if="{{order.contactName || order.questionDesc}}">
-        <view class="card-title">咨询人信息</view>
-        <view class="info-row" wx:if="{{order.contactName}}">
-          <text class="info-label">咨询人</text>
-          <text class="info-value">{{order.contactName}}</text>
-        </view>
-        <view class="info-row" wx:if="{{order.questionDesc}}">
-          <text class="info-label">咨询问题</text>
-          <text class="info-value info-value-multiline">{{order.questionDesc}}</text>
-        </view>
-      </view>
-
-      <view class="info-card">
-        <view class="card-title">费用明细</view>
-        <view class="divider"></view>
-        <view class="info-row">
-          <text class="info-label">商品金额</text>
-          <text class="info-value">¥{{order.totalText}}</text>
-        </view>
-        <view class="info-row" wx:if="{{order.discountCent}}">
-          <text class="info-label">优惠金额</text>
-          <text class="info-value">-¥{{order.discountText}}</text>
-        </view>
-        <view class="info-row total-row">
-          <text class="info-label">实付金额</text>
-          <text class="total-amount">¥{{order.paidText}}</text>
-        </view>
-        <view class="info-row" wx:if="{{order.payExpireAt && order.canPay}}">
-          <text class="info-label">支付截止</text>
-          <text class="info-value">{{order.payExpireText}}</text>
-        </view>
-      </view>
-
-      <view class="info-card">
-        <view class="card-title">订单信息</view>
-        <view class="info-row">
-          <text class="info-label">下单时间</text>
-          <text class="info-value">{{order.createdText}}</text>
-        </view>
-        <view class="info-row" wx:if="{{order.cancelReason}}">
-          <text class="info-label">取消原因</text>
-          <text class="info-value">{{order.cancelReason}}</text>
-        </view>
-      </view>
-
-      <view wx:if="{{devMockPay}}" class="dev-hint">本地联调已开启模拟支付：点击“立即支付”后会模拟支付渠道回调完成入账。</view>
-      <view class="bottom-placeholder"></view>
+    <view class="od-status-card">
+      <text class="od-status-title {{order.statusTone === 'active' ? 'is-active' : ''}}">{{order.statusLabel}}</text>
+      <text class="od-status-hint">{{order.statusHint}}</text>
     </view>
 
-    <view class="bottom-bar">
-      <button wx:if="{{order.permissions.canCancel}}" class="btn btn-ghost cancel-btn" bindtap="cancelOrder">取消订单</button>
-      <button wx:if="{{order.permissions.canEnterSession}}" class="btn btn-ghost cancel-btn" bindtap="enterSession">进入会话</button>
-      <button wx:if="{{order.permissions.canPay}}" class="btn main-btn {{paying ? 'btn-disabled' : ''}}" hover-class="btn-hover" disabled="{{paying}}" bindtap="payOrder">
-        {{paying ? '支付中…' : '立即支付'}}
-      </button>
-      <button wx:elif="{{order.status === 'PENDING_EVALUATE'}}" class="btn main-btn" hover-class="btn-hover" bindtap="openEval">评价服务</button>
-      <button wx:else class="btn main-btn" bindtap="loadDetail">刷新状态</button>
+    <view class="od-card">
+      <text class="od-card-title">咨询人信息</text>
+      <view class="od-row">
+        <text class="od-label">姓名</text>
+        <text class="od-value">{{order.contactName}}</text>
+      </view>
+      <view class="od-block" wx:if="{{order.questionDesc}}">
+        <text class="od-block-label">问题描述</text>
+        <text class="od-block-text">{{order.questionDesc}}</text>
+      </view>
     </view>
 
-    <view wx:if="{{showEval}}" class="modal-mask" bindtap="closeEval">
-      <view class="modal-card" catchtap="noop">
-        <view class="modal-title">评价本次服务</view>
-        <view class="eval-stars">
-          <text wx:for="{{starList}}" wx:key="*this" class="eval-star {{item <= evalRating ? 'star-on' : ''}}" data-rating="{{item}}" bindtap="onEvalRating">★</text>
+    <view class="od-card">
+      <text class="od-card-title">咨询预约信息</text>
+      <view wx:for="{{rows}}" wx:key="label" class="od-row">
+        <text class="od-label">{{item.label}}</text>
+        <text class="od-value">{{item.value}}</text>
+      </view>
+      <view wx:if="{{order.appointmentHint}}" class="od-note">{{order.appointmentHint}}</view>
+      <view wx:if="{{order.payExpireAt && order.permissions.canPay}}" class="od-note">请在 {{order.payExpireText}} 前完成支付</view>
+    </view>
+
+    <view class="od-card od-meta-card">
+      <view class="od-row">
+        <text class="od-label">订单编号</text>
+        <text class="od-value">{{order.orderNo}}</text>
+      </view>
+      <view class="od-row">
+        <text class="od-label">下单时间</text>
+        <text class="od-value">{{order.createdText}}</text>
+      </view>
+      <view class="od-row" wx:if="{{order.paidTextTime}}">
+        <text class="od-label">付款时间</text>
+        <text class="od-value">{{order.paidTextTime}}</text>
+      </view>
+      <view class="od-row" wx:if="{{order.cancelReason}}">
+        <text class="od-label">取消原因</text>
+        <text class="od-value">{{order.cancelReason}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{devMockPay}}" class="od-dev-hint">本地联调已开启模拟支付：点击“立即支付”后会模拟支付渠道回调完成入账。</view>
+    <view class="od-bottom-space"></view>
+
+    <view class="od-bottom-bar">
+      <view wx:if="{{order.permissions.canCancel}}" class="od-btn od-btn-ghost" bindtap="cancelOrder">取消订单</view>
+      <view wx:if="{{order.permissions.canEnterSession}}" class="od-btn od-btn-dark" bindtap="enterSession">进入会话</view>
+      <view wx:if="{{order.permissions.canPay}}" class="od-btn od-btn-primary {{paying ? 'is-disabled' : ''}}" bindtap="payOrder">{{paying ? '支付中…' : '立即支付'}}</view>
+      <view wx:elif="{{order.status === 'PENDING_EVALUATE'}}" class="od-btn od-btn-primary" bindtap="openEval">去评价</view>
+      <view wx:else class="od-btn od-btn-primary" bindtap="loadDetail">刷新状态</view>
+    </view>
+
+    <view wx:if="{{showEval}}" class="od-modal-mask" bindtap="closeEval">
+      <view class="od-modal-card" catchtap="noop">
+        <text class="od-modal-title">评价本次服务</text>
+        <view class="od-eval-stars">
+          <text wx:for="{{starList}}" wx:key="*this" class="od-eval-star {{item <= evalRating ? 'is-on' : ''}}" data-rating="{{item}}" bindtap="onEvalRating">★</text>
         </view>
-        <view class="row wrap eval-tags">
-          <view class="eval-tag {{evalTagsMap[item] ? 'eval-tag-on' : ''}}" wx:for="{{evalTagOptions}}" wx:key="*this" data-tag="{{item}}" bindtap="toggleEvalTag">{{item}}</view>
+        <view class="od-eval-tags">
+          <view wx:for="{{evalTagOptions}}" wx:key="*this" class="od-eval-tag {{evalTagsMap[item] ? 'is-on' : ''}}" data-tag="{{item}}" bindtap="toggleEvalTag">{{item}}</view>
         </view>
-        <textarea class="eval-textarea" placeholder="分享你的真实感受，帮助更多人找到合适的咨询师（选填）" maxlength="500" value="{{evalContent}}" bindinput="onEvalContent"></textarea>
-        <view class="row-between anonymous-row" bindtap="toggleAnonymous">
-          <text class="sub">匿名评价</text>
-          <view class="switch-box {{evalAnonymous ? 'switch-on' : ''}}"><view class="switch-knob"></view></view>
+        <textarea class="od-eval-textarea" placeholder="分享你的真实感受，帮助更多人找到合适的咨询师（选填）" maxlength="500" value="{{evalContent}}" bindinput="onEvalContent"></textarea>
+        <view class="od-anonymous-row" bindtap="toggleAnonymous">
+          <text>匿名评价</text>
+          <view class="od-switch {{evalAnonymous ? 'is-on' : ''}}"><view class="od-switch-knob"></view></view>
         </view>
-        <view class="row modal-actions">
-          <button class="btn btn-gray modal-btn" bindtap="closeEval">暂不评价</button>
-          <button class="btn modal-btn" hover-class="btn-hover" bindtap="submitEval">提交评价</button>
+        <view class="od-modal-actions">
+          <view class="od-modal-btn od-modal-gray" bindtap="closeEval">暂不评价</view>
+          <view class="od-modal-btn od-modal-primary" bindtap="submitEval">提交评价</view>
         </view>
       </view>
     </view>

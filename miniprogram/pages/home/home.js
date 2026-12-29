@@ -1,19 +1,52 @@
 const { get, showError } = require('../../utils/request');
 const { isLoggedIn, getUser } = require('../../utils/auth');
 const fmt = require('../../utils/format');
+const design = require('../../utils/design');
+
+const HOME_CATEGORIES = [
+  { title: '恋爱情感', icon: '/assets/design/home-cat-1.jpg' },
+  { title: '婚姻家庭', icon: '/assets/design/home-cat-2.jpg' },
+  { title: '情绪压力', icon: '/assets/design/home-cat-3.jpg' },
+  { title: '人际关系', icon: '/assets/design/home-cat-4.jpg' },
+  { title: '个人成长', icon: '/assets/design/home-cat-5.jpg' }
+];
+
+const HOME_BENTOS = [
+  { key: 'consult', link: '/counselors', image: '/assets/design/home-bento-consult.jpg', title: '心理咨询' },
+  { key: 'test', link: '/assessments', image: '/assets/design/home-bento-test.jpg', title: '情绪自测' },
+  { key: 'hotline', link: '/listen', image: '/assets/design/home-bento-hotline.jpg', title: '公益热线' },
+  { key: 'wiki', link: '/meditations', image: '/assets/design/home-bento-wiki.jpg', title: '心理百科' }
+];
 
 Page({
   data: {
+    statusBarHeight: 20,
     loading: true,
     error: '',
     keyword: '',
-    greeting: '你好',
-    nickname: '朋友',
-    initial: '善',
+    categories: HOME_CATEGORIES,
+    bentos: HOME_BENTOS,
+    activeTab: 'counselor',
+    sectionTabs: [
+      { key: 'counselor', label: '推荐咨询师' },
+      { key: 'assessment', label: '心理测评' },
+      { key: 'content', label: '心理百科' }
+    ],
     banners: [],
     guide: null,
     contents: [],
-    counselors: []
+    assessments: [],
+    counselors: [],
+    totalCounselors: 0
+  },
+
+  onLoad() {
+    try {
+      const info = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : wx.getSystemInfoSync();
+      this.setData({ statusBarHeight: (info && info.statusBarHeight) || 20 });
+    } catch (e) {
+      this.setData({ statusBarHeight: 20 });
+    }
   },
 
   onShow() {
@@ -21,27 +54,16 @@ Page({
       wx.navigateTo({ url: '/pages/login/login' });
       return;
     }
-    this.refreshGreeting();
     this.loadData();
-  },
-
-  refreshGreeting() {
-    const hour = new Date().getHours();
-    const greeting = hour < 6 ? '夜深了' : hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好';
-    const user = getUser() || {};
-    this.setData({
-      greeting,
-      nickname: user.nickname || '朋友',
-      initial: fmt.initial(user.nickname || '善')
-    });
   },
 
   async loadData() {
     this.setData({ loading: true, error: '' });
     try {
-      const [content, counselorPage, me] = await Promise.all([
+      const [content, counselorPage, assessmentPage, me] = await Promise.all([
         get('/api/v1/app/meditations', {}),
         get('/api/v1/app/counselors', { cursor: '' }),
+        get('/api/v1/app/assessments', { cursor: '' }).catch(() => ({ items: [] })),
         get('/api/v1/app/users/me', {}).catch(() => null)
       ]);
       const home = content.home || {};
@@ -51,8 +73,10 @@ Page({
         linkValue: b.linkValue
       }));
       const guideRaw = (home.guides || [])[0];
-      const guide = guideRaw ? { title: guideRaw.title, linkValue: guideRaw.linkValue } : null;
-      const contents = (content.items || []).slice(0, 5).map((item) => ({
+      const guide = guideRaw
+        ? { title: guideRaw.title || '咨询指南', linkValue: guideRaw.linkValue }
+        : { title: '咨询指南', linkValue: '/guides' };
+      const contents = (content.items || []).slice(0, 6).map((item) => ({
         contentId: item.contentId,
         type: item.type,
         typeLabel: item.typeLabel || '内容',
@@ -62,34 +86,30 @@ Page({
         durationMin: item.durationMin,
         publishedAt: item.publishedAt,
         coverChar: fmt.initial(item.title),
-        tone: fmt.contentTone(item.type)
+        tone: fmt.contentTone(item.type),
+        dotColor: item.type === 'VIDEO' ? '#7C6DFF' : item.type === 'COURSE' ? '#5395FF' : item.type === 'MEDITATION' ? '#FF883D' : '#FF6EB4'
       }));
-      const counselors = (counselorPage.items || []).slice(0, 3).map((c) => ({
-        id: c.id,
-        name: c.name,
-        avatarUrl: fmt.assetUrl(c.avatar),
-        initial: fmt.initial(c.name),
-        yearsExp: c.yearsExp,
-        city: c.city,
-        specialtiesText: (c.specialties || []).join(' · ') || '心理支持',
-        firstSpecialty: (c.specialties || [])[0] || '专业咨询',
-        priceFromCent: c.priceFromCent,
-        priceText: fmt.price(c.priceFromCent),
-        availability: c.availability || {}
+      const assessments = (assessmentPage.items || []).slice(0, 2).map((a) => ({
+        assessmentId: a.assessmentId,
+        title: a.title,
+        description: a.description || '',
+        coverUrl: '/assets/design/assessment-cover.jpg',
+        priceText: fmt.price(a.priceCent),
+        isFree: Number(a.priceCent || 0) === 0,
+        metaText: `${a.questionCount || 0}题 · ${a.estimatedMinutes || 0}分钟`
       }));
-      let nickname = this.data.nickname;
+      const counselors = (counselorPage.items || []).slice(0, 2).map((c, index) => design.counselorCard(c, index));
       if (me && me.nickname) {
-        nickname = me.nickname;
         wx.setStorageSync('zs_user', Object.assign({}, getUser() || {}, me));
       }
       this.setData({
         loading: false,
-        nickname,
-        initial: fmt.initial(nickname),
         banners,
         guide,
         contents,
-        counselors
+        assessments,
+        counselors,
+        totalCounselors: counselorPage.total || counselors.length
       });
     } catch (e) {
       this.setData({ loading: false, error: e.message || '加载失败' });
@@ -107,45 +127,73 @@ Page({
     wx.switchTab({ url: '/pages/consult/consult' });
   },
 
-  goLink(e) {
-    const link = e.currentTarget.dataset.link || '';
+  onCategory(e) {
+    const category = e.currentTarget.dataset.category || '全部';
+    wx.setStorageSync('zs_consult_category', category);
+    wx.switchTab({ url: '/pages/consult/consult' });
+  },
+
+  goBento(e) {
+    this.goLinkValue(e.currentTarget.dataset.link || '');
+  },
+
+  goLinkValue(link) {
     if (link.indexOf('/counselors') === 0) {
-      wx.setStorageSync('zs_consult_keyword', '');
       wx.switchTab({ url: '/pages/consult/consult' });
     } else if (link.indexOf('/listen') === 0) {
       wx.switchTab({ url: '/pages/listen/listen' });
     } else if (link.indexOf('/assessments') === 0) {
       wx.navigateTo({ url: '/pages/assessments/assessments' });
-    } else if (link.indexOf('/meditations') === 0) {
-      wx.navigateTo({ url: '/pages/content/content' });
     } else {
       wx.navigateTo({ url: '/pages/content/content' });
     }
   },
 
-  openGuide() {
-    wx.navigateTo({ url: '/pages/content/content' });
+  onBanner(e) {
+    this.goLinkValue(e.currentTarget.dataset.link || '');
   },
 
-  goContent() {
-    wx.navigateTo({ url: '/pages/content/content' });
+  openGuide() {
+    wx.navigateTo({ url: '/pages/about/about?type=guide' });
+  },
+
+  onSectionTab(e) {
+    this.setData({ activeTab: e.currentTarget.dataset.key });
+  },
+
+  goSectionMore() {
+    if (this.data.activeTab === 'assessment') {
+      wx.navigateTo({ url: '/pages/assessments/assessments' });
+    } else if (this.data.activeTab === 'content') {
+      wx.navigateTo({ url: '/pages/content/content' });
+    } else {
+      wx.switchTab({ url: '/pages/consult/consult' });
+    }
   },
 
   goConsult() {
     wx.switchTab({ url: '/pages/consult/consult' });
   },
 
-  goMine() {
-    wx.switchTab({ url: '/pages/mine/mine' });
+  goContent() {
+    wx.navigateTo({ url: '/pages/content/content' });
   },
 
   openCounselor(e) {
     wx.navigateTo({ url: `/pages/counselor/counselor?id=${e.currentTarget.dataset.id}` });
   },
 
+  openAssessment(e) {
+    wx.navigateTo({ url: `/pages/assessment-detail/assessment-detail?id=${e.currentTarget.dataset.id}` });
+  },
+
   openContent(e) {
-    const { id, mode } = e.currentTarget.dataset;
+    const { id } = e.currentTarget.dataset;
     wx.setStorageSync('zs_content_cache', this.data.contents);
     wx.navigateTo({ url: `/pages/content-detail/content-detail?id=${id}` });
+  },
+
+  goListenHot() {
+    wx.switchTab({ url: '/pages/listen/listen' });
   }
 });

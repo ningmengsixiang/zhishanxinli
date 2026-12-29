@@ -1,134 +1,198 @@
 .orders-page {
-  padding-bottom: 48rpx;
+  min-height: 100vh;
+  background: #F5F5F5;
 }
 
-.type-switch {
+.o-tabs {
   display: flex;
-  padding: 8rpx;
-  margin-top: 12rpx;
-  border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+  padding: 0 24rpx;
+  background: #F5F5F5;
+  box-sizing: border-box;
 }
 
-.type-tab {
+.o-tab {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 24rpx 24rpx 26rpx;
+  font-size: 29rpx;
+  color: #666666;
+}
+
+.o-tab.is-active {
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #1E1F23;
+}
+
+.o-tab-line {
+  position: absolute;
+  left: 50%;
+  bottom: 10rpx;
+  width: 34rpx;
+  height: 8rpx;
+  margin-left: -17rpx;
+  border-radius: 8rpx;
+  background: #FF883D;
+}
+
+.o-list {
+  padding: 10rpx 20rpx 40rpx;
+}
+
+.o-card {
+  margin-bottom: 18rpx;
+  padding: 24rpx 24rpx 22rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+}
+
+.o-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.o-no {
+  font-size: 25rpx;
+  color: #666666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.o-status {
+  flex-shrink: 0;
+  font-size: 25rpx;
+  color: #999999;
+}
+
+.o-status.is-warn {
+  color: #FF883D;
+  font-weight: 600;
+}
+
+.o-card-main {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 22rpx;
+}
+
+.o-avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 22rpx;
+  background: #E8E8E8;
+  flex-shrink: 0;
+}
+
+.o-main-info {
   flex: 1;
-  height: 68rpx;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.o-name {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1E1F23;
+}
+
+.o-appt {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.o-type {
+  font-size: 25rpx;
+  color: #666666;
+}
+
+.o-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  gap: 16rpx;
+}
+
+.o-price {
+  display: flex;
+  align-items: baseline;
+  color: #FF883D;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.o-price .sym { font-size: 24rpx; }
+.o-price .num { font-size: 40rpx; }
+
+.o-actions {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.o-btn {
+  height: 66rpx;
+  padding: 0 30rpx;
   border-radius: 999rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 27rpx;
-  color: #777777;
-}
-
-.type-active {
-  background: #FFFFFF;
-  color: #1E1F23;
-  font-weight: 700;
-  box-shadow: 0 4rpx 16rpx rgba(190, 108, 52, 0.12);
-}
-
-.status-chips {
-  white-space: nowrap;
-  padding: 20rpx 0 8rpx;
-}
-
-.chip-count {
-  margin-left: 6rpx;
-  font-size: 20rpx;
-  opacity: 0.85;
-}
-
-.orders-skeleton {
-  height: 320rpx;
-  margin-top: 12rpx;
-}
-
-.state-box {
-  margin-top: 60rpx;
-}
-
-.order-card {
-  margin-top: 18rpx;
-  padding: 26rpx 28rpx;
-  border-radius: 28rpx;
-  background: #FFFFFF;
-  box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
-  border: 1rpx solid #F4F0ED;
-}
-
-.order-no {
-  font-size: 22rpx;
-  color: #999999;
-}
-
-.order-status {
-  font-size: 24rpx;
-  color: #D96820;
+  font-size: 25rpx;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.status-CANCELED, .status-REFUNDED {
+.o-btn-ghost {
+  background: #F2F2F2;
+  color: #333333;
+}
+
+.o-btn-primary {
+  background: #FF883D;
+  color: #FFFFFF;
+}
+
+.o-empty {
+  padding: 140rpx 0 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.o-empty-mark {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #FFB27A;
+  font-size: 62rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.o-empty-text {
+  font-size: 26rpx;
   color: #999999;
 }
 
-.status-COMPLETED {
-  color: #34A853;
-}
-
-.order-title {
-  font-size: 30rpx;
-  font-weight: 700;
-  color: #1E1F23;
-}
-
-.order-meta {
-  margin-top: 8rpx;
-  font-size: 23rpx;
-  color: #888888;
-}
-
-.order-counselor {
-  margin-top: 6rpx;
-  font-size: 23rpx;
-  color: #A07A61;
-}
-
-.order-amount {
-  text-align: right;
-  margin-left: 16rpx;
-  flex-shrink: 0;
-}
-
-.amount-num {
-  font-size: 34rpx;
-  font-weight: 700;
-  color: #FF3444;
-}
-
-.amount-num .y {
-  font-size: 22rpx;
-}
-
-.amount-label {
-  font-size: 20rpx;
-  color: #AAAAAA;
-}
-
-.order-bottom {
-  margin-top: 20rpx;
-}
-
-.order-time {
-  font-size: 21rpx;
-  color: #AAAAAA;
-}
-
-.pay-btn {
-  margin-right: 12rpx;
-  padding: 0 24rpx;
-}
-
-.detail-btn {
-  padding: 0 24rpx;
+.o-empty-btn {
+  margin-top: 10rpx;
+  padding: 16rpx 40rpx;
+  border-radius: 999rpx;
+  background: #FF883D;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
 }

@@ -8,6 +8,7 @@ Page({
     avatarUrl: '',
     initial: '善',
     saving: false,
+    openPanel: '',
     form: { nickname: '', gender: '', ageRange: '', city: '' },
     genders: [
       { value: '', label: '暂不设置' },
@@ -34,8 +35,8 @@ Page({
 
   applyUser(me) {
     this.setData({
-      phoneMasked: me.phoneMasked || '',
-      avatarUrl: fmt.assetUrl(me.avatar),
+      phoneMasked: me.phoneMasked || me.phone || '',
+      avatarUrl: fmt.assetUrl(me.avatar) || '/assets/design/mine-avatar.jpg',
       initial: fmt.initial(me.nickname || '善'),
       form: {
         nickname: me.nickname || '',
@@ -54,6 +55,11 @@ Page({
     } catch (e) {
       showError(e);
     }
+  },
+
+  togglePanel(e) {
+    const key = e.currentTarget.dataset.key;
+    this.setData({ openPanel: this.data.openPanel === key ? '' : key });
   },
 
   onNickname(e) {
@@ -95,6 +101,20 @@ Page({
       this.setData({ saving: false });
       showError(e);
     }
+  },
+
+  logout() {
+    wx.showModal({
+      title: '退出登录',
+      content: '确认退出当前账号吗？',
+      confirmText: '退出',
+      confirmColor: '#FF883D',
+      success: (res) => {
+        if (!res.confirm) return;
+        clearSession();
+        wx.reLaunch({ url: '/pages/login/login' });
+      }
+    });
   },
 
   cancelAccount() {

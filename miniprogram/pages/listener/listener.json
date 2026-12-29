@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "倾听师主页",
-  "navigationBarBackgroundColor": "#FFE3CE",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
   "usingComponents": {
     "zs-state-view": "../../components/zs-state-view/index"
   }

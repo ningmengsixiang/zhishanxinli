@@ -3,12 +3,32 @@ const { get, post, showError } = require('../../utils/request');
 const fmt = require('../../utils/format');
 const { simulatePay } = require('../../utils/dev-pay');
 
+const STATUS_HINTS = {
+  PENDING_PAY: '订单已创建，请尽快完成支付',
+  PENDING_CONFIRM: '已支付，等待咨询师确认接单',
+  PENDING_CONSULT: '预约成功，请按约定时间进入咨询',
+  PENDING_SERVE: '正在为你匹配倾听师，请稍后刷新查看',
+  SERVING: '倾听服务进行中，可进入会话继续沟通',
+  PENDING_EVALUATE: '您已完成咨询，您可以对本次咨询做出评价',
+  COMPLETED: '咨询已完成，感谢您的信任',
+  CANCELED: '订单已取消',
+  REFUNDED: '退款已按原路退回'
+};
+
+function formatAppointment(appointment) {
+  if (!appointment || !appointment.startAt) return '';
+  const start = fmt.formatDateTime(appointment.startAt);
+  if (!appointment.endAt) return start;
+  return `${start} - ${fmt.formatTime(appointment.endAt)}`;
+}
+
 Page({
   data: {
     id: null,
     loading: true,
     error: '',
     order: { permissions: {}, steps: [] },
+    rows: [],
     paying: false,
     devMockPay: config.DEV_MOCK_PAY,
     showEval: false,
@@ -30,50 +50,49 @@ Page({
     try {
       const d = await get(`/api/v1/app/orders/${this.data.id}`, {});
       const appointment = d.appointment || null;
-      let appointmentText = '';
-      let appointmentHint = '';
-      if (appointment) {
-        const start = appointment.startAt || d.appointmentAt || '';
-        const end = appointment.endAt || '';
-        appointmentText = `${fmt.formatDateTime(start)}${end ? ' - ' + fmt.formatTime(end) : ''}`;
-        appointmentHint = '请提前 10 分钟调试设备，保持网络畅通';
-      }
+      const appointmentText = formatAppointment(appointment);
+      const isListening = d.type === 'LISTENING';
+      const permissions = d.permissions || {};
+      const statusHint = STATUS_HINTS[d.status] || (isListening ? '倾听服务订单' : '心理咨询订单');
+      const rows = [];
+      rows.push({ label: isListening ? '服务项目' : '咨询项目', value: d.productTitle || (isListening ? '倾听服务' : '心理咨询服务') });
+      if (d.serviceModeLabel) rows.push({ label: '服务方式', value: d.serviceModeLabel });
+      if (appointmentText) rows.push({ label: '咨询时间', value: appointmentText });
+      if (d.unitPriceCent !== undefined && d.unitPriceCent !== null) rows.push({ label: '服务单价', value: `¥${fmt.price(d.unitPriceCent)}/次` });
+      const durationMin = d.snapshot && d.snapshot.durationMin;
+      if (durationMin) rows.push({ label: '咨询时长', value: `${durationMin}分钟/次` });
+      if (d.quantity) rows.push({ label: '购买次数', value: `${d.quantity}次` });
+      rows.push({ label: '合计费用', value: `¥${fmt.price(d.totalAmountCent)}` });
+      if (Number(d.discountCent || 0) > 0) rows.push({ label: '优惠金额', value: `-¥${fmt.price(d.discountCent)}` });
+      rows.push({ label: d.status === 'PENDING_PAY' ? '应付金额' : '实付金额', value: `¥${fmt.price(d.paidAmountCent || d.totalAmountCent)}` });
+
       const order = {
         orderId: d.orderId,
         orderNo: d.orderNo,
         type: d.type,
         status: d.status,
         statusLabel: d.statusLabel || fmt.statusLabel(d.status),
-        subStatusLabel: d.subStatusLabel || '',
-        statusHint: d.type === 'LISTENING' ? '倾听服务订单' : '心理咨询订单',
-        productTitle: d.productTitle || (d.type === 'LISTENING' ? '倾听服务' : '心理咨询服务'),
-        serviceMode: d.serviceMode,
-        serviceModeLabel: d.serviceModeLabel,
-        quantity: d.quantity,
-        usedCount: d.usedCount,
-        durationMin: d.snapshot && d.snapshot.durationMin,
-        counselorId: d.counselorId,
-        counselorName: d.counselorName,
-        contactName: d.contactName,
-        questionDesc: d.questionDesc,
-        appointment,
+        statusHint,
+        statusTone: ['PENDING_PAY', 'PENDING_CONFIRM', 'PENDING_CONSULT', 'PENDING_SERVE', 'SERVING', 'PENDING_EVALUATE'].indexOf(d.status) >= 0 ? 'active' : 'muted',
+        productTitle: d.productTitle || (isListening ? '倾听服务' : '心理咨询服务'),
+        contactName: d.contactName || '本人',
+        questionDesc: d.questionDesc || '',
+        counselorName: d.counselorName || '',
         appointmentText,
-        appointmentHint,
-        totalAmountCent: d.totalAmountCent,
+        appointmentHint: appointment ? '请提前 10 分钟调试设备，保持网络畅通' : '',
         totalText: fmt.price(d.totalAmountCent),
-        discountCent: d.discountCent,
         discountText: fmt.price(d.discountCent),
-        paidAmountCent: d.paidAmountCent,
         paidText: fmt.price(d.paidAmountCent),
         payExpireAt: d.payExpireAt,
         payExpireText: fmt.formatDateTime(d.payExpireAt),
-        cancelReason: d.cancelReason,
+        cancelReason: d.cancelReason || '',
         createdText: fmt.formatDateTime(d.createdAt),
+        paidTextTime: d.paidAt ? fmt.formatDateTime(d.paidAt) : '',
         conversation: d.conversation || null,
-        permissions: d.permissions || {},
+        permissions,
         steps: (d.progress && d.progress.steps) || []
       };
-      this.setData({ loading: false, order });
+      this.setData({ loading: false, order, rows });
     } catch (e) {
       this.setData({ loading: false, error: e.message || '加载失败' });
     }

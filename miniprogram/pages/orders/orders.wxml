@@ -1,49 +1,49 @@
-<view class="page page-warm orders-page">
-  <view class="container">
-    <view class="type-switch">
-      <view class="type-tab {{orderType === 'CONSULT' ? 'type-active' : ''}}" data-type="CONSULT" bindtap="onType">心理咨询</view>
-      <view class="type-tab {{orderType === 'LISTENING' ? 'type-active' : ''}}" data-type="LISTENING" bindtap="onType">倾诉服务</view>
+<view class="orders-page">
+  <scroll-view scroll-x class="o-tabs" enable-flex show-scrollbar="{{false}}">
+    <view wx:for="{{tabs}}" wx:key="key" class="o-tab {{tab === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onTab">
+      <text>{{item.label}}</text>
+      <view wx:if="{{tab === item.key}}" class="o-tab-line"></view>
     </view>
-    <scroll-view scroll-x class="chips status-chips" enhanced show-scrollbar="{{false}}">
-      <view class="chip {{tab === item.key ? 'chip-active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="onTab">
-        {{item.label}}<text class="chip-count" wx:if="{{counts[item.key]}}">{{counts[item.key]}}</text>
-      </view>
-    </scroll-view>
+  </scroll-view>
 
-    <view wx:if="{{loading && !items.length}}" class="skeleton-block orders-skeleton"></view>
-    <view wx:elif="{{error}}" class="state-box">
-      <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
-    </view>
-    <view wx:elif="{{!items.length}}" class="state-box">
-      <zs-state-view kind="empty" message="这里还没有订单" actionText="去看看咨询师" bind:action="goConsult"></zs-state-view>
-    </view>
+  <view class="o-list">
+    <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+    <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
 
-    <view class="order-card" wx:for="{{items}}" wx:key="orderId" data-id="{{item.orderId}}" bindtap="openDetail">
-      <view class="row-between">
-        <text class="order-no">订单号 {{item.orderNo}}</text>
-        <text class="order-status status-{{item.status}}">{{item.statusLabel}}</text>
+    <block wx:elif="{{!items.length}}">
+      <view class="o-empty">
+        <view class="o-empty-mark">◌</view>
+        <text class="o-empty-text">{{orderType === 'ASSESSMENT' ? '测评订单暂无记录' : '暂无相关订单'}}</text>
+        <view class="o-empty-btn" wx:if="{{orderType === 'CONSULT'}}" bindtap="goConsult">去预约咨询</view>
+        <view class="o-empty-btn" wx:elif="{{orderType === 'ASSESSMENT'}}" bindtap="goAssessments">去做测评</view>
       </view>
-      <view class="divider"></view>
-      <view class="row-between">
-        <view class="flex-1">
-          <view class="order-title ellipsis">{{item.title}}</view>
-          <view class="order-meta">{{item.metaText}}</view>
-          <view class="order-counselor">咨询师：{{item.counselorName}}</view>
-        </view>
-        <view class="order-amount">
-          <view class="amount-num"><text class="y">¥</text>{{item.paidText}}</view>
-          <view class="amount-label">实付</view>
-        </view>
-      </view>
-      <view class="row-between order-bottom">
-        <text class="order-time">{{item.timeText}}</text>
-        <view class="row">
-          <view wx:if="{{item.canPay}}" class="btn btn-sm pay-btn">立即支付</view>
-          <view class="btn btn-sm btn-ghost detail-btn">查看详情</view>
-        </view>
-      </view>
-    </view>
+    </block>
 
-    <view wx:if="{{loading && items.length}}" class="loading-tip">加载中…</view>
+    <block wx:else>
+      <view wx:for="{{items}}" wx:key="orderId" class="o-card" data-id="{{item.orderId}}" data-type="{{orderType}}" bindtap="openDetail">
+        <view class="o-card-head">
+          <text class="o-no">订单号:{{item.orderNo}}</text>
+          <text class="o-status {{item.isPendingPay ? 'is-warn' : ''}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="o-card-main">
+          <image class="o-avatar" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+          <view class="o-main-info">
+            <text class="o-name">{{item.counselorName}}</text>
+            <text class="o-appt" wx:if="{{item.appointmentText}}">{{item.appointmentText}}</text>
+            <text class="o-type">{{item.typeLabel}}{{item.metaText ? ' · ' + item.metaText : ''}}</text>
+          </view>
+        </view>
+        <view class="o-card-foot">
+          <view class="o-price"><text class="sym">¥</text><text class="num">{{item.paidText}}</text></view>
+          <view class="o-actions">
+            <block wx:if="{{item.canPay}}">
+              <view class="o-btn o-btn-ghost" data-id="{{item.orderId}}" catchtap="cancelOrder">取消订单</view>
+              <view class="o-btn o-btn-primary" data-id="{{item.orderId}}" catchtap="payOrder">{{payingId === item.orderId ? '支付中…' : '立即支付'}}</view>
+            </block>
+            <view wx:else class="o-btn o-btn-ghost" data-id="{{item.orderId}}" data-type="{{orderType}}" catchtap="openDetail">{{item.isPendingEvaluate ? '去评价' : '查看详情'}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
   </view>
 </view>

@@ -1,42 +1,35 @@
 <view class="login-page">
-  <view class="hero">
-    <image class="brand-mark" src="/assets/logo/zhishan-logo-mark.png" mode="aspectFit" aria-label="智善心理在线" />
-    <view class="brand-name">智善心理在线</view>
-    <view class="brand-slogan">专业、温暖、可信赖的心理陪伴</view>
+  <view class="login-brand">
+    <view class="login-logo-box">
+      <image class="login-logo" src="/assets/logo/zhishan-logo-mark.png" mode="aspectFit" aria-label="智善心理在线"></image>
+    </view>
+    <text class="login-brand-name">智善心理在线</text>
   </view>
 
-  <view class="login-card">
-    <view class="login-title">手机号登录 / 注册</view>
-    <view class="login-desc">未注册的手机号验证后将自动创建账号</view>
+  <view class="login-title">手机号码登录</view>
 
-    <view class="phone-input-wrap">
-      <text class="phone-prefix">+86</text>
-      <input class="phone-input" type="number" maxlength="11" value="{{phone}}" placeholder="请输入手机号" placeholder-class="phone-placeholder" bindinput="onPhoneInput" />
-    </view>
-
-    <view class="agree-row" bindtap="toggleAgree">
-      <view class="checkbox {{agreed ? 'checked' : ''}}">
-        <text wx:if="{{agreed}}" class="check-mark">✓</text>
-      </view>
-      <view class="agree-text">
-        我已阅读并同意
-        <text class="link" catchtap="openAgreement">《用户协议》</text>
-        和
-        <text class="link" catchtap="openPrivacy">《隐私政策》</text>
-      </view>
-    </view>
-
-    <button class="btn btn-block login-btn {{loading ? 'btn-disabled' : ''}}" hover-class="btn-hover" disabled="{{loading}}" bindtap="onLogin">
-      {{loading ? '登录中…' : '手机号一键登录'}}
-    </button>
-
-    <view class="dev-tip">
-      <view class="dev-dot"></view>
-      <text>本地联调模式：输入任意合法手机号即可一键登录（无需短信验证码）</text>
-    </view>
+  <view class="login-field">
+    <input class="login-input" type="number" maxlength="11" value="{{phone}}" placeholder="请输入手机号码" placeholder-class="login-placeholder" bindinput="onPhoneInput" />
   </view>
 
-  <view class="login-footer">
-    <text>登录即代表你愿意获得专业、保密、尊重的心理支持服务</text>
+  <view class="login-field login-code-row">
+    <text class="login-code-placeholder">验证码</text>
+    <text class="login-code-tip">本地演示 · 免验证</text>
+  </view>
+
+  <view class="login-hint">未注册的手机号验证后，自动创建账号</view>
+
+  <button class="login-btn" hover-class="login-btn-hover" loading="{{loading}}" disabled="{{loading}}" bindtap="onLogin">{{loading ? '登录中…' : '登录'}}</button>
+
+  <view class="login-agreement">
+    <view class="login-check {{agreed ? 'is-checked' : ''}}" bindtap="toggleAgree" aria-label="同意协议">
+      <text wx:if="{{agreed}}">✓</text>
+    </view>
+    <view class="login-agreement-text">
+      <text>登录即同意</text>
+      <text class="login-link" catchtap="openAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="login-link" catchtap="openPrivacy">《隐私政策》</text>
+    </view>
   </view>
 </view>

@@ -1,0 +1,16 @@
+小程序页面数据映射冒烟（本地 127.0.0.1:8080，真实接口响应；不含 token / 手机号）
+
+[content] {"loading": false, "error": "", "total": 2, "items": 2, "tab": "course", "first": "情绪管理7天入门课"}
+[contentDetail] {"title": "情绪管理7天入门课", "date": "2026-12-29", "sections": 3}
+[counselor] {"loading": false, "error": "", "name": "温知远", "price": "100", "stats": [{"value": "320+", "label": "服务经验"}, {"value": "10年", "label": "从业年限"}, {"value": "1个", "label": "擅长方向"}, {"value": "5.0", "label": "用户评分"}], "services": 1, "tab": "eval"}
+[listener] {"loading": false, "error": "", "name": "苏清和", "info": "杭州 | 26-35 | 硕士", "stats": [{"value": "5.0", "label": "评分"}, {"value": "120", "label": "服务人次"}, {"value": "8年", "label": "从业年限"}, {"value": "2", "label": "资质证书"}], "packages": [{"packageId": 1, "name": "公益倾听 25 分钟", "priceCent": 0, "priceText": "0", "isFree": true, "isWelfare": true, "durationMin": 25}, {"packageId": 2, "name": "深度倾诉 25 分钟", "priceCent": 5000, "priceText": "50", "isFree": false, "isWelfare": false, "durationMin": 25}], "cta": "首单免费倾诉"}
+[booking] {"loading": false, "error": "", "dates": [{"date": "2027-01-02", "chipLabel": "周六(1.2)"}], "groups": 1, "selected": "1.2 14:00-15:00", "total": "300", "modes": ["视频"], "services": 1}
+[assessments] {"loading": false, "error": "", "count": 3, "first": "情绪状态快速自评", "keys": ["loading", "error", "keyword", "categories", "category", "sort", "sortLabel", "sortOpen", "sortOptions", "allItems", "items"]}
+[assessmentDetail] {"loading": false, "error": "", "stage": "intro", "title": "情绪状态快速自评", "questions": 3, "price": "9.90"}
+[about] {"mode": "about", "version": "心理咨询 V1.0", "phone": "0537-2215666", "workdays": "工作日 9:00–17:00"}
+[guide] {"mode": "guide", "phone": "0537-2215666"}
+[profile] {"avatarFallback": "/assets/design/mine-avatar.jpg", "nicknameLoaded": true, "phoneMaskedPresent": false}
+[orders_CONSULT] {"loading": false, "error": "", "count": 0, "type": "CONSULT", "tabs": ["全部", "待付款", "待确认", "待咨询", "待评价", "已完成"]}
+[orders_LISTENING] {"loading": false, "error": "", "count": 0, "type": "LISTENING", "tabs": ["全部", "待付款", "待服务", "服务中", "待评价", "已完成"]}
+[orders_ASSESSMENT] {"loading": false, "error": "", "count": 0, "type": "ASSESSMENT", "tabs": ["全部", "待付款", "已完成", "已退款"]}
+[logs] LOGS [["nav","课程"],["nav","温知远"],["nav","苏清和"],["nav","关于我们"],["nav","咨询指南"],["nav","咨询订单"],["nav","倾诉订单"],["nav","测评订单"]]

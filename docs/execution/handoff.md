@@ -451,3 +451,11 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 校验：`TOKEN_CONSISTENCY_PASS diff=0 platforms=iOS-UIKit,Android-View,HarmonyOS-ArkUI,MiniProgram-Native,WebCSS`；`DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26`；iOS `BUILD SUCCEEDED`；Android `BUILD SUCCESSFUL`；小程序 26 组件 JS / JSON / 引用校验通过；`verify_docs PASS`、`verify_selfdev PASS`、`check_matrix 332 行 0 警告`；证据 `docs/99-assets/evidence/EVD-185/`。
 - 未验证：HarmonyOS 无 SDK 未编译；小程序未在微信开发者工具内实际编译（需猛爷重新编译后打开 `pages/design-system-gallery/index` 查看）；iOS / Android 仅库构建通过，未跑界面截图 / 真机。
 - 下一步：猛爷复核 v2.3 文档与组件总览；在微信开发者工具预览小程序 UIKit 总览页；按需把 `iOSUIKit` / `AndroidUIKit` 接入业务原生工程，并在 DevEco Studio 补鸿蒙编译与真机验收。
+
+## 2026-12-30 最新：小程序全站按设计图还原（EVD-186）
+
+- 现状：小程序 18 个业务页面按 `智善心理/用户端（小程序）/` 设计图与设计系统 v2.3.0 Token 重做为原生 WXML/WXSS/JS（home/consult/listen/messages/mine/login/assessments/content/content-detail/counselor/listener/booking/orders/order-detail/chat/assessment-detail/profile/about）；`pages/design-system-gallery/index` 保持 v2.3 UIKit 总览。
+- 资产与逻辑：`miniprogram/assets/design/` 46 个裁剪资产（重裁 `call-orange.jpg` / `call-red.jpg` / `wiki-tab-*.jpg`）；新增 `utils/design.js`；保留登录、咨询/倾诉/测评下单、模拟支付、订单取消/评价、会话轮询、资料保存、注销、反馈；`orders?type=ASSESSMENT` 后端为空列表，用空态「去做测评」衔接。
+- 校验：`TOKEN_CONSISTENCY_PASS diff=0`；`DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26`；`MINI_STATIC_PAGES=19 bad=0`；`verify_docs` exit 0；`verify_selfdev` exit 0；`check_matrix 通过：332 行，0 个警告`；API 映射 harness 12 个页面/模式全部 `loading=false`、`error=""`；证据 `docs/99-assets/evidence/EVD-186/`。
+- 未验证：未在微信开发者工具内实际编译/截图（由猛爷客户端手动操作）；未真机；未提交 `miniprogram/project.config.json` / `project.private.config.json`。
+- 下一步：猛爷在微信开发者工具重新编译，按设计图逐页预览并反馈差异；通过后按 API-001 顺序继续剩余切片。

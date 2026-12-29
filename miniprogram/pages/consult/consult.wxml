@@ -1,79 +1,98 @@
-<view class="page page-warm consult-page">
-  <view class="container">
-    <view class="consult-head">
-      <view class="consult-title">找到适合你的咨询师</view>
-      <view class="consult-sub">专业倾听，陪你走过情绪的低谷</view>
+<view class="consult-page">
+  <image class="consult-hero" src="/assets/design/consult-hero.jpg" mode="widthFix"></image>
+
+  <view class="consult-guide" bindtap="openGuide">
+    <view class="consult-guide-badge">
+      <image class="consult-guide-icon" src="/assets/design/guide-icon.jpg" mode="aspectFit"></image>
+      <text>咨询指南</text>
     </view>
-    <view class="search-shell">
-      <zs-search-bar value="{{keyword}}" placeholder="搜索咨询师姓名或擅长领域" bindinput="onKeywordInput" bindsearch="onSearch" bind:clear="onClearSearch"></zs-search-bar>
+    <text class="consult-guide-text">什么样的咨询师适合我？</text>
+    <view class="consult-search-btn" catchtap="toggleSearch">⌕</view>
+  </view>
+
+  <view wx:if="{{showSearch || keyword}}" class="consult-search-row">
+    <zs-search-bar value="{{keyword}}" placeholder="搜索咨询师姓名、擅长方向" bind:input="onKeywordInput" bind:search="onSearch" bind:clear="onClearSearch"></zs-search-bar>
+  </view>
+
+  <view class="consult-filter-wrap">
+    <view class="consult-filter-bar">
+      <view class="consult-filter-item {{filterPanel === 'category' ? 'is-open' : ''}} {{category ? 'is-active' : ''}}" data-panel="category" bindtap="openPanel">
+        <text>{{categoryLabel}}</text><text class="arrow">▾</text>
+      </view>
+      <view class="consult-filter-item {{filterPanel === 'city' ? 'is-open' : ''}} {{city ? 'is-active' : ''}}" data-panel="city" bindtap="openPanel">
+        <text>{{cityLabel}}</text><text class="arrow">▾</text>
+      </view>
+      <view class="consult-filter-item {{filterPanel === 'sort' ? 'is-open' : ''}} {{sort !== 'RECOMMEND' ? 'is-active' : ''}}" data-panel="sort" bindtap="openPanel">
+        <text>{{sortLabel}}</text><text class="arrow">▾</text>
+      </view>
+      <view class="consult-filter-item {{filterPanel === 'filter' ? 'is-open' : ''}} {{mode ? 'is-active' : ''}}" data-panel="filter" bindtap="openPanel">
+        <text>{{modeLabel}}</text><text class="arrow">▾</text>
+      </view>
+    </view>
+
+    <view class="consult-quick-row">
+      <view wx:for="{{quickTags}}" wx:key="value" class="consult-quick {{quickTag === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onQuickTag">{{item.label}}</view>
+    </view>
+
+    <view wx:if="{{filterPanel}}" class="consult-panel">
+      <view wx:if="{{filterPanel === 'category'}}" class="consult-panel-chips">
+        <view wx:for="{{categoryOptions}}" wx:key="value" class="consult-panel-chip {{category === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onCategory">{{item.label}}</view>
+      </view>
+      <view wx:if="{{filterPanel === 'city'}}" class="consult-panel-chips">
+        <view wx:for="{{cityOptions}}" wx:key="value" class="consult-panel-chip {{city === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onCity">{{item.label}}</view>
+      </view>
+      <view wx:if="{{filterPanel === 'sort'}}" class="consult-panel-chips">
+        <view wx:for="{{sortOptions}}" wx:key="value" class="consult-panel-chip {{sort === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onSort">{{item.label}}</view>
+      </view>
+      <view wx:if="{{filterPanel === 'filter'}}" class="consult-panel-chips">
+        <view wx:for="{{modeOptions}}" wx:key="value" class="consult-panel-chip {{mode === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onMode">{{item.label}}</view>
+      </view>
+      <view class="consult-panel-actions">
+        <text class="consult-panel-reset" bindtap="clearFilter">重置筛选</text>
+        <text class="consult-panel-done" bindtap="closePanel">完成</text>
+      </view>
     </view>
   </view>
 
-  <view class="filter-zone">
-    <scroll-view scroll-x class="chips category-chips" enhanced show-scrollbar="{{false}}">
-      <view class="chip {{category === item ? 'chip-active' : ''}}" wx:for="{{categories}}" wx:key="*this" data-value="{{item}}" bindtap="onCategory">{{item}}</view>
-    </scroll-view>
-    <view class="sort-row">
-      <view class="sort-item {{sort === item.value ? 'sort-active' : ''}}" wx:for="{{sortOptions}}" wx:key="value" data-value="{{item.value}}" bindtap="onSort">{{item.label}}</view>
-      <view class="sort-count">{{total}} 位咨询师</view>
-    </view>
-  </view>
+  <view wx:if="{{filterPanel}}" class="consult-mask" bindtap="closePanel"></view>
 
-  <view class="container list-wrap">
-    <view wx:if="{{loading && !items.length}}" class="skeleton-block list-skeleton"></view>
-    <view wx:elif="{{error}}" class="state-box">
-      <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
-    </view>
-    <view wx:elif="{{!items.length}}" class="state-box">
-      <zs-state-view kind="empty" message="换个关键词或筛选条件试试" actionText="清除筛选" bind:action="clearFilter"></zs-state-view>
+  <view class="consult-list">
+    <view class="consult-summary">
+      <text>共找到 <text class="consult-count">{{total}}</text> 位咨询师</text>
+      <text wx:if="{{keyword}}" class="consult-keyword">“{{keyword}}”</text>
     </view>
 
-    <view wx:for="{{items}}" wx:key="id" class="counselor-item" data-id="{{item.id}}" bindtap="openDetail">
-      <view class="row-between">
-        <view class="row flex-1">
-          <view class="avatar">
-            <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill"></image>
-            <text wx:else>{{item.initial}}</text>
-          </view>
-          <view class="flex-1 info-main">
-            <view class="row">
-              <text class="c-name">{{item.name}}</text>
-              <text class="tag tag-green status-pill" wx:if="{{item.workStatus === 'ONLINE'}}">在线</text>
-            </view>
-            <view class="c-exp">{{item.yearsExp || '资深'}}咨询经验 · {{item.city || '线上'}}{{item.district ? ' · ' + item.district : ''}}</view>
-            <view class="c-specialties ellipsis">{{item.specialtiesText}}</view>
+    <zs-state-view wx:if="{{loading && !items.length}}" kind="loading"></zs-state-view>
+    <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
+    <zs-state-view wx:elif="{{!items.length}}" kind="empty" title="暂无符合条件的咨询师" message="可以试试放宽筛选条件" actionText="重置筛选" bind:action="clearFilter"></zs-state-view>
+
+    <block wx:else>
+      <view wx:for="{{items}}" wx:key="id" class="d-counselor-card consult-card" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="d-counselor-photo-wrap">
+          <image class="d-counselor-photo" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+          <view class="d-counselor-strip">
+            <text class="d-counselor-strip-left">{{item.stripLeft}}</text>
+            <text class="d-counselor-strip-right">{{item.stripRight}}</text>
           </view>
         </view>
-        <view class="c-price-side">
-          <view class="c-price" wx:if="{{item.priceFromCent !== null}}"><text class="c-price-symbol">¥</text>{{item.priceText}}</view>
-          <view class="c-price-from" wx:else>价格咨询</view>
-          <view class="c-price-unit" wx:if="{{item.priceFromCent !== null}}">起 / 次</view>
+        <view class="d-counselor-info">
+          <view class="d-counselor-head">
+            <text class="d-counselor-name">{{item.name}}</text>
+            <text class="d-counselor-audit">{{item.auditLabel}}</text>
+          </view>
+          <text class="d-counselor-credential">{{item.credentialText}}</text>
+          <text class="d-counselor-metrics">{{item.metricsText}}</text>
+          <view class="d-counselor-tags">
+            <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="d-counselor-tag">{{tag}}</text>
+          </view>
+          <view class="d-counselor-bottom">
+            <text class="d-counselor-location">⌖ {{item.locationText}}</text>
+            <view class="d-price"><text class="sym">¥</text><text class="num">{{item.priceText}}</text><text class="suf">起</text></view>
+          </view>
         </view>
       </view>
-
-      <view class="divider"></view>
-
-      <view class="row-between">
-        <view class="row c-tags">
-          <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
-        </view>
-        <view class="row c-rating">
-          <text class="star">★</text>
-          <text class="rating-num">{{item.ratingText}}</text>
-          <text class="service-count">· {{item.serviceCount || 0}} 次服务</text>
-        </view>
-      </view>
-
-      <view class="row-between c-avail-row">
-        <text class="c-avail {{item.availability.bookable ? '' : 'muted'}}">
-          {{item.availability.bookable ? '最近可约：' + item.availability.nextSlotText : (item.availability.message || '暂无可约时间')}}
-        </text>
-        <view class="btn btn-sm btn-soft">查看主页</view>
-      </view>
-    </view>
-
-    <view wx:if="{{loading && items.length}}" class="loading-tip">加载中…</view>
-    <view wx:elif="{{items.length && !hasMore}}" class="loading-tip">已经到底啦</view>
-    <view wx:elif="{{items.length}}" class="load-more" bindtap="loadMore">加载更多</view>
+      <view wx:if="{{loading}}" class="consult-loading">加载中…</view>
+      <view wx:elif="{{!hasMore && items.length}}" class="consult-end">— 已经到底了 —</view>
+    </block>
   </view>
 </view>

@@ -407,3 +407,327 @@ view, text, scroll-view, swiper, button, input, textarea, image {
 .safe-bottom {
   padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
 }
+
+/* ============ 设计图还原通用组件（小程序端） ============ */
+.d-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 6rpx 28rpx rgba(30, 31, 35, 0.05);
+}
+
+.d-section-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #1E1F23;
+}
+
+.d-price {
+  display: inline-flex;
+  align-items: baseline;
+  color: #FF3444;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.d-price .sym {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.d-price .num {
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.d-price .suf {
+  font-size: 20rpx;
+  color: #999999;
+  font-weight: 400;
+  margin-left: 2rpx;
+}
+
+/* 咨询师卡片：左侧人像 + 底部时间条 + 右侧档案信息 */
+.d-counselor-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 276rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 28rpx rgba(30, 31, 35, 0.06);
+}
+
+.d-counselor-photo-wrap {
+  position: relative;
+  width: 250rpx;
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #E9EDF0;
+}
+
+.d-counselor-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.d-counselor-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42rpx;
+  display: flex;
+  font-size: 20rpx;
+  line-height: 42rpx;
+}
+
+.d-counselor-strip-left {
+  min-width: 104rpx;
+  padding: 0 10rpx;
+  background: #FF9A43;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.d-counselor-strip-right {
+  flex: 1;
+  background: #3A3A3A;
+  color: #F2F2F2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.d-counselor-info {
+  flex: 1;
+  min-width: 0;
+  padding: 18rpx 20rpx 14rpx 22rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.d-counselor-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
+}
+
+.d-counselor-name {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #1E1F23;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.d-counselor-audit {
+  flex-shrink: 0;
+  padding: 2rpx 12rpx;
+  border: 1rpx solid #FAB484;
+  border-radius: 999rpx;
+  color: #E3782E;
+  font-size: 19rpx;
+  line-height: 1.5;
+}
+
+.d-counselor-credential {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #333333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.d-counselor-metrics {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #1E1F23;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.d-counselor-tags {
+  display: flex;
+  gap: 8rpx;
+  margin-top: 10rpx;
+  overflow: hidden;
+  height: 38rpx;
+}
+
+.d-counselor-tag {
+  flex-shrink: 0;
+  padding: 2rpx 12rpx;
+  border: 1rpx solid #FAB484;
+  border-radius: 999rpx;
+  color: #E3782E;
+  font-size: 20rpx;
+  line-height: 1.5;
+  background: #FFFFFF;
+}
+
+.d-counselor-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  gap: 10rpx;
+}
+
+.d-counselor-location {
+  font-size: 21rpx;
+  color: #666666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 倾听师卡片：大图 + 在线角标 + 蓝色签名 + 橙色指标 + 圆形拨打 */
+.d-listener-card {
+  display: flex;
+  width: 100%;
+  height: 326rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 28rpx rgba(30, 31, 35, 0.06);
+}
+
+.d-listener-photo-wrap {
+  position: relative;
+  width: 250rpx;
+  height: 100%;
+  flex-shrink: 0;
+  background: #E9EDF0;
+}
+
+.d-listener-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.d-listener-status {
+  position: absolute;
+  left: 12rpx;
+  top: 12rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  color: #FF883D;
+  font-size: 20rpx;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.d-listener-status.is-busy {
+  color: #FF3444;
+}
+
+.d-listener-info {
+  flex: 1;
+  min-width: 0;
+  padding: 22rpx 20rpx 16rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.d-listener-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
+}
+
+.d-listener-name {
+  flex-shrink: 0;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #1E1F23;
+  line-height: 1.2;
+}
+
+.d-listener-signature {
+  min-width: 0;
+  padding: 2rpx 12rpx;
+  border: 1rpx solid #8DC1F5;
+  border-radius: 999rpx;
+  background: #F2F8FF;
+  color: #2F7FD1;
+  font-size: 19rpx;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.d-listener-metrics {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #F08A4B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.d-listener-info-text {
+  flex: 1;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #666666;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.d-listener-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.d-listener-price {
+  color: #FF3444;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-listener-price .num {
+  font-size: 34rpx;
+}
+
+.d-listener-price .suf {
+  font-size: 21rpx;
+  color: #999999;
+  font-weight: 400;
+}
+
+.d-listener-call {
+  width: 74rpx;
+  height: 74rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.d-listener-call-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

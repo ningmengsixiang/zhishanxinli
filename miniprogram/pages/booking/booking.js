@@ -3,6 +3,30 @@ const { getUser } = require('../../utils/auth');
 const fmt = require('../../utils/format');
 
 const MODE_LABEL = { VIDEO: '视频咨询', VOICE: '语音咨询', TEXT: '文字咨询', ONSITE: '线下面询' };
+const MODE_SHORT = { VIDEO: '视频', VOICE: '语音', TEXT: '文字', ONSITE: '当面' };
+const MODE_GLYPH = { VIDEO: '▣', VOICE: '✆', TEXT: '✉', ONSITE: '⌂' };
+const PERIODS = [
+  { key: 'morning', label: '上午' },
+  { key: 'afternoon', label: '下午' },
+  { key: 'evening', label: '晚上' }
+];
+const WEEK_NAMES = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+function dayKey(offset) {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + offset);
+  const y = d.getFullYear();
+  const m = `${d.getMonth() + 1}`.padStart(2, '0');
+  const dd = `${d.getDate()}`.padStart(2, '0');
+  return `${y}-${m}-${dd}`;
+}
+
+function shortDate(date) {
+  const parts = String(date || '').split('-');
+  if (parts.length < 3) return date || '';
+  return `${Number(parts[1])}.${Number(parts[2])}`;
+}
 
 Page({
   data: {
@@ -18,13 +42,18 @@ Page({
     selectedMode: '',
     unitPriceCent: 0,
     slots: [],
+    dates: [],
+    selectedDate: '',
+    slotGroups: [],
     slotMessage: '',
     selectedSlotId: null,
+    selectedSlotText: '',
     quantity: 1,
     consultationPerson: '本人',
     questionDesc: '',
     totalText: '0',
-    submitting: false
+    submitting: false,
+    periods: PERIODS
   },
 
   onLoad(query) {
@@ -60,6 +89,8 @@ Page({
         modes: (s.modes || []).map((m) => ({
           mode: m.mode,
           label: MODE_LABEL[m.mode] || m.mode,
+          shortLabel: MODE_SHORT[m.mode] || m.mode,
+          glyph: MODE_GLYPH[m.mode] || '·',
           priceCent: m.priceCent,
           priceText: fmt.price(m.priceCent)
         })),
@@ -84,6 +115,7 @@ Page({
       const chosen = services.find((s) => s.id === productId);
       Object.assign(patch, this.modeState(chosen));
       this.setData(patch);
+      this.buildSchedule(slotId);
       this.recalc();
     } catch (e) {
       this.setData({ loading: false, error: e.message || '加载失败' });
@@ -92,19 +124,58 @@ Page({
 
   mapSlot(s) {
     const date = s.date || '';
-    const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
     let weekLabel = '';
+    let period = 'morning';
     if (date) {
       const d = new Date(`${date}T00:00:00`);
-      if (!Number.isNaN(d.getTime())) weekLabel = weekNames[d.getDay()];
+      if (!Number.isNaN(d.getTime())) weekLabel = WEEK_NAMES[d.getDay()];
     }
+    const hour = Number(String(s.startTime || '00:00').split(':')[0]) || 0;
+    if (hour >= 12 && hour < 18) period = 'afternoon';
+    else if (hour >= 18) period = 'evening';
     return {
       id: s.id,
-      dateLabel: date.slice(5) || date,
+      date,
+      dateLabel: shortDate(date),
       weekLabel,
+      period,
       startTime: s.startTime,
-      endTime: s.endTime
+      endTime: s.endTime,
+      timeText: `${s.startTime}-${s.endTime}`
     };
+  },
+
+  buildSchedule(slotId) {
+    const slots = this.data.slots;
+    const today = dayKey(0);
+    const tomorrow = dayKey(1);
+    const dates = [];
+    slots.forEach((s) => {
+      if (dates.some((d) => d.date === s.date)) return;
+      let chipLabel = `${s.weekLabel}(${s.dateLabel})`;
+      if (s.date === today) chipLabel = `今天(${s.dateLabel})`;
+      else if (s.date === tomorrow) chipLabel = `明天(${s.dateLabel})`;
+      dates.push({ date: s.date, chipLabel });
+    });
+    const current = slots.find((s) => s.id === slotId);
+    const selectedDate = current ? current.date : (dates[0] ? dates[0].date : '');
+    this.setData({ dates, selectedDate });
+    this.applySlots(selectedDate, slotId);
+  },
+
+  applySlots(selectedDate, selectedSlotId) {
+    const slots = this.data.slots.filter((s) => s.date === selectedDate);
+    const slotGroups = PERIODS.map((p) => ({
+      key: p.key,
+      label: p.label,
+      items: slots.filter((s) => s.period === p.key)
+    })).filter((g) => g.items.length);
+    const selected = this.data.slots.find((s) => s.id === selectedSlotId);
+    this.setData({
+      slotGroups,
+      selectedSlotId,
+      selectedSlotText: selected ? `${selected.dateLabel} ${selected.timeText}` : ''
+    });
   },
 
   modeState(service) {
@@ -138,8 +209,26 @@ Page({
     this.recalc();
   },
 
+  onDate(e) {
+    const date = e.currentTarget.dataset.date;
+    if (date === this.data.selectedDate) return;
+    const current = this.data.slots.find((s) => s.id === this.data.selectedSlotId);
+    let slotId = this.data.selectedSlotId;
+    if (!current || current.date !== date) {
+      const first = this.data.slots.find((s) => s.date === date);
+      slotId = first ? first.id : null;
+    }
+    this.setData({ selectedDate: date });
+    this.applySlots(date, slotId);
+  },
+
   onSlot(e) {
-    this.setData({ selectedSlotId: Number(e.currentTarget.dataset.id) });
+    const id = Number(e.currentTarget.dataset.id);
+    const slot = this.data.slots.find((s) => s.id === id);
+    this.setData({
+      selectedSlotId: id,
+      selectedSlotText: slot ? `${slot.dateLabel} ${slot.timeText}` : ''
+    });
   },
 
   onPersonInput(e) {

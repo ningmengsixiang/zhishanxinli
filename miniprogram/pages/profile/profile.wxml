@@ -1,45 +1,68 @@
-<view class="page page-warm profile-page">
-  <view class="container">
-    <view class="profile-head-card">
-      <view class="avatar avatar-lg">
-        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"></image>
-        <text wx:else>{{initial}}</text>
-      </view>
-      <view class="head-name">{{form.nickname || '善友'}}</view>
-      <view class="head-phone">{{phoneMasked || '未绑定手机号'}}</view>
-    </view>
-
-    <view class="form-card">
-      <view class="field">
-        <view class="field-label">昵称</view>
-        <input class="field-input" value="{{form.nickname}}" placeholder="请输入昵称" maxlength="20" bindinput="onNickname" />
-      </view>
-      <view class="field">
-        <view class="field-label">性别</view>
-        <view class="row wrap">
-          <view class="option-pill {{form.gender === item.value ? 'option-on' : ''}}" wx:for="{{genders}}" wx:key="value" data-value="{{item.value}}" bindtap="onGender">{{item.label}}</view>
-        </view>
-      </view>
-      <view class="field">
-        <view class="field-label">年龄段</view>
-        <view class="row wrap">
-          <view class="option-pill {{form.ageRange === item.value ? 'option-on' : ''}}" wx:for="{{ageRanges}}" wx:key="value" data-value="{{item.value}}" bindtap="onAgeRange">{{item.label}}</view>
-        </view>
-      </view>
-      <view class="field-last">
-        <view class="field-label">所在城市</view>
-        <input class="field-input" value="{{form.city}}" placeholder="例如：杭州" maxlength="30" bindinput="onCity" />
+<view class="profile-page">
+  <view class="pf-card">
+    <view class="pf-row pf-row-avatar">
+      <text class="pf-row-label">头像</text>
+      <view class="pf-row-right">
+        <image class="pf-avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <text class="pf-arrow">›</text>
       </view>
     </view>
-
-    <button class="btn btn-block save-btn {{saving ? 'btn-disabled' : ''}}" hover-class="btn-hover" disabled="{{saving}}" bindtap="save">
-      {{saving ? '保存中…' : '保存资料'}}
-    </button>
-
-    <view class="danger-zone">
-      <view class="danger-title">账号设置</view>
-      <view class="danger-desc">注销后账号将无法登录，交易与咨询记录按法规留存。</view>
-      <button class="danger-btn" bindtap="cancelAccount">申请注销账号</button>
+    <view class="pf-row">
+      <text class="pf-row-label">昵称</text>
+      <view class="pf-row-right pf-nickname-wrap">
+        <input class="pf-nickname-input" value="{{form.nickname}}" placeholder="请输入昵称" maxlength="20" bindinput="onNickname"></input>
+        <text class="pf-arrow">›</text>
+      </view>
     </view>
   </view>
+
+  <view class="pf-card">
+    <view class="pf-row" data-key="account" bindtap="togglePanel">
+      <text class="pf-row-label">账号安全</text>
+      <text class="pf-arrow {{openPanel === 'account' ? 'is-open' : ''}}">›</text>
+    </view>
+    <view wx:if="{{openPanel === 'account'}}" class="pf-panel">
+      <view class="pf-panel-row"><text>绑定手机</text><text>{{phoneMasked || '未绑定'}}</text></view>
+      <view class="pf-panel-link" bindtap="cancelAccount">申请注销账号</view>
+    </view>
+
+    <view class="pf-row" data-key="privacy" bindtap="togglePanel">
+      <text class="pf-row-label">隐私设置</text>
+      <text class="pf-arrow {{openPanel === 'privacy' ? 'is-open' : ''}}">›</text>
+    </view>
+    <view wx:if="{{openPanel === 'privacy'}}" class="pf-panel">
+      <text class="pf-panel-title">性别</text>
+      <view class="pf-chips">
+        <view wx:for="{{genders}}" wx:key="value" class="pf-chip {{form.gender === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onGender">{{item.label}}</view>
+      </view>
+      <text class="pf-panel-title">年龄范围</text>
+      <view class="pf-chips">
+        <view wx:for="{{ageRanges}}" wx:key="value" class="pf-chip {{form.ageRange === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onAgeRange">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="pf-row" data-key="pay" bindtap="togglePanel">
+      <text class="pf-row-label">支付设置</text>
+      <text class="pf-arrow {{openPanel === 'pay' ? 'is-open' : ''}}">›</text>
+    </view>
+    <view wx:if="{{openPanel === 'pay'}}" class="pf-panel">
+      <text class="pf-panel-text">当前支持微信支付，支付渠道将在提交订单时展示。</text>
+    </view>
+  </view>
+
+  <view class="pf-card">
+    <view class="pf-row" data-key="person" bindtap="togglePanel">
+      <text class="pf-row-label">咨询人信息</text>
+      <text class="pf-arrow {{openPanel === 'person' ? 'is-open' : ''}}">›</text>
+    </view>
+    <view wx:if="{{openPanel === 'person'}}" class="pf-panel">
+      <text class="pf-panel-title">所在城市</text>
+      <input class="pf-city-input" value="{{form.city}}" placeholder="例如：青岛" maxlength="20" bindinput="onCity"></input>
+      <text class="pf-panel-text">用于预约咨询时推荐本地咨询师与面询地点。</text>
+    </view>
+  </view>
+
+  <view class="pf-save-btn {{saving ? 'is-disabled' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存资料'}}</view>
+
+  <view class="pf-logout" bindtap="logout">退出登录</view>
 </view>

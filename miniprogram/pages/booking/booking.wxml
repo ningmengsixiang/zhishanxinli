@@ -1,105 +1,90 @@
-<view class="page page-warm booking-page">
-  <view class="container" wx:if="{{loading}}">
-    <view class="skeleton-block booking-skeleton"></view>
-  </view>
-  <view class="container state-box" wx:elif="{{error}}">
-    <zs-state-view kind="error" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
-  </view>
+<view class="booking-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
   <block wx:else>
-    <view class="container">
-      <view class="counselor-brief">
-        <view class="avatar">
-          <image wx:if="{{counselor.avatarUrl}}" class="avatar-img" src="{{counselor.avatarUrl}}" mode="aspectFill"></image>
-          <text wx:else>{{counselor.initial}}</text>
+    <view class="b-body">
+      <view class="b-card">
+        <text class="b-card-title">咨询人</text>
+        <view class="b-person-box">
+          <view class="b-person-row">
+            <input class="b-person-input" value="{{consultationPerson}}" placeholder="请输入咨询人称呼" maxlength="20" bindinput="onPersonInput"></input>
+            <view class="b-person-edit">
+              <view class="b-pencil"></view>
+            </view>
+          </view>
+          <text class="b-person-tip">咨询时使用该称呼，信息仅用于本次咨询服务</text>
         </view>
-        <view class="flex-1 brief-main">
-          <view class="brief-name">{{counselor.name}}</view>
-          <view class="brief-meta">{{counselor.yearsExp}}经验 · {{counselor.city || '线上咨询'}}</view>
-        </view>
-        <view class="brief-badge">专业认证</view>
+        <textarea class="b-question" value="{{questionDesc}}" placeholder="简单描述想咨询的问题（选填）" maxlength="500" auto-height bindinput="onQuestionInput"></textarea>
       </view>
 
-      <view class="section">
-        <view class="section-title">选择咨询服务</view>
-        <view class="option-card {{selectedProductId === item.id ? 'option-active' : ''}}" wx:for="{{services}}" wx:key="id" data-id="{{item.id}}" bindtap="onProduct">
-          <view class="row-between">
-            <view class="flex-1">
-              <view class="option-title">{{item.title}}</view>
-              <view class="option-desc">{{item.durationText}} · {{item.modesText}}</view>
+      <view class="b-card">
+        <text class="b-card-title">咨询项目</text>
+        <view class="b-service-chips">
+          <view wx:for="{{services}}" wx:key="id" class="b-service-chip {{selectedProductId === item.id ? 'is-active' : ''}}" data-id="{{item.id}}" bindtap="onProduct">
+            <text class="b-service-name">{{item.title}}</text>
+            <text class="b-service-price">{{item.durationText}} · ¥{{item.priceText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{!services.length}}" class="b-empty">暂无可预约的咨询项目</view>
+      </view>
+
+      <view class="b-card">
+        <text class="b-card-title">咨询方式</text>
+        <view class="b-modes">
+          <view wx:for="{{modes}}" wx:key="mode" class="b-mode {{selectedMode === item.mode ? 'is-active' : ''}}" data-mode="{{item.mode}}" bindtap="onMode">
+            <text>{{item.shortLabel}}</text>
+            <text class="b-mode-glyph">{{item.glyph}}</text>
+          </view>
+        </view>
+
+        <view class="b-qty-block">
+          <text class="b-card-title">咨询次数</text>
+          <view class="b-qty-row">
+            <text class="b-qty-label">次数</text>
+            <view class="b-qty-control">
+              <view class="b-step {{quantity <= 1 ? 'is-disabled' : ''}}" bindtap="minusQty">−</view>
+              <text class="b-qty-num">{{quantity}}</text>
+              <view class="b-step b-step-plus" bindtap="plusQty">+</view>
             </view>
-            <view class="option-price"><text class="y">¥</text>{{item.priceText}}<text class="qi"> 起</text></view>
           </view>
         </view>
       </view>
 
-      <view class="section" wx:if="{{modes.length}}">
-        <view class="section-title">咨询方式</view>
-        <view class="row wrap mode-row">
-          <view class="mode-pill {{selectedMode === item.mode ? 'mode-active' : ''}}" wx:for="{{modes}}" wx:key="mode" data-mode="{{item.mode}}" bindtap="onMode">
+      <view class="b-card">
+        <text class="b-card-title">咨询时间</text>
+        <scroll-view scroll-x class="b-dates" enable-flex show-scrollbar="{{false}}">
+          <view wx:for="{{dates}}" wx:key="date" class="b-date {{selectedDate === item.date ? 'is-active' : ''}}" data-date="{{item.date}}" bindtap="onDate">{{item.chipLabel}}</view>
+        </scroll-view>
+
+        <view wx:if="{{!dates.length}}" class="b-empty">{{slotMessage || '暂无可预约时段'}}</view>
+        <view wx:for="{{slotGroups}}" wx:key="key" class="b-period-group">
+          <view class="b-period-label">
+            <text class="b-period-icon">{{item.key === 'morning' ? '☀' : item.key === 'afternoon' ? '☼' : '☾'}}</text>
             <text>{{item.label}}</text>
-            <text class="mode-price">¥{{item.priceText}}</text>
+          </view>
+          <view class="b-period-items">
+            <view wx:for="{{item.items}}" wx:for-item="slot" wx:key="id" class="b-slot {{selectedSlotId === slot.id ? 'is-active' : ''}}" data-id="{{slot.id}}" bindtap="onSlot">{{slot.timeText}}</view>
           </view>
         </view>
       </view>
 
-      <view class="section">
-        <view class="section-title">选择预约时段</view>
-        <view wx:if="{{slots.length}}" class="slot-list">
-          <view class="slot-card {{selectedSlotId === item.id ? 'slot-active' : ''}}" wx:for="{{slots}}" wx:key="id" data-id="{{item.id}}" bindtap="onSlot">
-            <view>
-              <view class="slot-date">{{item.dateLabel}}</view>
-              <view class="slot-week">{{item.weekLabel}}</view>
-            </view>
-            <view class="slot-time">{{item.startTime}} - {{item.endTime}}</view>
-            <view class="slot-check">{{selectedSlotId === item.id ? '✓' : ''}}</view>
+      <view class="b-card">
+        <text class="b-card-title">支付方式</text>
+        <view class="b-pay">
+          <view class="b-pay-left">
+            <view class="b-wechat">✓</view>
+            <text>微信支付</text>
           </view>
-        </view>
-        <view wx:else class="empty-inline">{{slotMessage || '暂无可约时段，请稍后再试'}}</view>
-      </view>
-
-      <view class="section">
-        <view class="section-title">咨询人信息</view>
-        <view class="form-card">
-          <view class="field">
-            <view class="field-label">咨询人姓名 / 称呼</view>
-            <input class="field-input" value="{{consultationPerson}}" placeholder="请输入咨询人称呼" maxlength="20" bindinput="onPersonInput" />
-          </view>
-          <view class="field">
-            <view class="field-label">想聊的问题（选填）</view>
-            <textarea class="field-textarea" value="{{questionDesc}}" placeholder="简单描述你希望咨询的方向，方便咨询师提前了解" maxlength="500" bindinput="onQuestionInput"></textarea>
-            <view class="word-count">{{questionDesc.length}} / 500</view>
-          </view>
-          <view class="quantity-row">
-            <view>
-              <view class="field-label">预约次数</view>
-              <view class="caption">单笔订单最多 10 次</view>
-            </view>
-            <view class="stepper">
-              <view class="step-btn {{quantity <= 1 ? 'step-disabled' : ''}}" bindtap="minusQty">−</view>
-              <text class="step-num">{{quantity}}</text>
-              <view class="step-btn {{quantity >= 10 ? 'step-disabled' : ''}}" bindtap="plusQty">+</view>
-            </view>
-          </view>
+          <view class="b-check">✓</view>
         </view>
       </view>
-
-      <view class="notice-card">
-        <view class="notice-title">预约须知</view>
-        <view class="notice-line">· 提交订单后请在 30 分钟内完成支付，超时自动取消。</view>
-        <view class="notice-line">· 咨询开始前 24 小时以上可自助取消并全额退款。</view>
-        <view class="notice-line">· 心理咨询不能替代医疗诊断，如有需要请及时就医。</view>
-      </view>
-      <view class="bottom-placeholder"></view>
     </view>
 
-    <view class="bottom-bar">
-      <view class="total-wrap">
-        <view class="caption">合计</view>
-        <view class="total-price"><text class="total-y">¥</text>{{totalText}}</view>
-      </view>
-      <button class="btn submit-btn {{submitting ? 'btn-disabled' : ''}}" hover-class="btn-hover" disabled="{{submitting}}" bindtap="submitOrder">
-        {{submitting ? '提交中…' : '提交预约'}}
-      </button>
+    <view class="b-bottom-space"></view>
+    <view class="b-bottom-bar">
+      <view class="b-total"><text class="b-total-sym">¥</text><text class="b-total-num">{{totalText}}</text></view>
+      <view class="b-pay-btn {{submitting ? 'is-disabled' : ''}}" bindtap="submitOrder">去支付</view>
     </view>
   </block>
 </view>

@@ -30,7 +30,9 @@ Page({
     loading: true,
     error: '',
     item: {},
-    paragraphs: []
+    sections: [],
+    activeKey: 'overview',
+    activeSection: null
   },
 
   onLoad(query) {
@@ -63,15 +65,34 @@ Page({
         summary: raw.summary || '',
         category: raw.category || '心理百科',
         durationMin: raw.durationMin,
-        publishedDate: fmt.formatDateTime(raw.publishedAt).slice(0, 10),
+        publishedDate: raw.publishedAt ? fmt.formatDateTime(raw.publishedAt).slice(0, 10) : (raw.publishedDate || ''),
         coverChar: fmt.initial(raw.title),
-        tone: raw.tone || fmt.contentTone(raw.type)
+        tone: raw.tone || fmt.contentTone(raw.type),
+        isMedia: raw.type === 'VIDEO' || raw.type === 'MEDITATION'
       };
       const paragraphs = DEFAULT_PARAGRAPHS[item.category] || DEFAULT_PARAGRAPHS['默认'];
-      this.setData({ loading: false, item, paragraphs });
+      const sections = [
+        { key: 'overview', tab: '概述', heading: `关于「${item.title}」`, body: paragraphs[0] },
+        { key: 'understand', tab: '理解', heading: '多一点理解', body: paragraphs[1] },
+        { key: 'action', tab: '行动', heading: '可以怎么做', body: paragraphs[2] }
+      ];
+      wx.setNavigationBarTitle({ title: item.type === 'ARTICLE' ? '心理百科' : item.typeLabel });
+      this.setData({
+        loading: false,
+        item,
+        sections,
+        activeKey: 'overview',
+        activeSection: sections[0]
+      });
     } catch (e) {
       this.setData({ loading: false, error: e.message || '加载失败' });
     }
+  },
+
+  onSection(e) {
+    const key = e.currentTarget.dataset.key;
+    const activeSection = this.data.sections.find((s) => s.key === key) || this.data.sections[0];
+    this.setData({ activeKey: key, activeSection });
   },
 
   onPlay() {

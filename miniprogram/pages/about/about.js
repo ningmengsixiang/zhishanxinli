@@ -12,19 +12,29 @@ Page({
 
   onLoad(query) {
     const mode = query.type || 'about';
-    const titles = { agreement: '用户服务协议', privacy: '隐私政策', feedback: '意见反馈', about: '关于我们' };
+    const titles = { agreement: '用户服务协议', privacy: '隐私政策', feedback: '意见反馈', guide: '咨询指南', about: '关于我们' };
     this.setData({ mode });
     wx.setNavigationBarTitle({ title: titles[mode] || '关于我们' });
-    if (mode === 'about') this.loadAbout();
+    if (mode === 'about' || mode === 'guide') this.loadAbout();
   },
 
   async loadAbout() {
     try {
       const about = await get('/api/v1/app/about', {});
-      this.setData({ about });
+      this.setData({ about: about || {} });
     } catch (e) {
       // 使用默认文案
     }
+  },
+
+  callService() {
+    const phone = (this.data.about.servicePhone || '0537-2215666').replace(/[^\d]/g, '');
+    if (!phone) return;
+    wx.makePhoneCall({ phoneNumber: phone });
+  },
+
+  goBack() {
+    wx.navigateBack();
   },
 
   goPage(e) {

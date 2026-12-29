@@ -1,45 +1,41 @@
-<view class="page detail-content-page">
-  <block wx:if="{{loading}}">
-    <view class="container"><view class="skeleton-block cd-skeleton"></view></view>
-  </block>
-  <view class="container state-box" wx:elif="{{error}}">
-    <zs-state-view kind="error" message="{{error}}" actionText="返回" bind:action="goContent"></zs-state-view>
-  </view>
+<view class="cd-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="返回" bind:action="goContent"></zs-state-view>
+
   <block wx:else>
-    <view class="cd-hero" style="background: {{item.tone.bg}}">
-      <view class="cd-type">{{item.typeLabel}} · {{item.category}}</view>
-      <view class="cd-title">{{item.title}}</view>
-      <view class="row cd-meta">
-        <text wx:if="{{item.durationMin}}">{{item.durationMin}} 分钟</text>
-        <text wx:if="{{item.durationMin}}" class="dot">·</text>
-        <text>{{item.publishedDate}}</text>
-      </view>
-      <view class="cd-cover-char">{{item.coverChar}}</view>
+    <view class="cd-tip-bar">
+      <text class="cd-tip-left">{{item.category}}</text>
+      <text class="cd-tip-right">希望对您有所帮助</text>
     </view>
 
-    <view class="container cd-body">
-      <view class="lead-card">
-        <view class="lead-label">导读</view>
-        <view class="lead-text">{{item.summary}}</view>
+    <view class="cd-head">
+      <text class="cd-title">{{item.title}}</text>
+      <text class="cd-meta">{{item.typeLabel}}{{item.publishedDate ? ' · ' + item.publishedDate : ''}}{{item.durationMin ? ' · ' + item.durationMin + ' 分钟' : ''}}</text>
+      <view wx:if="{{item.isMedia}}" class="cd-play" bindtap="onPlay">
+        <text class="cd-play-icon">▶</text><text>开始播放</text>
       </view>
+    </view>
 
-      <view wx:if="{{item.type !== 'ARTICLE'}}" class="media-card" bindtap="onPlay">
-        <view class="media-play">{{item.type === 'AUDIO' ? '♪' : '▶'}}</view>
-        <view class="flex-1 media-main">
-          <view class="media-title">{{item.typeLabel}}内容</view>
-          <view class="media-desc">{{item.durationMin ? '约 ' + item.durationMin + ' 分钟 · ' : ''}}点击开始播放</view>
+    <scroll-view scroll-x class="cd-tabs" enable-flex show-scrollbar="{{false}}">
+      <view wx:for="{{sections}}" wx:key="key" class="cd-tab {{activeKey === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onSection">
+        <text>{{item.tab}}</text>
+        <view wx:if="{{activeKey === item.key}}" class="cd-tab-line"></view>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{activeSection}}" class="cd-body">
+      <text class="cd-section-title">{{activeSection.tab}}</text>
+      <text class="cd-heading">{{activeSection.heading}}</text>
+      <text class="cd-paragraph">{{activeSection.body}}</text>
+      <text class="cd-paragraph" wx:if="{{item.summary && activeKey === 'overview'}}">{{item.summary}}</text>
+
+      <view class="cd-divider"></view>
+      <view class="cd-cta">
+        <view class="cd-cta-text">
+          <text class="cd-cta-title">需要有人陪你聊聊？</text>
+          <text class="cd-cta-sub">专业咨询师在线，陪你梳理情绪</text>
         </view>
-      </view>
-
-      <view class="article-body">
-        <view class="body-title">正文</view>
-        <view class="body-p" wx:for="{{paragraphs}}" wx:key="*this">{{item}}</view>
-      </view>
-
-      <view class="action-card">
-        <view class="action-title">想和专业人士聊聊？</view>
-        <view class="action-desc">预约心理咨询师，把困扰说给值得信任的人听</view>
-        <button class="btn action-btn" hover-class="btn-hover" bindtap="goConsult">预约咨询师</button>
+        <view class="cd-cta-btn" bindtap="goConsult">预约咨询</view>
       </view>
     </view>
   </block>

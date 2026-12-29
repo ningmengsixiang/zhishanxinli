@@ -1,7 +1,9 @@
 {
   "navigationBarTitleText": "心理百科",
   "navigationBarBackgroundColor": "#FFE3CE",
+  "navigationBarTextStyle": "black",
   "usingComponents": {
+    "zs-search-bar": "../../components/zs-search-bar/index",
     "zs-state-view": "../../components/zs-state-view/index"
   }
 }

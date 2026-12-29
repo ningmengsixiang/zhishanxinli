@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "关于我们",
-  "navigationBarBackgroundColor": "#FFE3CE"
+  "navigationBarBackgroundColor": "#F5F5F5",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {}
 }

@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "消息",
-  "navigationBarBackgroundColor": "#FFE3CE",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
   "enablePullDownRefresh": true,
   "usingComponents": {
     "zs-state-view": "../../components/zs-state-view/index"

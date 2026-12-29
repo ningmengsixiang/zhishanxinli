@@ -62,8 +62,10 @@ const ORDER_STATUS = {
 
 const SERVICE_MODE = {
   VIDEO: '视频咨询',
+  VOICE: '语音咨询',
   AUDIO: '语音咨询',
-  TEXT: '文字咨询'
+  TEXT: '文字咨询',
+  ONSITE: '线下面询'
 };
 
 const CONTENT_TONE = {

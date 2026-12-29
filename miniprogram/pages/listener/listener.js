@@ -1,10 +1,11 @@
 const { get, post, showError, idempotencyKey } = require('../../utils/request');
 const fmt = require('../../utils/format');
+const design = require('../../utils/design');
 
 const MODES = [
-  { value: 'TEXT', label: '文字倾诉', glyph: '字' },
-  { value: 'VOICE', label: '语音倾诉', glyph: '声' },
-  { value: 'VIDEO', label: '视频倾诉', glyph: '面' }
+  { value: 'TEXT', label: '文字倾诉' },
+  { value: 'VOICE', label: '语音倾诉' },
+  { value: 'VIDEO', label: '视频倾诉' }
 ];
 
 Page({
@@ -12,14 +13,18 @@ Page({
     id: null,
     loading: true,
     error: '',
+    activeTab: 'eval',
+    tabs: [],
     item: {},
+    stats: [],
     packages: [],
     selectedPackageId: null,
     selectedPackage: null,
     modes: MODES,
     selectedMode: 'TEXT',
     evaluations: { total: 0, averageRating: null, items: [] },
-    submitting: false
+    submitting: false,
+    ctaText: '立即倾诉'
   },
 
   onLoad(query) {
@@ -34,16 +39,16 @@ Page({
       const item = {
         counselorId: detail.counselorId,
         name: detail.name,
-        avatarUrl: fmt.assetUrl(detail.avatar),
+        avatarUrl: design.listenerAvatar(detail.avatar, detail.counselorId),
         initial: fmt.initial(detail.name),
-        bio: detail.bio,
+        bio: detail.bio || '用心倾听你的故事，陪你一起整理情绪，找到内心的安定。',
         workStatus: detail.workStatus,
-        workStatusLabel: detail.workStatusLabel,
-        city: detail.city,
+        workStatusLabel: detail.workStatusLabel || '在线',
+        city: detail.city || '线上',
         genderLabel: detail.gender === 'FEMALE' ? '女' : detail.gender === 'MALE' ? '男' : '专业倾听',
-        yearsExp: detail.yearsExp,
-        education: detail.education,
-        serviceCount: detail.serviceCount,
+        yearsExp: detail.yearsExp || '多年',
+        education: detail.education || '',
+        serviceCount: detail.serviceCount || 0,
         ratingText: detail.rating !== null && detail.rating !== undefined ? Number(detail.rating).toFixed(1) : '暂无',
         specialties: detail.specialties || [],
         certificates: detail.certificates || []
@@ -63,30 +68,64 @@ Page({
       const evaluations = {
         total: ev.total || 0,
         averageRating: ev.averageRating,
-        items: (ev.items || []).slice(0, 3).map((x) => ({
+        items: (ev.items || []).slice(0, 5).map((x) => ({
           evaluationId: x.evaluationId,
           userName: x.userName || '匿名用户',
+          initial: fmt.initial(x.userName || '匿'),
           starText: '★'.repeat(x.rating || 5),
           content: x.content || ''
         }))
       };
+      const ageText = detail.ageRange ? String(detail.ageRange).replace(/^AGE_/, '').replace(/_/g, '-') : item.genderLabel;
+      const infoLine = [item.city, ageText, item.education].filter(Boolean).join(' | ');
+      const stats = [
+        { value: item.ratingText, label: '评分' },
+        { value: `${item.serviceCount}`, label: '服务人次' },
+        { value: item.yearsExp, label: '从业年限' },
+        { value: `${item.certificates.length}`, label: '资质证书' }
+      ];
+      const tabs = [
+        { key: 'eval', label: `评价(${evaluations.total})` },
+        { key: 'intro', label: '介绍' },
+        { key: 'qualification', label: '资质' },
+        { key: 'specialty', label: '擅长' },
+        { key: 'service', label: '服务' }
+      ];
+      wx.setNavigationBarTitle({ title: item.name || '倾听师主页' });
       this.setData({
         loading: false,
-        item,
+        item: Object.assign({}, item, { infoLine }),
+        stats,
         packages,
         selectedPackageId: selected ? selected.packageId : null,
         selectedPackage: selected,
-        evaluations
+        evaluations,
+        tabs,
+        activeTab: evaluations.total > 0 ? 'eval' : 'intro',
+        ctaText: selected ? (selected.isFree ? '首单免费倾诉' : `立即倾诉 ¥${selected.priceText}`) : '暂无可约服务'
       });
     } catch (e) {
       this.setData({ loading: false, error: e.message || '加载失败' });
     }
   },
 
+  onTab(e) {
+    this.setData({ activeTab: e.currentTarget.dataset.key });
+  },
+
+  onPrivateChat() {
+    wx.showToast({ title: '请选择服务包后开始倾诉', icon: 'none' });
+    this.setData({ activeTab: 'service' });
+  },
+
   onSelectPackage(e) {
     const id = Number(e.currentTarget.dataset.id);
     const selected = this.data.packages.find((p) => p.packageId === id);
-    this.setData({ selectedPackageId: id, selectedPackage: selected || null });
+    this.setData({
+      selectedPackageId: id,
+      selectedPackage: selected || null,
+      ctaText: selected ? (selected.isFree ? '首单免费倾诉' : `立即倾诉 ¥${selected.priceText}`) : '暂无可约服务'
+    });
   },
 
   onSelectMode(e) {
