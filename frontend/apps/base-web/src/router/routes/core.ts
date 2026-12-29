@@ -23,6 +23,115 @@ const fallbackNotFoundRoute: RouteRecordRaw = {
 /** 基本路由，这些路由是必须存在的 */
 const coreRoutes: RouteRecordRaw[] = [
   {
+    path: '/zhishan-admin/login',
+    name: 'ZhishanAdminLogin',
+    component: () => import('#/views/zhishan/admin/Login.vue'),
+    meta: {
+      hideInMenu: true,
+      hideInTab: true,
+      title: '智善心理运营管理平台登录',
+    },
+  },
+  {
+    path: '/zhishan-admin',
+    name: 'ZhishanAdmin',
+    component: () => import('#/views/zhishan/admin/AdminShell.vue'),
+    redirect: '/zhishan-admin/dashboard',
+    meta: { hideInMenu: true, hideInTab: true, title: '智善心理运营管理平台' },
+    children: [
+      {
+        path: 'dashboard',
+        name: 'ZhishanAdminDashboard',
+        component: () => import('#/views/zhishan/admin/Dashboard.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '工作台' },
+      },
+      {
+        path: 'analytics',
+        name: 'ZhishanAdminAnalytics',
+        component: () => import('#/views/zhishan/admin/Analytics.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '数据看板' },
+      },
+      {
+        path: 'accounts',
+        name: 'ZhishanAdminAccounts',
+        component: () => import('#/views/zhishan/admin/Accounts.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '账号与权限' },
+      },
+      {
+        path: 'users',
+        name: 'ZhishanAdminUsers',
+        component: () => import('#/views/zhishan/admin/Users.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '用户管理' },
+      },
+      {
+        path: 'counselors',
+        name: 'ZhishanAdminCounselors',
+        component: () => import('#/views/zhishan/admin/Counselors.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '咨询师管理' },
+      },
+      {
+        path: 'reviews',
+        name: 'ZhishanAdminReviews',
+        component: () => import('#/views/zhishan/admin/Reviews.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '认证与资料审核' },
+      },
+      {
+        path: 'product-review',
+        name: 'ZhishanAdminProductReview',
+        component: () => import('#/views/zhishan/admin/ProductReview.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '商品审核' },
+      },
+      {
+        path: 'catalog',
+        name: 'ZhishanAdminCatalog',
+        component: () => import('#/views/zhishan/admin/Catalog.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '内容与运营位' },
+      },
+      {
+        path: 'orders',
+        name: 'ZhishanAdminOrders',
+        component: () => import('#/views/zhishan/admin/Orders.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '订单管理' },
+      },
+      {
+        path: 'dispatch',
+        name: 'ZhishanAdminDispatch',
+        component: () => import('#/views/zhishan/admin/Dispatch.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '派单监管' },
+      },
+      {
+        path: 'tickets',
+        name: 'ZhishanAdminTickets',
+        component: () => import('#/views/zhishan/admin/Tickets.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '投诉举报与工单' },
+      },
+      {
+        path: 'finance',
+        name: 'ZhishanAdminFinance',
+        component: () => import('#/views/zhishan/admin/Finance.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '钱包与财务' },
+      },
+      {
+        path: 'marketing',
+        name: 'ZhishanAdminMarketing',
+        component: () => import('#/views/zhishan/admin/Marketing.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '营销配置' },
+      },
+      {
+        path: 'config',
+        name: 'ZhishanAdminConfig',
+        component: () => import('#/views/zhishan/admin/Config.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '系统配置' },
+      },
+      {
+        path: 'audit',
+        name: 'ZhishanAdminAudit',
+        component: () => import('#/views/zhishan/admin/Audit.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '审计日志' },
+      },
+    ],
+  },
+  {
     path: '/zhishan-design-preview',
     name: 'ZhishanDesignPreview',
     component: () => import('#/views/zhishan/DesignPreview.vue'),

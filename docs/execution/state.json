@@ -2,9 +2,9 @@
   "project_id": "zhishanxinli-v2",
   "spec_version": "1.1.0",
   "status": "已冻结",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "phase": "development",
-  "milestone": "M11-TK057~061 全部收口（文档族 baseline/四端 Token/运营后台智善橙主题/PDD 走查七状态/图灵标准审计；EVD-174~178）",
+  "milestone": "M11-TK062 运营后台完整业务页面接入真实 /admin/*（15 模块、TUR-03 清零；EVD-179）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 173,
+    "EVD": 179,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -38,8 +38,8 @@
   },
   "blockers": [],
   "next_action": [
-    "可选：人类签署、生产级 E2E 与外部审计",
-    "持续维护；待猛爷复核 DCF-031~034"
+    "待 PR #22 CI 全绿回填 run id",
+    "持续维护；待猛爷复核 DCF-031~035"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -66,7 +66,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 178,
+  "evd_count": 179,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "b9c85794d480e132841008eaea60df70fa2b6dee",
   "acceptance_snapshot": {
@@ -779,7 +779,7 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK057~061 全部完成；PR #22 已推送且 CI 全绿（run 52341073112）",
+  "current_step": "M11-TK062 完成；等待 PR #22 提交推送与 CI 全绿回填",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
@@ -797,7 +797,8 @@
     "M11-TK058-tokens",
     "M11-TK059-admin-theme",
     "M11-TK060-pdd-walkthrough",
-    "M11-TK061-turing-audit"
+    "M11-TK061-turing-audit",
+    "M11-TK062-admin-pages"
   ],
   "m11_catalog_content": {
     "task": "TK-045",
@@ -1183,5 +1184,12 @@
     "dcf": "DCF-034",
     "artifact": "verify-turing.mjs / ADR-002 / TURING-COMPLIANCE-AUDIT-001.md",
     "detail": "TURING_STANDARD_PASS views=46 modals=43 vxe=26 grid=19 permissionCodes=24 migrations=19 tokenDiff=0"
+  },
+  "m11_admin_pages": {
+    "status": "done",
+    "evd": "EVD-179",
+    "dcf": "DCF-035",
+    "artifact": "zhishan-admin.ts / views/zhishan/admin/* / zhishan-admin-e2e.mjs / EVD-179",
+    "detail": "15 modules real /admin/* APIs; E2E 56 checks PASS, 24 screenshots, pageErrors=0; TUR-03 cleared; verify:turing views=66 modals=45 vxe=26 grid=20 tokenDiff=0"
   }
 }

@@ -545,3 +545,19 @@ changelog:
 | 状态 | **按建议实施**（2026-12-28，按顺序推进、全部开发完再汇报）；TK-061 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 图灵标准审计 0 违规，两处偏离经 ADR-002 豁免并由 verify:turing 强制校验；flowable 弹窗违规清零；EVD-178；M11-TK057~061 全部收口 |
+
+
+## DCF-035 · M11-TK062 运营后台 15 模块完整页面接入：TUR-03 清零、调阅审批手工输入、涉敏配置 202 与前后端字段/夹具口径（2026-12-29，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-035 |
+| 日期 | 2026-12-29 |
+| 类型 | ui-implementation + contract-alignment + fixture-policy |
+| 发现 | ① ADR-002 TUR-03 登记运营后台完整 CRUD 页面未接入，仅有验收预览页；② 后端 `/admin/*` 已全量实现（EVD-158~167），前端缺少统一 API 客户端、独立路由与 15 个业务页面；③ `AdminTicketController` 无 GET 调阅申请列表接口，调阅审批无可选列表；④ `POST /admin/configs/{id}/publish` 涉敏提交返回 HTTP 202 + `CONFIG_APPROVAL_REQUIRED`（提示「已提交复核…」），若按普通错误提示会误导用户；⑤ 订单详情退款对象字段为 `refundOrderId`，前端原按 `refundId` 取值导致复核接口 ID 为 undefined；⑥ 小金额退款后端初审自动执行（`needSecondReview=false`），不触发第二人复核；商品审核状态由 `counselor_product.status` 派生而非 `review_task.status` 单独决定；本地 3 笔提现均非 PENDING，无提现审核按钮可点数据 |
+| 证据 | ADR-002 §3；`AdminTicketController`、`AdminConfigService`、`AdminOrderService`、`AdminFinanceService`；`frontend/apps/base-web/src/api/zhishan-admin.ts`、`views/zhishan/admin/`、`router/routes/core.ts`；EVD-179（56 项断言、24 截图、report/CSV）；`TURING-COMPLIANCE-AUDIT-001.md`、`PDD-WALKTHROUGH-001.md`、`ADR-002` |
+| 影响 | 新增 20 个管理端前端文件 + 路由 + API 客户端；TUR-03 清零；不改后端接口、不改冻结文档/30 错误码/20 审计动作/24 权限点；不改数据库迁移；本地测试库产生 QA 角色/管理员/工单/退款/配置版本等夹具数据 |
+| 建议 | ① 运营后台采用独立路由 `/zhishan-admin/**`（不依赖 `sys_menu` 动态菜单，管理端独立账号/权限体系，与 ADR-002 §1 一致），15 模块全部接入真实 `/admin/*`；② 调阅审批：因后端无申请列表 GET，工单详情内发起调阅后展示申请编号/ID，审批页与查看页采用手工输入申请 ID/申请编号 + 调阅审批（默认 APPROVE、驳回必填原因）+ 查看调阅会话（请求 ID+会话 ID，只读水印）；记录为后续 CR 候选（非本期改后端）；③ 涉敏配置提交 202 按业务信息 `message.info` 提示并自动刷新待复核/复核按钮，线上值未生效前不变；④ `Orders.vue` 兼容 `refundOrderId ?? refundId`，列表 key 同步；⑤ E2E 夹具策略：重建 QA 角色/管理员与 QA-TK062-001 工单；重置商品 1 `counselor_product.status=PENDING_REVIEW` + `review_task id=7`；动态选取可部分退款订单并发起 50% 金额触发双人复核（同人拦截→qa_tk062 复核）；配置 `access.expire_hours` 24→25→24 回滚；不伪造 PENDING 提现单，提现模块仅验证列表/详情/对账/导出（审核后端由 EVD-165 覆盖）；⑥ E2E 脚本因 `oxfmt` 与 eslint 规则冲突补充文件级 `unicorn/no-await-expression-member` 禁用并 `oxfmt` 格式化，确保 `pnpm lint` 0/0；⑦ 更新 TURING 审计报告/PDD 走查/ADR-002 反映 TUR-03 清零与独立路由口径 |
+| 状态 | **按建议实施**（2026-12-29，猛爷指示以 API-001 为唯一事实源按顺序推进、全部开发完再汇报；DCF-013~035 均按建议实施）；TK-062 实施记录，待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 运营后台 15 模块完整页面接入真实接口，E2E 56 项全 PASS、页面/未预期接口错误 0；TUR-03 清零；EVD-179；下一步 PR #22 提交推送与 CI 全绿 |

@@ -1,0 +1,10 @@
+
+> turing-single-admin@5.7.0 lint /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/frontend
+> vsh lint
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 2133ms on 1136 files using 2 threads.
+Found 0 warnings and 0 errors.
+Finished in 3.6s on 702 files with 226 rules using 2 threads.

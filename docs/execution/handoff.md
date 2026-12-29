@@ -6,8 +6,9 @@ spec_version: 1.1.0
 status: 已冻结
 frozen_at: 2026-12-17
 owner: 项目负责人
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 changelog:
+  - 1.1.0 | 2026-12-29 | M11-TK062 运营后台 15 模块完整业务页面接入真实 `/admin/*` 接口：TUR-03 清零，E2E 56 项断言/24 截图通过（EVD-179、DCF-035）
   - 1.1.0 | 2026-12-28 | M11-TK057~061 文档族基线与 CI 校验、四端 Token 同步、运营后台智善橙主题与 ui-kit 适配、PDD 页面走查与七状态、图灵标准合规审计（EVD-174~178）
   - 1.1.0 | 2026-12-28 | M11-TK056 意见反馈与关于我们（PRD 5.16 / TC-099：反馈提交/投诉建议、反馈记录与进度、关于我们与帮助入口、V19 联系人字段；EVD-173）
   - 1.1.0 | 2026-12-28 | M11-TK055 内容安全与消息留存（TC-041/TC-042/NFR-010/API-SESSION-13：V18 内容安全事件表、危机干预卡片、站外/敏感词拦截与脱敏事件、投诉举报、留存清理；EVD-172）
@@ -40,7 +41,22 @@ changelog:
 ---
 # handoff.md · 交接
 
-## 当前状态（2026-12-28 · M11-TK057~061 全部完成 / PR #22 收口）
+## 当前状态（2026-12-29 · M11-TK062 运营后台完整业务页面接入完成 / TUR-03 清零）
+
+- 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~062，EVD-145~179）完成；**15 个运营后台模块已接入真实 `/admin/*` 接口并完成真实库 Playwright E2E，TUR-03 清零**。
+- 分支：`feat/S1-persistence`（PR #22 追加 TK-062 提交；证据 EVD-179）。
+- TK-062 内容：
+  - 新增 `frontend/apps/base-web/src/api/zhishan-admin.ts`（`adminRequest`、会话存储/权限判断与全部管理端 API 方法）；`views/zhishan/admin/` 下新增 20 个文件：`admin-ui.css`、`admin-utils.ts`、`AdminDetailModal.vue`、`AdminFormModal.vue`、`Login.vue`、`AdminShell.vue` 及 15 个业务模块页面（`Dashboard/Analytics/Accounts/Users/Counselors/Reviews+ReviewDetailModal/ProductReview/Catalog/Orders/Dispatch/Tickets/Finance/Marketing/Config/Audit`）。
+  - `router/routes/core.ts` 注册 `/zhishan-admin/login`、`/zhishan-admin` 与 15 个子路由；管理端采用独立路由/权限裁剪导航（ADR-002 §3 更新）。
+  - 修复：`Orders.vue` 退款对象 ID 兼容 `refundOrderId ?? refundId`（复核接口 ID 不再 undefined）；`Config.vue` 涉敏配置提交 HTTP 202 改为业务信息提示并刷新待复核状态；`Accounts.vue` 新建管理员前加载角色；E2E 脚本适配 AntD 两字按钮空格、动态选取 50% 退款触发双人复核、商品审核夹具同步 `counselor_product.status=PENDING_REVIEW`。
+  - `frontend/scripts/zhishan-admin-e2e.mjs`：真实 Vite 5778 → `/api` → Spring 8080 → MySQL 3307；覆盖登录、15 模块加载、账号/角色/管理员、用户/咨询师管控、审核、商品审核与强制下架、运营位/内容/测评、部分退款（同人复核 403 拦截 → qa_tk062 复核 REFUNDED）、派单、工单（接单/回复/办结/关闭）、会话调阅（申请 AR20261229000005 → 审批 → 只读水印 60 条消息）、财务（提现列表/详情/对账/受控导出 CSV 725 bytes）、营销占位、系统配置（24→25→24 复核与回滚）、审计（筛选/详情/关键动作落库）。
+- 验证（EVD-179）：`node scripts/zhishan-admin-e2e.mjs` → `ALL DONE 56 pageErrors 0 unexpected []`（仅 2 条预期 403：错误密码登录、同人复核拦截）；`pnpm lint` 0 warnings 0 errors；`pnpm -F base-web typecheck` rc=0；`pnpm verify:turing` → `TURING_STANDARD_PASS: views=66 modals=45 vxe=26 grid=20 permissionCodes=24 migrations=19 tokenDiff=0`；24 张截图 + `TK062-report.json` + `TK062-export.csv` + lint/typecheck/turing/e2e 日志落盘 `EVD-179/`；文档门禁待验证。
+- 待猛爷拍板：**无强制阻断**（DCF-031~035 已按建议实施待复核；调阅审批因后端无申请列表 GET 采用手工输入申请 ID/编号；本地无 PENDING 提现单，提现审核按钮 UI 未实测，后端审核由 EVD-165 覆盖）。
+- 边界：不改冻结文档/固定 30 错误码/20 审计动作/24 权限点；不改后端接口/迁移；本地测试库夹具（QA 角色/管理员/工单/退款/配置版本）由 E2E 脚本重建。
+- 状态文件：docs/execution/state.json；任务卡：task-M11-admin-pages.md；证据：EVD-179；日志：dev-log-2026-12-29.md。
+
+## 历史快照（2026-12-28 · M11-TK057~061 全部完成 / PR #22 收口）
+
 
 - 进度：PR #22（S1–S4 + M2～M10 + M11-TK041~061，EVD-145~178）完成；**TK-057 文档族基线与 CI 校验 → TK-058 四端 Token 同步 → TK-059 运营后台品牌主题与 ui-kit 适配 → TK-060 PDD 页面走查与七状态 → TK-061 图灵标准合规审计全部落地，M11 任务清单 61/61 收口**。
 - 分支：`feat/S1-persistence`（PR #22 追加 TK-057~061 提交；证据 EVD-174~178）。

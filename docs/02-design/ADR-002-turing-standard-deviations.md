@@ -5,8 +5,9 @@ doc_type: ADR
 spec_version: 1.1.0
 status: 已接受
 owner: 技术负责人
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 changelog:
+  - 1.1.0 | 2026-12-29 | TK-062 运营后台 15 模块完整业务页面接入：独立路由 `/zhishan-admin/**` 接入真实 `/admin/*`，TUR-03 清零（EVD-179）
   - 1.1.0 | 2026-12-28 | TK-061 图灵标准合规审计：记录运营后台自研管理端鉴权/审计替代 RuoYi @PreAuthorize/@Log/BaseEntity，以及业务 DDL 由 Flyway 管理、sql/base 与 sql/full 保留框架基线的豁免
 ---
 
@@ -14,7 +15,7 @@ changelog:
 
 ## 状态
 
-已接受（2026-12-28，TK-061；按 DCF-034 建议实施，待猛爷复核）。
+已接受（2026-12-28，TK-061；2026-12-29 TK-062 更新 §3 运营后台页面接入与 TUR-03 清零；按 DCF-034/035 建议实施，待猛爷复核）。
 
 ## 背景
 
@@ -37,14 +38,15 @@ TDD §12 图灵标准要求：控制器使用 `@PreAuthorize("@ss.hasPermi(...)"
 - `sql/full` 为图灵基线兼容文件，保留不删；本地/测试/生产部署均以 `sql/base` + Flyway 为准（部署文档与 `dev-deps.sh` 已写明）。
 - 后续如引入独立部署脚本，仍由 Flyway 迁移历史作为唯一事实源，不再维护第二份业务全量 SQL。
 
-### 3. 前端运营后台验收页范围（阶段性说明）
+### 3. 前端运营后台页面接入范围（TK-062 更新）
 
-- 当前 `frontend/apps/base-web/src/views/zhishan/` 提供 `DesignPreview.vue`（用户端/咨询师端/运营后台设计验收）、`AdminThemePreview.vue`（智善橙主题、BaseStatusTag、弹窗三档、表单四档网格）、`PddWalkthrough.vue`（四端页面走查与七状态）三个验收页。
-- 业务视图静态检查按 `frontend/apps/base-web/src/views` 排除 `_core` 全量扫描：禁止 `@vben/common-ui` / `@vben-core`；`<Modal>` 必须使用 `wrap-class-name="base-modal-sm|md|lg"` 且禁止固定 `:width`；`BasePage` 不传 title；主表模板与表单网格在 demo/验收视图中已覆盖。
-- 完整运营后台 CRUD 页面接入后端 API 时，继续沿用本 ADR 与 `pnpm verify:turing` 门禁，不新增绕过 ui-kit 的组件。
+- 运营后台采用独立路由 `/zhishan-admin/**`（`/zhishan-admin/login`、`/zhishan-admin` 及 15 个业务子路由），与独立管理端账号/权限体系一致，不依赖 `sys_menu` 动态菜单；`AdminShell.vue` 按登录管理员权限裁剪导航，登录态失效清理并回登录页。
+- 15 个业务模块已接入真实 `/admin/*` 接口（统一 `frontend/apps/base-web/src/api/zhishan-admin.ts`）：数据看板、数据分析、账号与权限、用户管理、咨询师管理、认证与资料审核、商品审核、内容与运营位、订单管理（含退款双人复核）、派单监管、工单与调阅、钱包财务、营销配置、系统配置（草稿/复核/回滚）、审计日志；详见 EVD-179（56 项真实接口 E2E 断言、24 张截图、0 pageerror）。
+- 原有验收页 `DesignPreview.vue`、`AdminThemePreview.vue`、`PddWalkthrough.vue` 保留；业务视图静态检查按 `frontend/apps/base-web/src/views` 排除 `_core` 全量扫描，仍遵守禁止 `@vben/common-ui` / `@vben-core`、弹窗 `base-modal-sm|md|lg` 且无固定 `:width`、`BasePage` 不传 title 等约束；`pnpm verify:turing` 持续作为门禁。
+- TUR-03「运营后台完整 CRUD 页面尚未接入前端」已清零；后续新增管理端页面继续沿用本 ADR 与 `pnpm verify:turing` 门禁，不新增绕过 ui-kit 的组件。
 
 ## 影响
 
 - `pnpm verify:turing` 将上述豁免作为显式校验项：检查 ADR-002 存在且覆盖 `Flyway` / `sql/base` / `sql/full` 与 `AdminAuthFilter` / `requirePermission` / `@Log` 关键词；若 ADR 被删除或关键词缺失则门禁失败，防止豁免被静默扩大。
 - 不修改冻结文档（API-001 / SDD / DATA-001 / ERROR-CODES-001 / MATRIX），不新增 API op / 错误码 / 审计动作。
-- 相关：`docs/03-quality/TURING-COMPLIANCE-AUDIT-001.md`、`docs/execution/decisions.md` DCF-034、`docs/99-assets/evidence/EVD-178/`。
+- 相关：`docs/03-quality/TURING-COMPLIANCE-AUDIT-001.md`、`docs/execution/decisions.md` DCF-034/DCF-035、`docs/99-assets/evidence/EVD-178/`、`docs/99-assets/evidence/EVD-179/`。

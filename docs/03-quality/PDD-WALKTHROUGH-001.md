@@ -5,8 +5,9 @@ doc_type: PDD-WALKTHROUGH
 spec_version: 1.1.0
 status: 已执行
 owner: 设计负责人
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 changelog:
+  - 1.1.0 | 2026-12-29 | TK-062 运营后台 15 模块完整业务页面接入真实 `/admin/*` 接口（EVD-179），走查表完整 CRUD 列更新为已接入
   - 1.1.0 | 2026-12-28 | TK-060 初版：PDD 逐页走查检查表 + 四端关键截图（用户端/咨询师端/运营后台/小程序端）+ 七状态补齐（加载/空/错误/无权限/提交中/成功/只读）
 ---
 
@@ -16,6 +17,7 @@ changelog:
 
 - **七状态已补齐**：新增公共验收页 `frontend/apps/base-web/src/views/zhishan/PddWalkthrough.vue`（路由 `/zhishan-pdd-walkthrough`），以统一状态组件展示加载中、空、错误、无权限、提交中、成功、只读 7 种状态，并覆盖用户端、咨询师端、运营后台、小程序端四个端的关键页面结构。
 - **四端关键截图已归档**：`docs/99-assets/evidence/EVD-177/01-pdd-user.png`、`02-pdd-counselor.png`、`03-pdd-admin.png`、`04-pdd-miniprogram.png`；Playwright 走查 `pdd-walkthrough-report.json` 结果为 `pass`（四端各 7 状态、无横向溢出、无 page error）。
+- **运营后台接入更新（2026-12-29 TK-062）**：15 个模块已由验收预览升级为完整业务页面并接入真实 `/admin/*` 接口（独立路由 `/zhishan-admin/**`，EVD-179 实测 56 项断言、24 张截图、0 页面错误）；下表“完整 CRUD 页面”列同步更新。
 - **验收边界说明**：本仓库当前无 iOS / Android / HarmonyOS 原生工程（仅四端 Token 文件），四端关键截图为 Web 验收页在对应端视口（390px 手机视口 / 1440px 运营后台视口）的视觉验收截图，不冒充原生真机截图；原生页面实现阶段需沿用本检查表与 Token 基线做真机回归。
 - 证据：`docs/99-assets/evidence/EVD-177/`；执行脚本：`frontend/scripts/zhishan-pdd-walkthrough.mjs`。
 
@@ -66,21 +68,21 @@ changelog:
 
 | 模块 | 页面 | PDD 要点 | 七状态 | 结构覆盖 | 完整 CRUD 页面 |
 | --- | --- | --- | --- | --- | --- |
-| 工作台 | 待办 + 数据概览 | 无页面标题、KPI 卡、待办可点击 | 已纳入 | PddWalkthrough 运营后台工作台、DesignPreview admin-workbench | 验收页已覆盖；业务页面待接入 |
-| 账号与权限 | 管理员/角色/权限矩阵 | md/lg 弹窗、系统角色不可删、操作留痕 | 已纳入 | AdminThemePreview 弹窗分档 + 表单网格 | 验收页已覆盖；业务页面待接入 |
-| 用户管理 | 列表、详情 | 手机号脱敏、冻结二次确认必填原因 | 已纳入 | PddWalkthrough 后台表格结构 | 验收页已覆盖；业务页面待接入 |
-| 咨询师管理 | 列表、详情多页签 | 状态标签、限制接单/冻结入口 | 已纳入 | PddWalkthrough BaseStatusTag | 验收页已覆盖；业务页面待接入 |
-| 认证与资料审核 | 队列、详情 | 限时 URL + 水印、驳回原因码 | 已纳入 | AdminThemePreview BaseStatusTag + lg 弹窗 | 验收页已覆盖；业务页面待接入 |
-| 商品审核 | 队列、详情、已上架 | 强制下架二次确认 | 已纳入 | AdminThemePreview 状态标签 | 验收页已覆盖；业务页面待接入 |
-| 内容与运营位 | 首页运营位、百科、测评 | 上下架标签、排序与生效时间 | 已纳入 | AdminThemePreview 表单网格 | 验收页已覆盖；业务页面待接入 |
-| 订单管理 | 列表、详情、退款/仲裁 | 时间线、退款责任方、双人复核提示 | 已纳入 | PddWalkthrough 订单待办行 | 验收页已覆盖；业务页面待接入 |
-| 派单监管 | 派单记录、异常派单 | 等待/成功/超时失败筛选 | 已纳入 | PddWalkthrough 筛选条 | 验收页已覆盖；业务页面待接入 |
-| 投诉举报与工单 | 工单列表、详情、会话调阅 | 时间线、调阅水印与只读 | 已纳入（只读态重点） | PddWalkthrough 工单行 + 只读态 | 验收页已覆盖；业务页面待接入 |
-| 钱包与财务 | 提现审核、结算流水、对账 | 金额等宽、银行卡脱敏、导出受控 | 已纳入 | AdminThemePreview 状态标签 | 验收页已覆盖；业务页面待接入 |
-| 营销配置 | 优惠券/红包占位 | 默认关闭标注「未启用」 | 已纳入 | AdminThemePreview 按钮/标签 | 验收页已覆盖；业务页面待接入 |
-| 系统配置 | 参数、开关、版本记录 | 草稿/发布/回滚、涉资金双人复核 | 已纳入 | AdminThemePreview 表单网格 | 验收页已覆盖；业务页面待接入 |
-| 数据看板 | 经营概览与业务看板 | 指标卡 + 趋势 + 漏斗 + 榜单 | 已纳入 | PddWalkthrough KPI 4 卡 | 验收页已覆盖；业务页面待接入 |
-| 审计日志 | 操作/登录/审核/资金日志 | 只读、before/after diff、无编辑删除 | 已纳入（只读态重点） | PddWalkthrough 只读态 | 验收页已覆盖；业务页面待接入 |
+| 工作台 | 待办 + 数据概览 | 无页面标题、KPI 卡、待办可点击 | 已纳入 | PddWalkthrough 运营后台工作台、DesignPreview admin-workbench | 已接入真实接口（EVD-179） |
+| 账号与权限 | 管理员/角色/权限矩阵 | md/lg 弹窗、系统角色不可删、操作留痕 | 已纳入 | AdminThemePreview 弹窗分档 + 表单网格 | 已接入真实接口（EVD-179） |
+| 用户管理 | 列表、详情 | 手机号脱敏、冻结二次确认必填原因 | 已纳入 | PddWalkthrough 后台表格结构 | 已接入真实接口（EVD-179） |
+| 咨询师管理 | 列表、详情多页签 | 状态标签、限制接单/冻结入口 | 已纳入 | PddWalkthrough BaseStatusTag | 已接入真实接口（EVD-179） |
+| 认证与资料审核 | 队列、详情 | 限时 URL + 水印、驳回原因码 | 已纳入 | AdminThemePreview BaseStatusTag + lg 弹窗 | 已接入真实接口（EVD-179） |
+| 商品审核 | 队列、详情、已上架 | 强制下架二次确认 | 已纳入 | AdminThemePreview 状态标签 | 已接入真实接口（EVD-179） |
+| 内容与运营位 | 首页运营位、百科、测评 | 上下架标签、排序与生效时间 | 已纳入 | AdminThemePreview 表单网格 | 已接入真实接口（EVD-179） |
+| 订单管理 | 列表、详情、退款/仲裁 | 时间线、退款责任方、双人复核提示 | 已纳入 | PddWalkthrough 订单待办行 | 已接入真实接口（EVD-179） |
+| 派单监管 | 派单记录、异常派单 | 等待/成功/超时失败筛选 | 已纳入 | PddWalkthrough 筛选条 | 已接入真实接口（EVD-179） |
+| 投诉举报与工单 | 工单列表、详情、会话调阅 | 时间线、调阅水印与只读 | 已纳入（只读态重点） | PddWalkthrough 工单行 + 只读态 | 已接入真实接口（EVD-179） |
+| 钱包与财务 | 提现审核、结算流水、对账 | 金额等宽、银行卡脱敏、导出受控 | 已纳入 | AdminThemePreview 状态标签 | 已接入真实接口（EVD-179） |
+| 营销配置 | 优惠券/红包占位 | 默认关闭标注「未启用」 | 已纳入 | AdminThemePreview 按钮/标签 | 已接入真实接口（EVD-179） |
+| 系统配置 | 参数、开关、版本记录 | 草稿/发布/回滚、涉资金双人复核 | 已纳入 | AdminThemePreview 表单网格 | 已接入真实接口（EVD-179） |
+| 数据看板 | 经营概览与业务看板 | 指标卡 + 趋势 + 漏斗 + 榜单 | 已纳入 | PddWalkthrough KPI 4 卡 | 已接入真实接口（EVD-179） |
+| 审计日志 | 操作/登录/审核/资金日志 | 只读、before/after diff、无编辑删除 | 已纳入（只读态重点） | PddWalkthrough 只读态 | 已接入真实接口（EVD-179） |
 
 ### 3.4 微信小程序端
 
