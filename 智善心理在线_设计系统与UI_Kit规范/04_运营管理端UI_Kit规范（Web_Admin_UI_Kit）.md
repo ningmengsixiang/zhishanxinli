@@ -1,6 +1,6 @@
 # 智善心理在线 — 运营管理端 UI Kit 规范（Web Admin）
 
-> **文档版本**：v2.0.0 ｜ **更新日期**：2026-12-29 ｜ **技术栈**：Vue 3 + TypeScript + Ant Design Vue + vxe-table + 图灵软件工厂后台规范
+> **文档版本**：v2.1.0 ｜ **更新日期**：2026-12-29 ｜ **技术栈**：Vue 3 + TypeScript + Ant Design Vue + vxe-table + 图灵软件工厂后台规范
 >
 > 本规范把「智善心理在线」品牌 Token 接入运营管理端，确保后台既符合图灵后台交互标准，也保持与用户端/咨询师端/小程序一致的品牌视觉。现有实现：`frontend/apps/base-web/src/views/zhishan/admin/`（15 个真实业务模块）+ `frontend/packages/@base/ui-kit`（图灵基础封装）。
 
@@ -55,13 +55,21 @@
 
 | 区域 | 规格 |
 | --- | --- |
-| 侧边栏 | 宽 `224px`，白底，右侧 1px `border.divider`；品牌区 36px Logo + 平台名；分组菜单按权限裁剪 |
+| 侧边栏 | 宽 `224px`，白底，右侧 1px `border.divider`；品牌区 36px 官方 Logo（`/brand/zhishan-logo-mark.svg`）+ 平台名，折叠态仅显示 Logo；分组菜单按权限裁剪 |
 | 顶栏 | 高 `56px`，白底，下边框 `border.divider`；左侧面包屑/页面名（仅作为导航，不作为大标题），右侧管理员信息/退出 |
 | 内容区 | 背景 `bg.pageMuted #FAFAFA`，内边距 `24px`；卡片白底、圆角 `12px`、无重阴影 |
 | 页面结构 | 操作条（左对齐）→ 筛选区（可选）→ 数据区（表格/看板）→ 分页；不出现重复大标题 |
 | 响应式 | ≥1280px 完整布局；1024–1279px 表格横向滚动；<1024px 侧边栏折叠；`contentMaxWidth 1440px` |
 
 ---
+
+### 3.1 品牌 Logo 落位（v2.1.0）
+
+- **侧边栏品牌区**：`36px × 36px` 官方图形标 `public/brand/zhishan-logo-mark.svg` + 标题“智善心理在线” + 副标题“运营管理平台”；折叠态仅保留图形标，居中显示。
+- **登录页品牌区**：品牌橙渐变背景上使用 `public/brand/zhishan-logo-white.svg`（`44px × 44px`）+ 白色品牌名；可在登录卡片顶部补充横版组合 `zhishan-logo-horizontal.png`。
+- **设计走查 / PDD 页面**：`DesignPreview.vue` 与 `PddWalkthrough.vue` 中的品牌位统一使用官方图形标，禁止文字“善”。
+- **旧模板文件**：`public/home/logo.png` 已替换为官方图形标，`public/home/logo-text.png` 已替换为官方横版组合；`preferences.ts` 的 logo 指向 `/brand/zhishan-logo-mark.svg`。
+- **资产目录**：`public/brand/` 同步存放 mark / horizontal / white 的 SVG 与 PNG 及 `zhishan-app-icon.png`。
 
 ## 4. 后台组件规范
 

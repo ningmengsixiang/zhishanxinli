@@ -38,7 +38,7 @@ const todos = [
 
     <section v-if="screen === 'home'" data-screen="user-home" class="zs-screen">
       <header class="zs-brand">
-        <span class="zs-logo">善</span>
+        <img class="zs-logo" alt="智善心理在线" src="/brand/zhishan-logo-mark.svg" />
         <strong>智善心理</strong>
         <span class="zs-caption">让每一份情绪被看见</span>
       </header>
@@ -212,14 +212,11 @@ const todos = [
 }
 
 .zs-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  flex: none;
   width: 40px;
   height: 40px;
-  color: var(--zs-color-text-primary);
-  background: var(--zs-color-brand-primary);
-  border-radius: var(--zs-radius-sm);
+  object-fit: contain;
 }
 
 .zs-banner {

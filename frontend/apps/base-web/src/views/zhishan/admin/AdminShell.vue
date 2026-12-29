@@ -139,7 +139,7 @@ onMounted(async () => {
   <div class="admin-shell">
     <aside class="admin-sidebar">
       <div class="admin-brand">
-        <div class="admin-brand-mark">善</div>
+        <img class="admin-brand-mark" alt="智善心理在线" src="/brand/zhishan-logo-mark.svg" />
         <div>
           <div class="admin-brand-title">智善心理在线</div>
           <div class="admin-brand-sub">运营管理平台</div>

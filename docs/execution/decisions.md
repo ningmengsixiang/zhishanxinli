@@ -591,3 +591,18 @@ changelog:
 | 状态 | **按建议实施**（2026-12-29）；待猛爷在微信开发者工具调试并复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 小程序原生工程可导入调试；18 页加载联调、下单→支付→测评→反馈→资料动作链路与 HMAC 对照通过；EVD-181；上线前待替换真实登录/支付与 AppID |
+
+
+## DCF-038 · 官方 Logo 更新与品牌设计体系 v2.1.0：新花形拥抱标替换旧双翼图形与文字“善”占位（2026-12-29，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-038 |
+| 日期 | 2026-12-29 |
+| 类型 | brand-asset + design-system + multi-platform |
+| 发现 | ① 猛爷上传官方新 Logo（796×652 白底，金色圆环 `#E3B64A` + 浅橙 `#EA9460` 花瓣双臂 + 深橙 `#E3782E` 水滴心形环），旧资产仍为双翼图形；② 管理端登录 / 侧栏 / 走查页与小程序登录 / 关于 / 聊天空态均用文字“善”占位，管理端 `public/home/logo.png` 为旧模板图；③ `/api/v1/app/about` 返回 `logoUrl=/static/brand/zhishan-logo.png` 但后端无该静态资源 / 路由；④ 设计系统 v2.0.0 的文档与 `verify-design-system.py` 硬编码 2.0.0 与旧 Logo 检查 |
+| 建议 | ① 以官方源图描摹矢量化（不重绘造型），生成 mark / horizontal / white 三版 SVG + 1024 / 1400 PNG + App 图标 + 源图归档；颜色严格用 `#E3B64A` / `#EA9460` / `#E3782E`（与现有 Token 完全一致，不改色值）；② 设计系统按 semver 升 v2.1.0（minor，不破坏 Token），同步 01–05 文档、目录 README、`design-tokens.json` meta 与 HTML 总览（改名 v2.1）；③ `verify-design-system.py` 升级为 2.1.0 并新增新 Logo 色值 / 去旧双翼 / PNG 尺寸 / 管理端与小程序资产拷贝校验；④ 管理端 `public/brand/` 与 `public/home/`、小程序 `assets/logo/` 落地官方资产，替换全部“善”Logo 占位、模板 logo 与 PDD 走查样例；⑤ 后端补 `/static/brand/**` 资源映射与匿名 GET 放行，使 about.logoUrl 可用；⑥ 复发布 HTML 到原应用 `app_17mx1etqk2c`，不改冻结文档 / 接口字段 / 固定错误码 / 数据库 |
+| 影响 | 设计系统 v2.1.0：5 份规范 + README + HTML + 8 个 Logo 资产文件；管理端 `public/brand/`、`public/home/logo*.png`、`preferences.ts`、`Login.vue`、`AdminShell.vue`、`DesignPreview.vue`、`PddWalkthrough.vue`、`admin-ui.css`；小程序 `assets/logo/`、`pages/login|about|chat|mine`、`README.md`；后端 `ResourcesConfig`、`SecurityConfig`、`static/brand/zhishan-logo.png`；新增 EVD-183、任务卡 `task-brand-logo-v2.1.md`；未改冻结文档 / Token 色值 / 接口 / 数据库 |
+| 状态 | **按建议实施**（2026-12-29）；待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | checks=278 PASS、Token diff=0、base-web typecheck PASS、SecurityConfigTest PASS、DOC_BASELINE_PASS、HTML / 管理端 Playwright 无报错、静态 Logo HTTP 200；EVD-183 |

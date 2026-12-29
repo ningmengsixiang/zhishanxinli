@@ -1,6 +1,6 @@
 # 智善心理在线 — 品牌与视觉设计系统（Brand & Visual Design System）
 
-> **文档版本**：v2.0.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS（SwiftUI）、Android（Jetpack Compose）、HarmonyOS（ArkUI）、微信/支付宝小程序（原生 WXML/WXSS/TS）、运营管理端 Web（Vue 3 + Ant Design Vue + vxe-table）
+> **文档版本**：v2.1.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS（SwiftUI）、Android（Jetpack Compose）、HarmonyOS（ArkUI）、微信/支付宝小程序（原生 WXML/WXSS/TS）、运营管理端 Web（Vue 3 + Ant Design Vue + vxe-table）
 >
 > 本文档是「智善心理在线」品牌视觉与设计 Token 的最高权威；所有端实现必须以 `tokens_and_code/design-tokens.json` 为唯一 Token 源，不得在业务代码中硬编码规范外色值、字号、圆角和阴影。
 
@@ -27,13 +27,29 @@
 
 ## 2. Logo 与品牌资产
 
-- **图形符号**：金色光环（`brand.gold #E3B64A`）+ 交织双翼/心形（`brand.primaryDeep #E3782E` / `brand.primarySoft #EA9460`），象征倾听、陪伴与心灵守护。
-- **资产文件**：`assets/logo/zhishan-logo-mark.svg`、`zhishan-logo-horizontal.svg`、`zhishan-logo-white.svg`。
-- **安全空间**：Logo 四周留白不小于符号高度的 `1/2`；最小使用尺寸：App 图标 24pt，页面品牌栏 24pt，Web 侧边栏 36px。
+> **官方 Logo 版本**：2026-12-29 正式启用（源图归档 `assets/logo/zhishan-logo-source.png`）。
+
+- **图形符号**：上方金色圆环（`brand.gold #E3B64A`）象征守护与希望；左右对称的浅橙花瓣 / 拥抱双臂（`brand.primarySoft #EA9460`）象征倾听与接纳；中央深橙水滴 / 心形环（`brand.primaryDeep #E3782E`）形成视觉焦点，象征被看见的情绪与内在成长。整体构成“光环 + 拥抱 + 心形”的温暖意象。
+- **官方色值**：图形仅使用 `#E3B64A`（金）、`#EA9460`（浅橙）、`#E3782E`（深橙）三色，与 `design-tokens.json` 中品牌 Token 完全一致；不得为 Logo 另造色值、渐变叠加、描边或滤镜。
+- **标准资产**（`assets/logo/`）：
+
+| 文件 | 形态 | 规格 | 使用场景 |
+| --- | --- | --- | --- |
+| `zhishan-logo-mark.svg` | 图形标 · 彩色 | 586×586 viewBox，透明底矢量 | 浅色背景、页面品牌位、图标源 |
+| `zhishan-logo-mark.png` | 图形标 · 彩色 | 1024×1024 PNG，透明底 | 小程序 `<image>`、原生端 @2x/@3x、favicon 源 |
+| `zhishan-logo-horizontal.svg` | 横版组合 | 700×220 viewBox（图形 + 品牌名 + Slogan） | 官网、登录页、关于页、宣传物料 |
+| `zhishan-logo-horizontal.png` | 横版组合 | 1400×440 PNG，透明底 | 小程序关于页、后台登录页、邮件 / 文档题图 |
+| `zhishan-logo-white.svg` | 反白版图形标 | 586×586 viewBox，透明底 | 深色或品牌橙背景 |
+| `zhishan-logo-white.png` | 反白版图形标 | 1024×1024 PNG，透明底 | 深色背景位图兜底 |
+| `zhishan-app-icon.png` | App 图标 | 1024×1024，`#FFF7F1` 暖底 | iOS / Android / HarmonyOS / 小程序图标 |
+| `zhishan-logo-source.png` | 官方源图归档 | 796×652 白底 | 归档留痕与重新导出依据 |
+
+- **安全空间**：Logo 四周留白不小于图形高度的 `1/2`（例：图形高 48px，四周至少留白 24px）；最小使用尺寸：App 图标 24pt，页面品牌栏 24pt / 36px，Web 侧边栏 36px。
 - **使用规则**：
-  - 优先使用官方 SVG 资产，不重绘、不拉伸、不改变双翼比例。
-  - 浅色背景使用彩色版或深色横版；深色/品牌橙背景使用反白版 `zhishan-logo-white.svg`。
-  - 禁止给 Logo 加投影、描边、渐变叠加或与第三方 Logo 混排。
+  - 必须使用本节官方资产，不重绘、不拉伸、不旋转、不裁切、不改变图形与文字相对比例。
+  - 浅色背景使用彩色图形标或横版组合；深色 / 品牌橙背景使用反白版 `zhishan-logo-white.svg`（横版可用反白图形标 + 白色品牌名组合）。
+  - 禁止给 Logo 加投影、描边、渐变叠加、贴纸底或与第三方 Logo 混排；禁止用文字“善”或旧版双翼图形替代 Logo。
+  - 各端实际落地位置见 `02_多端差异化适配规范` §6.6 与 `04_运营管理端UI_Kit规范` §3。
 - **插画资产**：3D 暖调软萌质感，统一 `@2x/@3x` PNG 或 WebP 透明底；空态、骨架屏、错误态使用统一组件规范（见 `03_前端UI_Kit组件库规范`）。
 
 ---
@@ -46,9 +62,9 @@
 | --- | --- | --- |
 | `brand.primary` | `#FF883D` | 品牌主色、核心 CTA、选中态、进度条 |
 | `brand.primaryPressed` | `#E6732B` | 按压态、深色强调 |
-| `brand.primaryDeep` | `#E3782E` | Logo 主橙、图标深橙 |
-| `brand.primarySoft` | `#EA9460` | Logo 浅翼橙、柔和强调 |
-| `brand.gold` | `#E3B64A` | 光环金、尊享/评分点缀 |
+| `brand.primaryDeep` | `#E3782E` | Logo 中央水滴 / 心形环深橙、图标深橙 |
+| `brand.primarySoft` | `#EA9460` | Logo 左右花瓣 / 拥抱浅橙、柔和强调 |
+| `brand.gold` | `#E3B64A` | Logo 上方光环金、尊享/评分点缀 |
 | `brand.tintBg` | `#FFF7F1` | 浅橙底、保障条、选中背景 |
 | `brand.tintBorder` | `#FAB484` | 浅橙描边、选中边框 |
 | `bg.brandGradientStart/Mid` | `#FFE3CE` / `#FFEFE4` | 顶部暖桃渐变 |
@@ -200,3 +216,10 @@
 - 禁止业务代码硬编码色值、字号、圆角、阴影；透明叠加必须基于 `stateColor.overlay` 等 Token 派生。
 - Token 变更顺序：修改 JSON → 更新本规范与多端差异规范 → 更新各端 Token/组件代码 → 运行校验与视觉回归 → 记录变更与证据。
 - 版本号遵循语义化版本：新增不破坏 Token 为 minor，重命名/删除为 major，修正说明为 patch。
+
+---
+
+## 11. 版本记录
+
+- **v2.0.0（2026-12-29）**：建立品牌与视觉设计系统，补齐色彩无障碍对比度、字体、间距、圆角、阴影、动效、图标与 Token 规则。
+- **v2.1.0（2026-12-29）**：启用 2026-12-29 官方 Logo（金色圆环 + 浅橙 / 深橙花瓣拥抱造型），替换旧版双翼图形；新增 PNG 导出、App 图标、源图归档、各端落地规范与校验；品牌色值不变。

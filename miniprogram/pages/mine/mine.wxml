@@ -51,7 +51,7 @@
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-item" data-url="/pages/about/about" bindtap="goPage">
-        <view class="menu-icon">善</view>
+        <view class="menu-icon">关</view>
         <text class="menu-text">关于智善心理在线</text>
         <text class="menu-arrow">›</text>
       </view>

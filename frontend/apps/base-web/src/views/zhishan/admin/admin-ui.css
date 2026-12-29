@@ -31,16 +31,16 @@
 }
 
 .admin-brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  flex: none;
   width: 36px;
   height: 36px;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--zs-color-bg-card);
-  background: linear-gradient(135deg, var(--zs-color-brand-primary), var(--zs-color-brand-primary-pressed));
-  border-radius: 10px;
+  object-fit: contain;
+}
+
+.admin-brand-mark--light {
+  width: 44px;
+  height: 44px;
 }
 
 .admin-brand-title {

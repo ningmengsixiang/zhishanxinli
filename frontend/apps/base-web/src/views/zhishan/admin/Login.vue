@@ -44,7 +44,7 @@ async function submit() {
     <section class="admin-login-hero">
       <div>
         <div class="admin-brand" style="padding: 0">
-          <div class="admin-brand-mark">善</div>
+          <img class="admin-brand-mark admin-brand-mark--light" alt="智善心理在线" src="/brand/zhishan-logo-white.svg" />
           <div>
             <div class="admin-brand-title" style="color: #fff">
               智善心理在线

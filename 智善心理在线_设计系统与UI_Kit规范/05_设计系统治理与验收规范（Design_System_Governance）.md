@@ -1,6 +1,6 @@
 # 智善心理在线 — 设计系统治理与验收规范
 
-> **文档版本**：v2.0.0 ｜ **更新日期**：2026-12-29 ｜ **适用范围**：品牌设计、设计 Token、五端 UI Kit、页面验收、版本发布
+> **文档版本**：v2.1.0 ｜ **更新日期**：2026-12-29 ｜ **适用范围**：品牌设计、设计 Token、五端 UI Kit、页面验收、版本发布
 
 ---
 
@@ -38,7 +38,7 @@
 ├── 03_前端UI_Kit组件库规范（UI_Kit_Components）.md
 ├── 04_运营管理端UI_Kit规范（Web_Admin_UI_Kit）.md
 ├── 05_设计系统治理与验收规范（Design_System_Governance）.md
-├── assets/logo/                 # Logo SVG（mark / horizontal / white）
+├── assets/logo/                 # Logo SVG（mark / horizontal / white）+ PNG / App 图标 / 源图归档
 ├── assets/icons/                # 24px 线性功能图标 SVG
 └── tokens_and_code/
     ├── design-tokens.json       # 唯一 Token 源
@@ -91,7 +91,7 @@ python3 scripts/verify-design-system.py
 - [ ] 五个端各自原生实现：SwiftUI / Compose / ArkUI / 小程序原生组件 / Web AntD+vxe 均有参考实现或已上线代码。
 - [ ] 七状态（加载/空/错误/无权限/提交中/成功/只读）覆盖。
 - [ ] 无障碍：44pt/48dp/88rpx 触控、AA 对比度、焦点环、键盘、读屏、1.3 倍字体、减弱动效。
-- [ ] 资产包：Logo SVG 三版、24px 线性图标集、插画导出规范。
+- [ ] 资产包：官方 Logo SVG 三版（mark / horizontal / white）+ PNG 导出、App 图标、24px 线性图标集、插画导出规范。
 - [ ] 运营后台 15 模块真实接口 E2E 不回退（EVD-179 基准）。
 
 ---
@@ -100,4 +100,12 @@ python3 scripts/verify-design-system.py
 
 - 设计系统变更需记录：变更摘要、版本号、影响端、验证命令输出、截图/预览路径。
 - 证据目录：`docs/99-assets/evidence/EVD-<编号>/`；执行日志：`docs/execution/dev-log-YYYY-MM-DD.md`；状态：`docs/execution/state.json`；交接：`docs/execution/handoff.md`。
-- 本版（v2.0.0）证据：EVD-180（设计系统与多端原生 UI Kit 完善）。
+- 基线 v2.0.0 证据：EVD-180（设计系统与多端原生 UI Kit 完善）。
+- 本版（v2.1.0）证据：EVD-183（官方 Logo 更新与多端落地）。
+
+---
+
+## 7. 版本记录
+
+- **v2.0.0（2026-12-29）**：设计系统与多端原生 UI Kit 完善；建立 01–05 规范、Token 扩展与五端参考实现（EVD-180）。
+- **v2.1.0（2026-12-29）**：启用 2026-12-29 官方新 Logo，替换三版 SVG 并新增 PNG / App 图标 / 源图归档；同步品牌规范、多端适配、BrandHeader、管理端 Logo 落位、校验脚本与管理端 / 小程序实际品牌位；Token 色值不变（EVD-183）。

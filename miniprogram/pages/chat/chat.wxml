@@ -14,7 +14,7 @@
     <view class="chat-list">
       <view wx:if="{{loading}}" class="loading-tip">正在加载消息…</view>
       <view wx:elif="{{!messages.length}}" class="chat-empty">
-        <view class="empty-mark">善</view>
+        <image class="empty-mark" src="/assets/logo/zhishan-logo-mark.png" mode="aspectFit" aria-label="智善心理在线" />
         <view class="empty-title">开始一段安心的对话</view>
         <view class="empty-desc">在这里，你可以慢慢说，对方会认真听</view>
       </view>

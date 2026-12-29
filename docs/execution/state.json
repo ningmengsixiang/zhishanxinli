@@ -38,8 +38,8 @@
   },
   "blockers": [],
   "next_action": [
-    "猛爷在微信开发者工具导入 miniprogram/ 调试小程序端（EVD-181 / DCF-037）；上线前替换真实微信 AppID、wx.login 与微信支付，关闭 DEV_MOCK_PAY",
-    "持续维护；待猛爷复核 DCF-031~037"
+    "猛爷在微信开发者工具重新编译小程序查看新 Logo（EVD-181 / EVD-183）；上线前替换真实微信 AppID、wx.login 与微信支付，关闭 DEV_MOCK_PAY",
+    "持续维护；待猛爷复核 DCF-031~038"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -66,7 +66,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 182,
+  "evd_count": 183,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "acceptance_snapshot": {
@@ -1203,5 +1203,31 @@
     "mini_components": 6,
     "verify": "TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=255; SWIFT_TYPECHECK_PASS; base-web typecheck rc=0; DOC_BASELINE_PASS",
     "boundary": "五端 Token/参考组件已落盘；Android/HarmonyOS/小程序未建原生工程未编译；UI-001 冻结未改"
+  },
+  "brand_logo_v2_1": {
+    "date": "2026-12-29",
+    "evidence": "EVD-183",
+    "dcf": "DCF-038",
+    "design_system_version": "2.1.0",
+    "source": "猛爷上传 2026-12-29 官方 Logo（金色圆环 + 浅橙/深橙花瓣拥抱造型）",
+    "assets": [
+      "zhishan-logo-mark.svg",
+      "zhishan-logo-horizontal.svg",
+      "zhishan-logo-white.svg",
+      "zhishan-logo-mark.png",
+      "zhishan-logo-horizontal.png",
+      "zhishan-logo-white.png",
+      "zhishan-app-icon.png",
+      "zhishan-logo-source.png"
+    ],
+    "docs": "01-05 规范 v2.1.0 + README + assets/logo/README + design-tokens.json meta 2.1.0",
+    "html": "智善心理在线_设计系统与UI_Kit规范_v2.1.html 复发布 app_17mx1etqk2c (release 7724732721129884601 finished)",
+    "landing": [
+      "frontend/apps/base-web/public/brand + public/home + preferences.ts + Login/AdminShell/DesignPreview/PddWalkthrough",
+      "miniprogram/assets/logo + pages/login|about|chat|mine",
+      "backend ResourcesConfig /static/brand/** + SecurityConfig 放行 + static/brand/zhishan-logo.png"
+    ],
+    "verify": "DESIGN_SYSTEM_VERIFY_PASS checks=278; TOKEN_CONSISTENCY_PASS diff=0; base-web typecheck rc=0; SecurityConfigTest PASS; DOC_BASELINE_PASS; Playwright HTML/admin 0 console error; static logo HTTP 200",
+    "boundary": "未改冻结文档/Token 色值/接口字段/固定错误码/数据库；小程序未在开发者工具真实编译；iOS/Android/HarmonyOS 仅规范与资产落位"
   }
 }

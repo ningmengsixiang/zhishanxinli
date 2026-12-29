@@ -57,7 +57,7 @@
 
     <block wx:else>
       <view class="brand-card">
-        <view class="brand-logo">善</view>
+        <image class="brand-logo" src="/assets/logo/zhishan-logo-mark.png" mode="aspectFit" aria-label="智善心理在线" />
         <view class="brand-name">{{about.brandName || '智善心理在线'}}</view>
         <view class="brand-version">{{about.versionNumber || 'V1.0'}} · 专业、温暖、可信赖</view>
         <view class="brand-intro">{{about.brandIntro || '智善心理在线提供心理咨询、在线倾听、情绪自测、心理百科等一站式心理健康服务，连接专业咨询师与每一位需要陪伴的人。'}}</view>

@@ -14,18 +14,10 @@
 }
 
 .brand-mark {
-  width: 120rpx;
-  height: 120rpx;
-  border-radius: 36rpx;
-  background: linear-gradient(145deg, #FF9A55, #FF7A2C);
-  box-shadow: 0 16rpx 36rpx rgba(255, 136, 61, 0.32);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-  font-size: 58rpx;
-  font-weight: 800;
-  letter-spacing: 2rpx;
+  width: 132rpx;
+  height: 132rpx;
+  display: block;
+  flex: none;
 }
 
 .brand-name {

@@ -1,6 +1,6 @@
 <view class="login-page">
   <view class="hero">
-    <view class="brand-mark">善</view>
+    <image class="brand-mark" src="/assets/logo/zhishan-logo-mark.png" mode="aspectFit" aria-label="智善心理在线" />
     <view class="brand-name">智善心理在线</view>
     <view class="brand-slogan">专业、温暖、可信赖的心理陪伴</view>
   </view>

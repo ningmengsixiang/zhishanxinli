@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Verify Zhishan design system v2.0 completeness across docs, assets, tokens and 5 native platforms.
+"""Verify Zhishan design system v2.1 completeness across docs, assets, logos, tokens and 5 native platforms.
 
 Checks:
 1. design-tokens.json has all v2 top-level categories and AC-001 baseline colors/spacing/radius.
-2. Five spec documents exist and reference v2.0.0.
-3. Logo (3) and 16 required icons exist as SVG.
+2. Five spec documents exist and reference v2.1.0.
+3. Official new Logo assets (3 SVG + PNG exports + app icon) and 16 required icons exist and match the 2026-12-29 brand mark; admin / mini program copies exist.
 4. iOS/Android/HarmonyOS/MiniProgram/Web each expose the extended token groups & reference components.
 5. MiniProgram contains 6 native custom components (json/wxml/wxss/js).
 6. Web admin CSS imports tokens and contains no raw hex colors.
@@ -46,7 +46,7 @@ for key in [
     "shadow", "motion", "opacity", "zIndex", "size", "icon", "breakpoint",
 ]:
     check(key in tokens, f"tokens missing top-level key: {key}")
-check(tokens.get("meta", {}).get("version") == "2.0.0", "tokens meta.version must be 2.0.0")
+check(tokens.get("meta", {}).get("version") == "2.1.0", "tokens meta.version must be 2.1.0")
 
 docs = [
     "01_品牌与视觉设计系统（Brand_Design_System）.md",
@@ -59,11 +59,50 @@ for d in docs:
     p = DS / d
     t = read(p)
     check(bool(t), f"missing design doc: {d}")
-    check("2.0.0" in t, f"design doc not on v2.0.0: {d}")
+    check("2.1.0" in t, f"design doc not on v2.1.0: {d}")
 
 logos = ["zhishan-logo-mark.svg", "zhishan-logo-horizontal.svg", "zhishan-logo-white.svg"]
 for l in logos:
     check((DS / "assets" / "logo" / l).exists(), f"missing logo asset: {l}")
+logo_dir = DS / "assets" / "logo"
+mark_svg = read(logo_dir / "zhishan-logo-mark.svg")
+white_svg = read(logo_dir / "zhishan-logo-white.svg")
+horizontal_svg = read(logo_dir / "zhishan-logo-horizontal.svg")
+for c in ("#E3B64A", "#EA9460", "#E3782E"):
+    check(c in mark_svg, f"new official mark svg missing brand color {c}")
+check("zsWingLeft" not in mark_svg and "ellipse" not in mark_svg, "mark svg still contains legacy double-wing logo geometry")
+check('fill="#FFFFFF"' in white_svg and "zsWingLeft" not in white_svg, "white logo svg is not the new monochrome mark")
+check("智善心理在线" in horizontal_svg and "用专业与温暖，守护每一份情绪" in horizontal_svg, "horizontal logo svg missing wordmark / slogan")
+check("zsWingLeft" not in horizontal_svg, "horizontal logo svg still contains legacy mark")
+
+def png_size(path: Path):
+    if not path.exists() or path.stat().st_size < 24:
+        return None
+    data = path.read_bytes()[:24]
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+
+png_expect = {
+    "zhishan-logo-mark.png": (1024, 1024),
+    "zhishan-logo-horizontal.png": (1400, 440),
+    "zhishan-logo-white.png": (1024, 1024),
+    "zhishan-app-icon.png": (1024, 1024),
+    "zhishan-logo-source.png": (796, 652),
+}
+for name, size in png_expect.items():
+    check(png_size(logo_dir / name) == size, f"logo PNG missing or wrong size: {name} expected {size}")
+
+# Brand logo landing copies (Web admin + MiniProgram)
+for name in ("zhishan-logo-mark.svg", "zhishan-logo-horizontal.svg", "zhishan-logo-white.svg",
+             "zhishan-logo-mark.png", "zhishan-logo-horizontal.png", "zhishan-logo-white.png",
+             "zhishan-app-icon.png"):
+    check((ROOT / "frontend/apps/base-web/public/brand" / name).exists(), f"Web brand asset missing: {name}")
+check((ROOT / "frontend/apps/base-web/public/home/logo.png").read_bytes() == (logo_dir / "zhishan-logo-mark.png").read_bytes(),
+      "Web template /home/logo.png not replaced by official mark")
+for name in ("zhishan-logo-mark.png", "zhishan-logo-horizontal.png", "zhishan-logo-white.png"):
+    check((ROOT / "miniprogram/assets/logo" / name).read_bytes() == (logo_dir / name).read_bytes(),
+          f"MiniProgram brand logo missing or stale: {name}")
 
 icons = [
     "home", "message", "chat-heart", "calendar", "user", "search", "back", "phone",

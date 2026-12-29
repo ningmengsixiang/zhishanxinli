@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-29
 changelog:
+  - 1.1.0 | 2026-12-29 | 官方 Logo 更新与品牌设计体系 v2.1.0：新花形拥抱标 + PNG/App 图标/源图归档、5 份规范升版、HTML 总览复发布、管理端/小程序/后端静态资源落地；EVD-183、DCF-038
   - 1.1.0 | 2026-12-29 | 品牌设计体系与多端原生 UI Kit v2.0：5 份规范/Tokens v2.0/Logo+16 图标/五端原生参考组件/Web Token 化/admin 去硬编码；EVD-180、DCF-036
   - 1.1.0 | 2026-12-29 | M11-TK062 运营后台 15 模块完整业务页面接入真实 `/admin/*` 接口：TUR-03 清零，E2E 56 项断言/24 截图通过（EVD-179、DCF-035）
   - 1.1.0 | 2026-12-28 | M11-TK057~061 文档族基线与 CI 校验、四端 Token 同步、运营后台智善橙主题与 ui-kit 适配、PDD 页面走查与七状态、图灵标准合规审计（EVD-174~178）
@@ -49,6 +50,17 @@ changelog:
 - 边界：未改冻结文档（UI-001 仍为冻结索引，需 CR 才能升版）；未创建原生客户端工程，Android/HarmonyOS/小程序仅参考实现；管理端全量 E2E 待下轮回归重跑。
 
 # handoff.md · 交接
+
+## 最新状态（2026-12-29 · 官方 Logo 更新 · 设计系统 v2.1.0 · EVD-183 / DCF-038）
+
+- 猛爷上传官方清晰 Logo（金色圆环 + 浅橙 / 深橙花瓣拥抱造型），要求更新品牌设计体系、全部相关文档与标准及实际落地。
+- **资产**：`智善心理在线_设计系统与UI_Kit规范/assets/logo/` 已替换 3 版 SVG（mark / horizontal / white），新增 1024 Mark、1400×440 横版、1024 反白、1024 App 图标（暖底 `#FFF7F1`）、源图归档与 `README.md`；三色 `#E3B64A` / `#EA9460` / `#E3782E` 与 Token 完全一致，未改任何色值。
+- **文档与标准**：01–05 规范升 **v2.1.0**（01 Logo 章节重写；02 §6.6 多端 Logo 适配；03 §4.8 BrandHeader；04 §3.1 后台 Logo 落位；05 资产门禁 / 证据 / 版本记录）；新增目录 `README.md`；`design-tokens.json` meta 2.1.0；`verify-design-system.py` 升级为 v2.1.0 并校验新 Logo 指纹、PNG 尺寸、管理端 / 小程序拷贝（checks=278）。
+- **HTML 总览**：改名 `智善心理在线_设计系统与UI_Kit规范_v2.1.html`，全部内嵌 Logo 已换新并已复发布到原应用 `app_17mx1etqk2c`（release `7724732721129884601` finished）；用户原打开页面刷新即可看到 v2.1。
+- **各端落地**：管理端 `public/brand/` 全套资产 + `public/home/logo*.png` 替换 + `preferences.ts` 指向官方 SVG；`Login.vue` / `AdminShell.vue` / `DesignPreview.vue` / `PddWalkthrough.vue` 均改用官方 Logo（不再用文字“善”）；小程序 `assets/logo/` + `pages/login` / `about` / `chat` 空态改用官方 Logo，`mine` 字符图标改“关”；后端新增 `/static/brand/**` 静态映射 + 匿名 GET 放行，`zhishan-logo.png` 可访问（HTTP 200）。
+- **验证（EVD-183）**：`DESIGN_SYSTEM_VERIFY_PASS: checks=278`；`TOKEN_CONSISTENCY_PASS: diff=0`；`pnpm -F base-web typecheck` rc=0；`SecurityConfigTest` PASS；`DOC_BASELINE_PASS`；Playwright 验证 HTML / 管理端登录 / 工作台 / 设计验收 / PDD 走查 Logo 加载成功且 0 console error；证据 `docs/99-assets/evidence/EVD-183/`。
+- **待猛爷**：在微信开发者工具重新编译小程序（查看登录 / 关于 / 聊天空态新 Logo）；上线前仍按 EVD-181 替换真实 AppID / `wx.login` / 微信支付并关闭 `DEV_MOCK_PAY`；DCF-031~038 待复核。
+- **服务**：后端 8080（重启后已加载 `/static/brand/**`）、管理端 Vite 5778、MySQL 3307、Redis 6380 在线；微信开发者工具未由 CLI 接管。
 
 ## 最新状态（2026-12-29 · 小程序登录修复 · EVD-182）
 

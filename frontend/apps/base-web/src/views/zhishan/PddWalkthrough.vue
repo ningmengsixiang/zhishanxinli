@@ -90,7 +90,7 @@ const header = computed(
           <span class="pdd-capsule" aria-label="小程序胶囊">••• ⊙</span>
         </div>
         <div class="pdd-phone-head">
-          <span class="pdd-logo">善</span>
+          <img class="pdd-logo" alt="智善心理在线" src="/brand/zhishan-logo-mark.svg" />
           <div>
             <strong>智善心理</strong>
             <p>让每一份情绪被看见</p>
@@ -161,7 +161,7 @@ const header = computed(
       <div v-else class="pdd-admin">
         <aside class="pdd-side">
           <div class="pdd-side-brand">
-            <span class="pdd-logo">善</span><strong>智善心理在线</strong>
+            <img class="pdd-logo" alt="智善心理在线" src="/brand/zhishan-logo-mark.svg" /><strong>智善心理在线</strong>
           </div>
           <p class="pdd-side-group">运营管理</p>
           <div class="pdd-side-item active">工作台</div>
@@ -392,15 +392,11 @@ const header = computed(
 }
 
 .pdd-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  flex: none;
   width: 34px;
   height: 34px;
-  font-weight: 700;
-  color: var(--zs-color-bg-page);
-  background: var(--zs-color-brand-primary);
-  border-radius: var(--zs-radius-sm);
+  object-fit: contain;
 }
 
 .pdd-search {

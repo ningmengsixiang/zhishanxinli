@@ -70,14 +70,7 @@
 .empty-mark {
   width: 112rpx;
   height: 112rpx;
-  border-radius: 34rpx;
-  background: linear-gradient(145deg, #FFB175, #FF883D);
-  color: #FFFFFF;
-  font-size: 48rpx;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 }
 
 .empty-title {

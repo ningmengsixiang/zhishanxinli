@@ -1,6 +1,6 @@
 # 智善心理在线 — 多端差异化适配规范（Cross-Platform Spec）
 
-> **文档版本**：v2.0.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS / Android / HarmonyOS / 微信（支付宝）小程序 / 运营管理端 Web
+> **文档版本**：v2.1.0 ｜ **更新日期**：2026-12-29 ｜ **适用端**：iOS / Android / HarmonyOS / 微信（支付宝）小程序 / 运营管理端 Web
 >
 > 本规范定义各端**原生 UI Kit 基线 + 品牌设计体系**的落地方案。原则：**原生交互遵循平台系统规范，视觉语言遵循品牌 Token，组件命名遵循 `ZS` 体系**。
 
@@ -16,7 +16,7 @@
 | 微信 / 支付宝小程序 | 原生 WXML + WXSS + TypeScript/JavaScript（不使用 uni-app/Taro） | 微信小程序设计指南与 WeUI 交互规范：自定义导航栏避让胶囊、`tabBar` 原生配置、`scroll-view`、`safe-area-inset-bottom` | 引入 `zhishan-tokens.wxss`，使用 `components/zs-*` 原生自定义组件 |
 | 运营管理端 Web | Vue 3 + TypeScript + Ant Design Vue + vxe-table（图灵标准） | 图灵后台规范：白底内容区、无页面标题、操作条左对齐、`base-modal-sm/md/lg`、`base-form-grid-1/2/3/4`、主表 vxe-table、`BaseStatusTag` | 以 `zhishan-tokens.css` 作为 CSS 变量层，映射 AntD theme token 与 admin-ui.css；禁止直接使用图灵紫 |
 
-> **明确边界**：当前仓库只存在运营管理端完整业务代码；iOS / Android / HarmonyOS / 小程序客户端工程尚未创建，本设计系统提供**可直接拷入原生工程的 Token 与参考 UI Kit 组件代码**，不冒充已在真机运行的业务页面。
+> **明确边界**：当前仓库已有运营管理端完整业务代码与微信小程序原生原型（`miniprogram/`）；iOS / Android / HarmonyOS 原生工程尚未创建，本设计系统提供**可直接拷入原生工程的 Token 与参考 UI Kit 组件代码**，不冒充已在真机运行的业务页面。
 
 ---
 
@@ -119,6 +119,22 @@
 - 主表统一 `vxe-table`；弹窗统一 `base-modal-sm/md/lg`；表单网格 `base-form-grid-1/2/3/4`；状态标签统一 `BaseStatusTag` + 品牌语义色。
 
 ---
+
+### 6.6 品牌 Logo 与资产适配（v2.1.0 官方新 Logo）
+
+统一资产源：`智善心理在线_设计系统与UI_Kit规范/assets/logo/`。所有端禁止用文字“善”或旧版双翼图形作为 Logo 占位。
+
+| 端 | 推荐资产 | 工程落位 | 规格与说明 |
+| --- | --- | --- | --- |
+| iOS SwiftUI | `zhishan-logo-mark.png` 导出 @1x/@2x/@3x 或 PDF 矢量 | `Assets.xcassets/BrandLogo.imageset`、`AppIcon.appiconset` | 登录页 / 关于页图形标 36–44pt；导航栏 24–28pt；AppIcon 用 `zhishan-app-icon.png` 1024×1024 |
+| Android Compose | `zhishan-logo-mark.png` 导出 drawable-mdpi~xxxhdpi 或 VectorDrawable | `res/drawable/`、`res/mipmap-anydpi-v26/` | 使用 `painterResource(R.drawable.ic_zhishan_logo)` + `Image`；深色底用 white 版 |
+| HarmonyOS ArkUI | `zhishan-logo-mark.png` / `svg` 放 `resources/base/media/` | `media/zhishan_logo`、`media/zhishan_logo_white` | `Image($r('app.media.zhishan_logo'))`；`objectFit(ImageFit.Contain)` |
+| 微信小程序 | `zhishan-logo-mark.png`（透明底）、`zhishan-logo-horizontal.png` | `miniprogram/assets/logo/` | `<image mode="aspectFit">`；登录页 120rpx 图形标，关于页 128rpx 图形标 / 横版组合 |
+| Web 运营管理端 | `zhishan-logo-mark.svg`（彩色 / 反白）、`zhishan-logo-horizontal.png` | `frontend/apps/base-web/public/brand/`、`public/home/` | 侧边栏 36px 图形标 + 平台名；登录页深色 / 品牌橙背景用反白版；`/home/logo.png` 同步替换为官方图形标 |
+
+- **尺寸**：SVG 优先；位图按 2x/3x 导出，容器使用同一比例（1:1 图形标，横版 700:220）并 `aspectFit / ContentScale.Fit`，不得拉伸。
+- **背景**：浅底用彩色 mark；品牌橙、深色背景用 `zhishan-logo-white`；不要在 Logo 后加圆角色块或投影底板。
+- **登录 / 关于 / 品牌区**：统一采用“官方图形标 + 品牌名（+ Slogan）”结构，见 `03_前端UI_Kit组件库规范` §4.8 `BrandHeader`。
 
 ## 7. 平台能力与交互注意
 

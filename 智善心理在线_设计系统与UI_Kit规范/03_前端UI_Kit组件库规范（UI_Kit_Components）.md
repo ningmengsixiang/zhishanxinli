@@ -1,6 +1,6 @@
 # 智善心理在线 — 前端 UI Kit 组件库规范
 
-> **文档版本**：v2.0.0 ｜ **更新日期**：2026-12-29
+> **文档版本**：v2.1.0 ｜ **更新日期**：2026-12-29
 >
 > 本规范定义品牌设计体系在 **iOS SwiftUI / Android Compose / HarmonyOS ArkUI / 微信小程序原生 / 运营管理端 Web** 五类端的组件清单、变体、状态、尺寸与验收标准。原则：**原生组件承担系统交互与无障碍，品牌 UI Kit 负责视觉与业务语义，不允许绕开原生控件自造系统级交互。**
 
@@ -164,6 +164,14 @@
 - 会话结束只读态：隐藏输入栏，显示「服务已结束，仅可查看记录」；内容安全拦截/危机卡片使用独立系统消息样式，不混入普通气泡。
 
 ---
+
+### 4.8 BrandHeader 品牌头部（P0，v2.1.0 更新官方 Logo）
+
+- **结构**：官方 Logo 图形标 + 品牌名“智善心理在线” + 可选 Slogan“用专业与温暖，守护每一份情绪”；横版组合用于登录 / 关于 / 物料场景。
+- **资产**：浅底用 `assets/logo/zhishan-logo-mark.svg` / `.png` 或 `zhishan-logo-horizontal.svg`；深色 / 品牌橙底用 `zhishan-logo-white.svg`。
+- **尺寸**：小程序登录页图形标 `120rpx × 120rpx`、关于页 `128rpx × 128rpx`；App 页面品牌栏 `24–36pt`；Web 后台侧边栏 `36px × 36px`、登录页品牌区 `44px × 44px`；Logo 容器保持 `1:1`，`aspectFit / ContentScale.Fit`。
+- **禁止**：用文字“善”、纯色方块、旧版双翼图形或模板默认 Logo 替代；禁止拉伸、加投影、描边、叠加渐变。
+- **参考实现**：小程序 `pages/login`、`pages/about`；Web 管理端 `Login.vue`、`AdminShell.vue`、`DesignPreview.vue`、`PddWalkthrough.vue`。
 
 ## 5. 表单、筛选与弹窗规范
 

@@ -1,6 +1,6 @@
 # 智善心理在线 · 微信小程序端（原生）
 
-本目录是「智善心理在线」用户端微信小程序，使用**微信小程序原生语言**（WXML / WXSS / JS / JSON）开发，未使用 uni-app、Taro 等跨端框架。视觉与组件遵循仓库根目录 `智善心理在线_设计系统与UI_Kit规范/`（设计系统 v2.0，主色 `#FF883D`，750rpx 基准，6 个官方 `zs-*` 组件），业务接口对接本地后端真实 API（API-001 为唯一事实源）。
+本目录是「智善心理在线」用户端微信小程序，使用**微信小程序原生语言**（WXML / WXSS / JS / JSON）开发，未使用 uni-app、Taro 等跨端框架。视觉与组件遵循仓库根目录 `智善心理在线_设计系统与UI_Kit规范/`（设计系统 v2.1.0，官方新 Logo，主色 `#FF883D`，750rpx 基准，6 个官方 `zs-*` 组件），业务接口对接本地后端真实 API（API-001 为唯一事实源）。
 
 ## 一、怎么跑起来（微信开发者工具）
 
@@ -48,6 +48,7 @@
 - `utils/auth.js`：登录态存取；`utils/format.js`：价格/时间/状态/首字头像/占位 CDN 过滤工具。
 - `utils/dev-pay.js`：本地模拟支付签名与回调（纯 JS SHA-256/HMAC，已与 Python `hmac` 对照一致）。
 - `components/zs-*`：来自设计系统的 6 个官方组件（button/card/price/search-bar/state-view/tag）。
+- `assets/logo/`：官方新 Logo 资产（`zhishan-logo-mark.png` / `zhishan-logo-horizontal.png` / `zhishan-logo-white.png`），登录页、关于页、聊天空态统一使用官方图形标，不再使用文字“善”占位。
 - `styles/zhishan-tokens.wxss`：官方 Token；`styles/safe-area.wxss`：安全区适配；`app.wxss`：公共样式工具类。
 - `assets/tabbar/*.png`：10 个 81×81 TabBar 图标（普通 `#8A8A8A` / 选中 `#FF883D`）。
 
