@@ -8,6 +8,7 @@ frozen_at: 2026-12-17
 owner: 项目负责人
 updated_at: 2026-12-29
 changelog:
+  - 1.1.0 | 2026-12-29 | 品牌设计体系与多端原生 UI Kit v2.0：5 份规范/Tokens v2.0/Logo+16 图标/五端原生参考组件/Web Token 化/admin 去硬编码；EVD-180、DCF-036
   - 1.1.0 | 2026-12-29 | M11-TK062 运营后台 15 模块完整业务页面接入真实 `/admin/*` 接口：TUR-03 清零，E2E 56 项断言/24 截图通过（EVD-179、DCF-035）
   - 1.1.0 | 2026-12-28 | M11-TK057~061 文档族基线与 CI 校验、四端 Token 同步、运营后台智善橙主题与 ui-kit 适配、PDD 页面走查与七状态、图灵标准合规审计（EVD-174~178）
   - 1.1.0 | 2026-12-28 | M11-TK056 意见反馈与关于我们（PRD 5.16 / TC-099：反馈提交/投诉建议、反馈记录与进度、关于我们与帮助入口、V19 联系人字段；EVD-173）
@@ -39,6 +40,14 @@ changelog:
   - 0.2.0 | 2026-12-17 | 第二轮：仓库接入；G3 字段级契约 / 数据清单 / PII / 迁移；WBS 闭合；api_id 回填；CI
   - 0.1.0 | 2026-12-17 | 建立执行日志文件
 ---
+
+## 最新快照（2026-12-29 · 设计系统与多端原生 UI Kit v2.0 · EVD-180）
+
+- 状态：设计体系 v2.0.0 完成并校验通过；`tokens_and_code/design-tokens.json` 新增 stateColor/typography/fontFamily/shadow/motion/opacity/zIndex/size/icon/breakpoint，保留原 color/spacing/radius 兼容；无障碍主色 `#BD5514`。
+- 文档 5 份（01/02/03 升 v2.0.0，新建 04 运营管理端 UI Kit、05 设计系统治理与验收）；资产 Logo 3 + 图标 16；五端：SwiftUI 扩展（typecheck PASS）、Android 主题+组件、HarmonyOS Token+组件、微信小程序 Token+6 原生组件（24 文件）、Web 全量 CSS 变量 + `admin-ui.css` 引入 Token 且 0 硬编码 hex。
+- 校验：`verify-tokens.py` diff=0；`verify-design-system.py` checks=255 PASS；base-web typecheck rc=0；`/zhishan-admin/login` HTTP 200；`DOC_BASELINE_PASS`。证据 `docs/99-assets/evidence/EVD-180/`；任务卡 `docs/execution/task-design-system-v2.md`；DCF-036。
+- 边界：未改冻结文档（UI-001 仍为冻结索引，需 CR 才能升版）；未创建原生客户端工程，Android/HarmonyOS/小程序仅参考实现；管理端全量 E2E 待下轮回归重跑。
+
 # handoff.md · 交接
 
 ## 当前状态（2026-12-29 · M11-TK062 运营后台完整业务页面接入完成 / TUR-03 清零）

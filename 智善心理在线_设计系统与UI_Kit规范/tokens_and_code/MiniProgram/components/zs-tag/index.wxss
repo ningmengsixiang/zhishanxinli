@@ -1,0 +1,8 @@
+.zs-tag { display: inline-flex; align-items: center; padding: 4rpx 14rpx; font-size: var(--zs-font-caption); line-height: var(--zs-line-caption); border-radius: var(--zs-radius-pill); }
+.zs-tag-specialty { background: #fff; color: var(--zs-brand-primary); border: 1rpx solid var(--zs-brand-tint-border); }
+.zs-tag-verified { background: var(--zs-brand-tint-bg); color: var(--zs-brand-primary); border: 1rpx solid var(--zs-brand-tint-border); border-radius: var(--zs-radius-xs); }
+.zs-tag-signature { background: var(--zs-state-info-bg); color: var(--zs-semantic-info); border: 1rpx solid var(--zs-semantic-info); }
+.zs-tag-success { background: var(--zs-state-success-bg); color: var(--zs-semantic-success); }
+.zs-tag-warning { background: var(--zs-state-warning-bg); color: var(--zs-semantic-warning); }
+.zs-tag-danger { background: var(--zs-state-error-bg); color: var(--zs-semantic-price); }
+.zs-tag-info { background: var(--zs-state-info-bg); color: var(--zs-semantic-info); }

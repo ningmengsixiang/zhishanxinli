@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 179,
+    "EVD": 180,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -65,7 +65,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 179,
+  "evd_count": 180,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "acceptance_snapshot": {
@@ -778,7 +778,7 @@
       "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
     ]
   },
-  "current_step": "M11-TK062 完成；PR #22 CI 全绿（02d0e68：TK-062 + SecurityPerfIT 日志捕获自检确定性修复）；待猛爷复核 DCF-031~035",
+  "current_step": "设计系统与多端原生 UI Kit v2.0 完成（EVD-180 / DCF-036）；PR #22 CI 全绿（02d0e68）；待猛爷复核 DCF-031~036",
   "done_steps": [
     "M11-TK045-catalog-content",
     "M11-TK046-orders-refunds-dispatch",
@@ -1190,5 +1190,17 @@
     "dcf": "DCF-035",
     "artifact": "zhishan-admin.ts / views/zhishan/admin/* / zhishan-admin-e2e.mjs / EVD-179",
     "detail": "15 modules real /admin/* APIs; E2E 56 checks PASS, 24 screenshots, pageErrors=0; TUR-03 cleared; verify:turing views=66 modals=45 vxe=26 grid=20 tokenDiff=0"
+  },
+  "design_system_v2": {
+    "date": "2026-12-29",
+    "evidence": "EVD-180",
+    "dcf": "DCF-036",
+    "tokens_version": "2.0.0",
+    "docs": 5,
+    "logos": 3,
+    "icons": 16,
+    "mini_components": 6,
+    "verify": "TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=255; SWIFT_TYPECHECK_PASS; base-web typecheck rc=0; DOC_BASELINE_PASS",
+    "boundary": "五端 Token/参考组件已落盘；Android/HarmonyOS/小程序未建原生工程未编译；UI-001 冻结未改"
   }
 }

@@ -1,0 +1,1 @@
+<view class="zs-price"><text class="zs-price-symbol">¥</text><text class="zs-price-amount">{{amount}}</text><text wx:if="{{suffix}}" class="zs-price-suffix">{{suffix}}</text></view>

@@ -1,105 +1,216 @@
 # 智善心理在线 — 前端 UI Kit 组件库规范
 
-> 本规范梳理「智善心理在线」全部核心 UI 组件，涵盖设计稿尺寸、交互状态、Token 绑定及 SwiftUI / 小程序 / HarmonyOS / Android 四端映射。
+> **文档版本**：v2.0.0 ｜ **更新日期**：2026-12-29
+>
+> 本规范定义品牌设计体系在 **iOS SwiftUI / Android Compose / HarmonyOS ArkUI / 微信小程序原生 / 运营管理端 Web** 五类端的组件清单、变体、状态、尺寸与验收标准。原则：**原生组件承担系统交互与无障碍，品牌 UI Kit 负责视觉与业务语义，不允许绕开原生控件自造系统级交互。**
 
 ---
 
-## 1. 导航与标签栏（Navigation & TabBar）
+## 1. 组件命名与代码落位
 
-### 1.1 页面顶部导航栏（`ZSNavBar`）
-- **高度**：内容区 `44pt`（`88rpx`）+ 状态栏高度（或小程序胶囊区高度）。
-- **三种变体**：
-  1. **首页品牌栏**：左侧品牌 Logo（`24×24pt`）+「智善心理在线」（`18pt` Semibold `#1E1F23`），小程序右侧留空避让胶囊。
-  2. **标准二级页导航**：左侧返回箭头（`20×20pt`，`#1E1F23`），居中页面标题（`17pt` Semibold），右侧可选操作（如「...」更多或文字按钮）。
-  3. **透明渐变吸顶栏**：初始背景透明，页面上滑超过 `44pt` 后平滑过渡为 `#FFFFFF`（透明度 `0 → 1`）。
+| 端 | 命名规范 | 参考实现位置 |
+| --- | --- | --- |
+| iOS SwiftUI | `ZS*`（如 `ZSPrimaryButton`） | `tokens_and_code/SwiftUI/ZhishanUIKit.swift` |
+| Android Compose | `Zs*` / `Zs*Button()` | `tokens_and_code/Android/ZhishanTheme.kt` + `ZhishanComponents.kt` |
+| HarmonyOS ArkUI | `Zs*` struct | `tokens_and_code/HarmonyOS/ZhishanTokens.ets` + `ZhishanComponents.ets` |
+| 小程序原生 | `<zs-*>` 自定义组件 + `zs-*` 样式类 | `tokens_and_code/MiniProgram/zhishan-tokens.wxss` + `components/zs-*` |
+| Web 后台 | `Base*`（图灵）+ `admin-*` 业务类 | `frontend/packages/@base/ui-kit` + `views/zhishan/admin/admin-ui.css` |
 
-### 1.2 底部标签栏（`ZSTabBar`）
-- **高度**：`50pt`（`100rpx`）+ 底部安全区高度；顶部分割线 `0.5pt` `#EEEEEE`，背景 `#FFFFFF`。
-- **结构**：
-  - 用户端 5 项：`首页`、`倾诉`、`咨询`、`消息`、`我的`
-  - 咨询师端 4 项：`工作台`、`消息`、`日程`、`我的`
-- **状态**：
-  - 未选中：线性图标 `24×24pt` `#666666` + 文字 `10pt` `#666666`
-  - 选中：橙色填充图标 `24×24pt` `#FF883D` + 文字 `10pt` Medium `#FF883D`
-- **未读徽标（`ZSBadge`）**：
-  - 纯红点：`8×8pt` `#FF3444`（如「服务通知」右上角）
-  - 数字徽标：高度 `16pt`，最小宽 `16pt`，圆角 `8pt`，背景 `#FF3444`，文字 `10pt` 白色（如 `1`、`99+`）。
+**组件分层**：`foundation（Token）→ primitives（Button/Tag/Icon/Text）→ composites（Card/Form/Modal/Table）→ business（CounselorCard/OrderCard/Workbench）`。业务页面只使用 primitives/composites/business，不直接写色值。
 
 ---
 
-## 2. 按钮体系（Buttons）
+## 2. 全端组件清单与优先级
 
-| 组件名 | 样式特征 | 尺寸规范 | 典型场景 |
-| :--- | :--- | :--- | :--- |
-| **主行动按钮 (`ZSPrimaryButton`)** | 胶囊圆角，填充 `#FF883D`，白字 `16pt` Semibold；禁用态透明度 `0.45` | 高度 `46pt`（`92rpx`），全宽左右边距 `16pt` | 本机号码一键登录、下一题、确认提现 |
-| **次级描边按钮 (`ZSOutlineButton`)** | 胶囊圆角，白底 `#FFFFFF`，描边 `1pt` `#FF883D`，橙字 `16pt` Medium | 高度 `46pt`（`92rpx`） | 心理测评「上一题」 |
-| **双拼底部操作栏 (`ZSSplitActionBar`)** | 左右拼接胶囊：左 `#2B2B2B`（占 38% 宽），右 `#FF883D`（占 62% 宽），高度 `44pt` | 整体圆角 `22pt`，左侧常搭配「关注Ta」图标按钮 | 咨询师详情页「先聊聊 + 立即预约咨询」 |
-| **深色小胶囊 (`ZSDarkPillButton`)** | 填充 `#2B2B2B`，白字 `13pt` Medium，圆角 `16pt` | 高度 `32pt`，左右内边距 `16pt` | 选择服务主题页「去预约」 |
-| **圆型语音/电话钮 (`ZSCircleActionButton`)** | 直径 `32pt` 圆形；在线为 `#FF883D`（电话图标），忙碌为 `#FF3444`（声波图标） | `32×32pt` | 倾诉排解列表卡片右下角 |
-| **幽灵小按钮 (`ZSGhostSmallButton`)** | 描边 `1pt` `#E5E5E5`，黑字 `13pt`，圆角 `16pt` | 高度 `30pt`，左右内边距 `14pt` | 钱包页「提现」按钮 |
+| # | 组件 | 用户端 | 咨询师端 | 小程序 | 运营后台 | 优先级 | 参考实现 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Button 按钮（主/描边/深色/幽灵/胶囊/圆形/文字） | ✓ | ✓ | ✓ | ✓ | P0 | 五端 |
+| 2 | Icon 图标 + IconButton | ✓ | ✓ | ✓ | ✓ | P0 | `assets/icons` |
+| 3 | Text / 字体样式 | ✓ | ✓ | ✓ | ✓ | P0 | 五端 Token |
+| 4 | NavBar 顶部导航栏 | ✓ | ✓ | ✓ | — | P0 | iOS/Android/Harmony/小程序 |
+| 5 | TabBar 底部标签栏 | ✓ | ✓ | ✓（原生） | — | P0 | iOS/Android/Harmony/小程序 |
+| 6 | Tag / Badge 标签与徽标 | ✓ | ✓ | ✓ | ✓ | P0 | 五端 |
+| 7 | Card 卡片容器 | ✓ | ✓ | ✓ | ✓ | P0 | 五端 |
+| 8 | PriceText 价格 | ✓ | ✓ | ✓ | ✓ | P0 | 五端 |
+| 9 | SearchBar 搜索栏 | ✓ | ✓ | ✓ | ✓ | P0 | iOS/Android/Harmony/小程序/后台筛选 |
+| 10 | Input / Textarea / FormItem | ✓ | ✓ | ✓ | ✓ | P0 | 原生 + AntD Form |
+| 11 | Switch / Checkbox / Radio | ✓ | ✓（工作状态） | ✓ | ✓ | P0 | 原生控件 |
+| 12 | Picker / DateTimePicker | ✓ | ✓ | ✓ | ✓ | P0 | 原生控件 |
+| 13 | StatusView 七状态容器 | ✓ | ✓ | ✓ | ✓ | P0 | 五端 |
+| 14 | Skeleton 骨架屏 | ✓ | ✓ | ✓ | ✓ | P0 | 五端 |
+| 15 | Toast / Dialog / ActionSheet | ✓ | ✓ | ✓ | ✓ | P0 | 平台原生 + 封装 |
+| 16 | Tabs / Segmented | ✓ | ✓ | ✓ | ✓ | P0 | 原生 + AntD |
+| 17 | ListRow / Cell 列表项 | ✓ | ✓ | ✓ | — | P1 | 原生 |
+| 18 | Avatar 头像 + 状态角标 | ✓ | ✓ | ✓ | ✓ | P1 | 五端 |
+| 19 | ProgressBar 进度条 | ✓ | ✓ | ✓ | ✓ | P1 | 测评/任务/上传 |
+| 20 | CounselorCard 咨询师横卡 | ✓ | — | ✓ | — | P0 | iOS/小程序规范 |
+| 21 | ListenerCard 倾诉师横卡 | ✓ | — | ✓ | — | P0 | iOS/小程序规范 |
+| 22 | GuaranteeBar 交易保障条 | ✓ | — | ✓ | — | P1 | 详情页 |
+| 23 | TestOptionRow 测评选项 | ✓ | — | ✓ | — | P0 | iOS/Android/小程序 |
+| 24 | OrderCard 订单卡片 | ✓ | ✓ | ✓ | ✓ | P0 | 前台移动 + 后台表格 |
+| 25 | ScheduleItem / 周历条 | — | ✓ | — | — | P1 | 咨询师端 |
+| 26 | WorkbenchStatusCard 工作状态卡 | — | ✓ | — | — | P1 | 咨询师端 |
+| 27 | ChatBubble / MessageComposer | ✓ | ✓ | ✓ | — | P0 | IM 会话 |
+| 28 | Uploader 上传（图片/凭证） | ✓ | ✓ | ✓ | ✓ | P1 | 原生 + AntD Upload |
+| 29 | Table / Pagination / FilterBar | — | — | — | ✓ | P0 | vxe-table + AntD |
+| 30 | FormModal / DetailModal | — | — | — | ✓ | P0 | `AdminFormModal/AdminDetailModal` |
+| 31 | KpiCard / ChartCard | — | — | — | ✓ | P1 | 工作台/数据看板 |
+| 32 | AuditTimeline / DiffView | — | — | — | ✓ | P1 | 审计/调阅 |
+| 33 | PermissionGate 无权限态 | ✓ | ✓ | ✓ | ✓ | P0 | 五端 |
 
----
-
-## 3. 标签与状态徽章（Tags & Status Badges）
-
-1. **资质认证标签**：淡橙底 `#FFF7F1`，描边 `0.5pt` `#FAB484`（或浅灰底 `#F5F5F5` 描边 `#E0E0E0`），圆角 `4pt`，文字 `11pt` `#FF883D` / `#666666`（如 `2024年审通过`、`2023年审`）。
-2. **擅长领域标签**：胶囊圆角 `12pt`，白底描边 `0.5pt` `#FAB484`，文字 `11pt` `#FF883D`，内边距 `8pt × 3pt`（如 `成长创伤`、`情感困惑`、`情绪焦虑`）。
-3. **个人签名标签**：浅蓝底 `#EBF4FF`，描边 `0.5pt` `#4A90E2`，胶囊圆角，文字 `11pt` `#4A90E2`（如 `成为你自己的那道光`）。
-4. **头像角标**：
-   - 在线/忙碌角标：头像左上角，`4pt` 偏移，深半透明黑底 `rgba(0,0,0,0.45)` 或暖橙底 `#FF883D`，白字 `10pt`（如 `在线`、`忙碌中`）。
-   - 最快可约角标：头像底部通栏拼接胶囊，左 `#FF883D`「今天17点」，右 `#2B2B2B`「可约」。
-
----
-
-## 4. 核心业务卡片（Business Cards）
-
-### 4.1 咨询师推荐横卡（`ZSCounselorCard`）
-- **容器**：纯白 `#FFFFFF`，圆角 `12pt`，内边距 `12pt`，卡片间距 `10pt`。
-- **左图右文结构**：
-  - 左侧：圆角 `8pt` 肖像图（`104×132pt`），底部叠加「今天17点 | 可约」双色条。
-  - 右侧（`12pt` 间距）：
-    - Row 1：姓名（`16pt` Semibold `#1E1F23`）+ 年审标签
-    - Row 2：资质摘要（`12pt` `#666666`，单行省略）
-    - Row 3：数据指标（`3219h经验 | 1183条口碑 | 11年从业`，`12pt` `#333333`）
-    - Row 4：3 个擅长领域胶囊标签（`space.xs` 间距）
-    - Row 5（底端对齐）：左定位icon+城市（`11pt` `#999999`），右价格 `¥200起`（`¥` 与 `200` 为 `18pt` Bold `#FF3444`，`起` 为 `11pt`）。
-
-### 4.2 倾诉师推荐横卡（`ZSListenerCard`）
-- 左侧圆角头像（`100×124pt`）+ 左上角「在线 / 忙碌中」标签。
-- 右侧：姓名 + 蓝色个人签名标签 → 橙色数据行（`100%响应率 | 1183服务人次 | 4.9评分`）→ 个人简介两行省略 → 底部左价格 `50元/25分钟`（`#FF3444`）+ 右圆形行动按钮。
-
-### 4.3 咨询师详情页核心信息卡
-- **交易保障条**：`#FFF7F1` 底色，顶部大圆角 `16pt` 向上覆盖头图底部 `16pt`，内含品牌小图标 +「交易保障」+ 4 项橙色权益词。
-- **服务经验 4 列数据卡**：白底圆角 `12pt` + `1pt` `#EEEEEE` 描边，左上角深色斜切标签「服务经验」，内部 4 列等宽数字（`20pt` Bold `#1E1F23`）+ 副标题（`11pt` `#999999`），底部分割线下方展示最快可约时间与地点。
-
-### 4.4 咨询师工作台卡片组
-- **工作状态总控卡**：白底圆角 `12pt`，三行开关（咨询 / 倾诉 / 派单），右侧绿色 `Switch`（`#34C759`）。
-- **3 列数据看板卡**（咨询数据 / 今日预计收益）：浅蓝/浅橙标题小圆标 + 3 列等宽指标。
-- **快捷入口网格**：3 列圆角白卡（`待付款`、`待咨询`、`待评价` 等），上方 `40×40pt` 浅色圆形底 + 线性彩色图标。
+> 标记 P0 的组件必须在原生工程建项时首批实现；P1 可在对应业务模块开发前补齐。运营后台专项规范见 `04_运营管理端UI_Kit规范（Web_Admin_UI_Kit）.md`。
 
 ---
 
-## 5. 表单、测评与弹窗控件
+## 3. 基础组件规格
 
-1. **搜索栏（`ZSSearchBar`）**：高度 `36pt`（`72rpx`），圆角 `18pt`，背景 `#FFFFFF`（首页渐变区）或 `#F7F7F7`（白底页面），左侧放大镜图标 `16pt` `#999999`，占位文字 `14pt` `#999999`。
-2. **心理测评答题卡（`ZSTestQuestionCard`）**：
-   - 顶部进度条：左 `21/96`（`21` 为 `#FF883D`），右 `33%`（`#FF883D`），下方 `6pt` 高胶囊进度条（渐变 `#FFB040` → `#FF883D`，轨道 `#F0F0F0`）。
-   - 选项列表：胶囊圆角 `26pt`，高度 `52pt`，左右内边距 `20pt`。
-     - 未选中：描边 `1pt` `#EEEEEE`，白底，左侧 `18pt` 空心灰圈。
-     - 选中：描边 `1pt` `#FAB484`，浅橙底 `#FFF7F1`，左侧 `18pt` `#FF883D` 实心对勾圆。
-3. **筛选吸顶与下拉面板**：排序栏（综合排序 / 性别年龄 / 擅长方向）高 `44pt`，展开后弹出白色圆角底部容器（`border-bottom-left/right-radius: 16pt`），内部流式胶囊标签（选中态 `#FF883D` 填充白字，未选中 `#F5F5F5` 黑字），底部黑色半透明遮罩 `rgba(0,0,0,0.45)`。
-4. **日程周历与时间轴**：周日历条选中日为 `36×36pt` `#FF883D` 圆形高亮（含农历日期）；下方按「上午 / 下午 / 晚上」分组，右侧为浅灰 `#F7F7F7` 圆角 `12pt` 日程卡（含时间段、主题、来访者昵称及右侧「视频 / 当面」白底小标签）。
+### 3.1 Button 按钮体系
+
+| 变体 | 高度 | 圆角 | 背景 | 文字 | 使用场景 |
+| --- | --- | --- | --- | --- | --- |
+| Primary | 46pt / 92rpx | pill | `brand.primary`（默认）或 `primaryAccessible`（AA 模式） | 白色 16pt Semibold | 登录、提交、预约、支付 |
+| Outline | 46pt / 92rpx | pill | 白底 + 1pt `brand.primary` 描边 | `brand.primary` 16pt Medium | 上一题、次行动 |
+| Dark | 32–44pt | pill | `bg.darkAction` | 白色 13–15pt Medium | 先聊聊、去预约 |
+| SplitActionBar | 44pt | 顶部圆角 22pt | 左 38% `darkAction` + 右 62% `brand.primary` | 白色 | 咨询师详情底部双拼 |
+| Ghost/Small | 30pt | pill | 白底 + 1pt `border.card` | `text.primary` 13pt | 钱包提现、小操作 |
+| Circle Icon | 32pt | 圆形 | 在线 `brand.primary` / 忙碌 `semantic.priceRed` | 白色图标 | 倾诉列表电话/声波 |
+| Text/Link | ≥44pt 触控区 | — | 透明 | `semantic.info` 14pt | 协议、查看全部、跳过 |
+
+**状态**：default / pressed（`brand.primaryPressed` 或 92% 透明度）/ disabled（`opacity.disabled 0.45` 或 `disabledBg + disabledText`）/ loading（内置 spinner，文案保留，禁止重复点击）/ focus（`shadow.focus`）。
+**规则**：同一屏最多 1 个 Primary；按钮文字不换行（≤8 个汉字），超出改用短文案；加载中保持按钮宽度不变。
+
+### 3.2 Tag / Badge 标签与徽标
+
+- **资质年审**：`brand.tintBg` 底 + `brand.tintBorder` 0.5pt 描边 + `brand.primary` 11pt，圆角 4pt。
+- **擅长领域**：白底 + `brand.tintBorder` 描边 + `brand.primary` 11pt，胶囊圆角，内边距 `8pt × 3pt`。
+- **个人签名**：`stateColor.infoBg` 底 + `semantic.info` 描边/文字，胶囊圆角。
+- **状态标签**：成功/警告/错误/信息分别用语义色 + 对应浅底；必须带文字，不只用颜色。
+- **徽标**：红点 8×8pt；数字徽标高 16pt、最小宽 16pt、胶囊、`semantic.priceRed` 底白字 10pt（`99+` 截断）。
+
+### 3.3 StatusView 七状态容器（所有端统一）
+
+| 状态 | 视觉 | 文案 | 主操作 |
+| --- | --- | --- | --- |
+| loading | 骨架屏 3 行或轻量 spinner | 「正在加载内容…」 | 无 |
+| empty | 品牌线性图标 + 说明 | 「暂无内容」 | 「刷新」或业务引导 |
+| error | 警告图标 + 原因 | 「加载失败，请检查网络后重试」 | 「重新加载」 |
+| forbidden | 锁图标 | 「暂无权限查看该内容」 | 「返回首页」 |
+| submitting | 按钮 loading + 表单禁用 | 「提交中…」 | 防重复点击 |
+| success | 成功图标 + 结果摘要 | 「操作成功」 | 「查看结果」/「完成」 |
+| readonly | 去操作入口 + 只读说明 | 「当前为只读状态」 | 返回 |
+
+- 所有列表页/详情页必须覆盖 loading、empty、error、forbidden（按角色）、readonly（如适用）；提交动作覆盖 submitting/success/error。
+- 骨架屏使用 `stateColor.skeleton` / `skeletonHighlight`，禁止用整屏转圈阻塞 >300ms。
+
+### 3.4 SearchBar 搜索栏
+
+- 高 36pt / 72rpx；胶囊圆角 18pt；首页渐变区用白底，白底页面用 `bg.input #F7F7F7`。
+- 左侧 16pt 放大镜图标 `text.tertiary`，占位文字 14pt `text.tertiary`；有输入时右侧清空按钮 16pt，点击区 ≥44pt。
+- 后台筛选搜索使用 AntD Input.Search/vxe 表单，高 32px。
+
+### 3.5 TestOptionRow 测评选项
+
+- 高 52pt；胶囊圆角 26pt；左右内边距 20pt；未选中白底 + `border.card` 1pt + 空心灰圈；选中 `brand.tintBg` + `brand.tintBorder` 1pt + 品牌橙实心对勾。
+- 点击整行响应；选中/未选中必须同时有颜色 + 图标变化；支持读屏播报选中状态。
+
+### 3.6 PriceText 价格
+
+- `¥` 与数字：18pt Bold `semantic.priceRed`，等宽数字；后缀「起」11pt `semantic.priceRed`。
+- 列表页/详情页/订单页统一使用；金额为 0 显示「免费」而非 `¥0`；负号与货币符号不分离换行。
+
+### 3.7 Toast / Dialog / ActionSheet
+
+- **Toast**：轻提示 2 秒自动消失，不承载需要用户决策的信息；成功/失败/普通三种语义色。
+- **Dialog**：标题 + 说明 + 左取消/右主操作；危险操作（冻结、下架、删除）主按钮用 `semantic.priceRed` 或危险语义，文案明确后果。
+- **ActionSheet**：底部弹层，顶部圆角 16pt，遮罩 `overlay 45%`，项高 52pt，取消按钮独立分组。
 
 ---
 
-## 6. 四端组件命名对照表
+## 4. 业务组件规格
 
-| 规范组件 | SwiftUI (iOS) | 小程序 (WX/Alipay) | HarmonyOS (ArkUI) | Android (Compose) |
-| :--- | :--- | :--- | :--- | :--- |
-| 顶部导航栏 | `ZSNavBar` | `<zs-nav-bar>` | `ZsNavBar` | `ZsNavBar()` |
-| 主行动按钮 | `ZSPrimaryButton` | `<zs-button type="primary">` | `ZsPrimaryButton` | `ZsPrimaryButton()` |
-| 咨询师横卡 | `ZSCounselorCard` | `<zs-counselor-card>` | `ZsCounselorCard` | `ZsCounselorCard()` |
-| 倾诉师横卡 | `ZSListenerCard` | `<zs-listener-card>` | `ZsListenerCard` | `ZsListenerCard()` |
-| 领域标签 | `ZSTagView` | `<zs-tag>` | `ZsTag` | `ZsTag()` |
-| 测评选项项 | `ZSTestOptionRow` | `<zs-test-option>` | `ZsTestOptionRow` | `ZsTestOptionRow()` |
-| 交易保障条 | `ZSGuaranteeBar` | `<zs-guarantee-bar>` | `ZsGuaranteeBar` | `ZsGuaranteeBar()` |
+### 4.1 ZSCounselorCard 咨询师推荐横卡
+
+- 容器：白底、圆角 12pt、内边距 12pt、卡片间距 10pt；左侧 104×132pt 圆角 8pt 肖像，底部「今天17点 | 可约」双色条。
+- 右侧 5 行：姓名 16pt Semibold + 年审标签 → 资质摘要 12pt `text.secondary` → 数据指标 12pt `text.body`（3219h经验 | 1183条口碑 | 11年从业）→ 最多 3 个擅长标签 → 定位城市 11pt `text.tertiary` + 价格 `¥200起`。
+- 点击整卡进入详情；卡片内按钮（如有）阻止冒泡。
+
+### 4.2 ZSListenerCard 倾诉师推荐横卡
+
+- 左头像 100×124pt 圆角 8pt，左上角「在线/忙碌中」角标（在线 `brand.primary`，忙碌 `semantic.priceRed` 或深半透明底）。
+- 右侧：姓名 16pt + 蓝色签名标签 → 橙色数据行 `100%响应率 | 1183服务人次 | 4.9评分` → 简介两行省略 → 底部价格 `50元/25分钟` + 右侧 32pt 圆形行动钮。
+
+### 4.3 GuaranteeBar 交易保障条
+
+- `brand.tintBg` 底、顶部圆角 16pt（向上覆盖头图 16pt）、内边距 16pt；品牌小图标 +「交易保障」+ 4 项权益词（橙色 12pt）；只读不可点击。
+
+### 4.4 咨询师详情核心信息卡
+
+- 服务经验 4 列数据卡：白底圆角 12pt + 1pt `border.card`；左上深色斜切标签「服务经验」；4 列等宽数字 20pt Bold + 副标题 11pt `text.tertiary`；底部展示最快可约时间与地点。
+
+### 4.5 咨询师工作台卡片组
+
+- 工作状态总控卡：白底圆角 12pt，三行开关（咨询/倾诉/派单），右侧绿色 `Switch #34C759`；切换失败回滚并 Toast 提示。
+- 3 列数据看板：浅蓝/浅橙标题小圆标 + 3 列等宽指标（20pt 数字 + 11pt 副标题）。
+- 快捷入口网格：3 列圆角白卡，上方 40×40pt 浅色圆底 + 线性彩色图标。
+
+### 4.6 OrderCard 订单卡片
+
+- 头部：订单号（等宽） + 状态标签（`BaseStatusTag` 语义）；中部：服务封面/咨询师头像 + 标题 + 时间 + 金额；底部：操作按钮（主/次各一）。
+- 状态映射：待支付/待咨询/进行中/已完成/已取消/退款中/已退款；不使用颜色单独表达。
+
+### 4.7 ChatBubble 与 MessageComposer
+
+- 气泡最大宽度 72%；己方 `brand.primary`（AA 模式用 `primaryAccessible`）白字，对方白底 `text.primary`；圆角 16pt，连续消息仅首条显示时间。
+- 会话结束只读态：隐藏输入栏，显示「服务已结束，仅可查看记录」；内容安全拦截/危机卡片使用独立系统消息样式，不混入普通气泡。
+
+---
+
+## 5. 表单、筛选与弹窗规范
+
+- **Input / Textarea**：高 44pt（后台 32px），圆角 8pt；默认 `bg.input`，聚焦 `brand.tintBorder` 描边 + `shadow.focus`；错误 `semantic.priceRed` 描边 + 下方 12pt 错误文案。
+- **FormItem**：标签 14pt `text.body`；必填星号 `semantic.priceRed`；错误文案紧贴输入框下方；提交时滚动到首个错误字段。
+- **Picker / DateTimePicker**：使用平台原生 picker（iOS Wheel/Calendar、Android Material DatePicker、HarmonyOS DatePicker、小程序 `<picker>`）；确认按钮固定底部安全区。
+- **ActionSheet 筛选**：排序栏高 44pt；展开底部圆角容器 16pt + 45% 遮罩；流式胶囊标签选中 `brand.primary` 白字、未选中 `#F5F5F5` 黑字。
+- **日程周历**：选中日 36×36pt 品牌橙圆形；按上午/下午/晚上分组；日程卡 `bg.input` 圆角 12pt，右侧白底小标签「视频/当面」。
+
+---
+
+## 6. 运营后台组件（摘要）
+
+> 后台详细规范（布局、AntD/vxe token 映射、15 模块页面结构）见 `04_运营管理端UI_Kit规范（Web_Admin_UI_Kit）.md`。
+
+- **BaseStatusTag**：统一状态语义色（positive/success、warning/attention、risk/error、info、neutral、special），必须带文字；业务页面不直接写死颜色。
+- **BasePage / BaseListPage / BaseSearchTablePage / BaseCardPage**：图灵页面容器与模板，已封装在 `@base/ui-kit`。
+- **AdminFormModal / AdminDetailModal**：统一 `sm/md/lg` 弹窗；表单 `base-form-grid-1/2/3/4`；详情只读展示，底部操作按权限显示。
+- **Table / FilterBar / Pagination**：vxe-table 主表 + 查询区；表格空态/加载态/错误态复用七状态口径；操作列固定右侧。
+- **KpiCard / ChartCard**：指标数字等宽；图表使用 `stateColor.chart1–chart6`，不只靠颜色区分系列（需有标签/图例）。
+- **PermissionGate**：无权限统一展示无权限态（不显示操作按钮），对应后台 403/404 口径。
+
+---
+
+## 7. 多端组件映射表（核心 P0）
+
+| 规范组件 | iOS SwiftUI | Android Compose | HarmonyOS ArkUI | 小程序原生 | Web 后台 |
+| --- | --- | --- | --- | --- | --- |
+| 按钮 | `ZSPrimaryButton / ZSOutlineButton / ZSSplitActionBar` | `ZsPrimaryButton / ZsOutlineButton / ZsSplitActionBar` | `ZsButton` | `<zs-button type="primary|outline|dark">` | `BaseStatusTag` 同级 AntD `<Button>` + `admin-*` |
+| 标签 | `ZSTagView` | `ZsTag` | `ZsTag` | `<zs-tag type="specialty|verified|signature|status">` | `BaseStatusTag` |
+| 卡片 | `.zsCard()` / `ZSCardModifier` | `ZsCard` | `ZsCard` | `<zs-card>` | `BaseCardPage` / `.admin-card` |
+| 价格 | `ZSPriceText` | `ZsPriceText` | `ZsPriceText` | `<zs-price>` | `.admin-money` + `tabular-nums` |
+| 搜索 | `ZSSearchBar` | `ZsSearchBar` | `ZsSearchBar` | `<zs-search-bar>` | AntD Input.Search / vxe 查询区 |
+| 状态容器 | `ZSStatusView` | `ZsStatusView` | `ZsStatusView` | `<zs-state-view>` | 空态/异常页组件 |
+| 导航栏 | `ZSNavBar` | `ZsTopBar` | `ZsNavBar` | `zs-nav-bar`（胶囊避让） | 后台顶栏/面包屑 |
+| 标签栏 | `ZSTabBar` | `ZsBottomBar` | `ZsTabBar` | `app.json` 原生 `tabBar` | 侧边菜单 |
+| 测评选项 | `ZSTestOptionRow` | `ZsTestOptionRow` | `ZsTestOptionRow` | `<zs-test-option>`（P1） | — |
+| 咨询师卡 | `ZSCounselorCard` | `ZsCounselorCard` | `ZsCounselorCard` | `<zs-counselor-card>`（P1） | 后台表格行 |
+| 倾诉师卡 | `ZSListenerCard` | `ZsListenerCard` | `ZsListenerCard` | `<zs-listener-card>`（P1） | — |
+
+---
+
+## 8. 组件完成定义（DoD）
+
+1. **Token 化**：颜色、字号、间距、圆角、阴影全部来自 Token，无魔法值。
+2. **状态齐全**：default / pressed / disabled / loading / focus / error（表单类）全部实现；业务容器覆盖七状态。
+3. **原生语义**：使用平台原生按钮/输入/导航/弹层语义，保留系统返回、键盘、读屏、权限行为。
+4. **无障碍**：触控目标达标、对比度达标、读屏标签、键盘焦点、1.3 倍字体不截断。
+5. **多端一致**：同一组件在 iOS/Android/HarmonyOS/小程序/后台的命名、尺寸、颜色和文案一致（平台差异仅在规范允许范围）。
+6. **可验收**：有对应预览/测试证据（截图或组件预览页），并在组件清单登记状态。

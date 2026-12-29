@@ -1,0 +1,7 @@
+.zs-state { display: flex; flex-direction: column; align-items: center; gap: var(--zs-space-md); padding: var(--zs-space-xxl); text-align: center; }
+.zs-state-line { height: 32rpx; border-radius: 16rpx; }
+.zs-state-icon { font-size: 64rpx; color: var(--zs-text-tertiary); }
+.zs-state-title { font-size: var(--zs-font-h3); font-weight: 600; color: var(--zs-text-primary); }
+.zs-state-message { font-size: var(--zs-font-body); color: var(--zs-text-secondary); }
+.zs-state-action { height: 88rpx; padding: 0 var(--zs-space-lg); font-size: var(--zs-font-body); color: var(--zs-brand-primary); background: transparent; }
+.zs-state-action::after { border: none; }

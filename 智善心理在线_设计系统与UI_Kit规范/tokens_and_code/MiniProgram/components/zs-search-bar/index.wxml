@@ -1,0 +1,5 @@
+<view class="zs-search-bar">
+  <icon type="search" size="28" color="#999999"></icon>
+  <input class="zs-search-input" value="{{value}}" placeholder="{{placeholder}}" placeholder-class="zs-search-placeholder" confirm-type="search" bindinput="onInput" bindconfirm="onConfirm" />
+  <view wx:if="{{value}}" class="zs-search-clear" bindtap="onClear" aria-label="清空搜索">×</view>
+</view>

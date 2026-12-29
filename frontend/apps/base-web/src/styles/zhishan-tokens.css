@@ -1,5 +1,6 @@
-/* AUTO-GENERATED from design-tokens.json — 颜色来自原始 token，勿手改 */
+/* AUTO-GENERATED from design-tokens.json v2.0.0 — 请改 Token 源后重新生成，勿手改 */
 :root {
+  /* color */
   --zs-color-brand-primary: #ff883d;
   --zs-color-brand-primary-pressed: #e6732b;
   --zs-color-brand-primary-deep: #e3782e;
@@ -9,17 +10,17 @@
   --zs-color-brand-tint-border: #fab484;
   --zs-color-bg-brand-gradient-start: #ffe3ce;
   --zs-color-bg-brand-gradient-mid: #ffefe4;
-  --zs-color-bg-page: #fff;
+  --zs-color-bg-page: #ffffff;
   --zs-color-bg-page-muted: #fafafa;
-  --zs-color-bg-card: #fff;
+  --zs-color-bg-card: #ffffff;
   --zs-color-bg-input: #f7f7f7;
   --zs-color-bg-dark-action: #2b2b2b;
   --zs-color-text-primary: #1e1f23;
-  --zs-color-text-body: #333;
-  --zs-color-text-secondary: #666;
-  --zs-color-text-tertiary: #999;
+  --zs-color-text-body: #333333;
+  --zs-color-text-secondary: #666666;
+  --zs-color-text-tertiary: #999999;
   --zs-color-border-divider: #f0f0f0;
-  --zs-color-border-card: #eee;
+  --zs-color-border-card: #eeeeee;
   --zs-color-semantic-price-red: #ff3444;
   --zs-color-semantic-success: #34c759;
   --zs-color-semantic-info: #4a90e2;
@@ -32,19 +33,112 @@
   --zs-color-bento-hotline-end: #ffc36b;
   --zs-color-bento-wiki-start: #52a6ff;
   --zs-color-bento-wiki-end: #8ac5ff;
-  --zs-space-xs: 4pt;
-  --zs-space-sm: 8pt;
-  --zs-space-md: 12pt;
-  --zs-space-lg: 16pt;
-  --zs-space-xl: 20pt;
-  --zs-space-xxl: 24pt;
-  --zs-radius-xs: 4pt;
-  --zs-radius-sm: 8pt;
-  --zs-radius-md: 12pt;
-  --zs-radius-lg: 16pt;
-  --zs-radius-pill: 9999pt;
-  --zs-font-title: 1.25rem;
-  --zs-font-h2: 1rem;
-  --zs-font-body: 0.875rem;
-  --zs-font-caption: 0.75rem;
+
+  /* stateColor */
+  --zs-state-focus-ring: #ff883d;
+  --zs-state-primary-accessible: #bd5514;
+  --zs-state-hover-bg: #fff7f1;
+  --zs-state-pressed-bg: #ffefe4;
+  --zs-state-selected-bg: #fff7f1;
+  --zs-state-disabled-bg: #f0f0f0;
+  --zs-state-disabled-text: #b3b3b3;
+  --zs-state-skeleton: #f0f0f0;
+  --zs-state-skeleton-highlight: #f7f7f7;
+  --zs-state-info-bg: #ebf4ff;
+  --zs-state-success-bg: #eaf9ee;
+  --zs-state-warning-bg: #fff5e8;
+  --zs-state-error-bg: #ffecee;
+  --zs-state-overlay: rgba(0, 0, 0, 0.45);
+  --zs-state-chart1: #ff883d;
+  --zs-state-chart2: #4a90e2;
+  --zs-state-chart3: #34c759;
+  --zs-state-chart4: #e3b64a;
+  --zs-state-chart5: #7c6dff;
+  --zs-state-chart6: #ff6eb4;
+
+  /* spacing / radius */
+  --zs-space-xs: 4px;
+  --zs-space-sm: 8px;
+  --zs-space-md: 12px;
+  --zs-space-lg: 16px;
+  --zs-space-xl: 20px;
+  --zs-space-xxl: 24px;
+  --zs-radius-xs: 4px;
+  --zs-radius-sm: 8px;
+  --zs-radius-md: 12px;
+  --zs-radius-lg: 16px;
+  --zs-radius-pill: 9999px;
+
+  /* typography */
+  --zs-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --zs-font-display: 26px;
+  --zs-font-h1: 20px;
+  --zs-font-h2: 18px;
+  --zs-font-h3: 16px;
+  --zs-font-body: 14px;
+  --zs-font-sub: 12px;
+  --zs-font-caption: 11px;
+  --zs-font-price: 18px;
+  --zs-line-display: 34px;
+  --zs-line-h1: 28px;
+  --zs-line-h2: 25px;
+  --zs-line-h3: 22px;
+  --zs-line-body: 20px;
+  --zs-line-sub: 17px;
+  --zs-line-caption: 14px;
+  --zs-line-price: 24px;
+  --zs-font-weight-regular: 400;
+  --zs-font-weight-medium: 500;
+  --zs-font-weight-semibold: 600;
+  --zs-font-weight-bold: 700;
+
+  /* legacy aliases for DesignPreview */
+  --zs-font-title: var(--zs-font-h1);
+  --zs-font-caption-legacy: var(--zs-font-caption);
+
+  /* shadow */
+  --zs-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+  --zs-shadow-floating: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  --zs-shadow-modal: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --zs-shadow-focus: 0 0 0 3px rgba(255, 136, 61, 0.35);
+
+  /* motion */
+  --zs-motion-duration-fast: 120ms;
+  --zs-motion-duration-base: 200ms;
+  --zs-motion-duration-slow: 300ms;
+  --zs-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --zs-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* opacity / z-index */
+  --zs-opacity-disabled: 0.45;
+  --zs-opacity-pressed: 0.12;
+  --zs-opacity-backdrop: 0.45;
+  --zs-opacity-watermark: 0.08;
+  --zs-z-base: 0;
+  --zs-z-sticky: 10;
+  --zs-z-header: 20;
+  --zs-z-tabbar: 30;
+  --zs-z-overlay: 100;
+  --zs-z-modal: 200;
+  --zs-z-toast: 300;
+
+  /* size / icon / breakpoint */
+  --zs-size-touch-target: 44px;
+  --zs-size-control-sm: 32px;
+  --zs-size-control-md: 40px;
+  --zs-size-control-lg: 46px;
+  --zs-size-nav-bar: 44px;
+  --zs-size-tab-bar: 50px;
+  --zs-size-admin-sidebar: 224px;
+  --zs-size-admin-topbar: 56px;
+  --zs-size-content-max-width: 1440px;
+  --zs-icon-sm: 16px;
+  --zs-icon-md: 20px;
+  --zs-icon-lg: 24px;
+  --zs-icon-xl: 32px;
+  --zs-icon-stroke: 1.5px;
+  --zs-breakpoint-sm: 640px;
+  --zs-breakpoint-md: 768px;
+  --zs-breakpoint-lg: 1024px;
+  --zs-breakpoint-xl: 1280px;
 }

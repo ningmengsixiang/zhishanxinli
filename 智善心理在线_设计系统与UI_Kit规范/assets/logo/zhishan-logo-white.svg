@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="智善心理在线">
+  <ellipse cx="48" cy="20" rx="18" ry="6" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+  <path d="M48 78C39 72 20 62 18 45c-1-9 8-15 16-11 6 3 11 9 14 15V78Z" fill="#FFFFFF"/>
+  <path d="M48 78c9-6 28-16 30-33 1-9-8-15-16-11-6 3-11 9-14 15V78Z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M48 72c-7-5-13-12-13-19 0-5 4-8 8-6 2 1 4 3 5 5 1-2 3-4 5-5 4-2 8 1 8 6 0 7-6 14-13 19Z" fill="#FF883D"/>
+</svg>

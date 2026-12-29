@@ -1,6 +1,7 @@
 /**
- * 智善心理在线 — 微信/支付宝小程序原生 Design Tokens & 通用样式库
+ * 智善心理在线 — 微信/支付宝小程序原生 Design Tokens & 通用样式库 v2.0.0
  * 基准：750rpx 满屏宽（1pt = 2rpx）
+ * 唯一源：tokens_and_code/design-tokens.json
  */
 
 page {
@@ -36,6 +37,28 @@ page {
   --zs-semantic-info: #4A90E2;
   --zs-semantic-warning: #FF9F43;
 
+  /* 状态色 */
+  --zs-state-focus-ring: #FF883D;
+  --zs-state-primary-accessible: #BD5514;
+  --zs-state-hover-bg: #FFF7F1;
+  --zs-state-pressed-bg: #FFEFE4;
+  --zs-state-selected-bg: #FFF7F1;
+  --zs-state-disabled-bg: #F0F0F0;
+  --zs-state-disabled-text: #B3B3B3;
+  --zs-state-skeleton: #F0F0F0;
+  --zs-state-skeleton-highlight: #F7F7F7;
+  --zs-state-info-bg: #EBF4FF;
+  --zs-state-success-bg: #EAF9EE;
+  --zs-state-warning-bg: #FFF5E8;
+  --zs-state-error-bg: #FFECEE;
+  --zs-state-overlay: rgba(0, 0, 0, 0.45);
+  --zs-state-chart1: #FF883D;
+  --zs-state-chart2: #4A90E2;
+  --zs-state-chart3: #34C759;
+  --zs-state-chart4: #E3B64A;
+  --zs-state-chart5: #7C6DFF;
+  --zs-state-chart6: #FF6EB4;
+
   /* 圆角与间距 */
   --zs-radius-xs: 8rpx;
   --zs-radius-sm: 16rpx;
@@ -50,10 +73,64 @@ page {
   --zs-space-xl: 40rpx;
   --zs-space-xxl: 48rpx;
 
+  /* 字体 */
+  --zs-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --zs-font-display: 52rpx;
+  --zs-font-h1: 40rpx;
+  --zs-font-h2: 36rpx;
+  --zs-font-h3: 32rpx;
+  --zs-font-body: 28rpx;
+  --zs-font-sub: 24rpx;
+  --zs-font-caption: 22rpx;
+  --zs-font-price: 36rpx;
+  --zs-line-display: 68rpx;
+  --zs-line-h1: 56rpx;
+  --zs-line-h2: 50rpx;
+  --zs-line-h3: 44rpx;
+  --zs-line-body: 40rpx;
+  --zs-line-sub: 34rpx;
+  --zs-line-caption: 28rpx;
+  --zs-line-price: 48rpx;
+
+  /* 阴影与动效 */
+  --zs-shadow-card: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+  --zs-shadow-floating: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  --zs-shadow-modal: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+  --zs-motion-fast: 120ms;
+  --zs-motion-base: 200ms;
+  --zs-motion-slow: 300ms;
+  --zs-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --zs-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* 尺寸与层级 */
+  --zs-size-touch: 88rpx;
+  --zs-size-control-sm: 64rpx;
+  --zs-size-control-md: 80rpx;
+  --zs-size-control-lg: 92rpx;
+  --zs-size-nav-bar: 88rpx;
+  --zs-size-tab-bar: 100rpx;
+  --zs-z-sticky: 10;
+  --zs-z-header: 20;
+  --zs-z-tabbar: 30;
+  --zs-z-overlay: 100;
+  --zs-z-modal: 200;
+  --zs-z-toast: 300;
+
+  /* 金刚区渐变 */
+  --zs-bento-consult-start: #FF6EB4;
+  --zs-bento-consult-end: #FF9AD0;
+  --zs-bento-test-start: #7C6DFF;
+  --zs-bento-test-end: #A79BFF;
+  --zs-bento-hotline-start: #FFA238;
+  --zs-bento-hotline-end: #FFC36B;
+  --zs-bento-wiki-start: #52A6FF;
+  --zs-bento-wiki-end: #8AC5FF;
+
   background-color: var(--zs-bg-page);
   color: var(--zs-text-body);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-  font-size: 28rpx;
+  font-family: var(--zs-font-family);
+  font-size: var(--zs-font-body);
+  line-height: var(--zs-line-body);
 }
 
 /* 顶部暖桃渐变背景 */
@@ -66,7 +143,7 @@ page {
   background-color: var(--zs-bg-card);
   border-radius: var(--zs-radius-md);
   padding: var(--zs-space-lg);
-  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+  box-shadow: var(--zs-shadow-card);
 }
 
 /* 主行动胶囊按钮 */
@@ -74,15 +151,23 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 92rpx;
+  height: var(--zs-size-control-lg);
   border-radius: var(--zs-radius-pill);
   background-color: var(--zs-brand-primary);
   color: #FFFFFF;
-  font-size: 32rpx;
+  font-size: var(--zs-font-h3);
   font-weight: 600;
+  transition: background-color var(--zs-motion-fast) var(--zs-motion-easing-standard);
 }
 .zs-btn-primary:active {
   background-color: var(--zs-brand-primary-pressed);
+}
+.zs-btn-primary.is-accessible {
+  background-color: var(--zs-state-primary-accessible);
+}
+.zs-btn-primary.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 /* 次级描边按钮 */
@@ -90,12 +175,12 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 92rpx;
+  height: var(--zs-size-control-lg);
   border-radius: var(--zs-radius-pill);
   background-color: #FFFFFF;
   border: 2rpx solid var(--zs-brand-primary);
   color: var(--zs-brand-primary);
-  font-size: 32rpx;
+  font-size: var(--zs-font-h3);
   font-weight: 500;
 }
 
@@ -108,14 +193,48 @@ page {
   border: 1rpx solid var(--zs-brand-tint-border);
   background-color: #FFFFFF;
   color: var(--zs-brand-primary);
-  font-size: 22rpx;
+  font-size: var(--zs-font-caption);
+  line-height: var(--zs-line-caption);
+}
+.zs-tag-verified {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 12rpx;
+  border-radius: var(--zs-radius-xs);
+  border: 1rpx solid var(--zs-brand-tint-border);
+  background-color: var(--zs-brand-tint-bg);
+  color: var(--zs-brand-primary);
+  font-size: var(--zs-font-caption);
+}
+.zs-tag-signature {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: var(--zs-radius-pill);
+  border: 1rpx solid var(--zs-semantic-info);
+  background-color: var(--zs-state-info-bg);
+  color: var(--zs-semantic-info);
+  font-size: var(--zs-font-caption);
 }
 
 /* 价格等宽数字 */
 .zs-price-text {
   color: var(--zs-semantic-price);
+  font-size: var(--zs-font-price);
   font-weight: 700;
+  line-height: var(--zs-line-price);
   font-variant-numeric: tabular-nums;
+}
+
+/* 骨架屏 */
+.zs-skeleton {
+  background-color: var(--zs-state-skeleton);
+  border-radius: var(--zs-radius-sm);
+  animation: zs-pulse 1.2s ease-in-out infinite;
+}
+@keyframes zs-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
 /* 底部安全区适配（兼容微信与支付宝） */
@@ -124,13 +243,8 @@ page {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-page {
-  --zs-bento-consult-start: #FF6EB4;
-  --zs-bento-consult-end: #FF9AD0;
-  --zs-bento-test-start: #7C6DFF;
-  --zs-bento-test-end: #A79BFF;
-  --zs-bento-hotline-start: #FFA238;
-  --zs-bento-hotline-end: #FFC36B;
-  --zs-bento-wiki-start: #52A6FF;
-  --zs-bento-wiki-end: #8AC5FF;
+/* 全局可访问性：减弱动效 */
+@media (prefers-reduced-motion: reduce) {
+  .zs-skeleton { animation: none; }
+  .zs-btn-primary { transition: none; }
 }

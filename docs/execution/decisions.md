@@ -561,3 +561,18 @@ changelog:
 | 状态 | **按建议实施**（2026-12-29，猛爷指示以 API-001 为唯一事实源按顺序推进、全部开发完再汇报；DCF-013~035 均按建议实施）；TK-062 实施记录，待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | 运营后台 15 模块完整页面接入真实接口，E2E 56 项全 PASS、页面/未预期接口错误 0；TUR-03 清零；EVD-179；下一步 PR #22 提交推送与 CI 全绿 |
+
+
+## DCF-036 · 品牌设计体系与多端原生 UI Kit v2.0：Token 兼容扩展、无障碍主色、五端原生参考实现与冻结索引边界（2026-12-29，按建议推进）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-036 |
+| 日期 | 2026-12-29 |
+| 类型 | design-system + accessibility + native-ui-kit |
+| 发现 | ① 原设计系统 v1.0 Token 仅含 color/spacing/radius，缺状态色、typography、shadow、motion、size、icon 等；② 原 `ZhishanUIKit.swift` 有重复声明与错误色值；③ 白字 on `#FF883D` 对比度仅 2.38:1，不满足 WCAG AA；④ 运营管理端 CSS 存在大量硬编码色值且未引用 Token；⑤ 小程序端无原生组件，Android/HarmonyOS 仅有主题变量 |
+| 建议 | ① Token 保留既有 `color`(32)/`spacing`/`radius` 名称与值以兼容 `verify-tokens.py`，新增 stateColor/typography/fontFamily/shadow/motion/opacity/zIndex/size/icon/breakpoint；② 新增无障碍主色 `#BD5514`（白字 4.69:1）置于 `stateColor.primaryAccessible`，主按钮增加 `accessible` 模式；③ 补齐 5 份规范文档（新增 04 后台 UI Kit、05 治理验收）、Logo 3 件、16 图标；④ 五端按原生基线补 Token 与参考组件，小程序使用原生 WXML/WXSS/JS 自定义组件（不用 uni-app/Taro）；⑤ Web 扩展 `zhishan-tokens.css` 为 v2 全量变量（pt→px），`admin-ui.css` 引入 Token 并清零硬编码 hex；⑥ 新增 `scripts/verify-design-system.py` 强制校验文档/资产/五端 Token/小程序组件/后台去硬编码；⑦ UI-001 已冻结不改，索引以设计系统目录与 EVD-180 为准，后续 CR 再升版；⑧ Android/HarmonyOS/小程序未建工程不做真实编译，仅提供可拷入参考实现并如实记录 |
+| 影响 | 设计系统 v2.0.0；新增 2 文档、1 校验脚本、3 Logo、16 图标、小程序 6 组件 24 文件、Android/HarmonyOS 组件文件、SwiftUI 重写扩展；Web 2 个 CSS 文件调整；不改冻结文档、固定错误码/审计动作/权限点、后端接口与数据库 |
+| 状态 | **按建议实施**（2026-12-29）；待猛爷复核 |
+| 负责人 | 技术负责人 |
+| 结论 | 五端 Token diff=0、design-system checks=255 PASS、Swift typecheck PASS、base-web typecheck PASS、DOC_BASELINE_PASS；EVD-180 |

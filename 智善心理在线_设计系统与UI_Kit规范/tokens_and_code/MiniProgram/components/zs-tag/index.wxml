@@ -1,0 +1,1 @@
+<view class="zs-tag zs-tag-{{type}}">{{text}}</view>
