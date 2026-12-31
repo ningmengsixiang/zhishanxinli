@@ -1,0 +1,16 @@
+.dp-page { min-height: 100vh; background: var(--zs-bg-page-muted); padding: 24rpx 28rpx 80rpx; }
+.dp-tabs { display: flex; gap: 14rpx; margin-bottom: 22rpx; }
+.dp-tab { flex: 1; height: 68rpx; border-radius: 999rpx; background: #FFFFFF; color: var(--zs-text-secondary); font-size: 26rpx; display: flex; align-items: center; justify-content: center; }
+.dp-tab.is-active { background: #FF883D; color: #FFFFFF; font-weight: 800; }
+.dp-empty { padding: 120rpx 20rpx; text-align: center; color: var(--zs-text-secondary); font-size: 28rpx; display: flex; flex-direction: column; gap: 12rpx; }
+.dp-empty-sub { font-size: 23rpx; color: var(--zs-text-tertiary); }
+.dp-card { margin-bottom: 20rpx; padding: 28rpx; background: #FFFFFF; border-radius: 24rpx; }
+.dp-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10rpx; }
+.dp-user { font-size: 32rpx; font-weight: 800; color: var(--zs-text-primary); }
+.dp-chip { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 999rpx; background: #F0F0F0; color: #666666; }
+.dp-chip.status-ACCEPTED { background: #EAF9EE; color: #1F9D45; }
+.dp-chip.status-WAITING { background: #FFF5E8; color: #C97A1A; }
+.dp-pkg { display: block; font-size: 26rpx; font-weight: 600; color: var(--zs-brand-deep); margin-bottom: 14rpx; }
+.dp-meta-row { display: flex; justify-content: space-between; padding: 8rpx 0; font-size: 24rpx; color: var(--zs-text-secondary); }
+.dp-accept { margin-top: 20rpx; height: 82rpx; border-radius: 999rpx; background: #FF883D; color: #FFFFFF; font-weight: 800; font-size: 28rpx; display: flex; align-items: center; justify-content: center; }
+.dp-accept.is-disabled { opacity: 0.55; }

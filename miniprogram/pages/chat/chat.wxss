@@ -277,3 +277,34 @@
 .chat-send-btn.is-disabled {
   opacity: 0.6;
 }
+.chat-call-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 14rpx 24rpx;
+  background: #FFFFFF;
+  border-top: 1rpx solid #F0F0F0;
+}
+.chat-call-btn {
+  height: 68rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  background: #FFF7F1;
+  border: 2rpx solid #FF883D;
+  color: #E3782E;
+  font-size: 25rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+.chat-call-btn.is-disabled {
+  background: #F5F5F5;
+  border-color: #EEEEEE;
+  color: #B3B3B3;
+}
+.chat-call-hint {
+  flex: 1;
+  font-size: 22rpx;
+  color: #999999;
+}

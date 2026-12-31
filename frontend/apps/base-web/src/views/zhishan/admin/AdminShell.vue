@@ -58,6 +58,7 @@ const groups: { items: MenuEntry[]; label: string }[] = [
     items: [
       { label: '订单管理', path: '/orders', perm: 'ORDER_READ' },
       { label: '派单监管', path: '/dispatch', perm: 'ORDER_READ' },
+      { label: '倾听服务包', path: '/listening-packages', perm: 'ORDER_READ' },
       { label: '投诉举报与工单', path: '/tickets', perm: 'TICKET_READ' },
     ],
   },

@@ -64,4 +64,13 @@ public interface CounselorMapper {
 
     @Update("UPDATE counselor SET specialties = #{specialties} WHERE id = #{id}")
     int updateSpecialties(@Param("id") long id, @Param("specialties") String specialties);
+
+    @Update("UPDATE counselor SET service_count = CAST(COALESCE(service_count, '0') AS UNSIGNED) + 1 WHERE id = #{id}")
+    int incrementServiceCount(@Param("id") long id);
+
+    @Update("UPDATE counselor SET name = #{name}, gender = #{gender}, age_range = #{ageRange}, education = #{education}, "
+            + "city = #{city}, years_exp = #{yearsExp} WHERE id = #{id}")
+    int updateProfileBasics(@Param("id") long id, @Param("name") String name, @Param("gender") String gender,
+                            @Param("ageRange") String ageRange, @Param("education") String education,
+                            @Param("city") String city, @Param("yearsExp") String yearsExp);
 }

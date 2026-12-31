@@ -115,3 +115,15 @@
   color: #999999;
   padding: 16rpx 0;
 }
+.mine-counselor {
+  margin: 0 0 24rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #FFE3CE, #FFF7F1);
+}
+.mine-counselor-head { display: flex; flex-direction: column; gap: 6rpx; margin-bottom: 18rpx; }
+.mine-counselor-title { font-size: 32rpx; font-weight: 800; color: #1E1F23; }
+.mine-counselor-sub { font-size: 23rpx; color: #666666; }
+.mine-counselor-actions { display: flex; gap: 16rpx; }
+.mine-counselor-btn { flex: 1; height: 72rpx; border-radius: 999rpx; background: #FFFFFF; color: #E3782E; font-size: 25rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.mine-counselor-btn.is-primary { background: #FF883D; color: #FFFFFF; }

@@ -90,6 +90,11 @@ public final class CounselorAccountService {
         counselors.updateBasics(counselorId, name, avatar, bio);
     }
 
+    public void updateProfileBasics(long counselorId, String name, String gender, String ageRange, String education,
+                                    String city, String yearsExp) {
+        counselors.updateProfileBasics(counselorId, name, gender, ageRange, education, city, yearsExp);
+    }
+
     public void updateTitleTags(long counselorId, List<String> titles) {
         counselors.updateTitleTags(counselorId, CounselorRow.json(titles));
     }

@@ -100,6 +100,12 @@ const coreRoutes: RouteRecordRaw[] = [
         meta: { hideInMenu: true, hideInTab: true, title: '派单监管' },
       },
       {
+        path: 'listening-packages',
+        name: 'ZhishanAdminListeningPackages',
+        component: () => import('#/views/zhishan/admin/ListeningPackages.vue'),
+        meta: { hideInMenu: true, hideInTab: true, title: '倾听服务包' },
+      },
+      {
         path: 'tickets',
         name: 'ZhishanAdminTickets',
         component: () => import('#/views/zhishan/admin/Tickets.vue'),

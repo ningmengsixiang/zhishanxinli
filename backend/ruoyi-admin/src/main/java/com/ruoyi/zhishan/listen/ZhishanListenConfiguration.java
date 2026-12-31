@@ -22,6 +22,12 @@ import org.springframework.context.annotation.Configuration;
 public class ZhishanListenConfiguration {
 
     @Bean
+    public ListeningPackageService listeningPackageService(ListenMapper listenMapper, CounselorMapper counselorMapper,
+                                                           CounselorCertMapper certMapper) {
+        return new ListeningPackageService(listenMapper, counselorMapper, certMapper);
+    }
+
+    @Bean
     public ListeningCatalogService listeningCatalogService(ListenMapper listenMapper, CounselorCertMapper certMapper,
                                                            OrderEvaluationService evaluationService) {
         return new ListeningCatalogService(listenMapper, certMapper, evaluationService, Clock.systemUTC());

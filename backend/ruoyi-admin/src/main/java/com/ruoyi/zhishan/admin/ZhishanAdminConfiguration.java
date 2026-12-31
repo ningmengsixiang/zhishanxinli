@@ -77,6 +77,12 @@ public class ZhishanAdminConfiguration {
     }
 
     @Bean
+    public AdminListeningPackageService adminListeningPackageService(AdminService adminService,
+                                                                     com.ruoyi.zhishan.listen.mapper.ListenMapper listenMapper) {
+        return new AdminListeningPackageService(adminService, listenMapper, Clock.systemUTC());
+    }
+
+    @Bean
     public AdminCatalogService adminCatalogService(AdminService adminService, ContentService contentService,
                                                    CounselorProductService productService,
                                                    ContentMapper contentMapper, ProductMapper productMapper,

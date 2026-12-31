@@ -103,6 +103,32 @@ public interface ListenMapper {
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insertPackage(ListeningPackageRow row);
 
+    @Select("SELECT id, counselor_id, name, price_cent, duration_min, is_welfare, status FROM listening_package "
+            + "WHERE counselor_id = #{counselorId} ORDER BY CASE WHEN status = 'ON_SALE' THEN 0 ELSE 1 END, price_cent ASC, id ASC")
+    @ResultMap("listeningPackageRow")
+    List<ListeningPackageRow> listPackagesByCounselor(long counselorId);
+
+    @Update("UPDATE listening_package SET name = #{name}, price_cent = #{priceCent}, duration_min = #{durationMin}, "
+            + "is_welfare = #{isWelfare}, status = #{status} WHERE id = #{id} AND counselor_id = #{counselorId}")
+    int updatePackage(ListeningPackageRow row);
+
+    @Update("UPDATE listening_package SET status = #{status} WHERE id = #{id}")
+    int updatePackageStatus(@Param("id") long id, @Param("status") String status);
+
+    @Select("<script>SELECT p.id AS id, p.counselor_id AS counselorId, c.name AS counselorName, p.name AS name, "
+            + "p.price_cent AS priceCent, p.duration_min AS durationMin, p.is_welfare AS isWelfare, p.status AS status "
+            + "FROM listening_package p LEFT JOIN counselor c ON c.id = p.counselor_id "
+            + "<where><if test=\"kw != null\"> (p.name LIKE #{kw} OR c.name LIKE #{kw}) </if>"
+            + "<if test=\"st != null\"> AND p.status = #{st} </if></where> "
+            + "ORDER BY p.id DESC LIMIT #{limit} OFFSET #{offset}</script>")
+    List<java.util.Map<String, Object>> adminListPackages(@Param("kw") String kw, @Param("st") String st,
+                                                          @Param("offset") int offset, @Param("limit") int limit);
+
+    @Select("<script>SELECT COUNT(*) FROM listening_package p LEFT JOIN counselor c ON c.id = p.counselor_id "
+            + "<where><if test=\"kw != null\"> (p.name LIKE #{kw} OR c.name LIKE #{kw}) </if>"
+            + "<if test=\"st != null\"> AND p.status = #{st} </if></where></script>")
+    long adminCountPackages(@Param("kw") String kw, @Param("st") String st);
+
     // ------------------------------------------------------------------ dispatch_record
 
     @Insert("INSERT INTO dispatch_record (order_id, counselor_id, status, timeout_at, accepted_at, fail_reason, created_at) "

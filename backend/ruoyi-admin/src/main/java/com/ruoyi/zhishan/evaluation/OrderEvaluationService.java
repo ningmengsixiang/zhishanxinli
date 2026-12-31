@@ -16,6 +16,7 @@ import com.ruoyi.zhishan.evaluation.mapper.EvaluationMapper;
 import com.ruoyi.zhishan.order.NotificationRow;
 import com.ruoyi.zhishan.order.OrderRow;
 import com.ruoyi.zhishan.order.mapper.OrderMapper;
+import com.ruoyi.zhishan.wallet.WalletService;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -50,15 +51,22 @@ public class OrderEvaluationService {
     private final OrderMapper orders;
     private final CounselorMapper counselors;
     private final UserStore users;
+    private final WalletService walletService;
     private final int periodDays;
     private final Clock clock;
 
     public OrderEvaluationService(EvaluationMapper evaluations, OrderMapper orders, CounselorMapper counselors,
                                   UserStore users, int periodDays, Clock clock) {
+        this(evaluations, orders, counselors, users, null, periodDays, clock);
+    }
+
+    public OrderEvaluationService(EvaluationMapper evaluations, OrderMapper orders, CounselorMapper counselors,
+                                  UserStore users, WalletService walletService, int periodDays, Clock clock) {
         this.evaluations = evaluations;
         this.orders = orders;
         this.counselors = counselors;
         this.users = users;
+        this.walletService = walletService;
         this.periodDays = periodDays;
         this.clock = clock;
     }
@@ -119,6 +127,12 @@ public class OrderEvaluationService {
         Double avg = evaluations.avgRatingByCounselor(order.getCounselorId());
         if (avg != null) {
             evaluations.updateCounselorRating(order.getCounselorId(), String.format(Locale.ROOT, "%.2f", avg));
+        }
+        if (order.getCounselorId() != null) {
+            counselors.incrementServiceCount(order.getCounselorId());
+        }
+        if (walletService != null) {
+            walletService.settleOrder(orderId);
         }
         CounselorRow counselor = order.getCounselorId() == null ? null : counselors.findById(order.getCounselorId());
         if (counselor != null && counselor.getUserId() != null) {
@@ -213,6 +227,8 @@ public class OrderEvaluationService {
             if (orders.markCompleted(orderId, now) == 0) continue;
             orders.insertTransitionLog(OrderRow.TYPE_LISTENING.equals(order.getType()) ? "LISTENING_ORDER" : "CONSULT_ORDER",
                     orderId, "PENDING_EVALUATE", "COMPLETED", 0L, "SYSTEM", "EVALUATION_TIMEOUT", now);
+            if (order.getCounselorId() != null) counselors.incrementServiceCount(order.getCounselorId());
+            if (walletService != null) walletService.settleOrder(orderId);
             CounselorRow counselor = order.getCounselorId() == null ? null : counselors.findById(order.getCounselorId());
             if (counselor != null && counselor.getUserId() != null) {
                 notifyCounselor(counselor.getUserId(), "EVALUATION_TIMEOUT", "评价期已结束",

@@ -635,3 +635,16 @@ changelog:
 | 状态 | **按猛爷指令实施**（2026-12-29）；待猛爷复核 |
 | 负责人 | 技术负责人 |
 | 结论 | `verify-tokens.py` diff=0（iOS-UIKit / Android-View / HarmonyOS-ArkUI / MiniProgram-Native / WebCSS）；`verify-design-system.py` checks=517 docs=6 mini_components=26 PASS；iOS `xcodebuild` BUILD SUCCEEDED；Android `assembleDebug` BUILD SUCCESSFUL；小程序 26 组件 JS 语法 / JSON / 引用校验通过；`DOC_BASELINE` 各项 PASS；HarmonyOS 无 SDK 未编译；EVD-185 |
+
+## DCF-041 · 业务闭环补缺：倾听服务包 / 结算与定时任务 / 倾听师工作台 / 付款与通话页（2026-12-31，按猛爷指令实施）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-041 |
+| 日期 | 2026-12-31 |
+| 类型 | business-loop + miniprogram + admin + backend |
+| 发现 | EVD-187 指出：咨询师/倾听师端 0 实现；服务包无管理 API/页面；完成订单不结算；缺倾诉付款、通话页；证书渲染 `[object Object]`；serviceCount 不更新；入驻资料不回写。 |
+| 建议 | 以原生小程序双角色先打通闭环（用户端 + 倾听师工作台）；后端补服务包 API、评价完成结算与定时任务；管理端补倾听服务包监管；输出端/角色矩阵。 |
+| 影响 | `backend` 12 个文件 + 3 个新文件；`frontend` 5 个文件；`miniprogram` 6 个新页面 + mine/listener/chat/app.json；`ROLE-FUNCTION-MATRIX-001.md`；`EVD-188`。 |
+| 状态 | **按猛爷指令实施**（2026-12-31） |
+| 结论 | 990059 全链路 PASS；结算 2400 分/余额 7200 分；service_count=1；管理端上下架 PASS；后端单测 PASS。 |

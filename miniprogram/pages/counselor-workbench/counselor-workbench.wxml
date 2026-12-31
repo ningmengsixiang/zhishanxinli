@@ -1,0 +1,67 @@
+<view class="wb-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+  <block wx:else>
+    <view class="wb-hero">
+      <view class="wb-hero-top">
+        <view>
+          <text class="wb-hello">{{greeting}}</text>
+          <text class="wb-role">智善倾听师 · 工作台</text>
+        </view>
+        <view class="wb-status {{online ? 'is-online' : ''}}" bindtap="toggleOnline">
+          <text class="wb-dot"></text>
+          <text>{{online ? '在线接单中' : '离线 · 点击上线'}}</text>
+        </view>
+      </view>
+      <view class="wb-hero-stats">
+        <view class="wb-hero-stat"><text class="wb-hero-num">¥{{today.incomeText}}</text><text class="wb-hero-label">今日收入</text></view>
+        <view class="wb-hero-stat"><text class="wb-hero-num">{{todos.listeningOrders || 0}}</text><text class="wb-hero-label">倾听订单</text></view>
+        <view class="wb-hero-stat"><text class="wb-hero-num">{{today.profileVisitors || 0}}</text><text class="wb-hero-label">主页访问</text></view>
+      </view>
+      <text class="wb-hero-tip">{{cert.canReceiveDispatch ? '认证已通过，可接单履约' : '认证尚未通过，请先完成入驻认证'}}</text>
+    </view>
+
+    <view class="wb-grid">
+      <view class="wb-card" bindtap="goDispatches">
+        <text class="wb-card-icon">📋</text>
+        <text class="wb-card-title">派单记录</text>
+        <text class="wb-card-desc">查看待接单并接单履约</text>
+      </view>
+      <view class="wb-card" bindtap="goPackages">
+        <text class="wb-card-icon">🎫</text>
+        <text class="wb-card-title">服务包管理</text>
+        <text class="wb-card-desc">配置时长、价格与上下架</text>
+      </view>
+      <view class="wb-card" bindtap="goOrders">
+        <text class="wb-card-icon">💬</text>
+        <text class="wb-card-title">倾听订单</text>
+        <text class="wb-card-desc">查看进行中与已完成订单</text>
+      </view>
+      <view class="wb-card" bindtap="goApply">
+        <text class="wb-card-icon">🛡️</text>
+        <text class="wb-card-title">入驻认证</text>
+        <text class="wb-card-desc">实名 / 倾听师认证进度</text>
+      </view>
+    </view>
+
+    <view class="wb-section">
+      <text class="wb-section-title">工作指标</text>
+      <view class="wb-metrics">
+        <view wx:for="{{metrics}}" wx:key="key" class="wb-metric">
+          <text class="wb-metric-value">{{item.value}}</text>
+          <text class="wb-metric-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="wb-section">
+      <text class="wb-section-title">待办事项</text>
+      <view class="wb-todo-row"><text>待支付订单</text><text>{{todos.pendingPay || 0}}</text></view>
+      <view class="wb-todo-row"><text>待确认订单</text><text>{{todos.pendingConfirm || 0}}</text></view>
+      <view class="wb-todo-row"><text>待评价订单</text><text>{{todos.pendingEvaluate || 0}}</text></view>
+      <view class="wb-todo-row"><text>全部订单</text><text>{{todos.allOrders || 0}}</text></view>
+    </view>
+    <view class="wb-link" bindtap="goListen">查看我的倾听师主页 ›</view>
+  </block>
+</view>

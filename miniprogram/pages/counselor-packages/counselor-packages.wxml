@@ -1,0 +1,38 @@
+<view class="pk-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+  <block wx:else>
+    <view class="pk-head">
+      <view>
+        <text class="pk-title">我的服务包</text>
+        <text class="pk-sub">用户按服务包的时长与价格下单购买（{{items.length}}/{{maxPackages}}）</text>
+      </view>
+      <view class="pk-add" bindtap="openForm">+ 新建</view>
+    </view>
+
+    <view wx:if="{{!items.length}}" class="pk-empty">还没有服务包，点击右上角「新建」配置你的第一个时长与价格</view>
+
+    <view wx:for="{{items}}" wx:key="packageId" class="pk-card">
+      <view class="pk-card-main">
+        <text class="pk-name">{{item.name}}</text>
+        <text class="pk-meta">{{item.durationMin}} 分钟 · {{item.isWelfare ? '公益' : '付费'}} · {{item.statusLabel}}</text>
+      </view>
+      <view class="pk-card-right">
+        <text class="pk-price">{{item.isWelfare ? '免费' : '¥' + item.priceText}}</text>
+        <view class="pk-toggle {{item.status === 'ON_SALE' ? 'is-on' : ''}}" data-id="{{item.packageId}}" data-status="{{item.status}}" bindtap="toggleStatus">{{item.status === 'ON_SALE' ? '下架' : '上架'}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{showForm}}" class="pk-mask" bindtap="closeForm">
+    <view class="pk-sheet" catchtap="noop">
+      <text class="pk-sheet-title">新建服务包</text>
+      <view class="pk-field"><text class="pk-label">服务包名称</text><input class="pk-input" value="{{form.name}}" data-key="name" bindinput="onInput" placeholder="如：30分钟深度倾听" maxlength="40"></input></view>
+      <view class="pk-field"><text class="pk-label">时长（分钟）</text><input class="pk-input" type="number" value="{{form.durationMin}}" data-key="durationMin" bindinput="onInput" placeholder="5-240"></input></view>
+      <view class="pk-field" wx:if="{{!form.isWelfare}}"><text class="pk-label">价格（元）</text><input class="pk-input" type="digit" value="{{form.priceYuan}}" data-key="priceYuan" bindinput="onInput" placeholder="1-99999"></input></view>
+      <view class="pk-welfare" bindtap="toggleWelfare"><text>{{form.isWelfare ? '✓' : '○'}} 设为公益免费倾诉</text></view>
+      <view class="pk-submit {{submitting ? 'is-disabled' : ''}}" bindtap="createPackage">{{submitting ? '创建中…' : '创建并上架'}}</view>
+    </view>
+  </view>
+</view>

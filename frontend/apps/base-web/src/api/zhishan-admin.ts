@@ -248,6 +248,13 @@ export function listDispatchRecords(params: Record<string, unknown> = {}) {
   return adminRequest<AdminRow>(`/admin/dispatch-records${buildQuery(params)}`);
 }
 
+export function listListeningPackages(params: Record<string, unknown> = {}) {
+  return adminRequest<AdminRow>(`/admin/listening-packages${buildQuery(params)}`);
+}
+export function updateListeningPackageStatus(id: number, body: AdminRow) {
+  return adminRequest(`/admin/listening-packages/${id}/status`, { body, method: 'POST' });
+}
+
 // ------------------------------------------------------------------ 工单与会话调阅
 export function listTickets(params: Record<string, unknown> = {}) {
   return adminRequest<AdminRow>(`/admin/tickets${buildQuery(params)}`);

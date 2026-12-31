@@ -102,7 +102,7 @@ public class WalletService {
         tx.setAmountCent(income);
         tx.setBalanceAfterCent(balanceAfter);
         tx.setOrderId(orderId);
-        tx.setRemark("咨询订单-分账收入");
+        tx.setRemark("LISTENING".equals(order.getType()) ? "倾听订单-分账收入" : "咨询订单-分账收入");
         tx.setIdempotencyKey(idempotencyKey);
         tx.setCreatedAt(now);
         walletMapper.insertTransaction(tx);

@@ -68,6 +68,20 @@ public final class S3Fakes {
             row.setName(name); row.setAvatar(avatar); row.setBio(bio);
             return 1;
         }
+        @Override public int incrementServiceCount(long id) {
+            CounselorRow row = byId.get(id);
+            if (row == null) return 0;
+            row.setServiceCount(String.valueOf(Integer.parseInt(row.getServiceCount() == null || row.getServiceCount().isBlank() ? "0" : row.getServiceCount()) + 1));
+            return 1;
+        }
+        @Override public int updateProfileBasics(long id, String name, String gender, String ageRange, String education, String city, String yearsExp) {
+            CounselorRow row = byId.get(id);
+            if (row == null) return 0;
+            if (name != null) row.setName(name);
+            row.setGender(gender); row.setAgeRange(ageRange); row.setEducation(education);
+            row.setCity(city); row.setYearsExp(yearsExp);
+            return 1;
+        }
         @Override public int updateTitleTags(long id, String titleTags) {
             CounselorRow row = byId.get(id);
             if (row == null) return 0;

@@ -105,7 +105,7 @@
 
     <view class="l-bottom-space"></view>
     <view class="l-bottom-bar">
-      <view class="l-cta {{!selectedPackageId ? 'is-disabled' : ''}}" bindtap="createOrder">
+      <view class="l-cta {{!selectedPackageId ? 'is-disabled' : ''}}" bindtap="goPay">
         <text class="l-cta-icon">✆</text>
         <text>{{ctaText}}</text>
       </view>

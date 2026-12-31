@@ -42,6 +42,13 @@
     <view id="msg-bottom" class="chat-bottom-anchor"></view>
   </scroll-view>
 
+  <view class="chat-call-bar" wx:if="{{session.type === 'ORDER'}}">
+    <view class="chat-call-btn {{canCall ? '' : 'is-disabled'}}" bindtap="startCall">
+      <text>{{callType === 'VIDEO' ? '📹 视频通话' : '🎧 语音通话'}}</text>
+    </view>
+    <view class="chat-call-hint">{{canCall ? '服务进行中，可发起通话' : (session.order && session.order.serviceMode === 'TEXT' ? '图文倾诉订单' : '接单开始服务后可通话')}}</view>
+  </view>
+
   <view class="chat-input-bar">
     <view class="chat-keyboard">⌨</view>
     <view class="chat-input-wrap">

@@ -1,5 +1,6 @@
 package com.ruoyi.zhishan.counselor;
 
+import com.ruoyi.zhishan.account.AccountProfileService;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.JsonUtil;
 import com.ruoyi.zhishan.common.auth.AccessGuard;
@@ -186,6 +187,11 @@ public final class CounselorProfileService {
                 if (realName != null) {
                     accounts.updateBasics(current.id(), realName, current.avatar(), current.bio());
                 }
+                String ageRange = textOrNull(payload.get("ageRange"));
+                if (ageRange == null) ageRange = ageRangeFromBirthday(textOrNull(payload.get("birthday")));
+                accounts.updateProfileBasics(current.id(), realName != null ? realName : current.name(),
+                        textOrNull(payload.get("gender")), ageRange, textOrNull(payload.get("education")),
+                        textOrNull(payload.get("location")), textOrNull(payload.get("yearsExp")));
             }
         }
         CounselorProfileItemRow decided = copyOf(row, row.getPayload(), decision, now);
@@ -559,7 +565,7 @@ public final class CounselorProfileService {
 
     private void validatePracticeBasic(Map<String, Object> p) {
         Set<String> allowed = Set.of("realName", "gender", "birthday", "maritalStatus", "ethnicity",
-                "wechat", "email", "location");
+                "wechat", "email", "location", "education", "yearsExp", "ageRange");
         for (String key : p.keySet()) {
             if (!allowed.contains(key)) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "基本信息不支持的字段：" + key);
         }
@@ -584,6 +590,28 @@ public final class CounselorProfileService {
         }
         p.put("email", email);
         p.put("location", optText(p.get("location"), "所在地", 60));
+        p.put("education", optText(p.get("education"), "学历", 30));
+        p.put("yearsExp", optText(p.get("yearsExp"), "从业年限", 20));
+        String ageRange = optText(p.get("ageRange"), "年龄段", 20);
+        if (ageRange != null && !AccountProfileService.AGE_RANGES.contains(ageRange)) {
+            throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "年龄段取值不合法");
+        }
+        p.put("ageRange", ageRange);
+    }
+
+    private static String ageRangeFromBirthday(String birthday) {
+        if (birthday == null) return null;
+        try {
+            int age = java.time.Period.between(LocalDate.parse(birthday), LocalDate.now()).getYears();
+            if (age < 18) return "BELOW_18";
+            if (age <= 25) return "AGE_18_25";
+            if (age <= 35) return "AGE_26_35";
+            if (age <= 45) return "AGE_36_45";
+            if (age <= 55) return "AGE_46_55";
+            return "ABOVE_55";
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private void validatePracticeTitles(Map<String, Object> p) {

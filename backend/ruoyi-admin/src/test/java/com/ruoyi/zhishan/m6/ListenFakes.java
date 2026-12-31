@@ -201,6 +201,56 @@ public final class ListenFakes {
             return 1;
         }
 
+        @Override public List<ListeningPackageRow> listPackagesByCounselor(long counselorId) {
+            List<ListeningPackageRow> out = new ArrayList<>();
+            for (ListeningPackageRow p : packages.values()) {
+                if (p.getCounselorId() != null && p.getCounselorId() == counselorId) out.add(copyPkg(p));
+            }
+            out.sort(Comparator.comparing((ListeningPackageRow p) -> !ListeningPackageRow.STATUS_ON_SALE.equals(p.getStatus()))
+                    .thenComparingLong(ListeningPackageRow::priceCentValue).thenComparing(ListeningPackageRow::getId));
+            return out;
+        }
+
+        @Override public int updatePackage(ListeningPackageRow row) {
+            ListeningPackageRow cur = packages.get(row.getId());
+            if (cur == null || cur.getCounselorId() == null || !cur.getCounselorId().equals(row.getCounselorId())) return 0;
+            packages.put(row.getId(), copyPkg(row));
+            return 1;
+        }
+
+        @Override public int updatePackageStatus(long id, String status) {
+            ListeningPackageRow cur = packages.get(id);
+            if (cur == null) return 0;
+            cur.setStatus(status);
+            return 1;
+        }
+
+        @Override public List<Map<String, Object>> adminListPackages(String kw, String st, int offset, int limit) {
+            List<Map<String, Object>> all = adminFilter(kw, st);
+            int from = Math.min(offset, all.size());
+            int to = Math.min(from + limit, all.size());
+            return new ArrayList<>(all.subList(from, to));
+        }
+
+        @Override public long adminCountPackages(String kw, String st) {
+            return adminFilter(kw, st).size();
+        }
+
+        private List<Map<String, Object>> adminFilter(String kw, String st) {
+            List<Map<String, Object>> all = new ArrayList<>();
+            for (ListeningPackageRow p : packages.values()) {
+                if (st != null && !st.equals(p.getStatus())) continue;
+                if (kw != null && (p.getName() == null || !p.getName().contains(kw.replace("%", "")))) continue;
+                Map<String, Object> m = new HashMap<>();
+                m.put("id", p.getId()); m.put("counselorId", p.getCounselorId()); m.put("name", p.getName());
+                m.put("priceCent", p.priceCentValue()); m.put("durationMin", p.durationMinValue());
+                m.put("isWelfare", p.welfare()); m.put("status", p.getStatus());
+                all.add(m);
+            }
+            all.sort((a, b) -> Long.compare(((Number) b.get("id")).longValue(), ((Number) a.get("id")).longValue()));
+            return all;
+        }
+
         @Override public int insertDispatch(DispatchRecordRow row) {
             for (DispatchRecordRow d : dispatches.values()) {
                 if (DispatchRecordRow.STATUS_WAITING.equals(d.getStatus())

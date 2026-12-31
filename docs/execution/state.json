@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2026-12-31",
   "phase": "development",
-  "milestone": "M13 整体功能测试（用户视角）EVD-187：闭环未通（P0×3）",
+  "milestone": "M14 业务闭环补缺 EVD-188：服务包管理 / 结算与定时任务 / 倾听师工作台 / 倾诉付款与通话页 已落地，主链路已复测通",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 187,
+    "EVD": 188,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -38,9 +38,8 @@
   },
   "blockers": [],
   "next_action": [
-    "按 EVD-187 报告修复 P0：补齐 listening_package 服务包管理（API/管理端/倾听师端）、咨询师端/倾听师端客户端、订单完成结算入钱包",
-    "修复 P1：倾诉付款页、语音/视频通话页与入口、证书 [object Object]、服务人次统计、入驻资料回写",
-    "修复后用同一链路复测：用户下单→倾听师接单服务→完成→钱包到账/可提现→管理端可查"
+    "猛爷在微信开发者工具重新编译小程序，按“我的 → 我是倾听师 → 工作台/服务包/派单”和“倾诉 → 倾听师详情 → 倾诉付款 → 支付”走查",
+    "后续迭代：独立提现客户端页、咨询师端 93 张设计稿逐页像素复刻、iOS/Android/鸿蒙原生 App 工程、证书真实上传"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -51,7 +50,8 @@
     "github_actions_docs_check": "success run 52424878780 (02d0e68)",
     "github_actions_latest": "02d0e68: docs-check success; m0-smoke success run 52424878824",
     "miniprogram_design_restore": "EVD-186 PASS: MINI_STATIC_PAGES=19 bad=0; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS; verify_selfdev PASS; check_matrix 332 rows 0 warnings; api mapping smoke PASS (12 modes); 未在微信开发者工具实际编译",
-    "e2e_user_journey_20261231": "EVD-187 FAIL(闭环未通): admin E2E 56 PASS; journey 990057/990058 PASS to COMPLETED; wallet/income 0; serviceCount 0; no counselor client; no listening package API; no settlement trigger; listener certificates [object Object]"
+    "e2e_user_journey_20261231": "EVD-187 FAIL(闭环未通): admin E2E 56 PASS; journey 990057/990058 PASS to COMPLETED; wallet/income 0; serviceCount 0; no counselor client; no listening package API; no settlement trigger; listener certificates [object Object]",
+    "e2e_business_loop_20261231": "EVD-188 PASS：990059 全链路 下单→支付→接单→会话 19→结束→评价 COMPLETED；settle 2400 分入账（balance 7200）；service_count=1；管理端倾听服务包上下架 PASS；后端 Listening/Counselor 单测 PASS"
   },
   "git_commit": "c50a1489abf3c8334404e38d4dcb198a7ba6fae1",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",

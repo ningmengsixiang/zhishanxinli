@@ -18,6 +18,12 @@
     "pages/order-detail/order-detail",
     "pages/profile/profile",
     "pages/about/about",
+    "pages/listen-pay/listen-pay",
+    "pages/listen-call/listen-call",
+    "pages/counselor-apply/counselor-apply",
+    "pages/counselor-workbench/counselor-workbench",
+    "pages/counselor-dispatches/counselor-dispatches",
+    "pages/counselor-packages/counselor-packages",
     "pages/design-system-gallery/index"
   ],
   "window": {

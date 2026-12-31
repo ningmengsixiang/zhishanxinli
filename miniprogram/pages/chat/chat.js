@@ -15,7 +15,11 @@ Page({
     sending: false,
     scrollTarget: '',
     viewerRole: 'USER',
-    latestSeq: 0
+    latestSeq: 0,
+    canCall: false,
+    callType: 'VOICE',
+    chatAvatar: '/assets/design/mine-avatar.jpg',
+    peerName: ''
   },
 
   onLoad(query) {
@@ -63,6 +67,21 @@ Page({
     }
   },
 
+
+  startCall() {
+    if (!this.data.canCall) {
+      wx.showToast({ title: '服务进行中且选择语音/视频倾诉时才可通话', icon: 'none' });
+      return;
+    }
+    wx.navigateTo({
+      url: `/pages/listen-call/listen-call?sessionId=${this.data.sessionId}&callType=${this.data.callType}&title=${encodeURIComponent(this.data.peerName || this.data.title)}&avatar=${encodeURIComponent(this.data.chatAvatar)}`
+    });
+  },
+
+  goPackage() {
+    wx.showToast({ title: '服务时长以订单为准，可在订单详情查看', icon: 'none' });
+  },
+
   async loadAll() {
     this.setData({ loading: true });
     try {
@@ -81,9 +100,15 @@ Page({
         peer: detail.peer || {}
       };
       const title = detail.title || this.data.title;
+      const order = session.order || {};
+      const canCall = session.type === 'ORDER' && order.serviceMode && order.serviceMode !== 'TEXT' && order.status === 'SERVING';
       this.setData({
         session,
         viewerRole: detail.viewerRole || 'USER',
+        canCall,
+        callType: order.serviceMode === 'VIDEO' ? 'VIDEO' : 'VOICE',
+        chatAvatar: detail.avatar || '/assets/design/mine-avatar.jpg',
+        peerName: title,
         title,
         initial: fmt.initial(title),
         profileCard: {

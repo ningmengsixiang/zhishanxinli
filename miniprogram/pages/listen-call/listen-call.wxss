@@ -1,0 +1,20 @@
+.call-page { min-height: 100vh; background: linear-gradient(180deg, #2D313B 0%, #1E2026 100%); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: 60rpx 40rpx 120rpx; }
+.call-page.is-video { background: linear-gradient(180deg, #1E2026 0%, #111319 100%); }
+.call-top { display: flex; flex-direction: column; align-items: center; gap: 12rpx; margin-top: 20rpx; }
+.call-badge { font-size: 24rpx; padding: 6rpx 20rpx; border-radius: 999rpx; background: rgba(255,255,255,0.14); color: #FFD9C2; }
+.call-status { font-size: 30rpx; color: #FFFFFF; font-weight: 600; }
+.call-peer { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18rpx; }
+.call-avatar-ring { width: 260rpx; height: 260rpx; border-radius: 50%; padding: 10rpx; background: linear-gradient(135deg, #FF9A55, #FF883D); box-shadow: 0 0 60rpx rgba(255,136,61,0.45); }
+.call-avatar { width: 240rpx; height: 240rpx; border-radius: 50%; background: #FFE3CE; }
+.call-name { font-size: 40rpx; font-weight: 800; margin-top: 10rpx; }
+.call-timer { font-size: 30rpx; color: rgba(255,255,255,0.78); letter-spacing: 2rpx; }
+.call-sim-tip { font-size: 22rpx; color: #FFB98A; }
+.call-actions { display: flex; align-items: center; justify-content: center; gap: 36rpx; margin-bottom: 80rpx; flex-wrap: wrap; }
+.call-secondary { display: flex; flex-direction: column; align-items: center; gap: 10rpx; }
+.call-secondary-icon { width: 104rpx; height: 104rpx; border-radius: 50%; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 42rpx; }
+.call-secondary.is-off .call-secondary-icon { background: rgba(255,255,255,0.32); }
+.call-secondary-label { font-size: 22rpx; color: rgba(255,255,255,0.78); }
+.call-bottom { display: flex; justify-content: center; }
+.call-hangup { display: flex; flex-direction: column; align-items: center; gap: 10rpx; }
+.call-hangup-icon { width: 120rpx; height: 120rpx; border-radius: 50%; background: #FF3B30; display: flex; align-items: center; justify-content: center; font-size: 44rpx; color: #FFFFFF; box-shadow: 0 12rpx 30rpx rgba(255,59,48,0.35); }
+.call-hangup-label { font-size: 24rpx; color: rgba(255,255,255,0.82); }

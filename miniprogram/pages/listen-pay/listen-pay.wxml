@@ -1,0 +1,44 @@
+<view class="pay-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="无法下单" message="{{error}}" actionText="返回" bind:action="goBack"></zs-state-view>
+
+  <block wx:else>
+    <view class="pay-card">
+      <image class="pay-avatar" src="{{counselor.avatarUrl}}" mode="aspectFill"></image>
+      <view class="pay-info">
+        <text class="pay-name">{{counselor.name}}</text>
+        <text class="pay-bio">{{counselor.bio}}</text>
+      </view>
+    </view>
+
+    <view class="pay-section">
+      <text class="pay-section-title">倾诉方式</text>
+      <view class="pay-modes">
+        <view wx:for="{{modes}}" wx:key="value" class="pay-mode {{selectedMode === item.value ? 'is-active' : ''}}" data-mode="{{item.value}}" bindtap="onSelectMode">
+          <text class="pay-mode-icon">{{item.value === 'TEXT' ? '💬' : item.value === 'VOICE' ? '🎧' : '📹'}}</text>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="pay-section">
+      <text class="pay-section-title">咨询时长</text>
+      <view class="pay-pkg">
+        <view class="pay-pkg-main">
+          <text class="pay-pkg-name">{{pkg.name}}</text>
+          <text class="pay-pkg-meta">{{pkg.durationMin}} 分钟{{pkg.isWelfare ? ' · 公益倾诉' : ''}}</text>
+        </view>
+        <text class="pay-pkg-price">{{pkg.isFree ? '免费' : '¥' + pkg.priceText}}</text>
+      </view>
+      <text class="pay-tip">支付后平台将为你匹配倾听师，接单后即可进入会话。服务时长内可随时与倾听师文字、语音或视频沟通。</text>
+    </view>
+
+    <view class="pay-bottom">
+      <view class="pay-total">
+        <text class="pay-total-label">合计</text>
+        <view class="pay-total-price"><text class="pay-sym">¥</text><text class="pay-num">{{payText}}</text></view>
+      </view>
+      <view class="pay-btn {{submitting ? 'is-disabled' : ''}}" bindtap="onPay">{{submitting ? '处理中…' : '去支付'}}</view>
+    </view>
+  </block>
+</view>

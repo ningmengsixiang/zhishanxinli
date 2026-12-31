@@ -5,8 +5,10 @@ import com.ruoyi.zhishan.common.auth.AuthContext;
 import com.ruoyi.zhishan.common.web.WebSupport;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -27,10 +29,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class ListeningController {
     private final ListeningCatalogService catalog;
     private final ListeningOrderService orders;
+    private final ListeningPackageService packages;
 
+    /** 单测兼容构造（不测服务包路由时传 null）。 */
     public ListeningController(ListeningCatalogService catalog, ListeningOrderService orders) {
+        this(catalog, orders, null);
+    }
+
+    @Autowired
+    public ListeningController(ListeningCatalogService catalog, ListeningOrderService orders, ListeningPackageService packages) {
         this.catalog = catalog;
         this.orders = orders;
+        this.packages = packages;
     }
 
     /** API-LISTEN-01：倾诉列表与筛选（sort / gender / ageRange / specialties / cursor=l:<offset>）。 */
@@ -78,5 +88,29 @@ public class ListeningController {
     public ApiResponse<Map<String, Object>> accept(@PathVariable("id") long id, HttpServletRequest http) {
         AuthContext ctx = WebSupport.currentUser();
         return ApiResponse.ok(orders.accept(ctx.userId(), id), WebSupport.trace(http));
+    }
+
+    /** API-LISTEN-06：倾听师我的服务包列表（含下架，用于管理时长/价格）。 */
+    @GetMapping("/counselor/listening-packages")
+    public ApiResponse<Map<String, Object>> listPackages(HttpServletRequest http) {
+        AuthContext ctx = WebSupport.currentUser();
+        return ApiResponse.ok(packages.list(ctx.userId()), WebSupport.trace(http));
+    }
+
+    /** API-LISTEN-07：新建倾听服务包（name / durationMin / priceCent / isWelfare / status）。 */
+    @PostMapping("/counselor/listening-packages")
+    public ApiResponse<Map<String, Object>> createPackage(@RequestBody(required = false) Map<String, Object> body,
+                                                          HttpServletRequest http) {
+        AuthContext ctx = WebSupport.currentUser();
+        return ApiResponse.ok(packages.create(ctx.userId(), body), WebSupport.trace(http));
+    }
+
+    /** API-LISTEN-08：修改倾听服务包（时长/价格/上下架）。 */
+    @PatchMapping("/counselor/listening-packages/{id}")
+    public ApiResponse<Map<String, Object>> updatePackage(@PathVariable("id") long id,
+                                                          @RequestBody(required = false) Map<String, Object> body,
+                                                          HttpServletRequest http) {
+        AuthContext ctx = WebSupport.currentUser();
+        return ApiResponse.ok(packages.update(ctx.userId(), id, body), WebSupport.trace(http));
     }
 }

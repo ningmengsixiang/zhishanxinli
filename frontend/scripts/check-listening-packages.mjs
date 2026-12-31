@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const base = process.env.BASE_URL || 'http://127.0.0.1:5778';
+const outDir = process.env.EVD_DIR || path.resolve(import.meta.dirname, '../../docs/99-assets/evidence/EVD-188');
+const executablePath = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+fs.mkdirSync(outDir, { recursive: true });
+const browser = await chromium.launch({ headless: true, executablePath });
+const page = await browser.newPage({ viewport: { height: 1000, width: 1440 } });
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+await page.goto(`${base}/zhishan-admin/login`, { waitUntil: 'networkidle' });
+await page.locator('#admin-login-name').fill('admin');
+await page.locator('#admin-password').fill('Admin@123456');
+await page.locator('#admin-captcha').fill('8888');
+await page.locator('button[type=submit]').last().click();
+await page.waitForURL('**/zhishan-admin/dashboard', { timeout: 15000 });
+await page.goto(`${base}/zhishan-admin/listening-packages`, { waitUntil: 'networkidle' });
+await page.waitForSelector('.ant-table-tbody tr.ant-table-row', { timeout: 15000 });
+const body = await page.locator('.admin-card').innerText();
+console.log('HAS_NEW_PACKAGE', body.includes('初诊体验 45 分钟'));
+console.log('HAS_30MIN', body.includes('30分钟深度倾听'));
+console.log('HAS_HEADER', body.includes('倾听服务包'));
+await page.screenshot({ path: path.join(outDir, 'admin-listening-packages.png'), fullPage: false });
+// 上下架一次验证写接口与刷新
+const row = page.locator('.ant-table-tbody tr.ant-table-row', { hasText: '初诊体验 45 分钟' }).first();
+await row.locator('button').click();
+await page.waitForTimeout(1200);
+const afterOff = await page.locator('.admin-card').innerText();
+console.log('AFTER_OFF_SHELF', afterOff.includes('已下架'));
+await row.locator('button').click();
+await page.waitForTimeout(1200);
+const afterOn = await page.locator('.admin-card').innerText();
+console.log('AFTER_ON_SALE', afterOn.includes('销售中'));
+await page.screenshot({ path: path.join(outDir, 'admin-listening-packages-after-toggle.png'), fullPage: false });
+console.log('PAGE_ERRORS', JSON.stringify(errors));
+await browser.close();

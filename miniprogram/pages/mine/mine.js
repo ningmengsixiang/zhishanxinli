@@ -87,6 +87,14 @@ Page({
     wx.navigateTo({ url: '/pages/profile/profile' });
   },
 
+  goApply() {
+    wx.navigateTo({ url: '/pages/counselor-apply/counselor-apply' });
+  },
+
+  goWorkbench() {
+    wx.navigateTo({ url: '/pages/counselor-workbench/counselor-workbench' });
+  },
+
   logout() {
     wx.showModal({
       title: '退出登录',

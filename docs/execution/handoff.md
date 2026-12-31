@@ -468,3 +468,13 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - P1：缺设计稿中的「倾诉付款」「语音/视频通话」页（VOICE/VIDEO 可下单但无通话 UI）；`certificates` 在 listener 资质 Tab 渲染 `[object Object]`；`serviceCount` 恒为 0；审核通过的基本资料（gender/city/education/yearsExp）未回写；未知 API 返回 HTTP 200 + code 500。
 - 测试环境：backend 8080、admin 5778、MySQL 3307、Redis 6380 均已启动；测试数据留在本地库（用户 154/155、counselor 21、订单 990057/990058、会话 17/18、服务包 4）。
 - 详细报告与修复顺序：`docs/99-assets/evidence/EVD-187/README.md`；下一步等猛爷确认是否按 P0→P1 顺序直接开工修复。
+
+## 2026-12-31 最新：业务闭环补缺 EVD-188（按猛爷“根据业务线所缺做完整”）
+
+- 端/角色矩阵：`docs/01-requirements/ROLE-FUNCTION-MATRIX-001.md`。
+- 后端：新增倾听师服务包 CRUD（`/api/v1/app/counselor/listening-packages`）与管理端监管（`/admin/listening-packages`）；`OrderEvaluationService` 评价提交/超时完成触发 `WalletService.settleOrder` 并累加 `service_count`；`PRACTICE_BASIC` 回写基础资料；新增 `ZhishanBackgroundJobs` 定时任务（含 `scanSettlement`）。
+- 管理端：新增“交易与服务 → 倾听服务包”页面（搜索、状态筛选、上下架）。
+- 小程序（原生，25 页）：新增 `listen-pay`、`listen-call`、`counselor-apply`、`counselor-workbench`、`counselor-dispatches`、`counselor-packages`；`mine` 增加“我是倾听师”入口；`listener` 证书修复并跳付款页；`chat` 增加语音/视频通话入口。
+- 实测：订单 990059（语音 30 分钟 ¥30）完成全链路：下单→模拟支付→派单 990055→接单→会话 19→结束→评价 COMPLETED；结算 2400 分（80%）入账，钱包余额 7200 分；`service_count` 1。管理端 `scripts/check-listening-packages.mjs` 全 PASS、`PAGE_ERRORS []`。
+- 服务：backend 8080（PID `/tmp/zhishan-backend.pid`）、admin 5778 在线；测试数据保留（服务包 4/5，订单 990059）。
+- 未做：独立提现客户端页、咨询师端 93 张设计稿逐页复刻、iOS/Android/鸿蒙原生工程、真实证书上传。证据 `docs/99-assets/evidence/EVD-188/`。

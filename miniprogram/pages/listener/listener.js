@@ -51,7 +51,7 @@ Page({
         serviceCount: detail.serviceCount || 0,
         ratingText: detail.rating !== null && detail.rating !== undefined ? Number(detail.rating).toFixed(1) : '暂无',
         specialties: detail.specialties || [],
-        certificates: detail.certificates || []
+        certificates: (detail.certificates || []).map((c) => (typeof c === 'string' ? c : (c.label || c.name || c.typeLabel || c.type || ''))).filter(Boolean)
       };
       const packages = (detail.packages || []).filter((p) => p.status === 'ON_SALE').map((p) => ({
         packageId: p.packageId,
@@ -132,23 +132,14 @@ Page({
     this.setData({ selectedMode: e.currentTarget.dataset.mode });
   },
 
-  async createOrder() {
+  goPay() {
     if (this.data.submitting) return;
     if (!this.data.selectedPackageId) {
       wx.showToast({ title: '请选择倾诉服务包', icon: 'none' });
       return;
     }
-    this.setData({ submitting: true });
-    try {
-      const data = await post('/api/v1/app/listening-orders', {
-        packageId: this.data.selectedPackageId,
-        serviceMode: this.data.selectedMode
-      }, { header: { 'Idempotency-Key': idempotencyKey('listen') } });
-      wx.redirectTo({ url: `/pages/order-detail/order-detail?id=${data.orderId}&type=LISTENING` });
-    } catch (e) {
-      showError(e);
-    } finally {
-      this.setData({ submitting: false });
-    }
+    wx.navigateTo({
+      url: `/pages/listen-pay/listen-pay?counselorId=${this.data.id}&packageId=${this.data.selectedPackageId}&mode=${this.data.selectedMode}`
+    });
   }
 });

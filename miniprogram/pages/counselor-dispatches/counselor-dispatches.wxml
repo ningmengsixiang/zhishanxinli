@@ -1,0 +1,28 @@
+<view class="dp-page">
+  <view class="dp-tabs">
+    <view wx:for="{{tabs}}" wx:key="value" class="dp-tab {{active === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="switchTab">{{item.label}}</view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+  <block wx:else>
+    <view wx:if="{{!items.length}}" class="dp-empty">
+      <text>暂无{{active === 'WAITING' ? '待接单' : ''}}派单记录</text>
+      <text class="dp-empty-sub">用户下单支付后，平台会把订单派给在线倾听师</text>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="dispatchId" class="dp-card">
+      <view class="dp-card-head">
+        <text class="dp-user">{{item.userNickname}}</text>
+        <text class="dp-chip status-{{item.status}}">{{item.statusLabel}}</text>
+      </view>
+      <text class="dp-pkg">{{item.packageName}} · {{item.durationMin}} 分钟 · ¥{{item.priceText}}</text>
+      <view class="dp-meta-row"><text>倾诉方式</text><text>{{item.serviceModeLabel}}</text></view>
+      <view class="dp-meta-row"><text>订单号</text><text>{{item.orderNo}}</text></view>
+      <view class="dp-meta-row" wx:if="{{item.orderStatusLabel}}"><text>订单状态</text><text>{{item.orderStatusLabel}}</text></view>
+      <view class="dp-meta-row" wx:if="{{item.timeoutText}}"><text>接单截止</text><text>{{item.timeoutText}}</text></view>
+      <view wx:if="{{item.canAccept}}" class="dp-accept {{acceptingId === item.dispatchId ? 'is-disabled' : ''}}" data-id="{{item.dispatchId}}" bindtap="accept">{{acceptingId === item.dispatchId ? '接单中…' : '立即接单'}}</view>
+    </view>
+  </block>
+</view>
