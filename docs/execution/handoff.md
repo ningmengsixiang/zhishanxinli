@@ -459,3 +459,12 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 校验：`TOKEN_CONSISTENCY_PASS diff=0`；`DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26`；`MINI_STATIC_PAGES=19 bad=0`；`verify_docs` exit 0；`verify_selfdev` exit 0；`check_matrix 通过：332 行，0 个警告`；API 映射 harness 12 个页面/模式全部 `loading=false`、`error=""`；证据 `docs/99-assets/evidence/EVD-186/`。
 - 未验证：未在微信开发者工具内实际编译/截图（由猛爷客户端手动操作）；未真机；未提交 `miniprogram/project.config.json` / `project.private.config.json`。
 - 下一步：猛爷在微信开发者工具重新编译，按设计图逐页预览并反馈差异；通过后按 API-001 顺序继续剩余切片。
+
+## 2026-12-31 最新：整体功能测试（用户视角）EVD-187
+
+- 结论：管理端基线可用（56 项 E2E PASS），但业务闭环未通，存在 3 个 P0：
+  1) 咨询师端/倾听师端客户端 0 实现（`智善心理/咨询师端/` 93 张设计稿无工程）；2) 倾听师无服务包（时长/价格）管理 API/后台/前端，测试时只能 SQL 插入 `listening_package` id=4；3) 完成订单不结算：两单完成（990057/990058）后 `counselorIncomeCent=0`、钱包 0、无流水，`scanSettlement()` 无调用方/定时任务。
+- 已真实跑通：入驻认证（REAL_NAME/LISTENER/PROFILE）→ 运营审核 → work-status ONLINE → 用户 `listener` 页面创建订单 → 支付 → 派单接单 → chat 发消息 → 结束 → 评价 COMPLETED → 管理端订单/咨询师/派单可见（截图 `docs/99-assets/evidence/EVD-187/shots/`）。
+- P1：缺设计稿中的「倾诉付款」「语音/视频通话」页（VOICE/VIDEO 可下单但无通话 UI）；`certificates` 在 listener 资质 Tab 渲染 `[object Object]`；`serviceCount` 恒为 0；审核通过的基本资料（gender/city/education/yearsExp）未回写；未知 API 返回 HTTP 200 + code 500。
+- 测试环境：backend 8080、admin 5778、MySQL 3307、Redis 6380 均已启动；测试数据留在本地库（用户 154/155、counselor 21、订单 990057/990058、会话 17/18、服务包 4）。
+- 详细报告与修复顺序：`docs/99-assets/evidence/EVD-187/README.md`；下一步等猛爷确认是否按 P0→P1 顺序直接开工修复。

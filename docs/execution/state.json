@@ -2,9 +2,9 @@
   "project_id": "zhishanxinli-v2",
   "spec_version": "1.1.0",
   "status": "已冻结",
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "phase": "development",
-  "milestone": "M12 小程序全站按设计图还原（原生 WXML/WXSS/JS，18 业务页，EVD-186）",
+  "milestone": "M13 整体功能测试（用户视角）EVD-187：闭环未通（P0×3）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 186,
+    "EVD": 187,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -38,11 +38,9 @@
   },
   "blockers": [],
   "next_action": [
-    "猛爷在微信开发者工具重新编译小程序，逐页预览 18 个业务页（首页/咨询/倾诉/消息/我的/登录/测评/百科/咨询师/倾听师/预约/订单/订单详情/会话/账号设置/关于）并反馈截图差异",
-    "小程序页面验收后再按 API-001 顺序推进剩余切片；DCF-031~040 待猛爷复核",
-    "猛爷在微信开发者工具重新编译小程序，打开 pages/design-system-gallery/index 预览 26 个原生组件与 UIKit 总览，并回归现有业务页",
-    "猛爷复核设计系统 v2.3 文档 01–06 与 DCF-040；后续按需在 Xcode 工程接入 iOSUIKit、在 Android 工程接入 AndroidUIKit，并在 DevEco Studio 补 HarmonyOS 编译与真机验收",
-    "持续维护；待猛爷复核 DCF-031~040"
+    "按 EVD-187 报告修复 P0：补齐 listening_package 服务包管理（API/管理端/倾听师端）、咨询师端/倾听师端客户端、订单完成结算入钱包",
+    "修复 P1：倾诉付款页、语音/视频通话页与入口、证书 [object Object]、服务人次统计、入驻资料回写",
+    "修复后用同一链路复测：用户下单→倾听师接单服务→完成→钱包到账/可提现→管理端可查"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -52,7 +50,8 @@
     "log": "docs/execution/l0-validation-2026-12-17.log",
     "github_actions_docs_check": "success run 52424878780 (02d0e68)",
     "github_actions_latest": "02d0e68: docs-check success; m0-smoke success run 52424878824",
-    "miniprogram_design_restore": "EVD-186 PASS: MINI_STATIC_PAGES=19 bad=0; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS; verify_selfdev PASS; check_matrix 332 rows 0 warnings; api mapping smoke PASS (12 modes); 未在微信开发者工具实际编译"
+    "miniprogram_design_restore": "EVD-186 PASS: MINI_STATIC_PAGES=19 bad=0; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS; verify_selfdev PASS; check_matrix 332 rows 0 warnings; api mapping smoke PASS (12 modes); 未在微信开发者工具实际编译",
+    "e2e_user_journey_20261231": "EVD-187 FAIL(闭环未通): admin E2E 56 PASS; journey 990057/990058 PASS to COMPLETED; wallet/income 0; serviceCount 0; no counselor client; no listening package API; no settlement trigger; listener certificates [object Object]"
   },
   "git_commit": "c50a1489abf3c8334404e38d4dcb198a7ba6fae1",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",

@@ -1,0 +1,133 @@
+{
+  "listener": {
+    "loading": false,
+    "error": "",
+    "name": "测试倾听师",
+    "cta": "立即倾诉 ¥30",
+    "packages": [
+      {
+        "id": 4,
+        "name": "30分钟深度倾听",
+        "dur": 30,
+        "price": "30",
+        "free": false
+      }
+    ],
+    "certificates": [
+      {
+        "type": "REAL_NAME",
+        "label": "实名认证",
+        "approvedAt": "2026-12-31T09:44:39.919Z"
+      },
+      {
+        "type": "LISTENER",
+        "label": "倾听师",
+        "approvedAt": "2026-12-31T09:44:39.935Z"
+      }
+    ],
+    "stats": [
+      {
+        "value": "5.0",
+        "label": "评分"
+      },
+      {
+        "value": "0",
+        "label": "服务人次"
+      },
+      {
+        "value": "多年",
+        "label": "从业年限"
+      },
+      {
+        "value": "2",
+        "label": "资质证书"
+      }
+    ]
+  },
+  "createRedirect": "/pages/order-detail/order-detail?id=990058&type=LISTENING",
+  "orderBeforePay": {
+    "loading": false,
+    "error": "",
+    "status": "PENDING_PAY",
+    "statusLabel": "待付款",
+    "total": "30"
+  },
+  "orderAfterPay": {
+    "status": "PENDING_SERVE",
+    "statusLabel": "待服务",
+    "logs": [
+      [
+        "modal",
+        "本地联调 · 模拟支付",
+        "是否模拟支付 ¥30 成功？\n（仅用于本地调试，不会产生真实"
+      ],
+      [
+        "toast",
+        "支付成功"
+      ]
+    ]
+  },
+  "dispatch": {
+    "id": 990054,
+    "status": "WAITING",
+    "canAccept": true
+  },
+  "accept": {
+    "code": 0,
+    "sessionId": 18,
+    "orderStatus": "SERVING"
+  },
+  "chatBefore": {
+    "loading": false,
+    "inputEnabled": true,
+    "msgs": 0
+  },
+  "chatAfter": {
+    "msgs": 1,
+    "last": "老师你好，我想聊聊最近的焦虑",
+    "draft": ""
+  },
+  "counselorReply": {
+    "code": 0,
+    "msg": "ok"
+  },
+  "end": {
+    "code": 0,
+    "orderStatus": "PENDING_EVALUATE"
+  },
+  "eval": {
+    "code": "AUTH_FORBIDDEN",
+    "msg": "资源不存在"
+  },
+  "orderFinal": {
+    "status": "PENDING_EVALUATE",
+    "statusLabel": "待评价"
+  },
+  "logs": [
+    [
+      "nav",
+      "测试倾听师"
+    ],
+    [
+      "redirectTo",
+      "/pages/order-detail/order-detail?id=990058&type=LISTENING"
+    ],
+    [
+      "modal",
+      "本地联调 · 模拟支付",
+      "是否模拟支付 ¥30 成功？\n（仅用于本地调试，不会产生真实"
+    ],
+    [
+      "toast",
+      "支付成功"
+    ],
+    [
+      "nav",
+      "测试倾听师"
+    ],
+    [
+      "nav",
+      "测试倾听师"
+    ]
+  ]
+}
