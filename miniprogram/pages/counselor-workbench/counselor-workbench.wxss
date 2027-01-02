@@ -8,7 +8,7 @@
 .wb-user-info { flex: 1; min-width: 0; margin-left: 40rpx; padding-top: 14rpx; }
 .wb-hello { display: block; font-size: 44rpx; line-height: 54rpx; font-weight: 700; color: var(--zs-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wb-pills { display: flex; align-items: center; margin-top: 22rpx; }
-.wb-pill { display: flex; align-items: center; height: 44rpx; padding: 0 18rpx; margin-right: 12rpx; border-radius: var(--zs-radius-pill); background: var(--zs-bg-input); color: var(--zs-text-tertiary); font-size: var(--zs-font-caption); line-height: 44rpx; white-space: nowrap; }
+.wb-pill { display: flex; align-items: center; height: 44rpx; padding: 0 14rpx; margin-right: 10rpx; border-radius: var(--zs-radius-pill); background: var(--zs-bg-input); color: var(--zs-text-tertiary); font-size: var(--zs-font-caption); line-height: 44rpx; white-space: nowrap; }
 .wb-pill-dot { width: 10rpx; height: 10rpx; margin-right: 8rpx; border-radius: 50%; background: var(--zs-state-disabled-text); }
 .wb-pill.is-on { color: var(--zs-text-primary); }
 .wb-pill.is-on .wb-pill-dot { background: var(--zs-semantic-work-online); }
