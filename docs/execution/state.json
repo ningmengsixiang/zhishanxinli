@@ -57,9 +57,9 @@
     "miniprogram_counselor_restore_evd190": "EVD-190 PASS: node --check 全部改动 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; verify_docs PASS; verify_selfdev PASS; check_matrix 332 行 0 警告; PAGES=31 MISSING_PAGE_FILES=0 MISSING_ASSETS=0 MISSING_HANDLERS=0; wallet GET 实测通过; 未在微信开发者工具截图验收",
     "miniprogram_counselor_restore_evd191": "EVD-191 PASS: node --check 全部小程序 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS(exit 0); verify_selfdev PASS(exit 0); check_matrix 332 行 0 警告; app.json PAGES=50 其中 counselor=29; 全仓路由 0 缺失; 占位「即将开放」0 处; 后端定向单测 PASS; profile/visitors/albums/chat-settings/schedule/orders 实测 HTTP 200; 微信开发者工具模拟器截图未验证"
   },
-  "git_commit": "0211060b6bdd70befe660c5c4dc6650db5e53870",
+  "git_commit": "52e3466",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
-  "push_status": "pushed: origin/feat/S1-persistence = 0211060",
+  "push_status": "pushed: origin/feat/S1-persistence = 52e3466",
   "remote_sha": "0211060b6bdd70befe660c5c4dc6650db5e53870",
   "github_actions": {
     "run_id": "52424878824",
