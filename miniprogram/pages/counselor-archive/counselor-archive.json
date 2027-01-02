@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "执业档案",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

@@ -1,0 +1,49 @@
+<view class="pi-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="pi-nav">
+    <view class="pi-back" bindtap="onBack"><text class="pi-back-icon">‹</text></view>
+    <text class="pi-nav-title">专业信息</text>
+    <view class="pi-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <block wx:else>
+    <view class="pi-progress"><text class="pi-progress-text">专业信息完善度 {{completeness}}%</text><view class="pi-progress-bar"><view class="pi-progress-fill" style="width: {{completeness}}%;"></view></view></view>
+
+    <view class="pi-card">
+      <view class="pi-card-head">
+        <view class="pi-title-wrap"><view class="pi-dot"></view><text class="pi-card-title">擅长领域</text></view>
+        <view class="pi-plus" bindtap="onSpecialtyTap">+</view>
+      </view>
+      <view class="pi-spec-status"><text class="pi-status {{specialty.statusClass}}">{{specialty.statusText}}</text></view>
+      <view wx:for="{{specialty.rows}}" wx:key="key" class="pi-spec-row" bindtap="onSpecialtyTap">
+        <text class="pi-spec-label">{{item.label}}</text>
+        <text class="pi-spec-value {{item.missing ? 'is-missing' : ''}}">{{item.value}}</text>
+        <text class="pi-chevron">›</text>
+      </view>
+    </view>
+
+    <view wx:for="{{cards}}" wx:key="category" class="pi-card">
+      <view class="pi-card-head">
+        <view class="pi-title-wrap"><view class="pi-dot"></view><text class="pi-card-title">{{item.label}}</text></view>
+        <view class="pi-plus" data-cat="{{item.category}}" bindtap="onAddTap">+</view>
+      </view>
+      <view wx:if="{{!item.items.length}}" class="pi-empty">暂无内容，点击右上角 + 添加</view>
+      <view wx:for="{{item.visibleItems}}" wx:for-item="it" wx:key="id" class="pi-item" data-cat="{{item.category}}" data-id="{{it.id}}" bindtap="onItemTap">
+        <view class="pi-item-main">
+          <text wx:if="{{it.date}}" class="pi-item-date">{{it.date}}</text>
+          <text class="pi-item-title">{{it.title}}</text>
+          <text wx:if="{{it.rejectReason}}" class="pi-item-reject">驳回原因：{{it.rejectReason}}</text>
+        </view>
+        <view class="pi-item-right">
+          <text class="pi-status {{it.statusClass}}">{{it.statusText}}</text>
+          <text class="pi-chevron">›</text>
+        </view>
+      </view>
+      <view wx:if="{{item.expandable}}" class="pi-toggle" data-cat="{{item.category}}" bindtap="onToggle">
+        <text>{{item.expanded ? '收起' : '展开'}}</text><text class="pi-toggle-arrow">{{item.expanded ? '▴' : '▾'}}</text>
+      </view>
+    </view>
+  </block>
+</view>

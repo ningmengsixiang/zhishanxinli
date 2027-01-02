@@ -17,14 +17,14 @@
 
     <view class="cm-cards">
       <view class="cm-title-card">
-        <view class="cm-title-sec">
+        <view class="cm-title-sec" bindtap="goTitles">
           <view class="cm-sec-head">
             <text class="cm-sec-label">个人头衔</text>
             <text class="cm-sec-add">点击添加</text>
           </view>
           <text class="cm-title-text">{{titleText}}</text>
         </view>
-        <view class="cm-spec-sec">
+        <view class="cm-spec-sec" bindtap="goSpecialty">
           <view class="cm-sec-head">
             <text class="cm-sec-label">擅长方向</text>
             <text class="cm-sec-add">点击添加</text>
@@ -36,14 +36,14 @@
         </view>
       </view>
       <view class="cm-side">
-        <view class="cm-side-card" data-label="专业信息" bindtap="toast">
+        <view class="cm-side-card" data-label="专业信息" bindtap="goProfileInfo">
           <image class="cm-side-icon" src="/assets/counselor/mine-pro.png" mode="aspectFit"></image>
           <view class="cm-side-text">
             <text class="cm-side-title">专业信息</text>
             <text class="cm-side-sub">点击添加</text>
           </view>
         </view>
-        <view class="cm-side-card" data-label="执业档案" bindtap="toast">
+        <view class="cm-side-card" data-label="执业档案" bindtap="goArchive">
           <image class="cm-side-icon" src="/assets/counselor/mine-archive.png" mode="aspectFit"></image>
           <view class="cm-side-text">
             <text class="cm-side-title">执业档案</text>
@@ -66,17 +66,17 @@
         <text class="cm-row-label">身份认证</text>
         <text class="cm-row-arrow">›</text>
       </view>
-      <view class="cm-row" data-label="我的相册" bindtap="toast">
+      <view class="cm-row" data-label="我的相册" bindtap="goAlbum">
         <image class="cm-row-icon" src="/assets/counselor/mine-album.png" mode="aspectFit"></image>
         <text class="cm-row-label">我的相册</text>
         <text class="cm-row-arrow">›</text>
       </view>
-      <view class="cm-row" data-label="联系客服" bindtap="toast">
+      <view class="cm-row" data-label="联系客服" bindtap="goContactService">
         <image class="cm-row-icon" src="/assets/counselor/mine-service.png" mode="aspectFit"></image>
         <text class="cm-row-label">联系客服</text>
         <text class="cm-row-arrow">›</text>
       </view>
-      <view class="cm-row" bindtap="goAbout">
+      <view class="cm-row" bindtap="goFeedback">
         <image class="cm-row-icon" src="/assets/counselor/mine-feedback.png" mode="aspectFit"></image>
         <text class="cm-row-label">意见反馈</text>
         <text class="cm-row-arrow">›</text>

@@ -1,0 +1,83 @@
+<view class="ev-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="ev-nav">
+    <view class="ev-back" bindtap="onBack"><text class="ev-back-icon">‹</text></view>
+    <text class="ev-nav-title">服务评价</text>
+    <view class="ev-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadInitial"></zs-state-view>
+
+  <block wx:else>
+    <view class="ev-summary">
+      <view class="ev-score">
+        <image class="ev-star" src="/assets/counselor/star-score.png" mode="aspectFit"></image>
+        <view class="ev-score-text">
+          <text class="ev-score-num">{{averageText}}</text>
+          <text class="ev-score-label">综合分</text>
+        </view>
+      </view>
+      <view class="ev-summary-right">
+        <view class="ev-avatars">
+          <block wx:if="{{avatars.length}}">
+            <image wx:for="{{avatars}}" wx:key="index" class="ev-avatar" src="{{item}}" mode="aspectFill"></image>
+          </block>
+          <block wx:else>
+            <image class="ev-avatar" src="/assets/counselor/default-avatar.png" mode="aspectFill"></image>
+            <image class="ev-avatar" src="/assets/counselor/default-avatar.png" mode="aspectFill"></image>
+            <image class="ev-avatar" src="/assets/counselor/default-avatar.png" mode="aspectFill"></image>
+          </block>
+          <view class="ev-avatar ev-avatar-more">···</view>
+        </view>
+        <text class="ev-total">共有{{total}}条真实评价</text>
+      </view>
+    </view>
+
+    <view class="ev-filters">
+      <text wx:for="{{filters}}" wx:key="key" class="ev-filter {{item.active ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onFilterTap">{{item.text}}</text>
+    </view>
+
+    <view wx:if="{{!items.length}}" class="ev-empty">暂无{{filter === 'ALL' ? '' : '该筛选条件下的'}}评价</view>
+
+    <view wx:for="{{items}}" wx:key="evaluationId" class="ev-item">
+      <view class="ev-item-head">
+        <view class="ev-user">
+          <image class="ev-user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="ev-user-main">
+            <text class="ev-user-name">{{item.userName}}</text>
+            <view class="ev-meta-row">
+              <text class="ev-meta">评价:{{item.satisfaction}}</text>
+              <text class="ev-meta ev-meta-topic">{{item.topicLabel}}</text>
+            </view>
+          </view>
+        </view>
+        <text class="ev-date">{{item.dateText}}</text>
+      </view>
+      <text class="ev-content">{{item.content}}</text>
+      <view wx:if="{{item.tags.length}}" class="ev-tags">
+        <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="ev-tag">{{tag}}</text>
+      </view>
+      <view wx:if="{{item.replyContent}}" class="ev-reply">
+        <text class="ev-reply-label">咨询师回复：</text>
+        <text class="ev-reply-text">{{item.replyContent}}</text>
+      </view>
+      <view wx:if="{{!item.replyContent}}" class="ev-reply-row">
+        <view class="ev-reply-btn" data-id="{{item.evaluationId}}" bindtap="onOpenReply">回复</view>
+      </view>
+    </view>
+    <view wx:if="{{loadingMore}}" class="ev-more">加载中…</view>
+  </block>
+
+  <view wx:if="{{showReply}}" class="ev-mask" bindtap="closeReply">
+    <view class="ev-modal" catchtap="stopClose">
+      <text class="ev-modal-title">回复评价</text>
+      <text class="ev-modal-quote">{{replyTarget.userName}}：{{replyTarget.content}}</text>
+      <textarea class="ev-textarea" value="{{replyText}}" maxlength="500" placeholder="用真诚、专业的语言回应来访者…" placeholder-class="ev-textarea-ph" bindinput="onReplyInput"></textarea>
+      <text class="ev-count">{{replyCount}}/500</text>
+      <view class="ev-modal-actions">
+        <view class="ev-modal-cancel" bindtap="closeReply">取消</view>
+        <view class="ev-modal-ok {{submitting ? 'is-disabled' : ''}}" bindtap="submitReply">{{submitting ? '提交中' : '发布回复'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

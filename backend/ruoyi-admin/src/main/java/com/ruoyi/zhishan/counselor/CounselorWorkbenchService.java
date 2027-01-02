@@ -105,11 +105,21 @@ public final class CounselorWorkbenchService {
         out.put("todos", todos);
         out.put("entries", entries);
         out.put("commonFunctions", commonFunctions());
-        Map<String, Object> chatSettings = new LinkedHashMap<>();
-        chatSettings.put("presaleEnabled", c.presaleEnabled());
-        chatSettings.put("messageNotify", c.messageNotify());
-        out.put("chatSettings", chatSettings);
+        out.put("chatSettings", chatSettingsView(c));
         return out;
+    }
+
+    static Map<String, Object> chatSettingsView(CounselorAccount c) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("presaleEnabled", c.presaleEnabled());
+        m.put("messageNotify", c.messageNotify());
+        m.put("firstReply", c.firstReply() == null ? "" : c.firstReply());
+        m.put("offlineReply", c.offlineReply() == null ? "" : c.offlineReply());
+        m.put("notifyShowDetail", c.notifyShowDetail());
+        m.put("notifyVisitorRemind", c.notifyVisitorRemind());
+        m.put("notifySound", c.notifySound());
+        m.put("notifyVibrate", c.notifyVibrate());
+        return m;
     }
 
     private static Map<String, Object> certMap(CounselorCertificationService.CertState cert) {

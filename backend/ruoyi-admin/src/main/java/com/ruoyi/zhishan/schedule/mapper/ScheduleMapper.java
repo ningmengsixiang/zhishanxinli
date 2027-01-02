@@ -4,6 +4,7 @@ import com.ruoyi.zhishan.schedule.ScheduleSlotRow;
 import com.ruoyi.zhishan.schedule.SpecialRuleRow;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
@@ -56,6 +57,17 @@ public interface ScheduleMapper {
             + "AND start_at &gt;= #{now} ORDER BY start_at ASC, id ASC LIMIT #{limit}</script>")
     List<ScheduleSlotRow> listNextAvailable(@Param("counselorId") long counselorId, @Param("now") LocalDateTime now,
                                             @Param("limit") int limit);
+
+    /** 日程卡片 enrich：已关联订单的时段带出咨询主题 / 来访者昵称 / 咨询方式 / 联系人。 */
+    @Select("SELECT s.id AS slotId, os.product_name AS topic, u.nickname AS visitorNickname, "
+            + "so.service_mode AS serviceMode, so.contact_name AS contactName "
+            + "FROM schedule_slot s LEFT JOIN service_order so ON so.id = s.order_id "
+            + "LEFT JOIN order_snapshot os ON os.order_id = so.id "
+            + "LEFT JOIN user u ON u.id = so.user_id "
+            + "WHERE s.counselor_id = #{counselorId} AND s.start_at >= #{from} AND s.start_at < #{to} "
+            + "AND s.order_id IS NOT NULL")
+    List<Map<String, Object>> appointmentHints(@Param("counselorId") long counselorId,
+                                               @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
 
     @Select("SELECT " + RULE_COLS + " FROM counselor_special_rule WHERE counselor_id = #{counselorId} ORDER BY sort ASC, id ASC")
     List<SpecialRuleRow> listRules(long counselorId);

@@ -34,11 +34,11 @@ public class ZhishanImConfiguration {
     }
 
     @Bean
-    public ImMessageService imMessageService(ImMapper imMapper, SessionGuard sessionGuard,
+    public ImMessageService imMessageService(ImMapper imMapper, SessionGuard sessionGuard, CounselorMapper counselorMapper,
                                              @Value("${zhishan.im.recall-minutes:2}") int recallMinutes,
                                              @Value("${zhishan.presale.daily-message-limit:20}") int presaleDailyLimit,
                                              NotifyEventPublisher notifyEventPublisher, ContentSafetyService contentSafetyService) {
         return new ImMessageService(imMapper, sessionGuard, recallMinutes, presaleDailyLimit, Clock.systemUTC(),
-                notifyEventPublisher, contentSafetyService);
+                notifyEventPublisher, contentSafetyService, counselorMapper);
     }
 }

@@ -1,0 +1,94 @@
+<view class="vh-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="vh-nav">
+    <view class="vh-back" bindtap="onBack"><text class="vh-back-icon">‹</text></view>
+    <text class="vh-nav-title">来访主页</text>
+    <view class="vh-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <block wx:elif="{{vm}}">
+    <view class="vh-hero">
+      <view class="vh-hero-top">
+        <image class="vh-avatar" src="{{vm.avatar}}" mode="aspectFill"></image>
+        <view class="vh-hero-info">
+          <text class="vh-name">{{vm.nickname}}</text>
+          <text class="vh-meta">{{vm.metaText}}</text>
+          <view class="vh-tags">
+            <text wx:if="{{vm.progressLabel}}" class="vh-tag vh-tag-brand">{{vm.progressLabel}}</text>
+            <text wx:for="{{vm.bizLabels}}" wx:key="*this" class="vh-tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="vh-stats">
+        <view class="vh-stat"><text class="vh-stat-num">{{vm.stats.totalOrders}}</text><text class="vh-stat-label">服务次数</text></view>
+        <view class="vh-stat"><text class="vh-stat-num">¥{{vm.stats.totalPaidText}}</text><text class="vh-stat-label">累计消费</text></view>
+        <view class="vh-stat"><text class="vh-stat-num vh-stat-num-sm">{{vm.lastServiceLabel || '—'}}</text><text class="vh-stat-label">最近服务</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{vm.quickTags.length}}" class="vh-card vh-tagcard">
+      <text class="vh-card-title">来访标签</text>
+      <view class="vh-taglist">
+        <text wx:for="{{vm.quickTags}}" wx:key="*this" class="vh-quicktag">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="vh-card">
+      <view class="vh-card-head">
+        <text class="vh-card-title">咨询记录</text>
+        <text class="vh-card-count">{{vm.records.length}} 条</text>
+      </view>
+      <view wx:if="{{!vm.records.length}}" class="vh-empty">暂未提交咨询记录</view>
+      <view wx:for="{{vm.records}}" wx:key="recordId" class="vh-list-row" data-id="{{item.orderId}}" bindtap="onRecordTap">
+        <view class="vh-list-main">
+          <text class="vh-list-title">咨询记录已提交</text>
+          <text class="vh-list-sub">{{item.timeText}}</text>
+        </view>
+        <text class="vh-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="vh-card">
+      <view class="vh-card-head">
+        <text class="vh-card-title">咨询订单</text>
+        <text class="vh-card-count">{{vm.orders.length}} 单</text>
+      </view>
+      <view wx:if="{{!vm.orders.length}}" class="vh-empty">暂无可展示的订单</view>
+      <view wx:for="{{vm.orders}}" wx:key="orderId" class="vh-order" data-id="{{item.orderId}}" bindtap="onOrderTap">
+        <view class="vh-order-top">
+          <text class="vh-order-type {{item.isListen ? 'is-listen' : ''}}">{{item.typeLabel}}</text>
+          <text class="vh-order-status">{{item.statusLabel}}</text>
+        </view>
+        <view class="vh-order-bottom">
+          <text class="vh-order-meta">{{item.modeLabel}} · {{item.timeText}}</text>
+          <text class="vh-order-amount">¥{{item.amountText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="vh-card">
+      <view class="vh-card-head">
+        <text class="vh-card-title">来访评价</text>
+        <text class="vh-card-count">{{vm.evaluations.length}} 条</text>
+      </view>
+      <view wx:if="{{!vm.evaluations.length}}" class="vh-empty">暂无评价</view>
+      <view wx:for="{{vm.evaluations}}" wx:key="evaluationId" class="vh-eval">
+        <view class="vh-eval-top">
+          <text class="vh-eval-stars">{{item.stars}}</text>
+          <text class="vh-eval-time">{{item.timeText}}</text>
+        </view>
+        <view wx:if="{{item.tags.length}}" class="vh-eval-tags">
+          <text wx:for="{{item.tags}}" wx:for-item="tg" wx:key="*this" class="vh-eval-tag">{{tg}}</text>
+        </view>
+        <text class="vh-eval-content">{{item.content}}</text>
+      </view>
+    </view>
+
+    <view class="vh-bottom">
+      <view class="vh-bottom-outline" bindtap="onViewOrders">咨询订单</view>
+      <view class="vh-bottom-solid {{busyChat ? 'is-disabled' : ''}}" bindtap="onChat">私聊</view>
+    </view>
+  </block>
+</view>

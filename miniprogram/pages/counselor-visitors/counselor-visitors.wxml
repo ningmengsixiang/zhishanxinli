@@ -1,0 +1,64 @@
+<view class="vl-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="vl-nav">
+    <view class="vl-back" bindtap="onBack"><text class="vl-back-icon">‹</text></view>
+    <text class="vl-nav-title">来访管理</text>
+    <view class="vl-nav-placeholder"></view>
+  </view>
+
+  <view class="vl-search">
+    <view class="vl-search-box">
+      <text class="vl-search-icon">⌕</text>
+      <input class="vl-search-input" value="{{keyword}}" placeholder="共 {{total}} 位来访者，搜索昵称/ID" placeholder-class="vl-search-ph" confirm-type="search" bindinput="onKeywordInput" bindconfirm="onSearch"></input>
+      <text wx:if="{{keyword}}" class="vl-search-clear" bindtap="clearKeyword">×</text>
+    </view>
+  </view>
+
+  <view class="vl-filter-row">
+    <view class="vl-filter" bindtap="onProgressTap"><text>{{progressLabel}}</text><text class="vl-filter-arrow">⌄</text></view>
+    <view class="vl-filter" bindtap="onLastTap"><text>{{lastLabel}}</text><text class="vl-filter-arrow">⌄</text></view>
+    <view class="vl-filter" bindtap="onSortTap"><text>{{sortLabel}}</text><text class="vl-filter-arrow">⌄</text></view>
+    <view class="vl-filter" bindtap="onFilterTap"><text>筛选</text><text class="vl-filter-arrow">⌄</text></view>
+  </view>
+
+  <scroll-view wx:if="{{quickTags.length}}" class="vl-tags-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="vl-tags">
+      <text wx:for="{{quickTags}}" wx:key="key" class="vl-tag {{tag === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onTagTap">{{item.label}}{{item.count ? '(' + item.count + ')' : ''}}</text>
+    </view>
+  </scroll-view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadVisitors"></zs-state-view>
+  <view wx:elif="{{!items.length}}" class="vl-empty">暂无符合条件的来访者</view>
+
+  <view wx:else class="vl-content">
+    <view wx:for="{{groups}}" wx:key="letter" class="vl-group" id="letter-{{item.letter === '#' ? 'other' : item.letter}}">
+      <text class="vl-letter">{{item.letter}}</text>
+      <view wx:for="{{item.items}}" wx:for-item="v" wx:key="visitorId" class="vl-card" data-id="{{v.visitorId}}" bindtap="onVisitorTap">
+        <image class="vl-avatar" src="{{v.avatar}}" mode="aspectFill"></image>
+        <view class="vl-card-main">
+          <view class="vl-card-top">
+            <text class="vl-name">{{v.nickname}}</text>
+            <view class="vl-biz-tags">
+              <text wx:for="{{v.bizLabels}}" wx:for-item="b" wx:key="*this" class="vl-biz {{b === '在线倾听' ? 'is-listen' : 'is-consult'}}">{{b}}</text>
+            </view>
+          </view>
+          <view class="vl-card-sub">
+            <text class="vl-meta">{{v.genderText}}{{v.genderText && v.ageRange ? ' · ' : ''}}{{v.ageRange}}</text>
+            <text wx:if="{{v.lastServiceLabel}}" class="vl-meta vl-meta-chip">{{v.lastServiceLabel}}</text>
+          </view>
+          <view class="vl-card-bottom">
+            <view class="vl-quick-tags">
+              <text wx:for="{{v.quickTags}}" wx:for-item="qt" wx:key="*this" class="vl-quick-tag">{{qt}}</text>
+            </view>
+            <text class="vl-orders">共{{v.totalOrders}}单</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{loadingMore}}" class="vl-more">加载中…</view>
+  </view>
+
+  <view wx:if="{{letters.length > 1}}" class="vl-index">
+    <text wx:for="{{letters}}" wx:key="*this" class="vl-index-item" data-letter="{{item}}" bindtap="onLetterTap">{{item}}</text>
+  </view>
+</view>

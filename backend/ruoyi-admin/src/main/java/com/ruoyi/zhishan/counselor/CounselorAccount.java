@@ -18,6 +18,12 @@ public record CounselorAccount(
         boolean switchDispatch,
         boolean presaleEnabled,
         boolean messageNotify,
+        String firstReply,
+        String offlineReply,
+        boolean notifyShowDetail,
+        boolean notifyVisitorRemind,
+        boolean notifySound,
+        boolean notifyVibrate,
         List<String> titleTags,
         List<String> specialties) {
 

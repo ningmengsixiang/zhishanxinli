@@ -74,6 +74,9 @@ public interface ImMapper {
     @Select("SELECT COUNT(*) FROM message WHERE session_id = #{sessionId}")
     int countMessages(long sessionId);
 
+    @Select("SELECT COUNT(*) FROM message WHERE session_id = #{sessionId} AND sender_role = #{role}")
+    int countBySenderRole(@Param("sessionId") long sessionId, @Param("role") String role);
+
     @Insert("INSERT INTO message (session_id, seq, sender_id, sender_role, type, content, client_msg_id, created_at, risk_flag) "
             + "VALUES (#{sessionId}, #{seq}, #{senderId}, #{senderRole}, #{type}, #{content}, #{clientMsgId}, #{createdAt}, #{riskFlag})")
     @Options(useGeneratedKeys = true, keyProperty = "id")

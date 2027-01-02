@@ -29,6 +29,12 @@ public interface CounselorMapper {
             @Result(column = "switch_dispatch", property = "switchDispatch"),
             @Result(column = "presale_enabled", property = "presaleEnabled"),
             @Result(column = "message_notify", property = "messageNotify"),
+            @Result(column = "first_reply", property = "firstReply"),
+            @Result(column = "offline_reply", property = "offlineReply"),
+            @Result(column = "notify_show_detail", property = "notifyShowDetail"),
+            @Result(column = "notify_visitor_remind", property = "notifyVisitorRemind"),
+            @Result(column = "notify_sound", property = "notifySound"),
+            @Result(column = "notify_vibrate", property = "notifyVibrate"),
             @Result(column = "title_tags", property = "titleTags"),
             @Result(column = "specialties", property = "specialties")
     })
@@ -51,9 +57,17 @@ public interface CounselorMapper {
                          @Param("switchConsult") String switchConsult, @Param("switchListen") String switchListen,
                          @Param("switchDispatch") String switchDispatch);
 
-    @Update("UPDATE counselor SET presale_enabled = #{presaleEnabled}, message_notify = #{messageNotify} WHERE id = #{id}")
+    @Update("UPDATE counselor SET presale_enabled = #{presaleEnabled}, message_notify = #{messageNotify}, "
+            + "first_reply = #{firstReply}, offline_reply = #{offlineReply}, "
+            + "notify_show_detail = #{notifyShowDetail}, notify_visitor_remind = #{notifyVisitorRemind}, "
+            + "notify_sound = #{notifySound}, notify_vibrate = #{notifyVibrate} WHERE id = #{id}")
     int updateChatSettings(@Param("id") long id, @Param("presaleEnabled") String presaleEnabled,
-                           @Param("messageNotify") String messageNotify);
+                           @Param("messageNotify") String messageNotify,
+                           @Param("firstReply") String firstReply, @Param("offlineReply") String offlineReply,
+                           @Param("notifyShowDetail") String notifyShowDetail,
+                           @Param("notifyVisitorRemind") String notifyVisitorRemind,
+                           @Param("notifySound") String notifySound,
+                           @Param("notifyVibrate") String notifyVibrate);
 
     @Update("UPDATE counselor SET name = #{name}, avatar = #{avatar}, bio = #{bio} WHERE id = #{id}")
     int updateBasics(@Param("id") long id, @Param("name") String name, @Param("avatar") String avatar,

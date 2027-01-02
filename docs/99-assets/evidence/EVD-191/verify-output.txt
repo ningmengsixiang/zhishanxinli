@@ -1,0 +1,28 @@
+== 2027-01-02 13:00:22 CST EVD-191 ==
+[node --check]
+JS_SYNTAX_FAIL=0
+[verify-tokens]
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=iOS-UIKit,Android-View,HarmonyOS-ArkUI,MiniProgram-Native,WebCSS
+[verify-design-system]
+DESIGN_SYSTEM_VERIFY_PASS: checks=517 docs=6 logos=3 icons=16 mini_components=26
+[verify_docs]
+}
+[verify_selfdev]
+}
+[check_matrix]
+通过：332 行，0 个警告
+[app.json pages]
+50
+[counselor pages]
+29
+[routes]
+ROUTES_NOT_IN_APP_COUNT 0
+[placeholder]
+0
+[api smoke]
+GET /api/v1/app/counselor/profile -> 200
+GET /api/v1/app/counselor/visitors -> 200
+GET /api/v1/app/counselor/albums -> 200
+GET /api/v1/app/counselor/chat-settings -> 200
+GET /api/v1/app/counselor/schedule?month=2027-01 -> 200
+GET /api/v1/app/orders?role=COUNSELOR&type=LISTENING&tab=ALL -> 200

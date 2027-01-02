@@ -17,6 +17,7 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -125,12 +126,13 @@ public final class CounselorProductService {
     public Map<String, Object> patch(long userId, Map<String, Object> body) {
         CounselorAccount counselor = accounts.ensureForUser(userId);
         Map<String, Object> req = body == null ? Map.of() : body;
+        String action = req.get("action") == null ? "SAVE" : String.valueOf(req.get("action")).trim().toUpperCase();
+        if ("SORT".equals(action)) return sortProducts(userId, counselor, req);
         long id = requireLong(req.get("id"), "id");
         ProductRow row = products.findById(id);
         if (row == null || row.getCounselorId() == null || row.getCounselorId() != counselor.id()) {
             throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "商品不存在");
         }
-        String action = req.get("action") == null ? "SAVE" : String.valueOf(req.get("action")).trim().toUpperCase();
         switch (action) {
             case "SUBMIT", "RELIST" -> {
                 if ("SUBMIT".equals(action) && !ProductRow.DRAFT.equals(row.getStatus())) {
@@ -157,8 +159,37 @@ public final class CounselorProductService {
                 products.updateContent(row);
                 return view(products.findById(id));
             }
-            default -> throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "action 仅支持 SAVE / SUBMIT / OFF_SHELF / RELIST");
+            default -> throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "action 仅支持 SAVE / SUBMIT / OFF_SHELF / RELIST / SORT");
         }
+    }
+
+    /** 销售中商品自定义排序：ids 必须恰好覆盖本咨询师全部在售商品。 */
+    private Map<String, Object> sortProducts(long userId, CounselorAccount counselor, Map<String, Object> req) {
+        Object raw = req.get("ids");
+        if (!(raw instanceof List<?> list) || list.isEmpty()) {
+            throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "请提供排序 ids");
+        }
+        List<ProductRow> onSale = products.listOnSaleByCounselor(counselor.id());
+        Set<Long> ownIds = new HashSet<>();
+        for (ProductRow p : onSale) ownIds.add(p.getId());
+        List<Long> ordered = new ArrayList<>();
+        for (Object o : list) {
+            long pid;
+            if (o instanceof Number n) pid = n.longValue();
+            else {
+                try { pid = Long.parseLong(String.valueOf(o).trim()); }
+                catch (NumberFormatException e) { throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "ids 格式不合法"); }
+            }
+            if (!ordered.add(pid)) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "排序列表包含重复商品");
+        }
+        if (ordered.size() != ownIds.size() || !ownIds.containsAll(ordered)) {
+            throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "排序列表与在售商品不一致");
+        }
+        LocalDateTime now = catalog.nowLocal();
+        for (int i = 0; i < ordered.size(); i++) {
+            products.updateSort(ordered.get(i), counselor.id(), i + 1, now);
+        }
+        return myProducts(userId, "ON_SALE", null);
     }
 
     /** 提交审核（幂等校验）：未完成实名 + 职业认证不可上架（TC-052 前置；PRD 5.14「平台审核」）。 */

@@ -1,0 +1,44 @@
+<view class="fb-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="fb-nav">
+    <view class="fb-back" bindtap="onBack"><text class="fb-back-icon">‹</text></view>
+    <text class="fb-nav-title">投诉及意见反馈</text>
+    <view class="fb-nav-placeholder"></view>
+  </view>
+
+  <view class="fb-seg-wrap">
+    <view class="fb-seg">
+      <view class="fb-seg-item {{type === 'FEEDBACK' ? 'is-active' : ''}}" data-type="FEEDBACK" bindtap="onTypeTap">意见反馈</view>
+      <view class="fb-seg-item {{type === 'COMPLAINT_SUGGESTION' ? 'is-active' : ''}}" data-type="COMPLAINT_SUGGESTION" bindtap="onTypeTap">投诉建议</view>
+    </view>
+  </view>
+
+  <view class="fb-card fb-editor">
+    <textarea class="fb-textarea" value="{{content}}" maxlength="1000" placeholder="{{type === 'FEEDBACK' ? '请输入您要反馈的问题，我们会尽快为您解决' : '请输入您的投诉或建议，我们会尽快核实处理'}}" placeholder-class="fb-ph" bindinput="onContentInput"></textarea>
+    <view class="fb-counter">{{content.length}}/1000</view>
+    <view class="fb-images">
+      <view wx:for="{{images}}" wx:key="*this" class="fb-img-item">
+        <image class="fb-img" src="{{item}}" mode="aspectFill"></image>
+        <view class="fb-img-del" data-index="{{index}}" bindtap="onRemoveImage">×</view>
+      </view>
+      <view wx:if="{{images.length < 9}}" class="fb-img-add" bindtap="onChooseImages">
+        <text class="fb-img-plus">{{uploading ? '…' : '+'}}</text>
+        <text class="fb-img-add-text">{{uploading ? '上传中' : '选择图片'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fb-card fb-info">
+    <view class="fb-row">
+      <text class="fb-label">您的姓名</text>
+      <input class="fb-input" value="{{name}}" maxlength="50" placeholder="请输入姓名" placeholder-class="fb-ph" bindinput="onNameInput"></input>
+    </view>
+    <view class="fb-row">
+      <text class="fb-label">联系方式</text>
+      <input class="fb-input" value="{{contact}}" maxlength="100" placeholder="请输入手机号或微信" placeholder-class="fb-ph" bindinput="onContactInput"></input>
+    </view>
+  </view>
+
+  <view class="fb-bottom">
+    <view class="fb-submit {{submitting ? 'is-disabled' : ''}}" bindtap="onSubmit">{{submitting ? '提交中…' : '提交'}}</view>
+  </view>
+</view>

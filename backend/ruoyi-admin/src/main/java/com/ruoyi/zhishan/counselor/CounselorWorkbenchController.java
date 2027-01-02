@@ -45,7 +45,7 @@ public class CounselorWorkbenchController {
         return ApiResponse.ok(workbench.workbench(ctx.userId()), WebSupport.trace(http));
     }
 
-    /** API-COUNSELOR-08：聊天设置（presaleEnabled、messageNotify）。 */
+    /** API-COUNSELOR-08：聊天与消息设置（presaleEnabled、messageNotify、firstReply、offlineReply、消息提醒四项）。 */
     @PatchMapping("/chat-settings")
     public ApiResponse<Map<String, Object>> chatSettings(@RequestBody(required = false) Map<String, Object> req,
                                                          HttpServletRequest http) {
@@ -54,7 +54,30 @@ public class CounselorWorkbenchController {
         CounselorAccount counselor = accounts.ensureForUser(ctx.userId());
         accounts.updateChatSettings(counselor.id(),
                 WebSupport.boolOrNull(body.get("presaleEnabled"), "presaleEnabled"),
-                WebSupport.boolOrNull(body.get("messageNotify"), "messageNotify"));
+                WebSupport.boolOrNull(body.get("messageNotify"), "messageNotify"),
+                replyText(body.get("firstReply"), "firstReply"),
+                replyText(body.get("offlineReply"), "offlineReply"),
+                WebSupport.boolOrNull(body.get("notifyShowDetail"), "notifyShowDetail"),
+                WebSupport.boolOrNull(body.get("notifyVisitorRemind"), "notifyVisitorRemind"),
+                WebSupport.boolOrNull(body.get("notifySound"), "notifySound"),
+                WebSupport.boolOrNull(body.get("notifyVibrate"), "notifyVibrate"));
         return ApiResponse.ok(workbench.workbench(ctx.userId()), WebSupport.trace(http));
+    }
+
+    /** 聊天设置读取（DCF-044）：返回首次私聊回复 / 离线自动回复 / 消息提醒四项 / presaleEnabled / messageNotify。 */
+    @GetMapping("/chat-settings")
+    public ApiResponse<Map<String, Object>> getChatSettings(HttpServletRequest http) {
+        AuthContext ctx = WebSupport.currentUser();
+        CounselorAccount counselor = accounts.ensureForUser(ctx.userId());
+        return ApiResponse.ok(CounselorWorkbenchService.chatSettingsView(counselor), WebSupport.trace(http));
+    }
+
+    private static String replyText(Object raw, String field) {
+        if (raw == null) return null;
+        if (!(raw instanceof String s)) {
+            throw new com.ruoyi.zhishan.common.ApiException(
+                    com.ruoyi.zhishan.common.error.ErrorCode.COMMON_PARAM_INVALID, field + " 需为字符串");
+        }
+        return s;
     }
 }

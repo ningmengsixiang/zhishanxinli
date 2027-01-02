@@ -1,0 +1,20 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.re-page { min-height: 100vh; background: var(--zs-bg-page-muted); padding-bottom: calc(200rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.re-nav { display: flex; align-items: center; height: 88rpx; padding: 0 24rpx; }
+.re-back { width: 64rpx; height: 64rpx; display: flex; align-items: center; }
+.re-back-icon { font-size: 64rpx; line-height: 60rpx; font-weight: 300; color: var(--zs-text-primary); }
+.re-nav-title { flex: 1; text-align: center; font-size: 34rpx; line-height: 44rpx; font-weight: 700; color: var(--zs-text-primary); }
+.re-nav-placeholder { width: 64rpx; }
+
+.re-card { position: relative; margin: 20rpx 24rpx 0; padding: 28rpx 28rpx 24rpx; border-radius: 24rpx; background: var(--zs-bg-card); box-sizing: border-box; }
+.re-label { display: block; font-size: 32rpx; line-height: 44rpx; font-weight: 700; color: var(--zs-text-primary); }
+.re-input { height: 72rpx; margin-top: 8rpx; font-size: 30rpx; color: var(--zs-text-primary); }
+.re-textarea { width: 100%; height: 200rpx; margin-top: 12rpx; font-size: 30rpx; line-height: 46rpx; color: var(--zs-text-primary); }
+.re-ph { color: var(--zs-text-tertiary); }
+.re-counter { position: absolute; right: 28rpx; bottom: 18rpx; font-size: 28rpx; color: var(--zs-text-tertiary); font-variant-numeric: tabular-nums; }
+
+.re-bottom { position: fixed; left: 0; right: 0; bottom: 0; padding: 20rpx 24rpx calc(24rpx + env(safe-area-inset-bottom)); background: var(--zs-bg-page-muted); z-index: var(--zs-z-sticky); }
+.re-ok { height: 96rpx; line-height: 92rpx; text-align: center; border-radius: var(--zs-radius-pill); border: 2rpx solid var(--zs-brand-primary); background: var(--zs-bg-card); color: var(--zs-brand-primary); font-size: 34rpx; font-weight: 600; box-sizing: border-box; }
+.re-ok.is-disabled { opacity: 0.6; }
+.re-delete { display: block; margin-top: 20rpx; text-align: center; font-size: 28rpx; line-height: 40rpx; color: var(--zs-semantic-price); }

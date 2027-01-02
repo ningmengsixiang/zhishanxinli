@@ -262,6 +262,7 @@ public class OrderQueryService {
         m.put("subStatusLabel", OrderService.subStatusLabel(sub));
         m.put("userId", order.getUserId());
         m.put("userNickname", userNickname(order.getUserId()));
+        m.put("userProfile", userProfile(order.getUserId()));
         m.put("counselorId", order.getCounselorId());
         m.put("counselorName", counselorName(order.getCounselorId()));
         m.put("productId", order.getProductId());
@@ -402,6 +403,16 @@ public class OrderQueryService {
                         "tab 仅支持 ALL / PENDING_PAY / PENDING_SERVE / SERVING / PENDING_EVALUATE / COMPLETED / REFUNDED");
             };
         };
+    }
+
+    private Map<String, Object> userProfile(Long userId) {
+        Map<String, Object> p = new LinkedHashMap<>();
+        AppUser u = userId == null ? null : users.findById(userId).orElse(null);
+        p.put("avatar", u == null ? null : u.avatar());
+        p.put("gender", u == null ? null : u.gender());
+        p.put("ageRange", u == null ? null : u.ageRange());
+        p.put("city", u == null ? null : u.city());
+        return p;
     }
 
     private String userNickname(Long userId) {

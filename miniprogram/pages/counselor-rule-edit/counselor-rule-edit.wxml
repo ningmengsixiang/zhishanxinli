@@ -1,0 +1,26 @@
+<view class="re-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="re-nav">
+    <view class="re-back" bindtap="onBack"><text class="re-back-icon">‹</text></view>
+    <text class="re-nav-title">{{isEdit ? '编辑特殊约定' : '新增特殊约定'}}</text>
+    <view class="re-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <block wx:else>
+    <view class="re-card">
+      <text class="re-label">约定主题：</text>
+      <input class="re-input" value="{{title}}" maxlength="30" placeholder="请输入主题名称" placeholder-class="re-ph" bindinput="onTitleInput"></input>
+    </view>
+    <view class="re-card">
+      <text class="re-label">详细说明：</text>
+      <textarea class="re-textarea" value="{{content}}" maxlength="300" placeholder="请输入300字以内的特殊约定详细说明" placeholder-class="re-ph" bindinput="onContentInput"></textarea>
+      <text class="re-counter">{{contentCount}}/300</text>
+    </view>
+    <view class="re-bottom">
+      <view class="re-ok {{saving ? 'is-disabled' : ''}}" bindtap="submit">{{saving ? '保存中…' : '确定'}}</view>
+      <text wx:if="{{isEdit}}" class="re-delete" bindtap="onDelete">删除该约定</text>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,49 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.vl-page { min-height: 100vh; background: var(--zs-bg-page-muted); padding-bottom: 60rpx; box-sizing: border-box; }
+.vl-nav { display: flex; align-items: center; height: 88rpx; padding: 0 24rpx; }
+.vl-back { width: 64rpx; height: 64rpx; display: flex; align-items: center; }
+.vl-back-icon { font-size: 64rpx; line-height: 60rpx; font-weight: 300; color: var(--zs-text-primary); }
+.vl-nav-title { flex: 1; text-align: center; font-size: 34rpx; line-height: 44rpx; font-weight: 700; color: var(--zs-text-primary); }
+.vl-nav-placeholder { width: 64rpx; }
+
+.vl-search { padding: 8rpx 26rpx 0; }
+.vl-search-box { display: flex; align-items: center; height: 76rpx; padding: 0 24rpx; border-radius: var(--zs-radius-pill); background: var(--zs-bg-card); box-shadow: var(--zs-shadow-card); }
+.vl-search-icon { margin-right: 10rpx; font-size: 34rpx; color: var(--zs-text-tertiary); }
+.vl-search-input { flex: 1; font-size: 28rpx; color: var(--zs-text-primary); }
+.vl-search-ph { color: var(--zs-text-tertiary); }
+.vl-search-clear { padding: 0 6rpx 0 16rpx; font-size: 36rpx; color: var(--zs-text-tertiary); }
+
+.vl-filter-row { display: flex; align-items: center; justify-content: space-between; padding: 22rpx 22rpx 0; }
+.vl-filter { display: flex; align-items: center; padding: 8rpx 10rpx; font-size: 28rpx; color: var(--zs-text-body); }
+.vl-filter-arrow { margin-left: 6rpx; font-size: 24rpx; color: var(--zs-text-secondary); }
+
+.vl-tags-scroll { width: 100%; white-space: nowrap; margin-top: 10rpx; }
+.vl-tags { display: inline-flex; padding: 0 24rpx; }
+.vl-tag { margin-right: 14rpx; padding: 10rpx 22rpx; border-radius: var(--zs-radius-pill); background: var(--zs-bg-card); font-size: 24rpx; color: var(--zs-text-body); }
+.vl-tag.is-active { background: var(--zs-brand-soft); color: var(--zs-brand-primary); font-weight: 600; }
+
+.vl-empty { padding: 160rpx 40rpx 0; text-align: center; font-size: 28rpx; color: var(--zs-text-tertiary); }
+.vl-content { padding: 12rpx 24rpx 0; }
+.vl-group { margin-top: 14rpx; }
+.vl-letter { display: block; padding: 8rpx 4rpx; font-size: 28rpx; font-weight: 700; color: var(--zs-text-primary); }
+.vl-card { display: flex; align-items: flex-start; margin-bottom: 16rpx; padding: 24rpx; border-radius: 22rpx; background: var(--zs-bg-card); box-shadow: var(--zs-shadow-card); }
+.vl-avatar { width: 92rpx; height: 92rpx; border-radius: 50%; margin-right: 20rpx; background: var(--zs-bg-input); flex-shrink: 0; }
+.vl-card-main { flex: 1; min-width: 0; }
+.vl-card-top { display: flex; align-items: center; justify-content: space-between; }
+.vl-name { font-size: 32rpx; line-height: 42rpx; font-weight: 700; color: var(--zs-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vl-biz-tags { flex-shrink: 0; display: flex; margin-left: 12rpx; }
+.vl-biz { margin-left: 8rpx; padding: 4rpx 12rpx; border-radius: 8rpx; font-size: 22rpx; line-height: 30rpx; }
+.vl-biz.is-consult { background: var(--zs-state-success-bg); color: var(--zs-semantic-success); }
+.vl-biz.is-listen { background: var(--zs-brand-soft); color: var(--zs-brand-primary); }
+.vl-card-sub { display: flex; align-items: center; flex-wrap: wrap; margin-top: 10rpx; }
+.vl-meta { margin-right: 12rpx; font-size: 24rpx; line-height: 34rpx; color: var(--zs-text-secondary); }
+.vl-meta-chip { padding: 2rpx 10rpx; border-radius: 8rpx; background: var(--zs-bg-input); color: var(--zs-text-body); }
+.vl-card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 12rpx; }
+.vl-quick-tags { flex: 1; display: flex; flex-wrap: wrap; min-width: 0; }
+.vl-quick-tag { margin-right: 10rpx; font-size: 22rpx; line-height: 32rpx; color: var(--zs-brand-primary); }
+.vl-orders { flex-shrink: 0; font-size: 24rpx; color: var(--zs-text-secondary); font-variant-numeric: tabular-nums; }
+.vl-more { padding: 20rpx; text-align: center; font-size: 24rpx; color: var(--zs-text-tertiary); }
+
+.vl-index { position: fixed; right: 8rpx; top: 50%; transform: translateY(-30%); display: flex; flex-direction: column; align-items: center; z-index: var(--zs-z-sticky); }
+.vl-index-item { padding: 4rpx 10rpx; font-size: 20rpx; color: var(--zs-text-secondary); }

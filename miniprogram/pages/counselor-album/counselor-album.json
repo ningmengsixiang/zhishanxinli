@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "我的相册",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

@@ -70,7 +70,7 @@ Page({
 
   startCall() {
     if (!this.data.canCall) {
-      wx.showToast({ title: '服务进行中且选择语音/视频倾诉时才可通话', icon: 'none' });
+      wx.showToast({ title: '服务进行中且支持语音/视频时才可通话', icon: 'none' });
       return;
     }
     wx.navigateTo({
@@ -93,6 +93,7 @@ Page({
         sessionId: detail.sessionId,
         type: detail.type,
         typeLabel: detail.typeLabel,
+        status: detail.status,
         statusLabel: detail.statusLabel,
         inputEnabled: detail.inputEnabled !== false,
         inputDisabledReason: detail.inputDisabledReason,
@@ -101,7 +102,7 @@ Page({
       };
       const title = detail.title || this.data.title;
       const order = session.order || {};
-      const canCall = session.type === 'ORDER' && order.serviceMode && order.serviceMode !== 'TEXT' && order.status === 'SERVING';
+      const canCall = session.type === 'ORDER' && order.serviceMode && order.serviceMode !== 'TEXT' && (detail.status === 'SERVING' || order.status === 'SERVING');
       this.setData({
         session,
         viewerRole: detail.viewerRole || 'USER',
@@ -248,6 +249,11 @@ Page({
   openOrder() {
     const order = this.data.session.order || {};
     const id = order.orderId || order.id;
-    if (id) wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${id}` });
+    if (!id) return;
+    if (this.data.viewerRole === 'COUNSELOR') {
+      wx.navigateTo({ url: `/pages/counselor-order-detail/counselor-order-detail?id=${id}` });
+    } else {
+      wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${id}` });
+    }
   }
 });

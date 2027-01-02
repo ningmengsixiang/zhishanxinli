@@ -1,0 +1,147 @@
+<view class="od-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="od-nav">
+    <view class="od-back" bindtap="onBack"><text class="od-back-icon">‹</text></view>
+    <text class="od-nav-title">订单详情</text>
+    <view class="od-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <block wx:elif="{{detail}}">
+    <view class="od-card od-user-card">
+      <image class="od-user-avatar" src="{{detail.avatar}}" mode="aspectFill"></image>
+      <view class="od-user-main">
+        <text class="od-user-name">{{detail.userNickname}}</text>
+        <text class="od-user-sub">{{detail.genderText}} · {{detail.ageRange}}</text>
+      </view>
+      <view class="od-chat-btn" bindtap="onChat">私聊</view>
+    </view>
+
+    <view class="od-card od-progress-card">
+      <view class="od-steps">
+        <view wx:for="{{detail.steps}}" wx:key="key" class="od-step">
+          <view class="od-step-dot {{item.state}}"></view>
+          <text class="od-step-label {{item.state}}">{{item.label}}</text>
+          <view wx:if="{{index < detail.steps.length - 1}}" class="od-step-line {{item.state}}"></view>
+        </view>
+      </view>
+      <text class="od-status-line">{{detail.statusLabel}} · {{detail.hint}}</text>
+      <view wx:if="{{detail.canCall}}" class="od-call-btn" bindtap="onCall">立即拨打</view>
+    </view>
+
+    <view class="od-stats">
+      <view class="od-stat">
+        <text class="od-stat-label">套餐</text>
+        <text class="od-stat-num">{{detail.quantity}}<text class="od-stat-unit">{{detail.isListening ? '次' : '节'}}</text></text>
+      </view>
+      <view class="od-stat">
+        <text class="od-stat-label">已咨询</text>
+        <text class="od-stat-num">{{detail.usedCount}}<text class="od-stat-unit">{{detail.isListening ? '次' : '节'}}</text></text>
+      </view>
+      <view class="od-stat">
+        <text class="od-stat-label">剩余</text>
+        <text class="od-stat-num">{{detail.remaining}}<text class="od-stat-unit">{{detail.isListening ? '次' : '节'}}</text></text>
+      </view>
+      <view class="od-stat-links">
+        <text class="od-stat-link" bindtap="onOpenSchedule">查看日程</text>
+        <text class="od-stat-link" bindtap="onGoTimeSettings">待确认时间</text>
+      </view>
+    </view>
+
+    <view class="od-card">
+      <text class="od-card-title">预约信息</text>
+      <view class="od-row"><text class="od-label">咨询主题</text><text class="od-value">{{detail.productTitle}}</text></view>
+      <view class="od-row"><text class="od-label">咨询方式</text><text class="od-value">{{detail.modeText}}</text></view>
+      <view class="od-row"><text class="od-label">首次时间</text><text class="od-value">{{detail.firstTimeText}}</text></view>
+      <view class="od-row"><text class="od-label">单价</text><text class="od-value">¥{{detail.unitPriceText}}/{{detail.isListening ? '次' : '节'}}</text></view>
+      <view class="od-row"><text class="od-label">原价</text><text class="od-value">¥{{detail.totalAmountText}}</text></view>
+      <view class="od-row"><text class="od-label">时长</text><text class="od-value">{{detail.durationText}}</text></view>
+      <view class="od-row"><text class="od-label">次数</text><text class="od-value">{{detail.quantity}}</text></view>
+      <view class="od-row"><text class="od-label">合计</text><text class="od-value od-value-strong">¥{{detail.paidAmountText}}</text></view>
+      <view class="od-row"><text class="od-label">佣金比例</text><text class="od-value">{{detail.rateText}}</text></view>
+      <view class="od-row"><text class="od-label">应收</text><text class="od-value od-value-price">¥{{detail.incomeText}}</text></view>
+    </view>
+
+    <view class="od-card">
+      <text class="od-card-title">用户信息</text>
+      <view class="od-row"><text class="od-label">姓名</text><text class="od-value">{{detail.contactName}}</text></view>
+      <view class="od-row"><text class="od-label">性别</text><text class="od-value">{{detail.genderText}}</text></view>
+      <view class="od-row"><text class="od-label">年龄</text><text class="od-value">{{detail.ageRange}}</text></view>
+      <view class="od-row"><text class="od-label">城市</text><text class="od-value">{{detail.city}}</text></view>
+      <view class="od-row od-row-top"><text class="od-label">问题描述</text><text class="od-value od-value-multi">{{detail.questionDesc}}</text></view>
+    </view>
+
+    <view class="od-card od-menu-card">
+      <view class="od-menu-row" data-key="ASSIST" bindtap="onMenuTap"><text>订单服务助理</text><text class="od-menu-arrow">›</text></view>
+      <view class="od-menu-row" data-key="COMMISSION" bindtap="onMenuTap"><text>查看佣金政策</text><text class="od-menu-arrow">›</text></view>
+      <view class="od-menu-row" data-key="FINANCE" bindtap="onMenuTap"><text>联系财务</text><text class="od-menu-arrow">›</text></view>
+      <view class="od-menu-row" data-key="EVALUATION" bindtap="onMenuTap"><text>评价信息</text><text class="od-menu-arrow">›</text></view>
+      <view class="od-menu-row" data-key="RECORDS" bindtap="onMenuTap"><text>咨询记录</text><text class="od-menu-arrow">›</text></view>
+      <view class="od-menu-row" data-key="NOTIFY" bindtap="onMenuTap"><text>咨询服务通知</text><text class="od-menu-arrow">›</text></view>
+      <view class="od-menu-row" data-key="AGREEMENT" bindtap="onMenuTap"><text>咨询服务协议</text><text class="od-menu-arrow">›</text></view>
+    </view>
+
+    <view class="od-card">
+      <text class="od-card-title">订单信息</text>
+      <view class="od-row"><text class="od-label">订单号</text><text class="od-value">{{detail.orderNo}}</text></view>
+      <view class="od-row"><text class="od-label">下单时间</text><text class="od-value">{{detail.createdAtText}}</text></view>
+      <view class="od-row"><text class="od-label">支付时间</text><text class="od-value">{{detail.paidAtText}}</text></view>
+      <view class="od-row"><text class="od-label">支付方式</text><text class="od-value">{{detail.payChannelText}}</text></view>
+      <view class="od-row"><text class="od-label">订单状态</text><text class="od-value">{{detail.statusLabel}}</text></view>
+    </view>
+
+    <view class="od-bottom">
+      <block wx:if="{{detail.canConfirm}}">
+        <view class="od-bottom-btn od-bottom-outline" bindtap="onReject">拒单</view>
+        <view class="od-bottom-btn od-bottom-solid" bindtap="onConfirm">接单</view>
+      </block>
+      <block wx:else>
+        <view class="od-bottom-btn od-bottom-outline" bindtap="onBottomSecondary">{{detail.isListening ? '私聊' : '提交咨询记录'}}</view>
+        <view class="od-bottom-btn od-bottom-solid" bindtap="onOpenSchedule">查看日程</view>
+      </block>
+    </view>
+  </block>
+
+  <view wx:if="{{showSchedule}}" class="od-mask" bindtap="closeSchedule">
+    <view class="od-modal" catchtap="stopClose">
+      <text class="od-modal-title">日程安排</text>
+      <scroll-view class="od-modal-body" scroll-y>
+        <view wx:if="{{!detail.appointments.length}}" class="od-modal-empty">暂未预约，确认接单后可与来访者约定时间</view>
+        <view wx:for="{{detail.appointments}}" wx:key="appointmentId" class="od-appt-item">
+          <view class="od-appt-main">
+            <text class="od-appt-title">第{{item.seq}}节 · {{item.timeText}}</text>
+            <text class="od-appt-sub">{{item.rangeText}} · {{item.statusLabel}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="od-modal-actions">
+        <view class="od-modal-cancel" bindtap="closeSchedule">关闭</view>
+        <view class="od-modal-ok" bindtap="onManageSchedule">管理日程</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showRecords}}" class="od-mask" bindtap="closeRecords">
+    <view class="od-modal" catchtap="stopClose">
+      <text class="od-modal-title">咨询记录</text>
+      <scroll-view class="od-modal-body" scroll-y>
+        <view wx:if="{{!records.length}}" class="od-modal-empty">暂未提交咨询记录</view>
+        <view wx:for="{{records}}" wx:key="recordId" class="od-record">
+          <text class="od-record-time">提交时间：{{item.submittedAtText}}</text>
+          <text class="od-record-line">来访者：{{item.clientName}} · {{item.genderText}} · {{item.age}}</text>
+          <text class="od-record-line">职业：{{item.occupation}}　婚姻：{{item.maritalStatus}}</text>
+          <text class="od-record-line">成长史：{{item.familyBackground}}</text>
+          <text class="od-record-line">主题：{{item.topic}}</text>
+          <text class="od-record-line">问题描述：{{item.problemDesc}}</text>
+          <text class="od-record-line">咨询小结：{{item.summary}}</text>
+          <text wx:if="{{item.treatmentPlan}}" class="od-record-line">治疗方案：{{item.treatmentPlan}}</text>
+          <text wx:if="{{item.treatmentAdvice}}" class="od-record-line">治疗建议：{{item.treatmentAdvice}}</text>
+        </view>
+      </scroll-view>
+      <view class="od-modal-actions">
+        <view class="od-modal-ok od-modal-single" bindtap="closeRecords">关闭</view>
+      </view>
+    </view>
+  </view>
+</view>

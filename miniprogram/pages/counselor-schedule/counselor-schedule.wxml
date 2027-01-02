@@ -1,0 +1,80 @@
+<view class="sc-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="sc-head">
+    <view class="sc-head-row">
+      <text class="sc-month">{{monthTitle}}</text>
+      <text class="sc-set" bindtap="goTimeSettings">时间设置 ›</text>
+    </view>
+    <view class="sc-summary">
+      <text class="sc-sum-item">待服务:{{summary.serving}}</text>
+      <text class="sc-sum-item">待确认:{{summary.confirm}}</text>
+      <text class="sc-sum-item">待预约:{{summary.pending}}</text>
+    </view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadMonth"></zs-state-view>
+
+  <block wx:else>
+    <view class="sc-cal-card">
+      <view class="sc-week-row">
+        <text class="sc-week">一</text><text class="sc-week">二</text><text class="sc-week">三</text>
+        <text class="sc-week">四</text><text class="sc-week">五</text><text class="sc-week">六</text><text class="sc-week">日</text>
+      </view>
+      <scroll-view class="sc-days-scroll" scroll-x enhanced show-scrollbar="{{false}}" scroll-left="{{scrollLeft}}" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+        <view class="sc-days">
+          <view wx:for="{{days}}" wx:key="date" class="sc-day-cell" data-date="{{item.date}}" bindtap="onPickDay">
+            <view class="sc-day-circle {{item.selected ? 'is-selected' : ''}}">
+              <text class="sc-day-num">{{item.day}}</text>
+              <text class="sc-day-lunar">{{item.lunar}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="sc-cal-dash"></view>
+    </view>
+
+    <view class="sc-body">
+      <text class="sc-date-title">{{dateTitle}}</text>
+      <view wx:if="{{!hasCards}}" class="sc-empty">
+        <text class="sc-empty-title">当日暂无日程安排</text>
+        <text class="sc-empty-sub">可前往“时间设置”添加可约时段</text>
+      </view>
+      <view wx:for="{{groups}}" wx:key="key" wx:if="{{item.cards.length}}" class="sc-group">
+        <text class="sc-group-label">{{item.label}}</text>
+        <view class="sc-group-cards">
+          <view wx:for="{{item.cards}}" wx:for-item="card" wx:key="id" class="sc-card" data-orderid="{{card.orderId}}" bindtap="onCardTap">
+            <view class="sc-card-main">
+              <text class="sc-card-time">{{card.range}}</text>
+              <text class="sc-card-topic">{{card.topic}}</text>
+              <text wx:if="{{card.visitor}}" class="sc-card-visitor">{{card.visitor}}</text>
+              <view wx:if="{{card.address}}" class="sc-card-addr">
+                <text class="sc-card-pin">⌖</text>
+                <text class="sc-card-addr-text">{{card.address}}</text>
+              </view>
+            </view>
+            <view class="sc-card-tag">{{card.modeLabel}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="sc-tabbar">
+    <view class="sc-tab" data-tab="work" bindtap="onTabTap">
+      <image class="sc-tab-icon" src="/assets/counselor/tab-work-gray.png" mode="aspectFit"></image>
+      <text>工作台</text>
+    </view>
+    <view class="sc-tab" data-tab="message" bindtap="onTabTap">
+      <image class="sc-tab-icon" src="/assets/counselor/tab-message.png" mode="aspectFit"></image>
+      <text>消息</text>
+    </view>
+    <view class="sc-tab is-active" data-tab="schedule" bindtap="onTabTap">
+      <image class="sc-tab-icon" src="/assets/counselor/tab-schedule-active.png" mode="aspectFit"></image>
+      <text>日程</text>
+    </view>
+    <view class="sc-tab" data-tab="mine" bindtap="onTabTap">
+      <image class="sc-tab-icon" src="/assets/counselor/tab-mine.png" mode="aspectFit"></image>
+      <text>我的</text>
+    </view>
+  </view>
+</view>

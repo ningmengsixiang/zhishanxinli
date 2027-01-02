@@ -146,7 +146,7 @@ class CounselorWorkbenchServiceTest {
         assertEquals("COMMON_PARAM_INVALID", empty.errorCode());
         assertEquals("工作状态取值不合法（ONLINE / BUSY / OFFLINE）", S3TestStack.expectApiError(
                 () -> stack.counselors.updateWorkStatus(counselorId, "AWAY", null, null, null)).getMessage());
-        assertEquals("缺少可更新字段（presaleEnabled、messageNotify）", S3TestStack.expectApiError(
+        assertEquals("缺少可更新字段（presaleEnabled、messageNotify、firstReply、offlineReply 等）", S3TestStack.expectApiError(
                 () -> stack.counselors.updateChatSettings(counselorId, null, null)).getMessage());
     }
 }

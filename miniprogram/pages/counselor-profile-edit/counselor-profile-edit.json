@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "编辑",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

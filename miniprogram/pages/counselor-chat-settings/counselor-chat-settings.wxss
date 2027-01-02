@@ -1,0 +1,21 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.cs-page { min-height: 100vh; background: var(--zs-bg-page-muted); padding-bottom: calc(180rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.cs-nav { display: flex; align-items: center; height: 88rpx; padding: 0 24rpx; }
+.cs-back { width: 64rpx; height: 64rpx; display: flex; align-items: center; }
+.cs-back-icon { font-size: 64rpx; line-height: 60rpx; font-weight: 300; color: var(--zs-text-primary); }
+.cs-nav-title { flex: 1; text-align: center; font-size: 34rpx; line-height: 44rpx; font-weight: 700; color: var(--zs-text-primary); }
+.cs-nav-placeholder { width: 64rpx; }
+
+.cs-seg { display: flex; width: 504rpx; height: 84rpx; margin: 16rpx auto 0; border: 2rpx solid var(--zs-brand-primary); border-radius: var(--zs-radius-pill); overflow: hidden; box-sizing: border-box; }
+.cs-seg-item { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 30rpx; font-weight: 600; color: var(--zs-brand-primary); background: var(--zs-bg-card); }
+.cs-seg-item.is-active { background: var(--zs-brand-primary); color: var(--zs-bg-card); }
+
+.cs-card { position: relative; margin: 34rpx 24rpx 0; padding: 24rpx 24rpx 60rpx; border-radius: 24rpx; background: var(--zs-bg-card); box-sizing: border-box; }
+.cs-textarea { width: 100%; height: 300rpx; font-size: 30rpx; line-height: 48rpx; color: var(--zs-text-primary); }
+.cs-textarea-ph { color: var(--zs-text-tertiary); }
+.cs-counter { position: absolute; right: 26rpx; bottom: 20rpx; font-size: 28rpx; color: var(--zs-text-tertiary); font-variant-numeric: tabular-nums; }
+
+.cs-bottom { position: fixed; left: 0; right: 0; bottom: 0; padding: 20rpx 24rpx calc(28rpx + env(safe-area-inset-bottom)); background: var(--zs-bg-page-muted); z-index: var(--zs-z-sticky); }
+.cs-save { height: 96rpx; line-height: 96rpx; text-align: center; border-radius: var(--zs-radius-pill); background: var(--zs-brand-primary); color: var(--zs-bg-card); font-size: 34rpx; font-weight: 600; }
+.cs-save.is-disabled { opacity: 0.6; }

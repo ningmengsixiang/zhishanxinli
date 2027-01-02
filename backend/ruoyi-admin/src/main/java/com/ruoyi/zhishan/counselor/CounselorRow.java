@@ -28,6 +28,12 @@ public class CounselorRow {
     private String switchDispatch;
     private String presaleEnabled;
     private String messageNotify;
+    private String firstReply;
+    private String offlineReply;
+    private String notifyShowDetail;
+    private String notifyVisitorRemind;
+    private String notifySound;
+    private String notifyVibrate;
     private String titleTags;
     private String specialties;
 
@@ -38,6 +44,11 @@ public class CounselorRow {
                 accountStatus == null ? CounselorAccount.ACCOUNT_ACTIVE : accountStatus,
                 flag(switchConsult), flag(switchListen), flag(switchDispatch),
                 flag(presaleEnabled), messageNotify == null || flag(messageNotify),
+                firstReply, offlineReply,
+                notifyShowDetail == null || flag(notifyShowDetail),
+                notifyVisitorRemind == null || flag(notifyVisitorRemind),
+                notifySound == null || flag(notifySound),
+                notifyVibrate == null || flag(notifyVibrate),
                 strings(titleTags), strings(specialties));
     }
 
@@ -97,6 +108,18 @@ public class CounselorRow {
     public void setPresaleEnabled(String presaleEnabled) { this.presaleEnabled = presaleEnabled; }
     public String getMessageNotify() { return messageNotify; }
     public void setMessageNotify(String messageNotify) { this.messageNotify = messageNotify; }
+    public String getFirstReply() { return firstReply; }
+    public void setFirstReply(String firstReply) { this.firstReply = firstReply; }
+    public String getOfflineReply() { return offlineReply; }
+    public void setOfflineReply(String offlineReply) { this.offlineReply = offlineReply; }
+    public String getNotifyShowDetail() { return notifyShowDetail; }
+    public void setNotifyShowDetail(String notifyShowDetail) { this.notifyShowDetail = notifyShowDetail; }
+    public String getNotifyVisitorRemind() { return notifyVisitorRemind; }
+    public void setNotifyVisitorRemind(String notifyVisitorRemind) { this.notifyVisitorRemind = notifyVisitorRemind; }
+    public String getNotifySound() { return notifySound; }
+    public void setNotifySound(String notifySound) { this.notifySound = notifySound; }
+    public String getNotifyVibrate() { return notifyVibrate; }
+    public void setNotifyVibrate(String notifyVibrate) { this.notifyVibrate = notifyVibrate; }
     public String getTitleTags() { return titleTags; }
     public void setTitleTags(String titleTags) { this.titleTags = titleTags; }
     public String getSpecialties() { return specialties; }
@@ -112,6 +135,10 @@ public class CounselorRow {
         row.switchDispatch = "false";
         row.presaleEnabled = "false";
         row.messageNotify = "true";
+        row.notifyShowDetail = "true";
+        row.notifyVisitorRemind = "true";
+        row.notifySound = "true";
+        row.notifyVibrate = "true";
         return row;
     }
 

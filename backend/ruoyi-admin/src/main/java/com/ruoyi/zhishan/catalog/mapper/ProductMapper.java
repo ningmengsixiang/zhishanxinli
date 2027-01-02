@@ -41,6 +41,11 @@ public interface ProductMapper {
             + "WHERE id = #{id} AND counselor_id = #{counselorId}")
     int updateContent(ProductRow row);
 
+    @Update("UPDATE counselor_product SET sort_order = #{sortOrder}, updated_at = #{updatedAt} "
+            + "WHERE id = #{id} AND counselor_id = #{counselorId}")
+    int updateSort(@Param("id") long id, @Param("counselorId") long counselorId,
+                   @Param("sortOrder") int sortOrder, @Param("updatedAt") java.time.LocalDateTime updatedAt);
+
     /** 提交审核 / 重新上架：DRAFT、OFF_SHELF、REJECTED → PENDING_REVIEW。 */
     @Update("UPDATE counselor_product SET status = 'PENDING_REVIEW', audit_status = 'PENDING', reject_reason = NULL, "
             + "force_off_reason = NULL, updated_at = #{updatedAt} "

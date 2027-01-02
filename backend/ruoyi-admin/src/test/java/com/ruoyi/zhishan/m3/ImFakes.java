@@ -148,6 +148,14 @@ public final class ImFakes {
             return n;
         }
 
+        @Override public int countBySenderRole(long sessionId, String role) {
+            int n = 0;
+            for (ImMessageRow m : messages.values()) {
+                if (m.getSessionId() == sessionId && role != null && role.equals(m.getSenderRole())) n++;
+            }
+            return n;
+        }
+
         @Override public int insertMessage(ImMessageRow row) {
             for (ImMessageRow m : messages.values()) {
                 if (m.getSessionId().equals(row.getSessionId()) && m.getSeq().equals(row.getSeq())) {

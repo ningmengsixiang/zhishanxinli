@@ -69,6 +69,14 @@ public final class S4Fakes {
             return 1;
         }
 
+        @Override public int updateSort(long id, long counselorId, int sortOrder, LocalDateTime updatedAt) {
+            ProductRow cur = byId.get(id);
+            if (cur == null || cur.getCounselorId() == null || cur.getCounselorId() != counselorId) return 0;
+            cur.setSortOrder(sortOrder);
+            cur.setUpdatedAt(updatedAt);
+            return 1;
+        }
+
         @Override public int submitForReview(long id, long counselorId, LocalDateTime updatedAt) {
             ProductRow cur = byId.get(id);
             if (cur == null || cur.getCounselorId() == null || cur.getCounselorId() != counselorId) return 0;
@@ -171,6 +179,10 @@ public final class S4Fakes {
             }
             out.sort(Comparator.comparing(ScheduleSlotRow::getStartAt).thenComparing(ScheduleSlotRow::getId));
             return out;
+        }
+
+        @Override public List<Map<String, Object>> appointmentHints(long counselorId, LocalDateTime from, LocalDateTime to) {
+            return new ArrayList<>();
         }
 
         @Override public ScheduleSlotRow findById(long id) { return slots.containsKey(id) ? copy(slots.get(id)) : null; }

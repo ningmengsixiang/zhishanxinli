@@ -217,6 +217,11 @@ public class ScheduleService {
         LocalDateTime from = ym.atDay(1).atStartOfDay();
         LocalDateTime to = ym.plusMonths(1).atDay(1).atStartOfDay();
         List<ScheduleSlotRow> rows = schedule.listByRange(counselor.id(), from, to, null);
+        Map<Long, Map<String, Object>> hints = new LinkedHashMap<>();
+        for (Map<String, Object> h : schedule.appointmentHints(counselor.id(), from, to)) {
+            Object sid = h.get("slotId");
+            if (sid instanceof Number n) hints.put(n.longValue(), h);
+        }
         Map<LocalDate, List<ScheduleSlotRow>> byDate = new LinkedHashMap<>();
         for (ScheduleSlotRow s : rows) {
             LocalDate d = s.getStartAt().toLocalDate();
@@ -231,7 +236,7 @@ public class ScheduleService {
             groups.put("EVENING", new ArrayList<>());
             int dayTotal = 0, dayAvailable = 0;
             for (ScheduleSlotRow s : e.getValue()) {
-                Map<String, Object> v = scheduleCard(s);
+                Map<String, Object> v = scheduleCard(s, hints.get(s.getId()));
                 groups.get(periodOf(s.getStartAt())).add(v);
                 dayTotal++;
                 if (ScheduleSlotRow.AVAILABLE.equals(s.getStatus())) dayAvailable++;
@@ -400,7 +405,7 @@ public class ScheduleService {
         return "EVENING";
     }
 
-    private Map<String, Object> scheduleCard(ScheduleSlotRow s) {
+    private Map<String, Object> scheduleCard(ScheduleSlotRow s, Map<String, Object> hint) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("id", s.getId());
         m.put("date", s.getDate());
@@ -410,9 +415,11 @@ public class ScheduleService {
         m.put("endTime", s.getEndAt() == null ? null : s.getEndAt().format(HHMM));
         m.put("period", s.getStartAt() == null ? null : periodOf(s.getStartAt()));
         m.put("status", s.getStatus());
-        m.put("topic", null);
-        m.put("visitorNickname", null);
-        m.put("serviceMode", null);
+        m.put("orderId", s.getOrderId());
+        m.put("topic", hint == null ? null : hint.get("topic"));
+        m.put("visitorNickname", hint == null ? null : hint.get("visitorNickname"));
+        m.put("serviceMode", hint == null ? null : hint.get("serviceMode"));
+        m.put("contactName", hint == null ? null : hint.get("contactName"));
         return m;
     }
 

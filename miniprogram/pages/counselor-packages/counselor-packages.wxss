@@ -35,3 +35,15 @@
 .pk-textarea { width: 100%; min-height: 160rpx; padding: 20rpx; border-radius: var(--zs-radius-sm); background: var(--zs-bg-input); font-size: var(--zs-font-body); line-height: var(--zs-line-body); color: var(--zs-text-primary); box-sizing: border-box; }
 .pk-textarea-ph { color: var(--zs-text-tertiary); }
 .pk-sheet-actions { margin-top: 20rpx; }
+
+.pk-sort-list { max-height: 54vh; }
+.pk-sort-row { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 2rpx solid var(--zs-border-divider); }
+.pk-sort-index { width: 46rpx; font-size: 28rpx; font-weight: 700; color: var(--zs-brand-primary); }
+.pk-sort-title { flex: 1; min-width: 0; font-size: 30rpx; color: var(--zs-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-sort-btn { width: 58rpx; height: 58rpx; line-height: 58rpx; text-align: center; margin-left: 12rpx; border-radius: 50%; background: var(--zs-bg-input); font-size: 28rpx; color: var(--zs-text-primary); }
+.pk-sort-btn.is-disabled { opacity: 0.35; }
+.pk-sort-actions { display: flex; gap: 20rpx; }
+.pk-sort-cancel, .pk-sort-save { flex: 1; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: var(--zs-radius-pill); font-size: 30rpx; font-weight: 600; }
+.pk-sort-cancel { background: var(--zs-bg-input); color: var(--zs-text-body); }
+.pk-sort-save { background: var(--zs-brand-primary); color: var(--zs-bg-card); }
+.pk-sort-save.is-disabled { opacity: 0.6; }

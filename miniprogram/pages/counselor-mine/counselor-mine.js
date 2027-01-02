@@ -1,4 +1,5 @@
 const { get } = require('../../utils/request');
+const C = require('../../utils/counselor');
 
 function usableAvatar(url) {
   if (!url || typeof url !== 'string') return '/assets/counselor/default-avatar.png';
@@ -82,16 +83,27 @@ Page({
   goApply() { wx.navigateTo({ url: '/pages/counselor-apply/counselor-apply' }); },
   goPublicHome() { wx.navigateTo({ url: '/pages/counselor/counselor' }); },
   goAbout() { wx.navigateTo({ url: '/pages/about/about' }); },
-  toast(e) {
-    const label = e.currentTarget.dataset.label || '';
-    wx.showToast({ title: `${label}即将开放`, icon: 'none' });
+  goProfileInfo() { wx.navigateTo({ url: '/pages/counselor-profile-info/counselor-profile-info' }); },
+  goArchive() { wx.navigateTo({ url: '/pages/counselor-archive/counselor-archive' }); },
+  goAlbum() { wx.navigateTo({ url: '/pages/counselor-album/counselor-album' }); },
+  goFeedback() { wx.navigateTo({ url: '/pages/counselor-feedback/counselor-feedback' }); },
+  goTitles() { wx.navigateTo({ url: '/pages/counselor-profile-edit/counselor-profile-edit?category=PRACTICE_TITLES' }); },
+  goSpecialty() { wx.navigateTo({ url: '/pages/counselor-profile-edit/counselor-profile-edit?category=SPECIALTY' }); },
+  async goContactService() {
+    let content = '平台客服热线：0537-2215666，工作日 9:00–17:00。';
+    try {
+      const d = await get('/api/v1/app/about');
+      if (d && d.servicePhone) {
+        content = `平台客服热线：${d.servicePhone}${d.workdays ? '，' + d.workdays : ''}。`;
+      }
+    } catch (e) { /* 使用默认客服信息 */ }
+    wx.showModal({ title: '联系客服', content, showCancel: false, confirmText: '知道了' });
   },
-
   onTabTap(e) {
     const tab = e.currentTarget.dataset.tab;
     if (tab === 'mine') return;
-    if (tab === 'work') { wx.redirectTo({ url: '/pages/counselor-workbench/counselor-workbench' }); return; }
-    if (tab === 'message') { wx.switchTab({ url: '/pages/messages/messages' }); return; }
-    wx.showToast({ title: '日程即将开放', icon: 'none' });
+    if (tab === 'work') { C.switchCounselorTab('/pages/counselor-workbench/counselor-workbench'); return; }
+    if (tab === 'message') { C.switchCounselorTab('/pages/counselor-messages/counselor-messages'); return; }
+    if (tab === 'schedule') { C.switchCounselorTab('/pages/counselor-schedule/counselor-schedule'); return; }
   }
 });

@@ -62,6 +62,9 @@ Page({
     onSaleCount: 0,
     offShelfCount: 0,
     showForm: false,
+    showSort: false,
+    sortItems: [],
+    sortSaving: false,
     editingId: null,
     submitting: false,
     modeOptions: MODE_OPTIONS,
@@ -162,7 +165,43 @@ Page({
   },
 
   onSortTap() {
-    wx.showToast({ title: '排序功能即将开放', icon: 'none' });
+    const onSale = this.data.allItems.filter((x) => x.onSale).map((x) => ({ id: x.id, title: x.title }));
+    if (onSale.length < 2) {
+      wx.showToast({ title: '至少两个销售中的商品才能排序', icon: 'none' });
+      return;
+    }
+    this.setData({ showSort: true, sortItems: onSale });
+  },
+
+  onSortMove(e) {
+    const idx = Number(e.currentTarget.dataset.index);
+    const dir = Number(e.currentTarget.dataset.dir);
+    const target = idx + dir;
+    const items = this.data.sortItems.slice();
+    if (target < 0 || target >= items.length) return;
+    const tmp = items[idx];
+    items[idx] = items[target];
+    items[target] = tmp;
+    this.setData({ sortItems: items });
+  },
+
+  closeSort() {
+    if (this.data.sortSaving) return;
+    this.setData({ showSort: false });
+  },
+
+  async saveSort() {
+    if (this.data.sortSaving) return;
+    this.setData({ sortSaving: true });
+    try {
+      await patch('/api/v1/app/counselor/products', { action: 'SORT', ids: this.data.sortItems.map((x) => x.id) });
+      this.setData({ sortSaving: false, showSort: false });
+      wx.showToast({ title: '排序已保存', icon: 'success' });
+      this.loadData();
+    } catch (err) {
+      this.setData({ sortSaving: false });
+      showError(err, '排序保存失败');
+    }
   },
 
   closeForm() { if (!this.data.submitting) this.setData({ showForm: false }); },

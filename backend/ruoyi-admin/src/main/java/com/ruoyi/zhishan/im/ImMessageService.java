@@ -1,5 +1,7 @@
 package com.ruoyi.zhishan.im;
 
+import com.ruoyi.zhishan.counselor.CounselorRow;
+import com.ruoyi.zhishan.counselor.mapper.CounselorMapper;
 import com.ruoyi.zhishan.notify.NotifyEventPublisher;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.JsonUtil;
@@ -16,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,6 +52,8 @@ public class ImMessageService {
     private final NotifyEventPublisher events;
     /** TK-055 内容安全（文本敏感词 / 站外导流 / 危机干预）；旧单测构造可为 null（等价关闭）。 */
     private final ContentSafetyService safety;
+    /** DCF-044 售前私聊自动回复（首次私聊回复 / 离线自动回复）；旧单测构造可为 null（关闭自动回复）。 */
+    private final CounselorMapper counselorMapper;
 
     public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock) {
         this(mapper, guard, recallMinutes, presaleDailyLimit, clock, NotifyEventPublisher.noop(), null);
@@ -61,6 +66,11 @@ public class ImMessageService {
 
     public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock,
                             NotifyEventPublisher events, ContentSafetyService safety) {
+        this(mapper, guard, recallMinutes, presaleDailyLimit, clock, events, safety, null);
+    }
+
+    public ImMessageService(ImMapper mapper, SessionGuard guard, int recallMinutes, int presaleDailyLimit, Clock clock,
+                            NotifyEventPublisher events, ContentSafetyService safety, CounselorMapper counselorMapper) {
         this.mapper = mapper;
         this.guard = guard;
         this.recallMinutes = recallMinutes <= 0 ? 2 : recallMinutes;
@@ -68,6 +78,7 @@ public class ImMessageService {
         this.clock = clock;
         this.events = events == null ? NotifyEventPublisher.noop() : events;
         this.safety = safety;
+        this.counselorMapper = counselorMapper;
     }
 
     public int recallMinutes() { return recallMinutes; }
@@ -126,9 +137,13 @@ public class ImMessageService {
                 if (attempt == 2) throw e;
             }
         }
+        if (row == null) {
+            throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "消息发送失败，请重试");
+        }
         mapper.touchConversation(sessionId, now);
         events.publish("NEW_MESSAGE", "MESSAGE", row.getId(),
                 "{\"messageId\":" + row.getId() + ",\"sessionId\":" + sessionId + ",\"senderId\":" + userId + "}");
+        maybeAutoReply(conv, p, now);
         Map<String, Object> out = view(row, false);
         if (screen != null && screen.crisis()) {
             long eventId = safety.record(screen, sessionId, conv.getOrderId(), userId, p.role(), row.getId(),
@@ -137,6 +152,46 @@ public class ImMessageService {
             out.put("crisisCard", safety.crisisCardForSession(sessionId));
         }
         return out;
+    }
+
+    /** DCF-044：用户向咨询师发出售前私聊消息后，按咨询师设置写入一条自动回复（离线优先，其次首次私聊回复）。 */
+    private void maybeAutoReply(ImConversationRow conv, SessionGuard.Participant p, LocalDateTime now) {
+        if (counselorMapper == null || !ImConversationRow.TYPE_PRESALE.equals(conv.getType())
+                || !SessionGuard.ROLE_USER.equals(p.role()) || conv.getCounselorId() == null) {
+            return;
+        }
+        CounselorRow c = counselorMapper.findById(conv.getCounselorId());
+        if (c == null || c.getUserId() == null) return;
+        boolean offline = !"ONLINE".equalsIgnoreCase(c.getWorkStatus()) && !"BUSY".equalsIgnoreCase(c.getWorkStatus());
+        String offlineReply = c.getOfflineReply() == null ? "" : c.getOfflineReply().trim();
+        String firstReply = c.getFirstReply() == null ? "" : c.getFirstReply().trim();
+        String reply = null;
+        if (offline && !offlineReply.isEmpty()) {
+            reply = offlineReply;
+        } else if (!firstReply.isEmpty() && mapper.countBySenderRole(conv.getId(), SessionGuard.ROLE_COUNSELOR) == 0) {
+            reply = firstReply;
+        }
+        if (reply == null) return;
+        if (reply.length() > MAX_TEXT_LEN) reply = reply.substring(0, MAX_TEXT_LEN);
+        String stored = JsonUtil.toJson(Map.of("text", reply));
+        for (int attempt = 0; attempt < 3; attempt++) {
+            ImMessageRow auto = new ImMessageRow();
+            auto.setSessionId(conv.getId());
+            auto.setSeq(mapper.maxSeq(conv.getId()) + 1);
+            auto.setSenderId(c.getUserId());
+            auto.setSenderRole(SessionGuard.ROLE_COUNSELOR);
+            auto.setType(ImMessageRow.TYPE_TEXT);
+            auto.setContent(stored);
+            auto.setClientMsgId("auto-" + UUID.randomUUID());
+            auto.setCreatedAt(now);
+            try {
+                mapper.insertMessage(auto);
+                mapper.touchConversation(conv.getId(), now);
+                return;
+            } catch (DuplicateKeyException e) {
+                if (attempt == 2) return;
+            }
+        }
     }
 
     // ------------------------------------------------------------------ 撤回消息（API-SESSION-05）

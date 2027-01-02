@@ -70,14 +70,43 @@ public final class CounselorAccountService {
 
     /** API-COUNSELOR-08：聊天设置（preSale 开关 + 新消息提醒开关，至少一项）。 */
     public CounselorAccount updateChatSettings(long counselorId, Boolean presaleEnabled, Boolean messageNotify) {
-        if (presaleEnabled == null && messageNotify == null) {
-            throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "缺少可更新字段（presaleEnabled、messageNotify）");
+        return updateChatSettings(counselorId, presaleEnabled, messageNotify, null, null, null, null, null, null);
+    }
+
+    /**
+     * 聊天设置扩展（DCF-044）：首次私聊回复 / 离线自动回复（≤500 字，可清空）+ 消息提醒四项细项。
+     * 任意一项非空即可更新；未传字段保持原值。
+     */
+    public CounselorAccount updateChatSettings(long counselorId, Boolean presaleEnabled, Boolean messageNotify,
+                                               String firstReply, String offlineReply,
+                                               Boolean notifyShowDetail, Boolean notifyVisitorRemind,
+                                               Boolean notifySound, Boolean notifyVibrate) {
+        boolean hasReply = firstReply != null || offlineReply != null;
+        if (presaleEnabled == null && messageNotify == null && !hasReply
+                && notifyShowDetail == null && notifyVisitorRemind == null
+                && notifySound == null && notifyVibrate == null) {
+            throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, "缺少可更新字段（presaleEnabled、messageNotify、firstReply、offlineReply 等）");
         }
         CounselorAccount current = byId(counselorId);
         boolean nextPresale = presaleEnabled == null ? current.presaleEnabled() : presaleEnabled;
         boolean nextNotify = messageNotify == null ? current.messageNotify() : messageNotify;
-        counselors.updateChatSettings(counselorId, CounselorRow.bool(nextPresale), CounselorRow.bool(nextNotify));
+        String nextFirst = firstReply == null ? current.firstReply() : normalizeReply(firstReply, "首次私聊回复");
+        String nextOffline = offlineReply == null ? current.offlineReply() : normalizeReply(offlineReply, "离线自动回复");
+        boolean nextShowDetail = notifyShowDetail == null ? current.notifyShowDetail() : notifyShowDetail;
+        boolean nextVisitorRemind = notifyVisitorRemind == null ? current.notifyVisitorRemind() : notifyVisitorRemind;
+        boolean nextSound = notifySound == null ? current.notifySound() : notifySound;
+        boolean nextVibrate = notifyVibrate == null ? current.notifyVibrate() : notifyVibrate;
+        counselors.updateChatSettings(counselorId, CounselorRow.bool(nextPresale), CounselorRow.bool(nextNotify),
+                nextFirst, nextOffline, CounselorRow.bool(nextShowDetail), CounselorRow.bool(nextVisitorRemind),
+                CounselorRow.bool(nextSound), CounselorRow.bool(nextVibrate));
         return byId(counselorId);
+    }
+
+    private static String normalizeReply(String raw, String label) {
+        String text = raw == null ? "" : raw.trim();
+        if (text.isEmpty()) return null;
+        if (text.length() > 500) throw new ApiException(ErrorCode.COMMON_PARAM_INVALID, label + "不能超过 500 字");
+        return text;
     }
 
     /** 通知模块查询：关闭新消息提醒后不再推送（TC-096）。 */

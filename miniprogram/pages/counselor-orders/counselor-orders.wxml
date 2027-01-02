@@ -1,0 +1,69 @@
+<view class="ol-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="ol-nav">
+    <view class="ol-back" bindtap="onBack"><text class="ol-back-icon">‹</text></view>
+    <text class="ol-nav-title">订单列表</text>
+    <view class="ol-nav-placeholder"></view>
+  </view>
+
+  <view class="ol-tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="ol-tab {{tab === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onTabTap">
+      <text>{{item.label}}{{item.count !== '' ? '(' + item.count + ')' : ''}}</text>
+      <view wx:if="{{tab === item.key}}" class="ol-tab-line"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{subTabs.length}}" class="ol-subtabs">
+    <view wx:for="{{subTabs}}" wx:key="key" class="ol-subtab {{(subTab || 'PENDING_CONFIRM') === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onSubTabTap">
+      <text>{{item.label}}{{item.count ? item.count : ''}}</text>
+    </view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadOrders"></zs-state-view>
+  <view wx:elif="{{!items.length}}" class="ol-empty">暂无相关订单</view>
+
+  <view wx:else class="ol-list">
+    <view wx:for="{{items}}" wx:key="orderId" class="ol-card" data-id="{{item.orderId}}" bindtap="onCardTap">
+      <view class="ol-card-top">
+        <text class="ol-order-no">订单号:{{item.orderNo}}</text>
+        <text class="ol-status {{item.statusClass}}">{{item.statusLabel}}</text>
+      </view>
+      <view class="ol-user-row">
+        <view class="ol-user">
+          <image class="ol-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <text class="ol-nickname">{{item.userNickname}}</text>
+        </view>
+        <view wx:if="{{item.serviceModeLabel}}" class="ol-mode">
+          <text class="ol-mode-icon">✆</text>
+          <text>{{item.serviceModeLabel}}</text>
+        </view>
+      </view>
+      <text class="ol-product">{{item.productLine}}</text>
+      <text class="ol-line">{{item.unitPriceText}}</text>
+      <text class="ol-line">咨询顾问：{{item.counselorName}}</text>
+      <view class="ol-bottom-row">
+        <text class="ol-line">下单时间：{{item.createdAtText}}</text>
+        <text class="ol-price">¥{{item.paidText}}</text>
+      </view>
+
+      <view wx:if="{{item.appointmentText}}" class="ol-appointment">{{item.appointmentText}}</view>
+
+      <view wx:if="{{item.showServingActions}}" class="ol-actions">
+        <view class="ol-btn ol-btn-outline" data-id="{{item.orderId}}" catchtap="onChat">私聊</view>
+        <block wx:if="{{!item.isListening}}">
+          <view class="ol-btn ol-btn-primary-outline" data-id="{{item.orderId}}" catchtap="onRecord">咨询小记</view>
+          <view class="ol-btn ol-btn-dark" data-id="{{item.orderId}}" catchtap="onEnd">结束咨询</view>
+          <view class="ol-btn ol-btn-green" data-id="{{item.orderId}}" catchtap="onStart">开始咨询</view>
+        </block>
+        <block wx:else>
+          <view class="ol-btn ol-btn-dark" data-id="{{item.orderId}}" catchtap="onEnd">结束服务</view>
+          <view class="ol-btn ol-btn-green" data-id="{{item.orderId}}" catchtap="onStart">开始服务</view>
+        </block>
+      </view>
+      <view wx:else class="ol-actions">
+        <view class="ol-btn ol-btn-outline" data-id="{{item.orderId}}" catchtap="onChat">私聊</view>
+      </view>
+    </view>
+    <view wx:if="{{loadingMore}}" class="ol-more">加载中…</view>
+  </view>
+</view>

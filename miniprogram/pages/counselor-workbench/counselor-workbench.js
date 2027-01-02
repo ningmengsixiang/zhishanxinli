@@ -1,5 +1,6 @@
 const { get, patch, showError } = require('../../utils/request');
 const fmt = require('../../utils/format');
+const C = require('../../utils/counselor');
 
 const QUICK_ITEMS = [
   { key: 'PENDING_PAY', label: '待付款', icon: '/assets/counselor/quick-pay.png' },
@@ -159,30 +160,37 @@ Page({
   onEntryTap(e) {
     const key = e.currentTarget.dataset.key;
     if (key === 'DISPATCH_RECORDS') { this.goDispatches(); return; }
+    if (key === 'VISITORS') { wx.navigateTo({ url: '/pages/counselor-visitors/counselor-visitors' }); return; }
     if (key === 'LISTENING_ORDERS') { this.goOrders('LISTENING', 'ALL'); return; }
-    if (key === 'VISITORS') { wx.showToast({ title: '来访管理即将开放', icon: 'none' }); return; }
     const status = key === 'ALL_ORDERS' ? 'ALL' : key;
     this.goOrders('CONSULT', status);
   },
 
   onToolTap(e) {
     const key = e.currentTarget.dataset.key;
-    const label = e.currentTarget.dataset.label || '';
     if (key === 'PRODUCTS') { this.goPackages(); return; }
     if (key === 'WALLET') { wx.navigateTo({ url: '/pages/counselor-wallet/counselor-wallet' }); return; }
-    wx.showToast({ title: `${label}即将开放`, icon: 'none' });
+    const routes = {
+      TIME_SETTINGS: '/pages/counselor-time-settings/counselor-time-settings',
+      EVALUATIONS: '/pages/counselor-evaluations/counselor-evaluations',
+      CHAT_SETTINGS: '/pages/counselor-chat-settings/counselor-chat-settings',
+      MESSAGE_SETTINGS: '/pages/counselor-message-settings/counselor-message-settings',
+      SPECIAL_RULES: '/pages/counselor-special-rules/counselor-special-rules'
+    };
+    if (routes[key]) { wx.navigateTo({ url: routes[key] }); return; }
+    wx.showToast({ title: '功能暂未开放', icon: 'none' });
   },
 
   onTabTap(e) {
     const tab = e.currentTarget.dataset.tab;
     if (tab === 'work') return;
-    if (tab === 'message') { wx.switchTab({ url: '/pages/messages/messages' }); return; }
-    if (tab === 'mine') { wx.navigateTo({ url: '/pages/counselor-mine/counselor-mine' }); return; }
-    wx.showToast({ title: '日程即将开放', icon: 'none' });
+    if (tab === 'message') { C.switchCounselorTab('/pages/counselor-messages/counselor-messages'); return; }
+    if (tab === 'schedule') { C.switchCounselorTab('/pages/counselor-schedule/counselor-schedule'); return; }
+    if (tab === 'mine') { C.switchCounselorTab('/pages/counselor-mine/counselor-mine'); return; }
   },
 
   goDispatches() { wx.navigateTo({ url: '/pages/counselor-dispatches/counselor-dispatches' }); },
   goPackages() { wx.navigateTo({ url: '/pages/counselor-packages/counselor-packages' }); },
   goApply() { wx.navigateTo({ url: '/pages/counselor-apply/counselor-apply' }); },
-  goOrders(type, status) { wx.navigateTo({ url: `/pages/orders/orders?type=${type}&status=${status}` }); }
+  goOrders(type, status) { wx.navigateTo({ url: `/pages/counselor-orders/counselor-orders?type=${type}&tab=${status}` }); }
 });

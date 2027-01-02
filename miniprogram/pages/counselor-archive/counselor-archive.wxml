@@ -1,0 +1,65 @@
+<view class="ar-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="ar-nav">
+    <view class="ar-back" bindtap="onBack"><text class="ar-back-icon">‹</text></view>
+    <text class="ar-nav-title">执业档案</text>
+    <view class="ar-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <view wx:elif="{{vm}}" class="ar-body">
+    <view class="ar-row ar-avatar-row">
+      <view class="ar-title-wrap"><view class="ar-dot"></view><text class="ar-title">头像</text></view>
+      <view class="ar-avatar-wrap" bindtap="onChangeAvatar">
+        <image class="ar-avatar" src="{{vm.avatar}}" mode="aspectFill"></image>
+        <text class="ar-avatar-tip">{{uploading ? '上传中…' : '更换'}}</text>
+      </view>
+    </view>
+
+    <view class="ar-section" bindtap="onIntroTap">
+      <view class="ar-title-wrap"><view class="ar-dot"></view><text class="ar-title">个人介绍</text></view>
+      <text class="ar-content {{vm.introFilled ? '' : 'is-empty'}}">{{vm.intro}}</text>
+    </view>
+
+    <view class="ar-section" bindtap="onProfileTap">
+      <view class="ar-head-row">
+        <view class="ar-title-wrap"><view class="ar-dot"></view><text class="ar-title">专业信息</text></view>
+        <text class="ar-arrow">›</text>
+      </view>
+      <text class="ar-content">完成度{{vm.completeness}}%</text>
+    </view>
+
+    <view class="ar-section" bindtap="onBasicTap">
+      <view class="ar-head-row">
+        <view class="ar-title-wrap"><view class="ar-dot"></view><text class="ar-title">基本信息</text></view>
+        <text class="ar-arrow">›</text>
+      </view>
+      <text class="ar-content {{vm.basicText === '待完善' ? 'is-empty' : ''}}">{{vm.basicText}}</text>
+    </view>
+
+    <view class="ar-section" bindtap="onTitleTap">
+      <view class="ar-head-row">
+        <view class="ar-title-wrap"><view class="ar-dot"></view><text class="ar-title">个人头衔</text></view>
+        <text class="ar-arrow">›</text>
+      </view>
+      <text class="ar-content {{vm.titlesText === '待完善' ? 'is-empty' : ''}}">{{vm.titlesText}}</text>
+    </view>
+
+    <view class="ar-section" bindtap="onMessageTap">
+      <view class="ar-head-row">
+        <view class="ar-title-wrap"><view class="ar-dot"></view><text class="ar-title">咨询师寄语</text></view>
+        <text class="ar-arrow">›</text>
+      </view>
+      <text class="ar-content {{vm.messageFilled ? '' : 'is-empty'}}">{{vm.message}}</text>
+    </view>
+
+    <view class="ar-section" bindtap="onVenueTap">
+      <view class="ar-head-row">
+        <view class="ar-title-wrap"><view class="ar-dot"></view><text class="ar-title">咨询场地</text></view>
+        <text class="ar-arrow">›</text>
+      </view>
+      <text class="ar-content {{vm.venueFilled ? '' : 'is-empty'}}">{{vm.venueText}}</text>
+    </view>
+  </view>
+</view>

@@ -56,10 +56,15 @@ public final class S3Fakes {
             row.setSwitchListen(switchListen); row.setSwitchDispatch(switchDispatch);
             return 1;
         }
-        @Override public int updateChatSettings(long id, String presaleEnabled, String messageNotify) {
+        @Override public int updateChatSettings(long id, String presaleEnabled, String messageNotify,
+                                                String firstReply, String offlineReply, String notifyShowDetail,
+                                                String notifyVisitorRemind, String notifySound, String notifyVibrate) {
             CounselorRow row = byId.get(id);
             if (row == null) return 0;
             row.setPresaleEnabled(presaleEnabled); row.setMessageNotify(messageNotify);
+            row.setFirstReply(firstReply); row.setOfflineReply(offlineReply);
+            row.setNotifyShowDetail(notifyShowDetail); row.setNotifyVisitorRemind(notifyVisitorRemind);
+            row.setNotifySound(notifySound); row.setNotifyVibrate(notifyVibrate);
             return 1;
         }
         @Override public int updateBasics(long id, String name, String avatar, String bio) {
@@ -101,6 +106,9 @@ public final class S3Fakes {
             r.setAccountStatus(s.getAccountStatus()); r.setSwitchConsult(s.getSwitchConsult());
             r.setSwitchListen(s.getSwitchListen()); r.setSwitchDispatch(s.getSwitchDispatch());
             r.setPresaleEnabled(s.getPresaleEnabled()); r.setMessageNotify(s.getMessageNotify());
+            r.setFirstReply(s.getFirstReply()); r.setOfflineReply(s.getOfflineReply());
+            r.setNotifyShowDetail(s.getNotifyShowDetail()); r.setNotifyVisitorRemind(s.getNotifyVisitorRemind());
+            r.setNotifySound(s.getNotifySound()); r.setNotifyVibrate(s.getNotifyVibrate());
             r.setTitleTags(s.getTitleTags()); r.setSpecialties(s.getSpecialties());
             return r;
         }

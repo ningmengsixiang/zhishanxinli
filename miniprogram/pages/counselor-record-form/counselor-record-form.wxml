@@ -1,0 +1,71 @@
+<view class="rf-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="rf-nav">
+    <view class="rf-back" bindtap="onBack"><text class="rf-back-icon">‹</text></view>
+    <text class="rf-nav-title">咨询记录</text>
+    <view class="rf-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="prefill"></zs-state-view>
+
+  <block wx:else>
+    <text class="rf-notice">提交咨询记录后将通知用户评价，请确保咨询已在约定时间内真实有效完成。</text>
+
+    <view class="rf-section">
+      <view class="rf-section-head"><view class="rf-dot"></view><text class="rf-section-title">客户信息</text></view>
+      <view class="rf-row">
+        <text class="rf-label"><text class="rf-star">*</text>姓名</text>
+        <input class="rf-input" value="{{clientName}}" data-field="clientName" placeholder="请输入姓名" placeholder-class="rf-ph" bindinput="onInput"></input>
+      </view>
+      <picker mode="selector" range="{{genders}}" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="rf-row"><text class="rf-label"><text class="rf-star">*</text>性别</text><text class="rf-picker {{gender ? '' : 'rf-ph'}}">{{gender || '请选择'}} ›</text></view>
+      </picker>
+      <view class="rf-row">
+        <text class="rf-label"><text class="rf-star">*</text>年龄</text>
+        <input class="rf-input" value="{{age}}" data-field="age" placeholder="如 22岁" placeholder-class="rf-ph" bindinput="onInput"></input>
+      </view>
+      <picker mode="selector" range="{{occupations}}" value="{{occupationIndex}}" bindchange="onOccupationChange">
+        <view class="rf-row"><text class="rf-label"><text class="rf-star">*</text>职业</text><text class="rf-picker {{occupation ? '' : 'rf-ph'}}">{{occupation || '请选择'}} ›</text></view>
+      </picker>
+      <view class="rf-row">
+        <text class="rf-label">城市</text>
+        <input class="rf-input" value="{{city}}" data-field="city" placeholder="请输入城市" placeholder-class="rf-ph" bindinput="onInput"></input>
+      </view>
+      <picker mode="selector" range="{{marriages}}" value="{{marriageIndex}}" bindchange="onMarriageChange">
+        <view class="rf-row"><text class="rf-label"><text class="rf-star">*</text>婚姻状况</text><text class="rf-picker {{maritalStatus ? '' : 'rf-ph'}}">{{maritalStatus || '请选择'}} ›</text></view>
+      </picker>
+      <text class="rf-block-label"><text class="rf-star">*</text>家庭状况/成长史</text>
+      <textarea class="rf-textarea" value="{{familyBackground}}" data-field="familyBackground" maxlength="2000" placeholder="请填写来访者家庭状况与成长史" placeholder-class="rf-ph" bindinput="onInput"></textarea>
+    </view>
+
+    <view class="rf-section">
+      <view class="rf-section-head"><view class="rf-dot"></view><text class="rf-section-title">咨询主题</text></view>
+      <view class="rf-row">
+        <text class="rf-label"><text class="rf-star">*</text>咨询主题</text>
+        <input class="rf-input" value="{{topic}}" data-field="topic" maxlength="60" placeholder="请输入咨询主题" placeholder-class="rf-ph" bindinput="onInput"></input>
+      </view>
+      <text class="rf-block-label"><text class="rf-star">*</text>问题描述</text>
+      <textarea class="rf-textarea" value="{{problemDesc}}" data-field="problemDesc" maxlength="2000" placeholder="请描述来访者的主要问题" placeholder-class="rf-ph" bindinput="onInput"></textarea>
+    </view>
+
+    <view class="rf-section">
+      <view class="rf-section-head"><view class="rf-dot"></view><text class="rf-section-title">治疗方案</text></view>
+      <textarea class="rf-textarea" value="{{treatmentPlan}}" data-field="treatmentPlan" maxlength="2000" placeholder="请填写本次咨询的评估、治疗方案与咨询小结" placeholder-class="rf-ph" bindinput="onInput"></textarea>
+    </view>
+
+    <view class="rf-section">
+      <view class="rf-section-head"><view class="rf-dot"></view><text class="rf-section-title">治疗建议</text></view>
+      <textarea class="rf-textarea" value="{{treatmentAdvice}}" data-field="treatmentAdvice" maxlength="2000" placeholder="请填写后续治疗建议或作业安排" placeholder-class="rf-ph" bindinput="onInput"></textarea>
+    </view>
+
+    <view class="rf-section">
+      <view class="rf-section-head"><view class="rf-dot"></view><text class="rf-section-title">补充信息</text></view>
+      <textarea class="rf-textarea" value="{{extraInfo}}" data-field="extraInfo" maxlength="2000" placeholder="其他需要记录的信息（选填）" placeholder-class="rf-ph" bindinput="onInput"></textarea>
+    </view>
+
+    <view class="rf-bottom">
+      <view class="rf-defer" bindtap="onDefer">稍后再说</view>
+      <view class="rf-submit {{saving ? 'is-disabled' : ''}}" bindtap="submit">{{saving ? '提交中…' : '提交咨询记录'}}</view>
+    </view>
+  </block>
+</view>
