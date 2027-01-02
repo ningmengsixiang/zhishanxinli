@@ -1,0 +1,25 @@
+<view class="list-page">
+  <view class="txn-tabs">
+    <view class="txn-tab {{filter === '' ? 'is-active' : ''}}" data-filter="" bindtap="onFilter">全部</view>
+    <view class="txn-tab {{filter === 'PLATFORM' ? 'is-active' : ''}}" data-filter="PLATFORM" bindtap="onFilter">平台余额</view>
+    <view class="txn-tab {{filter === 'WECHAT' ? 'is-active' : ''}}" data-filter="WECHAT" bindtap="onFilter">微信收付通余额</view>
+  </view>
+  <view wx:if="{{loading}}" class="list-tip">加载中…</view>
+  <view wx:elif="{{error}}" class="list-tip">{{error}}</view>
+  <view wx:elif="{{!items.length}}" class="list-empty">
+    <text class="list-empty-title">暂无收支明细</text>
+    <text class="list-empty-sub">订单结算入账与提现记录会显示在这里</text>
+  </view>
+  <view wx:else class="item-list">
+    <view wx:for="{{items}}" wx:key="id" class="item-card">
+      <view class="item-head">
+        <text class="item-title">{{item.typeLabel}}</text>
+        <text class="item-amount {{item.direction === 'OUT' ? 'is-out' : 'is-in'}}">{{item.amountText}}</text>
+      </view>
+      <view class="item-line"><text class="item-label">{{item.balanceTypeLabel}}</text><text class="item-value">{{item.statusLabel}}</text></view>
+      <view class="item-line"><text class="item-label">{{item.createdText}}</text><text class="item-value">余额 ¥{{item.balanceAfterText}}</text></view>
+      <view wx:if="{{item.remark}}" class="item-remark">{{item.remark}}</view>
+    </view>
+    <view class="list-tip">{{loadingMore ? '加载中…' : (nextCursor ? '上拉加载更多' : '没有更多了')}}</view>
+  </view>
+</view>

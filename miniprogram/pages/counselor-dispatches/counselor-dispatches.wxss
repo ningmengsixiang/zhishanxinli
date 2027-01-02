@@ -10,7 +10,7 @@
 .dp-card-head { display: flex; align-items: center; justify-content: space-between; }
 .dp-price { font-size: 40rpx; line-height: 48rpx; font-weight: 800; color: var(--zs-text-primary); font-variant-numeric: tabular-nums; }
 .dp-status { font-size: var(--zs-font-body); font-weight: 600; }
-.dp-status--waiting { color: var(--zs-brand-deep); }
+.dp-status--waiting { color: var(--zs-brand-primary); }
 .dp-status--accepted { color: var(--zs-semantic-success); }
 .dp-status--failed { color: var(--zs-semantic-price); }
 .dp-status--canceled { color: var(--zs-text-tertiary); }
@@ -18,9 +18,9 @@
 .dp-title { display: block; font-size: 32rpx; line-height: 44rpx; font-weight: 700; color: var(--zs-text-primary); }
 .dp-tags { display: block; margin-top: 12rpx; font-size: var(--zs-font-sub); line-height: var(--zs-line-sub); color: var(--zs-text-secondary); }
 .dp-reason { margin-top: 18rpx; padding: 18rpx 20rpx; border-radius: var(--zs-radius-sm); background: var(--zs-brand-tint-bg); font-size: var(--zs-font-sub); color: var(--zs-text-body); }
-.dp-reason-text { color: var(--zs-brand-deep); }
+.dp-reason-text { color: var(--zs-brand-primary); }
 .dp-meta-line { display: block; margin-top: 14rpx; font-size: var(--zs-font-sub); line-height: var(--zs-line-sub); color: var(--zs-text-secondary); font-variant-numeric: tabular-nums; }
-.dp-accept { position: absolute; right: 28rpx; bottom: 28rpx; min-width: 148rpx; height: 64rpx; padding: 0 28rpx; border-radius: var(--zs-radius-pill); background: var(--zs-state-primary-accessible); color: var(--zs-bg-card); font-size: var(--zs-font-sub); font-weight: 600; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.dp-accept { position: absolute; right: 28rpx; bottom: 28rpx; min-width: 148rpx; height: 64rpx; padding: 0 28rpx; border-radius: var(--zs-radius-pill); background: var(--zs-brand-primary); color: var(--zs-bg-card); font-size: var(--zs-font-sub); font-weight: 600; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
 .dp-accept.is-disabled { opacity: 0.6; }
 .dp-empty { display: flex; flex-direction: column; align-items: center; gap: 12rpx; padding: 160rpx 64rpx 0; text-align: center; }
 .dp-empty-title { font-size: var(--zs-font-h3); font-weight: 700; color: var(--zs-text-primary); }

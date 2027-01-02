@@ -25,7 +25,12 @@
     "pages/counselor-workbench/counselor-workbench",
     "pages/counselor-dispatches/counselor-dispatches",
     "pages/counselor-packages/counselor-packages",
-    "pages/design-system-gallery/index"
+    "pages/design-system-gallery/index",
+    "pages/counselor-mine/counselor-mine",
+    "pages/counselor-wallet/counselor-wallet",
+    "pages/counselor-withdraw/counselor-withdraw",
+    "pages/counselor-withdrawals/counselor-withdrawals",
+    "pages/counselor-wallet-txns/counselor-wallet-txns"
   ],
   "window": {
     "backgroundTextStyle": "dark",

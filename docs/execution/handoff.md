@@ -488,3 +488,17 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 校验：`verify-tokens.py` diff=0；`verify-design-system.py` checks=517 PASS；改动 JS node --check PASS；26 页静态检查 PASS；`verify_docs.py` / `verify_selfdev.py` / `check_matrix.py` 全 PASS。证据 `docs/99-assets/evidence/EVD-189/`。
 - 未验证：微信开发者工具服务端口关闭，未做模拟器/真机截图；全站老页面裸色值未全清；工作台工具区部分入口仍为“即将开放”。
 - 下一步：猛爷在微信开发者工具重新编译走查新页面与认证上传流程；通过后继续补钱包等工具页与全站 token 清理。
+
+## 2027-01-02 最新：咨询师端按设计稿还原 + 我的/钱包/提现闭环（EVD-190 / DCF-043）
+
+- 触发：猛爷验收后指出「咨询师端没有按照设计图来」。
+- 已完成：
+  - 工作台按 `心理咨询首页-2.png` 全量重写（白底、头像+问候+三胶囊、右侧工作状态绿开关/收起展开、白色三开关面板、浅蓝/浅橙数据卡含排名行、7 独立快捷卡、4+3 常用功能、底部四 Tab）。
+  - 咨询商品改接真实咨询商品接口 `GET/POST/PATCH /api/v1/app/counselor/products`（销售中/待上架、排序+编辑、下架后编辑、提交审核/重新上架、发布新商品弹层）。
+  - 新增 `counselor-mine`（按 `心理咨询我的-2.png`）、`counselor-wallet`（按 `心理咨询我的钱包.png`）、`counselor-withdraw`、`counselor-withdrawals`、`counselor-wallet-txns`，均为原生页面并 Token 化；`app.json` 共 31 页。
+  - 认证页：实名页补上传标题/拍摄要求/提示与 288rpx 上传卡；证书页暖桃渐变、292rpx 上传卡、「提交审核」；公益解答师白底与专属标题；审核中/审核通过页标题/文案/按钮/插图对齐设计稿；认证胶囊、派单等待/接单按钮改亮橙 `--zs-brand-primary`。
+  - `zs-data-card` 与设计系统副本同步；`assets/counselor/` 从设计稿裁出 35 个图标 + 默认头像共 36 个文件。
+- 校验：`node --check` 改动 JS PASS；token diff=0；设计系统 517 项 PASS；`verify_docs` / `verify_selfdev` / `check_matrix` 全 PASS；静态审计 31 页 0 缺失文件/素材/事件；钱包 GET 实测（用户 154：微信收付通余额 72.00 元、结算流水 24.00 元入账）。证据 `docs/99-assets/evidence/EVD-190/`。
+- 未验证：微信开发者工具 CLI 服务端口关闭，本轮未模拟器截图/真机走查。
+- 遗留：工作台工具区时间设置/服务评价/聊天设置/消息设置/特殊约定仍为「即将开放」；我的二级页（专业信息/执业档案/相册/客服/反馈）与日程、消息、来访管理、订单详情等设计稿页面待补。
+- 下一步：猛爷在微信开发者工具重新编译，按「工作台 → 我的 → 我的钱包 → 提现/记录/明细；工作台 → 咨询商品；我的 → 身份认证」走查。

@@ -1,0 +1,74 @@
+<view class="cw-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="cw-nav">
+    <view class="cw-back" bindtap="onBack"><text class="cw-back-icon">‹</text></view>
+    <text class="cw-nav-title">我的钱包</text>
+    <view class="cw-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+  <block wx:else>
+    <view class="cw-total">
+      <text class="cw-total-label">总余额(余额和微信收付通余额之和)</text>
+      <view class="cw-total-amount"><text class="cw-yen">¥</text><text class="cw-number">{{totalText}}</text></view>
+    </view>
+
+    <view class="cw-card">
+      <view class="cw-balance">
+        <view class="cw-balance-head">
+          <image class="cw-balance-icon" src="/assets/counselor/wallet-platform.png" mode="aspectFit"></image>
+          <text class="cw-balance-title">平台余额</text>
+          <text class="cw-balance-desc">(资金来源于非微信支付的订单佣金)</text>
+        </view>
+        <view class="cw-balance-body">
+          <view class="cw-balance-left">
+            <view class="cw-amount"><text class="cw-yen">¥</text><text class="cw-number">{{platform.balanceText}}</text></view>
+            <text class="cw-withdrawable">可提现：{{platform.withdrawableText}}</text>
+          </view>
+          <view class="cw-btn {{platform.canWithdraw ? '' : 'is-disabled'}}" data-type="PLATFORM" bindtap="onWithdraw">提现</view>
+        </view>
+      </view>
+
+      <view class="cw-divider"></view>
+
+      <view class="cw-balance">
+        <view class="cw-balance-head">
+          <image class="cw-balance-icon cw-wechat-icon" src="/assets/counselor/wallet-wechat.png" mode="aspectFit"></image>
+          <text class="cw-balance-title">微信收付通余额</text>
+          <text class="cw-balance-desc">(资金来源于非微信支付的订单佣金)</text>
+        </view>
+        <view class="cw-balance-body">
+          <view class="cw-balance-left">
+            <view class="cw-amount"><text class="cw-yen">¥</text><text class="cw-number">{{wechat.balanceText}}</text></view>
+            <text class="cw-withdrawable">可提现：{{wechat.withdrawableText}}</text>
+          </view>
+          <view class="cw-btn {{wechat.canWithdraw ? '' : 'is-disabled'}}" data-type="WECHAT" bindtap="onWithdraw">提现</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="cw-menu">
+      <view class="cw-row" bindtap="goRecords">
+        <image class="cw-row-icon" src="/assets/counselor/wallet-record.png" mode="aspectFit"></image>
+        <text class="cw-row-label">提现记录</text>
+        <text class="cw-row-arrow">›</text>
+      </view>
+      <view class="cw-row" bindtap="showRules">
+        <image class="cw-row-icon" src="/assets/counselor/wallet-rules.png" mode="aspectFit"></image>
+        <text class="cw-row-label">提现规则说明</text>
+        <text class="cw-row-arrow">›</text>
+      </view>
+      <view class="cw-row" bindtap="goTxns">
+        <image class="cw-row-icon" src="/assets/counselor/wallet-txns.png" mode="aspectFit"></image>
+        <text class="cw-row-label">收支明细</text>
+        <text class="cw-row-arrow">›</text>
+      </view>
+      <view class="cw-row" bindtap="contactFinance">
+        <image class="cw-row-icon" src="/assets/counselor/wallet-finance.png" mode="aspectFit"></image>
+        <text class="cw-row-label">联系财务</text>
+        <text class="cw-row-arrow">›</text>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,4 +1,4 @@
-<view class="cf-page {{status === 'PENDING' || status === 'APPROVED' ? 'cf-page--state' : ''}}">
+<view class="cf-page {{warmBg ? 'cf-page--warm' : ''}}">
   <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
   <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadCert"></zs-state-view>
 
@@ -12,22 +12,27 @@
         <view class="cf-clock"><view class="cf-clock-hand"></view></view>
       </view>
       <text class="cf-state-title">已提交待审核</text>
-      <text class="cf-state-desc">等待管理员审核中，先完善一下个人信息吧</text>
+      <text class="cf-state-desc">等待管理员审核中，先完善</text>
+      <text class="cf-state-desc cf-state-desc--line">一下个人信息吧</text>
       <view class="cf-state-action">
-        <zs-button label="返回我的认证" accessible bind:tap="goBack"></zs-button>
+        <zs-button label="去完善个人信息" bind:tap="goProfile"></zs-button>
       </view>
     </view>
   </block>
 
   <block wx:elif="{{status === 'APPROVED'}}">
     <view class="cf-state">
-      <view class="cf-illus cf-illus--success"><view class="cf-check"></view></view>
-      <text class="cf-state-title">{{label}}已通过</text>
-      <text class="cf-state-desc">认证已完成，你可以前往工作台接单、配置服务了</text>
-      <view class="cf-state-action">
-        <zs-button label="进入工作台" accessible bind:tap="goWorkbench"></zs-button>
+      <view class="cf-illus cf-illus--pending">
+        <view class="cf-doc">
+          <view class="cf-doc-line"></view>
+          <view class="cf-doc-line cf-doc-line--short"></view>
+        </view>
+        <view class="cf-clock cf-clock--success"><view class="cf-tick"></view></view>
       </view>
-      <view class="cf-state-link" bindtap="goBack">返回我的认证</view>
+      <text class="cf-state-title">恭喜您！审核通过啦！</text>
+      <view class="cf-state-action">
+        <zs-button label="进入首页" bind:tap="goWorkbench"></zs-button>
+      </view>
     </view>
   </block>
 
@@ -36,6 +41,12 @@
       <view wx:if="{{status === 'REJECTED'}}" class="cf-reject">上次认证未通过：{{rejectReason || '请检查资料后重新提交'}}</view>
 
       <block wx:if="{{isRealName}}">
+        <view class="cf-upload-head">
+          <text class="cf-upload-title">上传身份证</text>
+          <text class="cf-link" bindtap="showShootTips">拍摄要求</text>
+        </view>
+        <text class="cf-upload-hint">根据监管要求身份证照片仅用于实名认证</text>
+
         <view class="cf-upload-row">
           <view class="cf-upload-tile" data-side="front" bindtap="pickRealNameImage">
             <block wx:if="{{idFront.preview}}">
@@ -79,7 +90,7 @@
 
       <block wx:else>
         <view class="cf-upload-head">
-          <text class="cf-upload-title">上传执业证书</text>
+          <text class="cf-upload-title">{{uploadTitle}}</text>
           <text class="cf-link" bindtap="showShootTips">拍摄要求</text>
         </view>
         <text class="cf-upload-hint">根据监管要求证书照片仅用于资质认证</text>
@@ -112,7 +123,7 @@
     </view>
 
     <view class="cf-submit">
-      <zs-button label="{{submitting ? '提交中…' : '提交'}}" accessible loading="{{submitting}}" bind:tap="onSubmit"></zs-button>
+      <zs-button label="{{submitting ? '提交中…' : (isRealName ? '提交' : '提交审核')}}" loading="{{submitting}}" bind:tap="onSubmit"></zs-button>
     </view>
   </block>
 </view>

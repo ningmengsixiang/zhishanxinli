@@ -12,5 +12,5 @@
 .cert-chip { min-width: 136rpx; padding: 12rpx 26rpx; border-radius: var(--zs-radius-pill); font-size: var(--zs-font-sub); line-height: 1.2; font-weight: 600; text-align: center; box-sizing: border-box; flex-shrink: 0; }
 .cert-chip--done { background: var(--zs-bg-input); color: var(--zs-text-secondary); }
 .cert-chip--pending { background: var(--zs-state-warning-bg); color: var(--zs-brand-deep); }
-.cert-chip--action { background: var(--zs-state-primary-accessible); color: var(--zs-bg-card); }
+.cert-chip--action { background: var(--zs-brand-primary); color: var(--zs-bg-card); }
 .cert-footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom)); background: var(--zs-bg-card); box-shadow: var(--zs-shadow-floating); }

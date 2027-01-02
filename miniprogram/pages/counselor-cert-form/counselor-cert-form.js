@@ -16,6 +16,8 @@ Page({
     type: 'REAL_NAME',
     label: '实名认证',
     isRealName: true,
+    warmBg: false,
+    uploadTitle: '上传执业证书',
     loading: true,
     error: '',
     status: 'NONE',
@@ -30,7 +32,7 @@ Page({
   onLoad(query) {
     const type = query && TYPE_LABEL[query.type] ? query.type : 'REAL_NAME';
     const label = TYPE_LABEL[type];
-    this.setData({ type, label, isRealName: type === 'REAL_NAME' });
+    this.setData({ type, label, isRealName: type === 'REAL_NAME', warmBg: type !== 'REAL_NAME' && type !== 'PUBLIC_WELFARE', uploadTitle: type === 'PUBLIC_WELFARE' ? '上传公益解答师证书' : '上传执业证书' });
     wx.setNavigationBarTitle({ title: label });
   },
 
@@ -49,7 +51,10 @@ Page({
       if (payload.validFrom || payload.validTo) {
         form.validPeriod = `${payload.validFrom || ''}${payload.validFrom && payload.validTo ? '-' : ''}${payload.validTo || ''}`;
       }
-      const patch = { loading: false, status: cert.status || 'NONE', rejectReason: cert.rejectReason || '', form };
+      const status = cert.status || 'NONE';
+      const warmBg = status === 'PENDING' || status === 'APPROVED' || (this.data.type !== 'REAL_NAME' && this.data.type !== 'PUBLIC_WELFARE');
+      wx.setNavigationBarTitle({ title: status === 'PENDING' ? '审核中' : (status === 'APPROVED' ? '审核通过' : this.data.label) });
+      const patch = { loading: false, status, warmBg, rejectReason: cert.rejectReason || '', form };
       if (payload.idFrontUrl) patch.idFront = { preview: payload.idFrontUrl, url: payload.idFrontUrl, uploading: false };
       if (payload.idBackUrl) patch.idBack = { preview: payload.idBackUrl, url: payload.idBackUrl, uploading: false };
       if (Array.isArray(payload.certImages) && payload.certImages[0]) {
@@ -162,6 +167,7 @@ Page({
     else wx.redirectTo({ url: '/pages/counselor-apply/counselor-apply' });
   },
 
+  goProfile() { wx.redirectTo({ url: '/pages/counselor-mine/counselor-mine' }); },
   goWorkbench() {
     wx.redirectTo({ url: '/pages/counselor-workbench/counselor-workbench' });
   }

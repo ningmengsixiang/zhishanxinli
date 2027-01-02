@@ -1,0 +1,20 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.list-page { min-height: 100vh; padding: 24rpx; background: var(--zs-bg-page); box-sizing: border-box; }
+.txn-tabs { display: flex; padding: 8rpx; margin-bottom: 20rpx; border-radius: 9999rpx; background: var(--zs-bg-card); }
+.txn-tab { flex: 1; height: 64rpx; line-height: 64rpx; text-align: center; border-radius: 9999rpx; font-size: 26rpx; color: var(--zs-text-secondary); }
+.txn-tab.is-active { background: var(--zs-brand-primary); color: var(--zs-bg-card); font-weight: 600; }
+.list-tip { padding: 28rpx 0; text-align: center; font-size: 24rpx; color: var(--zs-text-tertiary); }
+.list-empty { padding: 140rpx 40rpx 0; display: flex; flex-direction: column; align-items: center; }
+.list-empty-title { font-size: 32rpx; line-height: 44rpx; color: var(--zs-text-primary); font-weight: 600; }
+.list-empty-sub { margin-top: 12rpx; font-size: 26rpx; line-height: 38rpx; color: var(--zs-text-secondary); text-align: center; }
+.item-card { margin-bottom: 16rpx; padding: 22rpx 24rpx; border-radius: var(--zs-radius-md); background: var(--zs-bg-card); box-shadow: var(--zs-shadow-card); }
+.item-head { display: flex; align-items: center; justify-content: space-between; }
+.item-title { font-size: 30rpx; line-height: 42rpx; font-weight: 600; color: var(--zs-text-primary); }
+.item-amount { font-size: 34rpx; line-height: 44rpx; font-weight: 700; font-variant-numeric: tabular-nums; }
+.item-amount.is-in { color: var(--zs-state-primary-accessible); }
+.item-amount.is-out { color: var(--zs-text-primary); }
+.item-line { display: flex; justify-content: space-between; margin-top: 8rpx; font-size: 24rpx; line-height: 34rpx; }
+.item-label { color: var(--zs-text-tertiary); }
+.item-value { color: var(--zs-text-body); }
+.item-remark { margin-top: 10rpx; font-size: 24rpx; line-height: 34rpx; color: var(--zs-text-secondary); }

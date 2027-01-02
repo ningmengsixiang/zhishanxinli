@@ -1,0 +1,19 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zw-page { min-height: 100vh; padding: 24rpx 24rpx 60rpx; background: var(--zs-bg-page); box-sizing: border-box; }
+.zw-summary { padding: 28rpx 24rpx; border-radius: var(--zs-radius-md); background: var(--zs-bg-counselor-earnings); }
+.zw-summary-label { display: block; font-size: 26rpx; line-height: 36rpx; color: var(--zs-text-secondary); }
+.zw-summary-amount { display: block; margin-top: 10rpx; font-size: 60rpx; line-height: 70rpx; font-weight: 700; color: var(--zs-text-primary); font-variant-numeric: tabular-nums; }
+.zw-summary-tip { display: block; margin-top: 10rpx; font-size: 22rpx; line-height: 32rpx; color: var(--zs-text-tertiary); }
+.zw-card { margin-top: 24rpx; padding: 0 24rpx; border-radius: var(--zs-radius-md); background: var(--zs-bg-card); }
+.zw-field { padding: 24rpx 0; border-bottom: 2rpx solid var(--zs-border-divider); }
+.zw-field:last-child { border-bottom: none; }
+.zw-label { display: block; font-size: 26rpx; line-height: 36rpx; color: var(--zs-text-secondary); }
+.zw-input-row { display: flex; align-items: center; }
+.zw-prefix { margin-right: 10rpx; font-size: 40rpx; line-height: 48rpx; font-weight: 700; color: var(--zs-text-primary); }
+.zw-input { flex: 1; height: 72rpx; font-size: 32rpx; color: var(--zs-text-primary); }
+.zw-all { flex-shrink: 0; margin-left: 16rpx; font-size: 26rpx; color: var(--zs-state-primary-accessible); }
+.zw-submit { margin-top: 36rpx; height: 92rpx; line-height: 92rpx; border-radius: 9999rpx; background: var(--zs-brand-primary); color: var(--zs-bg-card); font-size: 32rpx; font-weight: 600; border: none; }
+.zw-submit::after { border: none; }
+.zw-submit.is-disabled { opacity: 0.6; }
+.zw-agreement { display: block; margin-top: 20rpx; padding: 0 12rpx; font-size: 22rpx; line-height: 34rpx; color: var(--zs-text-tertiary); text-align: center; }
