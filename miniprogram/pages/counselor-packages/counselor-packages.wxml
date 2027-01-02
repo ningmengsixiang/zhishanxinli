@@ -1,38 +1,73 @@
 <view class="pk-page">
+  <view class="pk-tabs">
+    <view class="pk-tab {{activeTab === 'ON_SALE' ? 'is-active' : ''}}" data-tab="ON_SALE" bindtap="switchTab">
+      <text>销售中({{onSaleCount}})</text>
+      <view wx:if="{{activeTab === 'ON_SALE'}}" class="pk-tab-line"></view>
+    </view>
+    <view class="pk-tab {{activeTab === 'OFF_SHELF' ? 'is-active' : ''}}" data-tab="OFF_SHELF" bindtap="switchTab">
+      <text>待上架({{offShelfCount}})</text>
+      <view wx:if="{{activeTab === 'OFF_SHELF'}}" class="pk-tab-line"></view>
+    </view>
+  </view>
+
   <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
   <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
 
   <block wx:else>
-    <view class="pk-head">
-      <view>
-        <text class="pk-title">我的服务包</text>
-        <text class="pk-sub">用户按服务包的时长与价格下单购买（{{items.length}}/{{maxPackages}}）</text>
-      </view>
-      <view class="pk-add" bindtap="openForm">+ 新建</view>
+    <view wx:if="{{!items.length}}" class="pk-empty">
+      <text class="pk-empty-title">{{activeTab === 'ON_SALE' ? '暂无销售中的商品' : '暂无待上架的商品'}}</text>
+      <text class="pk-empty-sub">点击下方「发布新商品」，配置咨询时长与价格</text>
     </view>
 
-    <view wx:if="{{!items.length}}" class="pk-empty">还没有服务包，点击右上角「新建」配置你的第一个时长与价格</view>
-
     <view wx:for="{{items}}" wx:key="packageId" class="pk-card">
-      <view class="pk-card-main">
-        <text class="pk-name">{{item.name}}</text>
-        <text class="pk-meta">{{item.durationMin}} 分钟 · {{item.isWelfare ? '公益' : '付费'}} · {{item.statusLabel}}</text>
+      <text class="pk-name">{{item.name}}</text>
+      <view class="pk-row">
+        <text class="pk-row-label">服务方式</text>
+        <text class="pk-row-value">文字 / 语音 / 视频</text>
       </view>
-      <view class="pk-card-right">
-        <text class="pk-price">{{item.isWelfare ? '免费' : '¥' + item.priceText}}</text>
-        <view class="pk-toggle {{item.status === 'ON_SALE' ? 'is-on' : ''}}" data-id="{{item.packageId}}" data-status="{{item.status}}" bindtap="toggleStatus">{{item.status === 'ON_SALE' ? '下架' : '上架'}}</view>
+      <view class="pk-row">
+        <text class="pk-row-label">服务时长</text>
+        <text class="pk-row-value">{{item.durationMin}}分钟</text>
       </view>
+      <view class="pk-row">
+        <text class="pk-row-label">服务单价</text>
+        <text class="pk-row-value">{{item.priceText}}</text>
+      </view>
+      <view class="pk-card-foot">
+        <text class="pk-meta">{{item.isWelfare ? '公益免费' : '付费服务'}} · {{item.statusLabel}}</text>
+        <view class="pk-actions">
+          <view class="pk-chip-btn" data-id="{{item.packageId}}" data-status="{{item.status}}" bindtap="toggleStatus">{{item.status === 'ON_SALE' ? '下架' : '上架'}}</view>
+          <view class="pk-chip-btn" data-id="{{item.packageId}}" bindtap="openEdit">编辑</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pk-bottom">
+      <zs-button label="发布新商品" type="outline" bind:tap="openCreate"></zs-button>
     </view>
   </block>
 
   <view wx:if="{{showForm}}" class="pk-mask" bindtap="closeForm">
     <view class="pk-sheet" catchtap="noop">
-      <text class="pk-sheet-title">新建服务包</text>
-      <view class="pk-field"><text class="pk-label">服务包名称</text><input class="pk-input" value="{{form.name}}" data-key="name" bindinput="onInput" placeholder="如：30分钟深度倾听" maxlength="40"></input></view>
-      <view class="pk-field"><text class="pk-label">时长（分钟）</text><input class="pk-input" type="number" value="{{form.durationMin}}" data-key="durationMin" bindinput="onInput" placeholder="5-240"></input></view>
-      <view class="pk-field" wx:if="{{!form.isWelfare}}"><text class="pk-label">价格（元）</text><input class="pk-input" type="digit" value="{{form.priceYuan}}" data-key="priceYuan" bindinput="onInput" placeholder="1-99999"></input></view>
-      <view class="pk-welfare" bindtap="toggleWelfare"><text>{{form.isWelfare ? '✓' : '○'}} 设为公益免费倾诉</text></view>
-      <view class="pk-submit {{submitting ? 'is-disabled' : ''}}" bindtap="createPackage">{{submitting ? '创建中…' : '创建并上架'}}</view>
+      <text class="pk-sheet-title">{{editingId ? '编辑商品' : '发布新商品'}}</text>
+      <view class="pk-field">
+        <zs-input label="商品名称" value="{{form.name}}" placeholder="如：30分钟深度倾听" maxlength="40" data-key="name" bind:input="onInput"></zs-input>
+      </view>
+      <view class="pk-field-double">
+        <view class="pk-field">
+          <zs-input label="时长（分钟）" type="number" value="{{form.durationMin}}" placeholder="5-240" maxlength="3" data-key="durationMin" bind:input="onInput"></zs-input>
+        </view>
+        <view wx:if="{{!form.isWelfare}}" class="pk-field">
+          <zs-input label="价格（元）" type="digit" value="{{form.priceYuan}}" placeholder="1-99999" maxlength="8" data-key="priceYuan" bind:input="onInput"></zs-input>
+        </view>
+      </view>
+      <view class="pk-welfare" bindtap="toggleWelfare">
+        <view class="pk-check {{form.isWelfare ? 'is-on' : ''}}"><text wx:if="{{form.isWelfare}}">✓</text></view>
+        <text>设为公益免费倾诉</text>
+      </view>
+      <view class="pk-sheet-actions">
+        <zs-button label="{{submitting ? '保存中…' : (editingId ? '保存修改' : '发布并上架')}}" accessible loading="{{submitting}}" bind:tap="submitForm"></zs-button>
+      </view>
     </view>
   </view>
 </view>

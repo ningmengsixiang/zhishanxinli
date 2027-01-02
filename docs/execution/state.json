@@ -2,9 +2,9 @@
   "project_id": "zhishanxinli-v2",
   "spec_version": "1.1.0",
   "status": "已冻结",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-02",
   "phase": "development",
-  "milestone": "M14 业务闭环补缺 EVD-188：服务包管理 / 结算与定时任务 / 倾听师工作台 / 倾诉付款与通话页 已落地，主链路已复测通",
+  "milestone": "M14 小程序咨询师/倾听师入驻 + 原生页面设计还原（EVD-189）已落地并通过接口实测",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -38,8 +38,8 @@
   },
   "blockers": [],
   "next_action": [
-    "猛爷在微信开发者工具重新编译小程序，按“我的 → 我是倾听师 → 工作台/服务包/派单”和“倾诉 → 倾听师详情 → 倾诉付款 → 支付”走查",
-    "后续迭代：独立提现客户端页、咨询师端 93 张设计稿逐页像素复刻、iOS/Android/鸿蒙原生 App 工程、证书真实上传"
+    "猛爷在微信开发者工具重新编译小程序，走查“我的 → 咨询师 / 倾听师入驻 → 六类认证 → 上传证书/身份证 → 提交 → 审核中”，以及工作台/派单记录/咨询商品/倾诉付款与通话页",
+    "后续：全站老页面裸色值清理、工作台钱包等工具入口独立页、微信开发者工具模拟器截图验收"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -69,7 +69,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 185,
+  "evd_count": 189,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "acceptance_snapshot": {
@@ -1263,5 +1263,31 @@
     "verify": "TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; iOS xcodebuild BUILD SUCCEEDED; Android assembleDebug BUILD SUCCESSFUL; MINI_JS_SYNTAX_PASS; verify_docs PASS; verify_selfdev PASS; check_matrix 332 行 0 警告",
     "unverified": "HarmonyOS 无 SDK 未编译；小程序未在微信开发者工具内实际编译；iOS/Android 未跑界面截图或真机",
     "boundary": "未改冻结文档/接口字段/错误码/数据库/业务页面；未触碰 project.config.json 与 project.private.config.json；删除旧 SwiftUI/Android 目录"
+  },
+  "counselor_cert_onboarding_ui": {
+    "date": "2027-01-02",
+    "evidence": "EVD-189",
+    "dcf": "DCF-042",
+    "branch": "feat/S1-persistence",
+    "pages": [
+      "counselor-apply",
+      "counselor-cert-form",
+      "counselor-workbench",
+      "counselor-dispatches",
+      "counselor-packages",
+      "listen-pay",
+      "listen-call",
+      "mine"
+    ],
+    "backend": [
+      "POST /api/v1/app/files",
+      "/uploads/** static"
+    ],
+    "validations": {
+      "verify_tokens": "PASS diff=0",
+      "verify_design_system": "PASS checks=517",
+      "static_pages": "PASS 26 pages",
+      "docs": "PASS 332/332"
+    }
   }
 }

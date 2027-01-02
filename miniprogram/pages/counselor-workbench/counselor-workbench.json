@@ -1,8 +1,11 @@
 {
-  "navigationBarTitleText": "倾听师工作台",
-  "navigationBarBackgroundColor": "#FFF7F1",
+  "navigationBarTitleText": "工作台",
+  "navigationBarBackgroundColor": "#FFFFFF",
   "navigationBarTextStyle": "black",
   "usingComponents": {
-    "zs-state-view": "../../components/zs-state-view/index"
+    "zs-state-view": "../../components/zs-state-view/index",
+    "zs-avatar": "../../components/zs-avatar/index",
+    "zs-data-card": "../../components/zs-data-card/index",
+    "zs-switch-row": "../../components/zs-switch-row/index"
   }
 }

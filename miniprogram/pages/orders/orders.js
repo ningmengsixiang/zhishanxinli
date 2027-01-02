@@ -72,7 +72,9 @@ Page({
     const orderType = TYPE_META[rawType] ? rawType : 'CONSULT';
     const meta = TYPE_META[orderType];
     wx.setNavigationBarTitle({ title: meta.title });
-    this.setData({ orderType, tabs: meta.tabs, tab: 'ALL' });
+    const rawStatus = query && query.status ? String(query.status).toUpperCase() : 'ALL';
+    const tab = meta.tabs.some((t) => t.key === rawStatus) ? rawStatus : 'ALL';
+    this.setData({ orderType, tabs: meta.tabs, tab });
   },
 
   onShow() {

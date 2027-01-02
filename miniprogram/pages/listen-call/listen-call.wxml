@@ -15,19 +15,19 @@
 
   <view class="call-actions">
     <view wx:if="{{status !== 'TALKING' && callId && status !== 'ENDED'}}" class="call-secondary" bindtap="onSimAnswer">
-      <text class="call-secondary-icon">📞</text>
+      <text class="call-secondary-icon">接</text>
       <text class="call-secondary-label">模拟接听(演示)</text>
     </view>
     <view class="call-secondary {{muted ? 'is-off' : ''}}" bindtap="toggleMute">
-      <text class="call-secondary-icon">{{muted ? '🔇' : '🎙️'}}</text>
+      <text class="call-secondary-icon">{{muted ? '静' : '麦'}}</text>
       <text class="call-secondary-label">麦克风</text>
     </view>
     <view class="call-secondary {{speaker ? '' : 'is-off'}}" bindtap="toggleSpeaker">
-      <text class="call-secondary-icon">🔊</text>
+      <text class="call-secondary-icon">免</text>
       <text class="call-secondary-label">免提</text>
     </view>
     <view class="call-secondary" bindtap="onExtraTime">
-      <text class="call-secondary-icon">⏱️</text>
+      <text class="call-secondary-icon">+</text>
       <text class="call-secondary-label">加时</text>
     </view>
   </view>

@@ -21,6 +21,7 @@
     "pages/listen-pay/listen-pay",
     "pages/listen-call/listen-call",
     "pages/counselor-apply/counselor-apply",
+    "pages/counselor-cert-form/counselor-cert-form",
     "pages/counselor-workbench/counselor-workbench",
     "pages/counselor-dispatches/counselor-dispatches",
     "pages/counselor-packages/counselor-packages",

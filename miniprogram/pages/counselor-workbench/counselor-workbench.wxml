@@ -3,65 +3,68 @@
   <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
 
   <block wx:else>
-    <view class="wb-hero">
-      <view class="wb-hero-top">
-        <view>
+    <view class="wb-header">
+      <view class="wb-user">
+        <zs-avatar name="{{counselor.name || '咨询师'}}" src="{{counselor.avatar}}" size="{{92}}" status="{{online ? 'online' : 'none'}}"></zs-avatar>
+        <view class="wb-user-info">
           <text class="wb-hello">{{greeting}}</text>
-          <text class="wb-role">智善倾听师 · 工作台</text>
+          <view class="wb-pills">
+            <view class="wb-pill {{accepting.consult ? 'is-on' : ''}}"><text class="wb-pill-dot"></text><text>咨询</text></view>
+            <view class="wb-pill {{accepting.listen ? 'is-on' : ''}}"><text class="wb-pill-dot"></text><text>倾听</text></view>
+            <view class="wb-pill {{accepting.dispatch ? 'is-on' : ''}}"><text class="wb-pill-dot"></text><text>派单</text></view>
+          </view>
         </view>
-        <view class="wb-status {{online ? 'is-online' : ''}}" bindtap="toggleOnline">
-          <text class="wb-dot"></text>
-          <text>{{online ? '在线接单中' : '离线 · 点击上线'}}</text>
+        <view class="wb-online" bindtap="toggleOnline">
+          <text class="wb-online-label {{online ? 'is-on' : ''}}">{{online ? '在线' : '离线'}}</text>
+          <view class="wb-toggle {{online ? 'is-on' : ''}}"><view class="wb-toggle-knob"></view></view>
         </view>
       </view>
-      <view class="wb-hero-stats">
-        <view class="wb-hero-stat"><text class="wb-hero-num">¥{{today.incomeText}}</text><text class="wb-hero-label">今日收入</text></view>
-        <view class="wb-hero-stat"><text class="wb-hero-num">{{todos.listeningOrders || 0}}</text><text class="wb-hero-label">倾听订单</text></view>
-        <view class="wb-hero-stat"><text class="wb-hero-num">{{today.profileVisitors || 0}}</text><text class="wb-hero-label">主页访问</text></view>
-      </view>
-      <text class="wb-hero-tip">{{cert.canReceiveDispatch ? '认证已通过，可接单履约' : '认证尚未通过，请先完成入驻认证'}}</text>
-    </view>
 
-    <view class="wb-grid">
-      <view class="wb-card" bindtap="goDispatches">
-        <text class="wb-card-icon">📋</text>
-        <text class="wb-card-title">派单记录</text>
-        <text class="wb-card-desc">查看待接单并接单履约</text>
-      </view>
-      <view class="wb-card" bindtap="goPackages">
-        <text class="wb-card-icon">🎫</text>
-        <text class="wb-card-title">服务包管理</text>
-        <text class="wb-card-desc">配置时长、价格与上下架</text>
-      </view>
-      <view class="wb-card" bindtap="goOrders">
-        <text class="wb-card-icon">💬</text>
-        <text class="wb-card-title">倾听订单</text>
-        <text class="wb-card-desc">查看进行中与已完成订单</text>
-      </view>
-      <view class="wb-card" bindtap="goApply">
-        <text class="wb-card-icon">🛡️</text>
-        <text class="wb-card-title">入驻认证</text>
-        <text class="wb-card-desc">实名 / 倾听师认证进度</text>
-      </view>
-    </view>
-
-    <view class="wb-section">
-      <text class="wb-section-title">工作指标</text>
-      <view class="wb-metrics">
-        <view wx:for="{{metrics}}" wx:key="key" class="wb-metric">
-          <text class="wb-metric-value">{{item.value}}</text>
-          <text class="wb-metric-label">{{item.label}}</text>
+      <view class="wb-panel">
+        <block wx:if="{{panelOpen}}">
+          <zs-switch-row title="咨询" checked="{{switches.switchConsult}}" data-key="switchConsult" bind:change="onSwitch"></zs-switch-row>
+          <zs-switch-row title="倾听" checked="{{switches.switchListen}}" data-key="switchListen" bind:change="onSwitch"></zs-switch-row>
+          <zs-switch-row title="派单" checked="{{switches.switchDispatch}}" data-key="switchDispatch" bind:change="onSwitch"></zs-switch-row>
+        </block>
+        <view class="wb-panel-foot" bindtap="togglePanel">
+          <text>{{panelOpen ? '收起' : '展开'}}</text>
+          <text class="wb-caret {{panelOpen ? '' : 'is-closed'}}">⌃</text>
         </view>
       </view>
     </view>
 
-    <view class="wb-section">
-      <text class="wb-section-title">待办事项</text>
-      <view class="wb-todo-row"><text>待支付订单</text><text>{{todos.pendingPay || 0}}</text></view>
-      <view class="wb-todo-row"><text>待确认订单</text><text>{{todos.pendingConfirm || 0}}</text></view>
-      <view class="wb-todo-row"><text>待评价订单</text><text>{{todos.pendingEvaluate || 0}}</text></view>
-      <view class="wb-todo-row"><text>全部订单</text><text>{{todos.allOrders || 0}}</text></view>
+    <view class="wb-body">
+      <view wx:if="{{!cert.canReceiveDispatch}}" class="wb-cert" bindtap="goApply">
+        <view class="wb-cert-text">
+          <text class="wb-cert-title">完成入驻认证</text>
+          <text class="wb-cert-sub">实名认证 + 任一职业认证后即可上线接单</text>
+        </view>
+        <view class="wb-cert-btn">去认证</view>
+      </view>
+
+      <view class="wb-cards">
+        <zs-data-card title="咨询数据" theme="blue" metrics="{{consultMetrics}}"></zs-data-card>
+        <zs-data-card title="今日预计收益" theme="orange" metrics="{{earningsMetrics}}"></zs-data-card>
+      </view>
+
+      <view class="wb-quick">
+        <view wx:for="{{entries}}" wx:key="key" class="wb-quick-item" data-key="{{item.key}}" bindtap="onEntryTap" hover-class="wb-quick-item--hover">
+          <view class="wb-quick-icon wb-tone--{{item.tone}}">
+            <text>{{item.glyph}}</text>
+            <text wx:if="{{item.count > 0}}" class="wb-quick-badge">{{item.count}}</text>
+          </view>
+          <text class="wb-quick-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="wb-tools">
+        <view wx:for="{{functions}}" wx:key="key" class="wb-tool" data-key="{{item.key}}" data-label="{{item.label}}" bindtap="onToolTap">
+          <text class="wb-tool-icon">{{item.glyph}}</text>
+          <text class="wb-tool-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="wb-link" bindtap="goListen">查看我的主页 ›</view>
     </view>
-    <view class="wb-link" bindtap="goListen">查看我的倾听师主页 ›</view>
   </block>
 </view>

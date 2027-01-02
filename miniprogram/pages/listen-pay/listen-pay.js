@@ -5,9 +5,9 @@ const design = require('../../utils/design');
 const { simulatePay } = require('../../utils/dev-pay');
 
 const MODES = [
-  { value: 'TEXT', label: '图文倾诉' },
-  { value: 'VOICE', label: '语音倾诉' },
-  { value: 'VIDEO', label: '视频倾诉' }
+  { value: 'TEXT', label: '图文倾诉', glyph: '文' },
+  { value: 'VOICE', label: '语音倾诉', glyph: '声' },
+  { value: 'VIDEO', label: '视频倾诉', glyph: '视' }
 ];
 
 Page({

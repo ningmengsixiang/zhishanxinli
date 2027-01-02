@@ -24,12 +24,12 @@
 
     <view class="mine-counselor">
       <view class="mine-counselor-head">
-        <text class="mine-counselor-title">我是倾听师</text>
-        <text class="mine-counselor-sub">入驻接单 · 配置服务包 · 结算收入</text>
+        <text class="mine-counselor-title">咨询师 / 倾听师入驻</text>
+        <text class="mine-counselor-sub">实名认证 · 职业认证 · 入驻接单</text>
       </view>
       <view class="mine-counselor-actions">
         <view class="mine-counselor-btn is-primary" bindtap="goWorkbench">进入工作台</view>
-        <view class="mine-counselor-btn" bindtap="goApply">申请入驻 / 看认证</view>
+        <view class="mine-counselor-btn" bindtap="goApply">我的认证 / 申请入驻</view>
       </view>
     </view>
 

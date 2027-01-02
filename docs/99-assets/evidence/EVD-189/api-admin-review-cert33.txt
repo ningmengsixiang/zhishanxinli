@@ -1,0 +1,2 @@
+POST /admin/reviews/CERT-33/decision {"decision":"APPROVE"}
+HTTP 200 {"code":0,"msg":"ok","data":{"id":"CERT-33","targetType":"PROFESSIONAL_CERT","targetId":33,"status":"APPROVED"}}

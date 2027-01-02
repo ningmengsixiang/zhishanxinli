@@ -1,6 +1,6 @@
 <view class="zs-data-card zs-data-card--{{theme}}">
   <view class="zs-data-card__head">
-    <text class="zs-data-card__icon">{{icon}}</text>
+    <text wx:if="{{icon}}" class="zs-data-card__icon">{{icon}}</text>
     <text class="zs-data-card__title">{{title}}</text>
   </view>
   <view class="zs-data-card__metrics">

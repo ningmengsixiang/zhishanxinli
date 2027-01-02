@@ -50,6 +50,36 @@ function request(method, url, data, options = {}) {
   });
 }
 
+function upload(url, filePath, options = {}) {
+  const token = wx.getStorageSync('zs_token');
+  return new Promise((resolve, reject) => {
+    wx.uploadFile({
+      url: `${config.BASE_URL}${url}`,
+      filePath,
+      name: options.name || 'file',
+      header: token ? { Authorization: `Bearer ${token}` } : {},
+      timeout: options.timeout || 30000,
+      success(res) {
+        let body = {};
+        try { body = JSON.parse(res.data || '{}'); } catch (e) { body = {}; }
+        if (res.statusCode >= 200 && res.statusCode < 300 && body.code === 0) {
+          resolve(body.data);
+          return;
+        }
+        const err = new Error(body.msg || `上传失败（${res.statusCode}）`);
+        err.code = body.code;
+        err.statusCode = res.statusCode;
+        reject(err);
+      },
+      fail(e) {
+        const err = new Error('图片上传失败，请检查网络连接');
+        err.detail = e;
+        reject(err);
+      }
+    });
+  });
+}
+
 function showError(err, fallback = '操作失败，请稍后重试') {
   const message = (err && err.message) || fallback;
   wx.showToast({ title: message.length > 26 ? `${message.slice(0, 26)}…` : message, icon: 'none', duration: 2400 });
@@ -64,6 +94,7 @@ module.exports = {
   post: (url, data, options) => request('POST', url, data, options),
   patch: (url, data, options) => request('PATCH', url, data, options),
   del: (url, data, options) => request('DELETE', url, data, options),
+  upload,
   showError,
   idempotencyKey,
   BASE_URL: config.BASE_URL

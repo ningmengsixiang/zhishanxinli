@@ -1,51 +1,23 @@
-<view class="apply-page">
+<view class="cert-page">
   <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
   <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadCerts"></zs-state-view>
 
   <block wx:else>
-    <view class="apply-hero">
-      <text class="apply-hero-title">成为智善倾听师</text>
-      <text class="apply-hero-sub">完成实名认证与倾听师认证审核后，即可配置服务包、接单履约并获得结算收入。</text>
-    </view>
-
-    <view wx:if="{{canEnter}}" class="apply-banner" bindtap="goWorkbench">
-      <text>认证已通过，进入倾听师工作台</text><text>›</text>
-    </view>
-
-    <view class="apply-card">
-      <view class="apply-card-head">
-        <text class="apply-step">01</text>
-        <text class="apply-card-title">实名认证</text>
-        <text class="apply-chip status-{{realName.status}}">{{realName.statusLabel}}</text>
+    <view class="cert-list">
+      <view wx:for="{{items}}" wx:key="type" class="cert-row" data-type="{{item.type}}" bindtap="openCert" hover-class="cert-row--hover">
+        <view class="cert-icon">
+          <image class="cert-icon-img" src="{{item.icon}}" mode="aspectFit"></image>
+        </view>
+        <view class="cert-info">
+          <text class="cert-title">{{item.label}}</text>
+          <text class="cert-sub">{{item.sub}}</text>
+        </view>
+        <view class="cert-chip cert-chip--{{item.tone}}">{{item.cta}}</view>
       </view>
-      <text wx:if="{{realName.rejectReason}}" class="apply-reject">驳回原因：{{realName.rejectReason}}</text>
-      <block wx:if="{{realName.status !== 'APPROVED'}}">
-        <view class="apply-field"><text class="apply-label">真实姓名</text><input class="apply-input" value="{{form.realName}}" data-key="realName" bindinput="onInput" placeholder="请输入真实姓名"></input></view>
-        <view class="apply-field"><text class="apply-label">身份证号</text><input class="apply-input" value="{{form.idNumber}}" data-key="idNumber" bindinput="onInput" placeholder="18 位身份证号"></input></view>
-        <view class="apply-field"><text class="apply-label">身份证头像面</text><input class="apply-input" value="{{form.idFrontUrl}}" data-key="idFrontUrl" bindinput="onInput" placeholder="图片地址"></input></view>
-        <view class="apply-field"><text class="apply-label">身份证国徽面</text><input class="apply-input" value="{{form.idBackUrl}}" data-key="idBackUrl" bindinput="onInput" placeholder="图片地址"></input></view>
-        <view class="apply-btn {{submitting || realName.status === 'PENDING' ? 'is-disabled' : ''}}" bindtap="submitRealName">{{realName.status === 'PENDING' ? '实名审核中…' : (realName.status === 'REJECTED' ? '重新提交实名认证' : '提交实名认证')}}</view>
-      </block>
-      <view wx:else class="apply-done">✓ 实名认证已通过</view>
     </view>
 
-    <view class="apply-card">
-      <view class="apply-card-head">
-        <text class="apply-step">02</text>
-        <text class="apply-card-title">倾听师认证</text>
-        <text class="apply-chip status-{{listener.status}}">{{listener.statusLabel}}</text>
-      </view>
-      <text wx:if="{{listener.rejectReason}}" class="apply-reject">驳回原因：{{listener.rejectReason}}</text>
-      <block wx:if="{{listener.status !== 'APPROVED'}}">
-        <view class="apply-field"><text class="apply-label">擅长领域</text><input class="apply-input" value="{{form.specialty}}" data-key="specialty" bindinput="onInput" placeholder="如：情绪疏导、亲密关系"></input></view>
-        <view class="apply-field"><text class="apply-label">从业年限</text><input class="apply-input" value="{{form.yearsExp}}" data-key="yearsExp" bindinput="onInput" placeholder="如：3年"></input></view>
-        <view class="apply-field"><text class="apply-label">个人简介</text><textarea class="apply-textarea" value="{{form.intro}}" data-key="intro" bindinput="onInput" placeholder="介绍你的倾听风格"></textarea></view>
-        <view class="apply-field"><text class="apply-label">资质证书图片地址</text><input class="apply-input" value="{{form.certImage}}" data-key="certImage" bindinput="onInput" placeholder="证书图片链接"></input></view>
-        <view class="apply-btn {{submitting || listener.status === 'PENDING' ? 'is-disabled' : ''}}" bindtap="submitListener">{{listener.status === 'PENDING' ? '认证审核中…' : (listener.status === 'REJECTED' ? '重新提交倾听师认证' : '提交倾听师认证')}}</view>
-      </block>
-      <view wx:else class="apply-done">✓ 倾听师认证已通过</view>
+    <view wx:if="{{canEnter}}" class="cert-footer">
+      <zs-button label="进入工作台" type="outline" bind:tap="goWorkbench"></zs-button>
     </view>
-
-    <view class="apply-note">提交后由平台管理员在管理后台审核。演示环境已预填测试资料，可直接点提交。</view>
   </block>
 </view>

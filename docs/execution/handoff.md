@@ -478,3 +478,13 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 实测：订单 990059（语音 30 分钟 ¥30）完成全链路：下单→模拟支付→派单 990055→接单→会话 19→结束→评价 COMPLETED；结算 2400 分（80%）入账，钱包余额 7200 分；`service_count` 1。管理端 `scripts/check-listening-packages.mjs` 全 PASS、`PAGE_ERRORS []`。
 - 服务：backend 8080（PID `/tmp/zhishan-backend.pid`）、admin 5778 在线；测试数据保留（服务包 4/5，订单 990059）。
 - 未做：独立提现客户端页、咨询师端 93 张设计稿逐页复刻、iOS/Android/鸿蒙原生工程、真实证书上传。证据 `docs/99-assets/evidence/EVD-188/`。
+
+## 2027-01-02 最新：小程序咨询师/倾听师入驻 + 原生页面设计还原（EVD-189 / DCF-042）
+
+- 小程序 26 页：`counselor-apply` 重写为六类认证列表；新增 `counselor-cert-form`（实名上传身份证正反、专业认证上传执业证书 + 证书编号 + 发证日期，审核中/通过/驳回状态页）；`app.json` 已注册。
+- 后端：新增 `POST /api/v1/app/files`（Bearer，图片 ≤5MB）与 `/uploads/**` 静态映射（GET 放行）；重建 jar 并重启 8080（`/tmp/zhishan-backend.pid`）；管理端 dev 5778 已重启（`/tmp/zhishan-admin.pid`）。
+- 实测：上传 PNG → 返回 URL 可匿名访问；用户 154 提交心理咨询师认证（recordId 33）→ PENDING → 管理端 `CERT-33` 审核 APPROVE → 小程序查询 `COUNSELOR APPROVED`，summary 可接单可上架。
+- 设计还原：按咨询师端设计稿重写/优化工作台、派单记录、咨询商品（含编辑弹层）、我的认证、认证表单、倾诉付款、语音通话页；`zs-data-card` 同步设计系统副本；新增 7 个认证图标；改动页 WXSS 裸 hex=0。
+- 校验：`verify-tokens.py` diff=0；`verify-design-system.py` checks=517 PASS；改动 JS node --check PASS；26 页静态检查 PASS；`verify_docs.py` / `verify_selfdev.py` / `check_matrix.py` 全 PASS。证据 `docs/99-assets/evidence/EVD-189/`。
+- 未验证：微信开发者工具服务端口关闭，未做模拟器/真机截图；全站老页面裸色值未全清；工作台工具区部分入口仍为“即将开放”。
+- 下一步：猛爷在微信开发者工具重新编译走查新页面与认证上传流程；通过后继续补钱包等工具页与全站 token 清理。

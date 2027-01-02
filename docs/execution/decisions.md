@@ -648,3 +648,17 @@ changelog:
 | 影响 | `backend` 12 个文件 + 3 个新文件；`frontend` 5 个文件；`miniprogram` 6 个新页面 + mine/listener/chat/app.json；`ROLE-FUNCTION-MATRIX-001.md`；`EVD-188`。 |
 | 状态 | **按猛爷指令实施**（2026-12-31） |
 | 结论 | 990059 全链路 PASS；结算 2400 分/余额 7200 分；service_count=1；管理端上下架 PASS；后端单测 PASS。 |
+
+## DCF-042 · 小程序咨询师/倾听师入驻与设计还原（新增认证材料上传接口）（2027-01-02，按猛爷指令实施）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-042 |
+| 日期 | 2027-01-02 |
+| 类型 | miniprogram + backend + design-restore |
+| 发现 | ① 咨询师/倾听师入驻只能在演示数据中用外链图片，小程序内无法真实上传身份证/证书照片；② 认证页缺六类认证统一入口与审核中/通过/驳回状态页；③ 工作台、派单记录、咨询商品等页面未按 `智善心理/咨询师端/` 设计稿还原，部分页面含裸色值与 emoji 图标。 |
+| 建议 | ① 后端新增 `POST /api/v1/app/files`（Bearer，multipart `file`，JPG/PNG/WEBP ≤5MB）与 `/uploads/**` 静态访问（匿名 GET），落本地临时目录作为联调实现；② 小程序新增 `counselor-cert-form` 动态表单与 `upload()`，重写 `counselor-apply` 为六类认证列表；③ 按咨询师端设计稿重写工作台、派单记录、咨询商品、认证相关页，相关页 WXSS 全量 Token 化；④ `zs-data-card` 同步设计系统副本。 |
+| 影响 | 后端：`AppFileController.java`（新）、`ZhishanUploadConfiguration.java`（新）、`SecurityConfig.java`；小程序：`app.json`、`utils/request.js`、`assets/icons/`（7 个新图标）、`zs-data-card`、`counselor-apply`、`counselor-cert-form`（新）、`counselor-workbench`、`counselor-dispatches`、`counselor-packages`、`listen-pay`、`listen-call`、`mine`、`orders.js`；设计系统副本 `tokens_and_code/MiniProgram/components/zs-data-card/*`；EVD-189。 |
+| 状态 | **已实施**（2027-01-02）；待猛爷在微信开发者工具验收 |
+| 负责人 | 技术负责人 |
+| 结论 | 上传接口 + 认证提交 → 管理端审核 → 通过闭环实测 PASS；设计系统校验 517 项 PASS；token diff=0；文档门禁 PASS；静态 26 页 PASS；模拟器截图待走查。 |

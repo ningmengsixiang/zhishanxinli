@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "认证",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index",
+    "zs-button": "../../components/zs-button/index"
+  }
+}
