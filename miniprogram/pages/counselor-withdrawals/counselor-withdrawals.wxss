@@ -10,7 +10,7 @@
 .item-title { font-size: 30rpx; line-height: 42rpx; font-weight: 600; color: var(--zs-text-primary); }
 .item-status { font-size: 24rpx; line-height: 34rpx; padding: 4rpx 14rpx; border-radius: 9999rpx; background: var(--zs-bg-page-muted); color: var(--zs-text-secondary); }
 .status-PAID { background: var(--zs-bg-counselor-data); color: var(--zs-state-primary-accessible); }
-.status-REJECTED { background: var(--zs-bg-counselor-earnings); color: var(--zs-state-danger); }
+.status-REJECTED { background: var(--zs-bg-counselor-earnings); color: var(--zs-semantic-price); }
 .item-amount { display: block; margin: 14rpx 0 12rpx; font-size: 44rpx; line-height: 54rpx; font-weight: 700; color: var(--zs-text-primary); font-variant-numeric: tabular-nums; }
 .item-line { display: flex; justify-content: space-between; margin-top: 8rpx; font-size: 26rpx; line-height: 38rpx; }
 .item-label { color: var(--zs-text-tertiary); flex-shrink: 0; margin-right: 20rpx; }
