@@ -55,10 +55,10 @@
     "e2e_business_loop_20261231": "EVD-188 PASS：990059 全链路 下单→支付→接单→会话 19→结束→评价 COMPLETED；settle 2400 分入账（balance 7200）；service_count=1；管理端倾听服务包上下架 PASS；后端 Listening/Counselor 单测 PASS",
     "miniprogram_counselor_restore_evd190": "EVD-190 PASS: node --check 全部改动 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; verify_docs PASS; verify_selfdev PASS; check_matrix 332 行 0 警告; PAGES=31 MISSING_PAGE_FILES=0 MISSING_ASSETS=0 MISSING_HANDLERS=0; wallet GET 实测通过; 未在微信开发者工具截图验收"
   },
-  "git_commit": "c50a1489abf3c8334404e38d4dcb198a7ba6fae1",
+  "git_commit": "0211060b6bdd70befe660c5c4dc6650db5e53870",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
-  "push_status": "pushed: origin/feat/S1-persistence = c50a148",
-  "remote_sha": "c50a1489abf3c8334404e38d4dcb198a7ba6fae1",
+  "push_status": "pushed: origin/feat/S1-persistence = 0211060",
+  "remote_sha": "0211060b6bdd70befe660c5c4dc6650db5e53870",
   "github_actions": {
     "run_id": "52424878824",
     "conclusion": "success",
