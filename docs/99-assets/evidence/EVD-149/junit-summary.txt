@@ -1,0 +1,9 @@
+# M2 订单/支付/退款新增测试（4 个 L1 类 34 tests）+ L3 集成测试（M2PersistenceIT 2 tests；AuthPersistenceIT 1 + S3PersistenceIT 2 + S4PersistenceIT 2 回归）
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.146 s -- in com.ruoyi.zhishan.m2.OrderServiceTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.ruoyi.zhishan.m2.PaymentServiceTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.ruoyi.zhishan.m2.OrderQueryServiceTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in com.ruoyi.zhishan.m2.M2HttpControllersTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.145 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.838 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.758 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.466 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT

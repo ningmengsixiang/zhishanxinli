@@ -1,0 +1,7 @@
+== L1 unit (clean run in verify-all.sh) ==
+[INFO] Tests run: 534, Failures: 0, Errors: 0, Skipped: 0
+L1_UNIT_PASS
+== L3 integration (14 IT classes = 13 PersistenceIT + SecurityPerfIT, clean MySQL 8.0 + Redis) ==
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+SELFCHECK_PERF orderDetailP95=4.23ms messageList50P95=3.88ms messageSendP95=4.84ms concurrentOrder ok=1 conflict=99; concurrentMsg=10 uniqueSeq=10; logEvents=1
+L3_INTEGRATION_PASS

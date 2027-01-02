@@ -13,8 +13,8 @@
 ## 1. 一句话状态（1.1.0，最终）
 
 - **G1 文档包 ✅、G2 基线 ✅、G3 契约 ✅（文档级自审）、G4 验收就绪 ✅、G5 对照 ✅、G6 验收 ✅（AI 自审）、G7 提交 ✅（docs-check + m0-smoke CI success @8fc7d52）。**
-- 规模：61 REQ、34 NFR、19 US、61 TK、100 SC、134 TC、**332/332 MATRIX 通过**、39 个 .feature、120 API ID / 127 operations、30 错误码、**143 EVD**。
-- 测试：JUnit 31 个测试类 / 171 tests（2026-12-27，含 TK-002/006 真实实现测试）；历史覆盖率：JaCoCo zhishan 行 475/488、分支 368/368（EVD-140 时期）；UI token scan pass；axe a11y pass；`pnpm audit --prod --audit-level high` 0 high/0 critical（1 low + 5 moderate）。
+- 规模：61 REQ、34 NFR、19 US、61 TK、100 SC、134 TC、**332/332 MATRIX 通过**、39 个 .feature、120 API ID / 127 operations、30 错误码、**148 EVD**。
+- 测试：JUnit 53 个测试类 / 288 tests（2026-12-27，含 TK-002/006 真实实现测试 + S1 持久化与收尾测试 + S2 地基 8 个新测试类 45 tests + S3 账号与咨询师 6 个新测试类 32 tests + S4 商品与排期 5 个新测试类 29 tests：列表搜索/详情/商品/排期约定/售前私聊/MockMvc 控制器；另 `AuthPersistenceIT` 1 个 + `S3PersistenceIT` 2 个 + `S4PersistenceIT` 2 个真实 MySQL/Redis 集成测试，EVD-144/145/146/147/148）；历史覆盖率：JaCoCo zhishan 行 475/488、分支 368/368（EVD-140 时期）；UI token scan pass；axe a11y pass；`pnpm audit --prod --audit-level high` 0 high/0 critical（1 low + 5 moderate）。
 - 复核：`./scripts/verify.sh` 全部 PASS；`check_matrix frozen 1.1.0` 332 行 0 警告。
 - 历史快照：[READINESS-001](00-governance/READINESS-001.md)、[GAP-001](00-governance/GAP-001.md)、[SELFCHECK-001](00-governance/SELFCHECK-001.md) 只作 1.0.0 时期记录；以 READINESS-002、ACCEPT-ROUND-002 与 state.json 为准。
 
@@ -74,6 +74,7 @@
 | [TC-001 acceptance cases](03-quality/TC-001-acceptance-cases.md) | 134 条 TC（100 行为 + 34 NFR） |
 | [MATRIX-001](03-quality/MATRIX-001.md) · [MATRIX.csv](03-quality/MATRIX.csv) | 13 列矩阵：332 行，全未执行，api_id 294/332 |
 | [TEST-001](03-quality/TEST-001-test-design.md) | 测试设计 / L0–L5 / 阈值 |
+| [E2E-REGRESSION-001](03-quality/E2E-REGRESSION-001.md) | 全链路 E2E 与不变量回归清单（L3 13 IT + L4 INV-01~20，TK-051） |
 | [DIFF-001](03-quality/DIFF-001.md) | 对照缺口模板（未执行） |
 | `03-quality/bdd/*.feature` | 39 个 feature 文件，100 SC |
 | [03_BDD_行为驱动开发规范_V1.0.md](03_BDD_行为驱动开发规范_V1.0.md) | 原 BDD 源稿（保留；补头） |

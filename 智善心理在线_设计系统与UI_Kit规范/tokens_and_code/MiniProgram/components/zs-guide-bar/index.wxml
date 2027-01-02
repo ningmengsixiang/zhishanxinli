@@ -1,0 +1,6 @@
+<view class="zs-guide-bar" bindtap="onTap">
+  <text class="zs-guide-bar__icon">❏</text>
+  <text class="zs-guide-bar__label">咨询指南</text>
+  <text class="zs-guide-bar__question">{{question}}</text>
+  <text class="zs-guide-bar__arrow">›</text>
+</view>

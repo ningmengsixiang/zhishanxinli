@@ -1,0 +1,33 @@
+== Playwright verification · 2026-12-29 ==
+URL: file:///Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/智善心理在线_设计系统与UI_Kit规范/智善心理在线_设计系统与UI_Kit规范_v2.2.html
+Engine: chromium_headless_shell-1234 (Playwright)
+
+[Desktop 1440×1000]
+title: 智善心理在线 · 品牌设计系统 & UI Kit v2.2（以设计图为准）
+all images: 47
+broken images: 0
+contact sheets rendered: 26
+page height: 20486 px
+console errors: 0
+page errors: 0
+
+[Interactions]
+filter "用户端 App": visible sheets = 10 (91 mockups / 10 per sheet)
+lightbox open after clicking first sheet: true
+hotspot click -> active spec item: 1
+(script: /tmp/ds_interact.mjs output {"visibleSheets":10,"lbOpen":true,"specActive":"1"})
+
+[Mobile 390×844]
+scrollWidth = 390, clientWidth = 390 (no horizontal overflow)
+broken images: 0
+screenshot: html-mobile-hero.png
+
+[Hosted mockup checks]
+mockup_manifest: 45 unique hosted URLs = 11 key pages + 8 crops + 26 contact sheets
+智善心理/ PNG count: App 91 + MiniProgram 71 + Counselor 93 = 255
+
+[Deploy]
+app_id: app_17mx1etqk2c
+release_id: 7724738267116358865
+status: finished
+online_url: https://ucnvwh2b7qqa.doubao.link/app/app_17mx1etqk2c

@@ -1,0 +1,342 @@
+MySQL: UP 127.0.0.1:3307
+Redis: UP 127.0.0.1:6380
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+19:01:36.111 [background-preinit] INFO  o.h.v.i.util.Version - [<clinit>,18] - HV000001: Hibernate Validator 9.1.5.Final
+19:01:36.126 [main] INFO  c.r.z.s.S3PersistenceIT - [logStarting,42] - Starting S3PersistenceIT using Java 25.0.2 with PID 57239 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+19:01:36.127 [main] INFO  c.r.z.s.S3PersistenceIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+19:01:37.326 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-1"]
+19:01:37.327 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+19:01:37.327 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+19:01:37.418 [main] WARN  i.n.r.d.DnsServerAddressStreamProviders - [<clinit>,70] - Can not find io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider in the classpath, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'
+19:01:37.878 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-1} inited
+19:01:38.301 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+19:01:38.338 [main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - [info,41] - Schema history table `zhishanxinli`.`flyway_schema_history` does not exist yet
+19:01:38.340 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 17 migrations (execution time 00:00.013s)
+19:01:38.351 [main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - [info,41] - Creating Schema History table `zhishanxinli`.`flyway_schema_history` with baseline ...
+19:01:38.377 [main] INFO  o.f.c.i.c.DbBaseline - [info,41] - Successfully baselined schema with version: 0
+19:01:38.387 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 0
+19:01:38.397 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "1 - zhishan m1 base"
+19:01:38.550 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "2 - zhishan s3 account counselor"
+19:01:38.573 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.587 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.602 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "3 - zhishan s4 catalog schedule"
+19:01:38.615 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.623 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.638 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "4 - zhishan m2 order payment refund"
+19:01:38.665 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.682 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "5 - zhishan im session message"
+19:01:38.703 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "6 - zhishan service runtime"
+19:01:38.709 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.727 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "7 - zhishan evaluation"
+19:01:38.731 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.745 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "8 - zhishan listening"
+19:01:38.754 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.767 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "9 - zhishan wallet"
+19:01:38.780 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.789 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "10 - zhishan notification outbox"
+19:01:38.807 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "11 - zhishan assessment"
+19:01:38.831 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "12 - zhishan content"
+19:01:38.852 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "13 - zhishan admin"
+19:01:38.867 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.879 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "14 - zhishan admin orders"
+19:01:38.897 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "15 - zhishan admin tickets access"
+19:01:38.926 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "16 - zhishan admin finance export"
+19:01:38.938 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.948 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "17 - zhishan admin config"
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.alibaba.fastjson2.util.JDKUtils (file:/Users/wanzichanpinjingli/.m2/repository/com/alibaba/fastjson2/fastjson2/2.0.66/fastjson2-2.0.66.jar)
+WARNING: Please consider reporting this to the maintainers of class com.alibaba.fastjson2.util.JDKUtils
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+19:01:38.952 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+19:01:38.979 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Successfully applied 17 migrations to schema `zhishanxinli`, now at version v17 (execution time 00:00.313s)
+19:01:39.318 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:39.466 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:39.489 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+19:01:39.489 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+19:01:39.490 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+19:01:39.588 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+19:01:39.589 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:39.589 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:39.589 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:39.592 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:39.995 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:40.002 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+19:01:40.002 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:40.008 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+19:01:40.016 [main] INFO  o.f.c.e.i.d.CommonDbSchemaManager - [executeSchemaResource,242] - performing create on common with resource org/flowable/common/db/create/flowable.mysql.create.common.sql
+19:01:40.017 [main] INFO  o.f.c.e.i.d.CommonDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+19:01:40.387 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,242] - performing create on engine with resource org/flowable/db/create/flowable.mysql.create.engine.sql
+19:01:40.387 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+19:01:40.804 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,242] - performing create on history with resource org/flowable/db/create/flowable.mysql.create.history.sql
+19:01:40.804 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+19:01:40.871 [main] INFO  o.f.i.e.i.d.IdmDbSchemaManager - [executeSchemaResource,242] - performing create on identity with resource org/flowable/idm/db/create/flowable.mysql.create.identity.sql
+19:01:40.871 [main] INFO  o.f.i.e.i.d.IdmDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+19:01:40.921 [main] INFO  o.f.e.i.d.EventDbSchemaManager - [executeSchemaResource,242] - performing create on eventregistry with resource org/flowable/eventregistry/db/create/flowable.mysql.create.eventregistry.sql
+19:01:40.921 [main] INFO  o.f.e.i.d.EventDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+19:01:40.945 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+19:01:40.953 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+19:01:41.366 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+19:01:41.653 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+19:01:41.654 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+19:01:41.654 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+19:01:41.655 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+19:01:41.655 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@52baae51
+19:01:42.228 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+19:01:42.233 [Thread-5] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+19:01:42.233 [Thread-4] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+19:01:42.233 [Thread-3] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+19:01:42.233 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-1"]
+19:01:42.252 [main] INFO  c.r.z.s.S3PersistenceIT - [logStarted,48] - Started S3PersistenceIT in 6.261 seconds (process running for 7.006)
+19:01:42.253 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/wanzichanpinjingli/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.15/byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+19:01:42.675 [http-nio-auto-1-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+19:01:43.079 [main] INFO  c.r.z.s.S4PersistenceIT - [logStarting,42] - Starting S4PersistenceIT using Java 25.0.2 with PID 57239 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+19:01:43.079 [main] INFO  c.r.z.s.S4PersistenceIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+19:01:43.369 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-2"]
+19:01:43.369 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+19:01:43.369 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+19:01:43.491 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-2} inited
+19:01:43.598 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+19:01:43.613 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 18 migrations (execution time 00:00.007s)
+19:01:43.616 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 17
+19:01:43.617 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Schema `zhishanxinli` is up to date. No migration necessary.
+19:01:43.658 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:43.723 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:43.734 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+19:01:43.734 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+19:01:43.734 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+19:01:43.800 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+19:01:43.800 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:43.800 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:43.801 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:43.802 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:43.937 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:43.938 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+19:01:43.938 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:43.939 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+19:01:43.948 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+19:01:43.952 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+19:01:44.107 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+19:01:44.210 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+19:01:44.210 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+19:01:44.211 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+19:01:44.211 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+19:01:44.211 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@6335c9e9
+19:01:44.404 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+19:01:44.405 [Thread-8] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+19:01:44.405 [Thread-9] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+19:01:44.405 [Thread-7] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+19:01:44.405 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-2"]
+19:01:44.412 [main] INFO  c.r.z.s.S4PersistenceIT - [logStarted,48] - Started S4PersistenceIT in 1.346 seconds (process running for 9.166)
+19:01:44.413 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+19:01:44.417 [http-nio-auto-2-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+19:01:44.809 [main] INFO  c.r.z.n.SecurityPerfIT - [logStarting,42] - Starting SecurityPerfIT using Java 25.0.2 with PID 57239 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+19:01:44.809 [main] INFO  c.r.z.n.SecurityPerfIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+19:01:45.030 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-3"]
+19:01:45.030 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+19:01:45.031 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+19:01:45.128 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-3} inited
+19:01:45.216 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+19:01:45.228 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 18 migrations (execution time 00:00.006s)
+19:01:45.231 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 17
+19:01:45.232 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Schema `zhishanxinli` is up to date. No migration necessary.
+19:01:45.268 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:45.325 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:45.335 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+19:01:45.336 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+19:01:45.336 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+19:01:45.394 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+19:01:45.394 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:45.394 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:45.394 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:45.395 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:45.521 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:45.522 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+19:01:45.522 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:45.522 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+19:01:45.529 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+19:01:45.530 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+19:01:45.672 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+19:01:45.768 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+19:01:45.768 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+19:01:45.768 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+19:01:45.768 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+19:01:45.768 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@3ab3a232
+19:01:45.949 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+19:01:45.951 [Thread-11] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+19:01:45.951 [Thread-12] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+19:01:45.951 [Thread-13] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+19:01:45.951 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-3"]
+19:01:45.957 [main] INFO  c.r.z.n.SecurityPerfIT - [logStarted,48] - Started SecurityPerfIT in 1.157 seconds (process running for 10.711)
+19:01:45.957 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+19:01:45.962 [http-nio-auto-3-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+SELFCHECK_PERF orderDetailP95=4.57ms messageList50P95=4.11ms messageSendP95=4.23ms concurrentOrder ok=1 conflict=99; concurrentMsg=10 uniqueSeq=10; logEvents=1
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+19:01:47.102 [main] INFO  c.r.z.a.AuthPersistenceIT - [logStarting,42] - Starting AuthPersistenceIT using Java 25.0.2 with PID 57239 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+19:01:47.102 [main] INFO  c.r.z.a.AuthPersistenceIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+19:01:47.329 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-4"]
+19:01:47.329 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+19:01:47.330 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+19:01:47.437 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-4} inited
+19:01:47.526 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+19:01:47.538 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 18 migrations (execution time 00:00.006s)
+19:01:47.541 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 17
+19:01:47.542 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Schema `zhishanxinli` is up to date. No migration necessary.
+19:01:47.578 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:47.636 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+19:01:47.645 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+19:01:47.645 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+19:01:47.646 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+19:01:47.705 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+19:01:47.705 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:47.705 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:47.705 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:47.706 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:47.813 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+19:01:47.813 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+19:01:47.813 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+19:01:47.814 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+19:01:47.821 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+19:01:47.822 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+19:01:47.947 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+19:01:48.047 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+19:01:48.048 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+19:01:48.048 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+19:01:48.048 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+19:01:48.048 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@2767b48a
+19:01:48.214 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+19:01:48.215 [Thread-15] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+19:01:48.215 [Thread-16] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+19:01:48.215 [Thread-17] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+19:01:48.216 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-4"]
+19:01:48.221 [main] INFO  c.r.z.a.AuthPersistenceIT - [logStarted,48] - Started AuthPersistenceIT in 1.129 seconds (process running for 12.975)
+19:01:48.221 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+19:01:48.225 [http-nio-auto-4-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+L3_INTEGRATION_PASS

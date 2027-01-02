@@ -1,0 +1,34 @@
+<view class="ms-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="ms-nav">
+    <view class="ms-back" bindtap="onBack"><text class="ms-back-icon">‹</text></view>
+    <text class="ms-nav-title">消息设置</text>
+    <view class="ms-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadSettings"></zs-state-view>
+
+  <block wx:else>
+    <view class="ms-row">
+      <text class="ms-label">通知显示消息详情</text>
+      <switch checked="{{settings.notifyShowDetail}}" color="#55CD79" data-field="notifyShowDetail" bindchange="onToggle"></switch>
+    </view>
+    <view class="ms-desc">关闭后，当收到私聊消息时，通知将不显示发信人和提示</view>
+
+    <view class="ms-row ms-row-gap">
+      <text class="ms-label">访客来访时提醒</text>
+      <switch checked="{{settings.notifyVisitorRemind}}" color="#55CD79" data-field="notifyVisitorRemind" bindchange="onToggle"></switch>
+    </view>
+    <view class="ms-desc">关闭后，访客来访时，通知提示将不显示来访提示</view>
+
+    <view class="ms-row ms-row-gap">
+      <text class="ms-label">声音</text>
+      <switch checked="{{settings.notifySound}}" color="#55CD79" data-field="notifySound" bindchange="onToggle"></switch>
+    </view>
+    <view class="ms-row ms-row-line">
+      <text class="ms-label">震动</text>
+      <switch checked="{{settings.notifyVibrate}}" color="#55CD79" data-field="notifyVibrate" bindchange="onToggle"></switch>
+    </view>
+    <view class="ms-desc">在收到消息时提醒</view>
+  </block>
+</view>

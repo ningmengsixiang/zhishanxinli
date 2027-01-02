@@ -1,0 +1,114 @@
+<view class="home-page">
+  <view class="home-bg"></view>
+  <view class="home-custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="home-brand">
+      <view class="home-brand-logo"><image class="home-brand-logo-img" src="/assets/logo/zhishan-logo-mark.png" mode="aspectFit"></image></view>
+      <text class="home-brand-name">智善心理在线</text>
+    </view>
+  </view>
+
+  <view class="home-hero" bindtap="goListenHot" aria-label="24小时心理服务热线">
+    <image class="home-hero-img" src="/assets/design/home-hero.jpg" mode="widthFix"></image>
+  </view>
+
+  <view class="home-search">
+    <zs-search-bar value="{{keyword}}" placeholder="搜索咨询师、测评与心理百科" surface="onGradient" bind:input="onKeywordInput" bind:search="onSearch"></zs-search-bar>
+  </view>
+
+  <view class="home-body">
+    <view class="home-cats">
+      <view wx:for="{{categories}}" wx:key="title" class="home-cat" data-category="{{item.title}}" bindtap="onCategory" aria-label="{{item.title}}">
+        <image class="home-cat-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="home-cat-label">{{item.title}}</text>
+      </view>
+    </view>
+
+    <view class="home-bento">
+      <view wx:for="{{bentos}}" wx:key="key" class="home-bento-item" data-link="{{item.link}}" bindtap="goBento" aria-label="{{item.title}}">
+        <image class="home-bento-img" src="{{item.image}}" mode="widthFix"></image>
+      </view>
+    </view>
+
+    <view class="home-guide" bindtap="openGuide">
+      <view class="home-guide-icon-wrap"><image class="home-guide-icon" src="/assets/design/guide-icon.jpg" mode="aspectFit"></image></view>
+      <view class="home-guide-text">
+        <text class="home-guide-title">咨询指南</text>
+        <text class="home-guide-desc">第一次咨询？先了解如何选择咨询师</text>
+      </view>
+      <text class="home-guide-more">查看指南 ›</text>
+    </view>
+
+    <view class="home-section">
+      <view class="home-section-head">
+        <text class="home-section-title">咨询解惑</text>
+        <text class="home-section-more" bindtap="goSectionMore">查看全部 ›</text>
+      </view>
+      <view class="home-seg">
+        <view wx:for="{{sectionTabs}}" wx:key="key" class="home-seg-item {{activeTab === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onSectionTab">
+          <text>{{item.label}}</text>
+          <view wx:if="{{activeTab === item.key}}" class="home-seg-line"></view>
+        </view>
+      </view>
+
+      <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+      <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+      <block wx:else>
+        <block wx:if="{{activeTab === 'counselor'}}">
+          <view wx:if="{{!counselors.length}}" class="home-empty">暂无可推荐咨询师</view>
+          <view wx:for="{{counselors}}" wx:key="id" class="d-counselor-card home-counselor" data-id="{{item.id}}" bindtap="openCounselor">
+            <view class="d-counselor-photo-wrap">
+              <image class="d-counselor-photo" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+              <view class="d-counselor-strip">
+                <text class="d-counselor-strip-left">{{item.stripLeft}}</text>
+                <text class="d-counselor-strip-right">{{item.stripRight}}</text>
+              </view>
+            </view>
+            <view class="d-counselor-info">
+              <view class="d-counselor-head">
+                <text class="d-counselor-name">{{item.name}}</text>
+                <text class="d-counselor-audit">{{item.auditLabel}}</text>
+              </view>
+              <text class="d-counselor-credential">{{item.credentialText}}</text>
+              <text class="d-counselor-metrics">{{item.metricsText}}</text>
+              <view class="d-counselor-tags">
+                <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="d-counselor-tag">{{tag}}</text>
+              </view>
+              <view class="d-counselor-bottom">
+                <text class="d-counselor-location">⌖ {{item.locationText}}</text>
+                <view class="d-price"><text class="sym">¥</text><text class="num">{{item.priceText}}</text><text class="suf">起</text></view>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <block wx:elif="{{activeTab === 'assessment'}}">
+          <view wx:if="{{!assessments.length}}" class="home-empty">暂无测评推荐</view>
+          <view class="home-assess-grid">
+            <view wx:for="{{assessments}}" wx:key="assessmentId" class="home-assess-card" data-id="{{item.assessmentId}}" bindtap="openAssessment">
+              <image class="home-assess-cover" src="{{item.coverUrl}}" mode="aspectFill"></image>
+              <text class="home-assess-title">{{item.title}}</text>
+              <text class="home-assess-meta">{{item.metaText}}</text>
+              <view class="home-assess-foot">
+                <view class="d-price"><text wx:if="{{!item.isFree}}" class="sym">¥</text><text class="num">{{item.isFree ? '免费' : item.priceText}}</text></view>
+                <text class="home-assess-go">去测评</text>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <block wx:else>
+          <view wx:if="{{!contents.length}}" class="home-empty">暂无百科内容</view>
+          <view class="home-wiki-grid">
+            <view wx:for="{{contents}}" wx:key="contentId" class="home-wiki-card" data-id="{{item.contentId}}" bindtap="openContent">
+              <view class="home-wiki-dot" style="background: {{item.dotColor}};"></view>
+              <text class="home-wiki-title">{{item.title}}</text>
+              <text class="home-wiki-meta">{{item.category}} · {{item.typeLabel}}</text>
+              <text class="home-wiki-sub">{{item.summary}}</text>
+            </view>
+          </view>
+        </block>
+      </block>
+    </view>
+  </view>
+</view>

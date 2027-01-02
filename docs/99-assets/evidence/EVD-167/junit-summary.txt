@@ -1,0 +1,6 @@
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.170 s -- in com.ruoyi.zhishan.m11.AdminDashboardMetricsTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in com.ruoyi.zhishan.m11.AdminFinanceTest
+[INFO] Tests run: 534, Failures: 0, Errors: 0, Skipped: 0
+== AdminPersistenceIT (surefire xml) ==
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in com.ruoyi.zhishan.m11.AdminPersistenceIT (含 TK-050 5b-10)
+L3 aggregate: 13 IT classes, 17 tests, 0 failures, 0 errors

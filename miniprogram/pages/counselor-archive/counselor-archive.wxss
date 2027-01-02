@@ -1,0 +1,22 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.ar-page { min-height: 100vh; background: var(--zs-bg-card); padding-bottom: 60rpx; box-sizing: border-box; }
+.ar-nav { display: flex; align-items: center; height: 88rpx; padding: 0 24rpx; }
+.ar-back { width: 64rpx; height: 64rpx; display: flex; align-items: center; }
+.ar-back-icon { font-size: 64rpx; line-height: 60rpx; font-weight: 300; color: var(--zs-text-primary); }
+.ar-nav-title { flex: 1; text-align: center; font-size: 34rpx; line-height: 44rpx; font-weight: 700; color: var(--zs-text-primary); }
+.ar-nav-placeholder { width: 64rpx; }
+
+.ar-body { padding: 8rpx 36rpx 0; }
+.ar-row, .ar-section { padding: 26rpx 0 22rpx; }
+.ar-avatar-row { display: flex; align-items: flex-start; justify-content: space-between; }
+.ar-title-wrap { display: flex; align-items: center; }
+.ar-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: var(--zs-brand-primary); margin-right: 16rpx; }
+.ar-title { font-size: 34rpx; line-height: 48rpx; font-weight: 700; color: var(--zs-text-primary); }
+.ar-avatar-wrap { display: flex; flex-direction: column; align-items: center; }
+.ar-avatar { width: 128rpx; height: 128rpx; border-radius: 50%; background: var(--zs-bg-input); }
+.ar-avatar-tip { margin-top: 8rpx; font-size: 22rpx; color: var(--zs-brand-primary); }
+.ar-head-row { display: flex; align-items: center; justify-content: space-between; }
+.ar-arrow { font-size: 40rpx; line-height: 48rpx; color: var(--zs-text-tertiary); font-weight: 300; }
+.ar-content { display: block; margin-top: 16rpx; font-size: 32rpx; line-height: 50rpx; color: var(--zs-text-primary); word-break: break-all; }
+.ar-content.is-empty { color: var(--zs-text-tertiary); }

@@ -1,0 +1,77 @@
+<view class="listen-page">
+  <view class="listen-search">
+    <zs-search-bar value="{{keyword}}" placeholder="咨询师姓名" bind:input="onKeywordInput" bind:search="onSearch"></zs-search-bar>
+  </view>
+
+  <view class="listen-filter-wrap">
+    <view class="listen-filter-bar">
+      <view class="listen-filter-item {{panel === 'sort' ? 'is-open' : ''}} {{sort !== 'COMPREHENSIVE' ? 'is-active' : ''}}" data-panel="sort" bindtap="openPanel">
+        <text>{{sortLabel}}</text><text class="arrow">▾</text>
+      </view>
+      <view class="listen-filter-item {{panel === 'gender' ? 'is-open' : ''}} {{gender || ageRange ? 'is-active' : ''}}" data-panel="gender" bindtap="openPanel">
+        <text>{{genderAgeLabel}}</text><text class="arrow">▾</text>
+      </view>
+      <view class="listen-filter-item {{panel === 'specialty' ? 'is-open' : ''}} {{specialty ? 'is-active' : ''}}" data-panel="specialty" bindtap="openPanel">
+        <text>{{specialtyLabel}}</text><text class="arrow">▾</text>
+      </view>
+    </view>
+
+    <view wx:if="{{panel}}" class="listen-panel">
+      <view wx:if="{{panel === 'sort'}}" class="listen-panel-chips">
+        <view wx:for="{{sortOptions}}" wx:key="value" class="listen-chip {{sort === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onSort">{{item.label}}</view>
+      </view>
+
+      <block wx:elif="{{panel === 'gender'}}">
+        <view class="listen-panel-label">性别</view>
+        <view class="listen-panel-chips">
+          <view wx:for="{{genderOptions}}" wx:key="value" class="listen-chip {{gender === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onGender">{{item.label}}</view>
+        </view>
+        <view class="listen-panel-label">年龄</view>
+        <view class="listen-panel-chips">
+          <view wx:for="{{ageOptions}}" wx:key="value" class="listen-chip {{ageRange === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onAge">{{item.label}}</view>
+        </view>
+        <view class="listen-panel-actions">
+          <text class="listen-panel-reset" bindtap="clearFilter">重置筛选</text>
+          <text class="listen-panel-done" bindtap="closePanel">完成</text>
+        </view>
+      </block>
+
+      <view wx:elif="{{panel === 'specialty'}}" class="listen-panel-chips">
+        <view wx:for="{{specialtyOptions}}" wx:key="value" class="listen-chip {{specialty === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onSpecialty">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{panel}}" class="listen-mask" bindtap="closePanel"></view>
+
+  <view class="listen-list">
+    <zs-state-view wx:if="{{loading && !items.length}}" kind="loading"></zs-state-view>
+    <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
+    <zs-state-view wx:elif="{{!items.length}}" kind="empty" title="暂无符合条件的倾听师" message="试试调整筛选条件" actionText="重置筛选" bind:action="clearFilter"></zs-state-view>
+
+    <block wx:else>
+      <view wx:for="{{items}}" wx:key="id" class="d-listener-card listen-card" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="d-listener-photo-wrap">
+          <image class="d-listener-photo" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+          <text class="d-listener-status {{item.statusTone === 'busy' ? 'is-busy' : ''}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="d-listener-info">
+          <view class="d-listener-head">
+            <text class="d-listener-name">{{item.name}}</text>
+            <text class="d-listener-signature">{{item.signature}}</text>
+          </view>
+          <text class="d-listener-metrics">{{item.responseRateText}}响应率 ｜ {{item.serviceCountText}}服务人次 ｜ {{item.ratingText}}评分</text>
+          <text class="d-listener-info-text">{{item.infoText}}</text>
+          <view class="d-listener-bottom">
+            <view class="d-listener-price"><text class="num">{{item.priceText}}</text><text class="suf">元{{item.priceSuffix}}</text></view>
+            <view class="d-listener-call" data-id="{{item.id}}" catchtap="callListener">
+              <image class="d-listener-call-img" src="{{item.statusTone === 'busy' ? '/assets/design/call-red.jpg' : '/assets/design/call-orange.jpg'}}" mode="aspectFill"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{loading}}" class="listen-tip">加载中…</view>
+      <view wx:elif="{{!hasMore && items.length}}" class="listen-tip">— 已经到底了 —</view>
+    </block>
+  </view>
+</view>

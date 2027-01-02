@@ -44,7 +44,7 @@ const copyright = computed(
 
         <p class="hero-eyebrow">TURING SOFTWARE FACTORY</p>
         <h1 class="hero-title">
-          图灵软件工厂
+          智善心理在线
           <span>通用管理平台</span>
         </h1>
         <p class="hero-desc">
@@ -113,11 +113,11 @@ const copyright = computed(
     ),
     linear-gradient(
       158deg,
-      #2e1065 0%,
-      #4c1d95 24%,
-      #5b21b6 52%,
-      #6d28d9 78%,
-      #7c3aed 100%
+      #5e280d 0%,
+      #8e3d14 24%,
+      #b54e18 52%,
+      #d8621f 78%,
+      #e6732b 100%
     );
 }
 

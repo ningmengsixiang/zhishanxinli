@@ -1,0 +1,42 @@
+<view class="cd-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="返回" bind:action="goContent"></zs-state-view>
+
+  <block wx:else>
+    <view class="cd-tip-bar">
+      <text class="cd-tip-left">{{item.category}}</text>
+      <text class="cd-tip-right">希望对您有所帮助</text>
+    </view>
+
+    <view class="cd-head">
+      <text class="cd-title">{{item.title}}</text>
+      <text class="cd-meta">{{item.typeLabel}}{{item.publishedDate ? ' · ' + item.publishedDate : ''}}{{item.durationMin ? ' · ' + item.durationMin + ' 分钟' : ''}}</text>
+      <view wx:if="{{item.isMedia}}" class="cd-play" bindtap="onPlay">
+        <text class="cd-play-icon">▶</text><text>开始播放</text>
+      </view>
+    </view>
+
+    <scroll-view scroll-x class="cd-tabs" enable-flex show-scrollbar="{{false}}">
+      <view wx:for="{{sections}}" wx:key="key" class="cd-tab {{activeKey === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onSection">
+        <text>{{item.tab}}</text>
+        <view wx:if="{{activeKey === item.key}}" class="cd-tab-line"></view>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{activeSection}}" class="cd-body">
+      <text class="cd-section-title">{{activeSection.tab}}</text>
+      <text class="cd-heading">{{activeSection.heading}}</text>
+      <text class="cd-paragraph">{{activeSection.body}}</text>
+      <text class="cd-paragraph" wx:if="{{item.summary && activeKey === 'overview'}}">{{item.summary}}</text>
+
+      <view class="cd-divider"></view>
+      <view class="cd-cta">
+        <view class="cd-cta-text">
+          <text class="cd-cta-title">需要有人陪你聊聊？</text>
+          <text class="cd-cta-sub">专业咨询师在线，陪你梳理情绪</text>
+        </view>
+        <view class="cd-cta-btn" bindtap="goConsult">预约咨询</view>
+      </view>
+    </view>
+  </block>
+</view>

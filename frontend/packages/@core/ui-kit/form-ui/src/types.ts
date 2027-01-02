@@ -1,5 +1,5 @@
 import type { FieldOptions, FormContext, GenericObject } from 'vee-validate';
-import type { ZodTypeAny } from 'zod';
+import type { ZodTypeAny } from 'zod/v3';
 
 import type { Component, HtmlHTMLAttributes, Ref } from 'vue';
 

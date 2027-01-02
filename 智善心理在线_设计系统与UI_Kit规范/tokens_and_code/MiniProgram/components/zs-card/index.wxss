@@ -1,0 +1,5 @@
+@import "../../zhishan-tokens.wxss";
+
+.zs-card { background: var(--zs-bg-card); border-radius: var(--zs-radius-md); padding: var(--zs-space-lg); box-shadow: var(--zs-shadow-card, 0 4rpx 24rpx rgba(0,0,0,.04)); box-sizing: border-box; }
+.zs-card.is-flush { padding: 0; overflow: hidden; }
+.zs-card.is-tappable:active { opacity: .92; }

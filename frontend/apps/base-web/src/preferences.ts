@@ -32,10 +32,10 @@ export const overridesPreferences = defineOverridesPreferences({
     height: 64,
   },
   logo: {
-    source: '/home/logo.png',
+    source: '/brand/zhishan-logo-mark.svg',
   },
   copyright: {
-    companyName: '图灵软件工厂',
+    companyName: '智善心理在线',
     companySiteLink: '',
     date: '2026',
     enable: true,

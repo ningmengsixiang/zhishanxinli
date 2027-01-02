@@ -1,0 +1,47 @@
+mvn -pl ruoyi-admin -am test (unit suite, excludes AuthPersistenceIT)
+classes=42 tests=227 failures=0 errors=0 skipped=0
+
+M0BaselineTest                           tests=1   failures=0 errors=0 skipped=0
+AdminOperationsServiceTest               tests=13  failures=0 errors=0 skipped=0
+AdminOps2Test                            tests=14  failures=0 errors=0 skipped=0
+ArchivePolicyTest                        tests=1   failures=0 errors=0 skipped=0
+AssessmentServiceTest                    tests=4   failures=0 errors=0 skipped=0
+AppAuthServiceTest                       tests=9   failures=0 errors=0 skipped=0
+AuthFlowServiceTest                      tests=6   failures=0 errors=0 skipped=0
+SmsCodeGuardTest                         tests=2   failures=0 errors=0 skipped=0
+ZhishanAuthControllerTest                tests=11  failures=0 errors=0 skipped=0
+ApiFoundationTest                        tests=5   failures=0 errors=0 skipped=0
+AuthContextAndGuardTest                  tests=4   failures=0 errors=0 skipped=0
+RuoyiJwtFilterIsolationTest              tests=4   failures=0 errors=0 skipped=0
+TokenRevocationStoreTest                 tests=3   failures=0 errors=0 skipped=0
+EnumDictionaryTest                       tests=3   failures=0 errors=0 skipped=0
+ErrorCodeContractTest                    tests=5   failures=0 errors=0 skipped=0
+DurationCalcTest                         tests=5   failures=0 errors=0 skipped=0
+MoneyCalcTest                            tests=8   failures=0 errors=0 skipped=0
+PhoneCipherTest                          tests=4   failures=0 errors=0 skipped=0
+DeterministicSchedulerTest               tests=6   failures=0 errors=0 skipped=0
+KeyedLockTest                            tests=3   failures=0 errors=0 skipped=0
+StateMachineRegistryTest                 tests=7   failures=0 errors=0 skipped=0
+StateMachineServiceTest                  tests=8   failures=0 errors=0 skipped=0
+CounselorDirectoryTest                   tests=2   failures=0 errors=0 skipped=0
+CancelAndEvaluationTest                  tests=5   failures=0 errors=0 skipped=0
+MessageAndCallTest                       tests=7   failures=0 errors=0 skipped=0
+NfrWeakNetworkTest                       tests=2   failures=0 errors=0 skipped=0
+ListenDispatchServiceTest                tests=5   failures=0 errors=0 skipped=0
+CoverageClosureTest                      tests=10  failures=0 errors=0 skipped=0
+NfrBehaviorTest                          tests=7   failures=0 errors=0 skipped=0
+NfrGovernanceTest                        tests=4   failures=0 errors=0 skipped=0
+NfrPerfSmoke2Test                        tests=3   failures=0 errors=0 skipped=0
+NfrPerfSmokeTest                         tests=1   failures=0 errors=0 skipped=0
+ObservabilityGuardTest                   tests=3   failures=0 errors=0 skipped=0
+SecurityConfigTest                       tests=1   failures=0 errors=0 skipped=0
+SloCapacityTest                          tests=2   failures=0 errors=0 skipped=0
+ConsultOrderConfirmTest                  tests=3   failures=0 errors=0 skipped=0
+ConsultOrderServiceTest                  tests=5   failures=0 errors=0 skipped=0
+ScheduleProductWalletTest                tests=10  failures=0 errors=0 skipped=0
+SafetyAndCertTest                        tests=9   failures=0 errors=0 skipped=0
+SessionTimerServiceTest                  tests=6   failures=0 errors=0 skipped=0
+DesignTokenConsistencyTest               tests=1   failures=0 errors=0 skipped=0
+SupplementalViewsTest                    tests=15  failures=0 errors=0 skipped=0
+
+L3 AuthPersistenceIT: 1/1 PASS (ZHISHAN_S1_IT=true, MySQL 3307 + Redis 6380)

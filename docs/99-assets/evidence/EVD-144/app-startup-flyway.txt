@@ -1,0 +1,3 @@
+37:15:42:05.392 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai 
+39:15:42:05.439 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 1
+40:15:42:05.441 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Schema `zhishanxinli` is up to date. No migration necessary.

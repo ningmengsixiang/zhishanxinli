@@ -1,0 +1,45 @@
+EVD-190 咨询师端设计还原（工作台/我的/钱包/提现/收支明细/认证/派单/咨询商品）
+Date: 2027-01-02 Asia/Shanghai
+Repo: zhishanxinli_v2.0 branch feat/S1-persistence
+
+== node --check ==
+PASS miniprogram/pages/counselor-workbench/counselor-workbench.js
+PASS miniprogram/pages/counselor-packages/counselor-packages.js
+PASS miniprogram/pages/counselor-mine/counselor-mine.js
+PASS miniprogram/pages/counselor-wallet/counselor-wallet.js
+PASS miniprogram/pages/counselor-withdraw/counselor-withdraw.js
+PASS miniprogram/pages/counselor-withdrawals/counselor-withdrawals.js
+PASS miniprogram/pages/counselor-wallet-txns/counselor-wallet-txns.js
+PASS miniprogram/pages/counselor-cert-form/counselor-cert-form.js
+PASS miniprogram/pages/counselor-dispatches/counselor-dispatches.js
+PASS miniprogram/components/zs-data-card/index.js
+
+== verify-tokens ==
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=iOS-UIKit,Android-View,HarmonyOS-ArkUI,MiniProgram-Native,WebCSS
+== verify-design-system ==
+DESIGN_SYSTEM_VERIFY_PASS: checks=517 docs=6 logos=3 icons=16 mini_components=26
+== verify_docs ==
+  "sdd_mermaid": 4,
+  "sdd_ddl": 5
+}
+== verify_selfdev ==
+PASS
+{
+ "markdown_total": 304,
+ "yaml_ok": 291,
+ "reqs": 61,
+ "nfrs": 34,
+ "us": 19,
+ "tcs": 134,
+== check_matrix ==
+
+通过：332 行，0 个警告
+
+== static page/asset/handler audit ==
+PAGES=31 MISSING_PAGE_FILES=0 MISSING_ASSETS=0 MISSING_HANDLERS=0
+missing: [] [] []
+
+== wallet API live check (test counselor user 154, GET only) ==
+{"code":0,"msg":"ok","data":{"counselorId":21,"totalBalanceCent":7200,"availableCent":7200,"platformBalanceCent":0,"wechatBalanceCent":7200,"platformWithdrawableCent":0,"wechatWithdrawableCent":7200,"frozenCent":0,"withdrawingCent":0,"minWithdrawCent":1000,"secondReviewThresholdCent":50000},"traceId":"4f733a89-35a9-43e8-806c-62c4488635a5"}
+{"code":0,"msg":"ok","data":{"items":[],"total":0,"nextCursor":null},"traceId":"f7800e5b-2cf1-4495-808c-6fd1cb812a02"}
+{"code":0,"msg":"ok","data":{"items":[{"transactionId":11,"bizType":"SETTLEMENT_INCOME","typeLabel":"咨询订单-分账收入","balanceType":"WECHAT","balanceTypeLabel":"微信收付通余额","amountCent":2400,"direction":"IN","balanceAfterCent":7200,"orderId":990059,"withdrawalId":null,"statusLab

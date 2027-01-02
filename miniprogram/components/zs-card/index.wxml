@@ -1,0 +1,3 @@
+<view class="zs-card {{padded === false ? 'is-flush' : ''}} {{tappable ? 'is-tappable' : ''}}" bindtap="onTap">
+  <slot></slot>
+</view>

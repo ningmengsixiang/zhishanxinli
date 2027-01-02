@@ -1,0 +1,9 @@
+@import "../../zhishan-tokens.wxss";
+
+.zs-input-field { width: 100%; display: flex; flex-direction: column; gap: 10rpx; }
+.zs-input-field__label { font-size: var(--zs-font-sub); font-weight: 600; color: var(--zs-text-body); }
+.zs-input-field__required { color: var(--zs-semantic-price); margin-left: 4rpx; }
+.zs-input-field__control { height: var(--zs-size-control-md); padding: 0 24rpx; border-radius: var(--zs-radius-sm); background: var(--zs-bg-input); font-size: var(--zs-font-body); color: var(--zs-text-primary); box-sizing: border-box; border: 2rpx solid transparent; }
+.zs-input-field.is-error .zs-input-field__control { border-color: var(--zs-semantic-price); background: var(--zs-state-error-bg); }
+.zs-input-field__placeholder { color: var(--zs-text-tertiary); }
+.zs-input-field__error { font-size: var(--zs-font-caption); color: var(--zs-semantic-price); }

@@ -1,0 +1,4 @@
+# M9 新增测试（2 个 L1/L2 类 11 tests）+ L3 集成测试（AssessmentPersistenceIT 1 test；既有 10 个 IT 全量回归；2026-12-28）
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.096 s -- in com.ruoyi.zhishan.m9.AssessmentHttpControllersTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in com.ruoyi.zhishan.m9.OnlineAssessmentServiceTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.080 s -- in com.ruoyi.zhishan.m9.AssessmentPersistenceIT

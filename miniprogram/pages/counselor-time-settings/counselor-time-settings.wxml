@@ -1,0 +1,85 @@
+<view class="ts-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="ts-nav">
+    <view class="ts-back" bindtap="onBack"><text class="ts-back-icon">‹</text></view>
+    <text class="ts-nav-title">时间设置</text>
+    <view class="ts-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadMonth"></zs-state-view>
+
+  <block wx:else>
+    <view class="ts-card">
+      <view class="ts-cal-head">
+        <view class="ts-arrow-btn" bindtap="onPrevMonth"><text class="ts-arrow">‹</text></view>
+        <text class="ts-month">{{monthLabel}}</text>
+        <view class="ts-arrow-btn" bindtap="onNextMonth"><text class="ts-arrow">›</text></view>
+      </view>
+      <view class="ts-week-row">
+        <text wx:for="{{weekNames}}" wx:key="*this" class="ts-week">{{item}}</text>
+      </view>
+      <view class="ts-grid">
+        <view wx:for="{{cells}}" wx:key="key" class="ts-cell" data-date="{{item.date}}" bindtap="onPickCell">
+          <view wx:if="{{!item.empty}}" class="ts-cell-inner {{item.selected ? 'is-selected' : ''}}">
+            <text class="ts-day">{{item.day}}</text>
+            <text class="ts-lunar">{{item.lunar}}</text>
+          </view>
+        </view>
+      </view>
+
+      <text class="ts-selected-title">{{selectedLabel}}</text>
+      <view wx:if="{{!slots.length}}" class="ts-empty">当日暂无可约时段，点击下方“添加时间”设置</view>
+      <view wx:for="{{slots}}" wx:key="id" class="ts-slot {{item.available ? '' : 'is-booked'}}" data-index="{{index}}" bindtap="onSlotTap">
+        <text class="ts-slot-range">{{item.range}}</text>
+        <view class="ts-slot-line"></view>
+        <view class="ts-slot-main">
+          <text class="ts-slot-title">{{item.topic}}</text>
+          <text wx:if="{{item.visitor}}" class="ts-slot-sub">{{item.visitor}}</text>
+        </view>
+        <view wx:if="{{item.available}}" class="ts-slot-action">
+          <text>{{item.duration || '可约'}}</text>
+          <text class="ts-slot-action-arrow">›</text>
+        </view>
+        <view wx:else class="ts-mode-tag">{{item.modeLabel}}</view>
+      </view>
+    </view>
+
+    <view class="ts-bottom">
+      <view class="ts-add-btn" bindtap="openAdd">添加时间</view>
+    </view>
+  </block>
+
+  <view wx:if="{{showAdd}}" class="ts-mask" bindtap="closeAdd">
+    <view class="ts-sheet" catchtap="stopClose">
+      <view class="ts-sheet-head">
+        <text class="ts-sheet-title">批量添加时间</text>
+        <text class="ts-sheet-done {{saving ? 'is-disabled' : ''}}" bindtap="submitAdd">{{saving ? '保存中' : '完成'}}</text>
+      </view>
+      <text class="ts-sheet-label">选择日期</text>
+      <view class="ts-range">
+        <view class="ts-range-left">
+          <picker mode="date" value="{{addStartDate}}" bindchange="onAddStartDate">
+            <text class="ts-range-date">{{addStartDate}}</text>
+          </picker>
+          <text class="ts-range-dash">-</text>
+          <picker mode="date" value="{{addEndDate}}" bindchange="onAddEndDate">
+            <text class="ts-range-date">{{addEndDate}}</text>
+          </picker>
+        </view>
+        <text class="ts-range-days">{{addDaysText}}</text>
+      </view>
+      <text class="ts-sheet-label">选择时间</text>
+      <view wx:for="{{addRows}}" wx:key="index" class="ts-time-row">
+        <picker mode="time" value="{{item.start}}" data-index="{{index}}" data-field="start" bindchange="onRowTime">
+          <text class="ts-time-pick {{item.start ? '' : 'is-placeholder'}}">{{item.start || '开始时间'}}</text>
+        </picker>
+        <view class="ts-time-mid"><text class="ts-time-duration">{{item.duration}}</text></view>
+        <picker mode="time" value="{{item.end}}" data-index="{{index}}" data-field="end" bindchange="onRowTime">
+          <text class="ts-time-pick {{item.end ? '' : 'is-placeholder'}}">{{item.end || '结束时间'}}</text>
+        </picker>
+        <view class="ts-time-del" data-index="{{index}}" bindtap="removeRow"><text>×</text></view>
+      </view>
+      <view class="ts-row-add" bindtap="addRow">添加时间段</view>
+    </view>
+  </view>
+</view>

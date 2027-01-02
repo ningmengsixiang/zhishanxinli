@@ -1,0 +1,25 @@
+<view class="zs-counselor-card" bindtap="onTap">
+  <view class="zs-counselor-card__photo">
+    <image wx:if="{{item.avatar}}" class="zs-counselor-card__img" src="{{item.avatar}}" mode="aspectFill"></image>
+    <text wx:else class="zs-counselor-card__initial">{{initial}}</text>
+    <view class="zs-counselor-card__strip">
+      <text class="zs-counselor-card__strip-left">可约</text>
+      <text class="zs-counselor-card__strip-right">{{item.available || '今天17点'}}</text>
+    </view>
+  </view>
+  <view class="zs-counselor-card__info">
+    <view class="zs-counselor-card__row">
+      <text class="zs-counselor-card__name">{{item.name}}</text>
+      <zs-tag text="年审" type="verified"></zs-tag>
+    </view>
+    <text class="zs-counselor-card__credential">{{item.credential}}</text>
+    <text class="zs-counselor-card__metrics">{{item.hours}} 经验  |  {{item.reviews}} 条口碑</text>
+    <view class="zs-counselor-card__tags">
+      <zs-tag wx:for="{{item.tags}}" wx:key="*this" text="{{item}}" type="specialty"></zs-tag>
+    </view>
+    <view class="zs-counselor-card__bottom">
+      <text class="zs-counselor-card__city">{{item.city}}</text>
+      <zs-price amount="{{item.price}}" suffix="起" size="sm"></zs-price>
+    </view>
+  </view>
+</view>

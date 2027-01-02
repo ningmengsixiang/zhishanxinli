@@ -1,0 +1,84 @@
+<view class="od-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadDetail"></zs-state-view>
+
+  <block wx:else>
+    <view class="od-status-card">
+      <text class="od-status-title {{order.statusTone === 'active' ? 'is-active' : ''}}">{{order.statusLabel}}</text>
+      <text class="od-status-hint">{{order.statusHint}}</text>
+    </view>
+
+    <view class="od-card">
+      <text class="od-card-title">咨询人信息</text>
+      <view class="od-row">
+        <text class="od-label">姓名</text>
+        <text class="od-value">{{order.contactName}}</text>
+      </view>
+      <view class="od-block" wx:if="{{order.questionDesc}}">
+        <text class="od-block-label">问题描述</text>
+        <text class="od-block-text">{{order.questionDesc}}</text>
+      </view>
+    </view>
+
+    <view class="od-card">
+      <text class="od-card-title">咨询预约信息</text>
+      <view wx:for="{{rows}}" wx:key="label" class="od-row">
+        <text class="od-label">{{item.label}}</text>
+        <text class="od-value">{{item.value}}</text>
+      </view>
+      <view wx:if="{{order.appointmentHint}}" class="od-note">{{order.appointmentHint}}</view>
+      <view wx:if="{{order.payExpireAt && order.permissions.canPay}}" class="od-note">请在 {{order.payExpireText}} 前完成支付</view>
+    </view>
+
+    <view class="od-card od-meta-card">
+      <view class="od-row">
+        <text class="od-label">订单编号</text>
+        <text class="od-value">{{order.orderNo}}</text>
+      </view>
+      <view class="od-row">
+        <text class="od-label">下单时间</text>
+        <text class="od-value">{{order.createdText}}</text>
+      </view>
+      <view class="od-row" wx:if="{{order.paidTextTime}}">
+        <text class="od-label">付款时间</text>
+        <text class="od-value">{{order.paidTextTime}}</text>
+      </view>
+      <view class="od-row" wx:if="{{order.cancelReason}}">
+        <text class="od-label">取消原因</text>
+        <text class="od-value">{{order.cancelReason}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{devMockPay}}" class="od-dev-hint">本地联调已开启模拟支付：点击“立即支付”后会模拟支付渠道回调完成入账。</view>
+    <view class="od-bottom-space"></view>
+
+    <view class="od-bottom-bar">
+      <view wx:if="{{order.permissions.canCancel}}" class="od-btn od-btn-ghost" bindtap="cancelOrder">取消订单</view>
+      <view wx:if="{{order.permissions.canEnterSession}}" class="od-btn od-btn-dark" bindtap="enterSession">进入会话</view>
+      <view wx:if="{{order.permissions.canPay}}" class="od-btn od-btn-primary {{paying ? 'is-disabled' : ''}}" bindtap="payOrder">{{paying ? '支付中…' : '立即支付'}}</view>
+      <view wx:elif="{{order.status === 'PENDING_EVALUATE'}}" class="od-btn od-btn-primary" bindtap="openEval">去评价</view>
+      <view wx:else class="od-btn od-btn-primary" bindtap="loadDetail">刷新状态</view>
+    </view>
+
+    <view wx:if="{{showEval}}" class="od-modal-mask" bindtap="closeEval">
+      <view class="od-modal-card" catchtap="noop">
+        <text class="od-modal-title">评价本次服务</text>
+        <view class="od-eval-stars">
+          <text wx:for="{{starList}}" wx:key="*this" class="od-eval-star {{item <= evalRating ? 'is-on' : ''}}" data-rating="{{item}}" bindtap="onEvalRating">★</text>
+        </view>
+        <view class="od-eval-tags">
+          <view wx:for="{{evalTagOptions}}" wx:key="*this" class="od-eval-tag {{evalTagsMap[item] ? 'is-on' : ''}}" data-tag="{{item}}" bindtap="toggleEvalTag">{{item}}</view>
+        </view>
+        <textarea class="od-eval-textarea" placeholder="分享你的真实感受，帮助更多人找到合适的咨询师（选填）" maxlength="500" value="{{evalContent}}" bindinput="onEvalContent"></textarea>
+        <view class="od-anonymous-row" bindtap="toggleAnonymous">
+          <text>匿名评价</text>
+          <view class="od-switch {{evalAnonymous ? 'is-on' : ''}}"><view class="od-switch-knob"></view></view>
+        </view>
+        <view class="od-modal-actions">
+          <view class="od-modal-btn od-modal-gray" bindtap="closeEval">暂不评价</view>
+          <view class="od-modal-btn od-modal-primary" bindtap="submitEval">提交评价</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

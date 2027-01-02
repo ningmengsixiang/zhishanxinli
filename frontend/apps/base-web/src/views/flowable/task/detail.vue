@@ -348,8 +348,7 @@ function back() {
           v-model:open="diagramFullscreenOpen"
           :footer="null"
           title="审批流程"
-          width="90%"
-          wrap-class-name="base-modal-raw"
+          wrap-class-name="base-modal-lg"
         >
           <ProcessDiagram
             v-if="diagram"

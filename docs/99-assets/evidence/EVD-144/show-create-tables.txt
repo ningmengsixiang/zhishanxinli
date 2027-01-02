@@ -1,0 +1,160 @@
+CREATE TABLE `user` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `phone_cipher` varchar(255) DEFAULT NULL,
+  `phone_hash` varchar(255) DEFAULT NULL,
+  `wechat_open_id` varchar(128) DEFAULT NULL,
+  `nickname` varchar(255) DEFAULT NULL,
+  `avatar` varchar(255) DEFAULT NULL,
+  `gender` varchar(255) DEFAULT NULL,
+  `age_range` varchar(255) DEFAULT NULL,
+  `city` varchar(255) DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  `frozen_reason` text,
+  `privacy_version` varchar(255) DEFAULT NULL,
+  `agreed_at` datetime(3) DEFAULT NULL,
+  `last_login_at` datetime(3) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_phone_hash` (`phone_hash`),
+  UNIQUE KEY `uk_user_wechat_open_id` (`wechat_open_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `user_login_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint DEFAULT NULL,
+  `phone_hash` varchar(255) DEFAULT NULL,
+  `login_type` varchar(255) DEFAULT NULL,
+  `ip` varchar(255) DEFAULT NULL,
+  `ua` varchar(255) DEFAULT NULL,
+  `result` text,
+  `reason` text,
+  `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  KEY `idx_user_login_log_user_created` (`user_id`,`created_at`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `consent_record` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint DEFAULT NULL,
+  `doc_type` varchar(255) DEFAULT NULL,
+  `version` varchar(32) NOT NULL DEFAULT '',
+  `agreed_at` datetime(3) DEFAULT NULL,
+  `ip` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_consent_user_doc_version` (`user_id`,`doc_type`,`version`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `counselor` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint DEFAULT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `avatar` varchar(255) DEFAULT NULL,
+  `gender` varchar(255) DEFAULT NULL,
+  `title_tags` json DEFAULT NULL,
+  `specialties` json DEFAULT NULL,
+  `tags` json DEFAULT NULL,
+  `bio` text,
+  `city` varchar(255) DEFAULT NULL,
+  `district` varchar(255) DEFAULT NULL,
+  `years_exp` varchar(255) DEFAULT NULL,
+  `audit_badge_year` varchar(255) DEFAULT NULL,
+  `work_status` varchar(255) DEFAULT NULL,
+  `account_status` varchar(255) DEFAULT NULL,
+  `switch_consult` varchar(255) DEFAULT NULL,
+  `switch_listen` varchar(255) DEFAULT NULL,
+  `switch_dispatch` varchar(255) DEFAULT NULL,
+  `presale_enabled` varchar(255) DEFAULT NULL,
+  `rating` varchar(255) DEFAULT NULL,
+  `service_count` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_counselor_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `counselor_cert` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `counselor_id` bigint DEFAULT NULL,
+  `type` varchar(255) DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  `payload` json DEFAULT NULL,
+  `reject_reason` text,
+  `submitted_at` datetime(3) DEFAULT NULL,
+  `approved_at` datetime(3) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_counselor_cert_counselor_type` (`counselor_id`,`type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `counselor_product` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `counselor_id` bigint DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `topic_tags` varchar(255) DEFAULT NULL,
+  `description` text,
+  `modes` json DEFAULT NULL,
+  `duration_options` json DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  `audit_status` varchar(255) DEFAULT NULL,
+  `updated_at` datetime(3) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_counselor_product_counselor` (`counselor_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `schedule_slot` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `counselor_id` bigint DEFAULT NULL,
+  `date` varchar(255) DEFAULT NULL,
+  `start_at` datetime(3) DEFAULT NULL,
+  `end_at` datetime(3) DEFAULT NULL,
+  `status` varchar(255) DEFAULT NULL,
+  `order_id` bigint DEFAULT NULL,
+  `appointment_id` bigint DEFAULT NULL,
+  `source` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_schedule_slot_counselor_date` (`counselor_id`,`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `service_order` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `order_no` varchar(255) DEFAULT NULL,
+  `type` varchar(255) DEFAULT NULL,
+  `user_id` bigint DEFAULT NULL,
+  `counselor_id` bigint DEFAULT NULL,
+  `product_id` bigint DEFAULT NULL,
+  `package_id` bigint DEFAULT NULL,
+  `service_mode` varchar(255) DEFAULT NULL,
+  `quantity` varchar(255) DEFAULT NULL,
+  `used_count` varchar(255) DEFAULT NULL,
+  `unit_price_cent` bigint NOT NULL DEFAULT '0',
+  `total_amount_cent` bigint NOT NULL DEFAULT '0',
+  `discount_cent` bigint NOT NULL DEFAULT '0',
+  `paid_amount_cent` bigint NOT NULL DEFAULT '0',
+  `status` varchar(255) DEFAULT NULL,
+  `sub_status` varchar(255) DEFAULT NULL,
+  `commission_rate_bp` int NOT NULL DEFAULT '0',
+  `counselor_income_cent` bigint NOT NULL DEFAULT '0',
+  `pay_channel` varchar(255) DEFAULT NULL,
+  `pay_expire_at` datetime(3) DEFAULT NULL,
+  `paid_at` datetime(3) DEFAULT NULL,
+  `confirmed_at` datetime(3) DEFAULT NULL,
+  `completed_at` datetime(3) DEFAULT NULL,
+  `cancel_reason` varchar(255) DEFAULT NULL,
+  `refund_status` varchar(255) DEFAULT NULL,
+  `version` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_service_order_no` (`order_no`),
+  KEY `idx_service_order_user_status` (`user_id`,`status`),
+  KEY `idx_service_order_counselor_status` (`counselor_id`,`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `state_transition_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `entity_type` varchar(255) DEFAULT NULL,
+  `entity_id` bigint DEFAULT NULL,
+  `from_state` varchar(255) DEFAULT NULL,
+  `to_state` varchar(255) DEFAULT NULL,
+  `actor_id` bigint DEFAULT NULL,
+  `actor_role` varchar(255) DEFAULT NULL,
+  `reason` text,
+  `created_at` datetime(3) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_state_transition_entity_created` (`entity_type`,`entity_id`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+

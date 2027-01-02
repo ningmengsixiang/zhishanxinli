@@ -1,0 +1,4 @@
+<view class="zs-test-option {{selected ? 'is-selected' : ''}}" bindtap="onTap" aria-role="button" aria-checked="{{selected}}">
+  <text class="zs-test-option__text">{{text}}</text>
+  <view class="zs-test-option__radio"><view wx:if="{{selected}}" class="zs-test-option__dot"></view></view>
+</view>

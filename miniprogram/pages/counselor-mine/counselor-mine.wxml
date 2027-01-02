@@ -1,0 +1,110 @@
+<view class="cm-page" style="padding-top: {{statusBarHeight}}px;">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+  <block wx:else>
+    <view class="cm-top">
+      <image class="cm-avatar" src="{{avatarSrc}}" mode="aspectFill"></image>
+      <view class="cm-user">
+        <text class="cm-name">{{name}}</text>
+        <view class="cm-follow">
+          <text>{{fansText}}</text>
+          <text class="cm-follow-gap">{{viewsText}}</text>
+        </view>
+      </view>
+      <view class="cm-home-link" bindtap="goPublicHome">个人主页 <text class="cm-arrow">›</text></view>
+    </view>
+
+    <view class="cm-cards">
+      <view class="cm-title-card">
+        <view class="cm-title-sec" bindtap="goTitles">
+          <view class="cm-sec-head">
+            <text class="cm-sec-label">个人头衔</text>
+            <text class="cm-sec-add">点击添加</text>
+          </view>
+          <text class="cm-title-text">{{titleText}}</text>
+        </view>
+        <view class="cm-spec-sec" bindtap="goSpecialty">
+          <view class="cm-sec-head">
+            <text class="cm-sec-label">擅长方向</text>
+            <text class="cm-sec-add">点击添加</text>
+          </view>
+          <view class="cm-tags">
+            <text wx:for="{{specialties}}" wx:key="*this" class="cm-tag">{{item}}</text>
+            <text wx:if="{{!specialties.length}}" class="cm-tag">点击添加</text>
+          </view>
+        </view>
+      </view>
+      <view class="cm-side">
+        <view class="cm-side-card" data-label="专业信息" bindtap="goProfileInfo">
+          <image class="cm-side-icon" src="/assets/counselor/mine-pro.png" mode="aspectFit"></image>
+          <view class="cm-side-text">
+            <text class="cm-side-title">专业信息</text>
+            <text class="cm-side-sub">点击添加</text>
+          </view>
+        </view>
+        <view class="cm-side-card" data-label="执业档案" bindtap="goArchive">
+          <image class="cm-side-icon" src="/assets/counselor/mine-archive.png" mode="aspectFit"></image>
+          <view class="cm-side-text">
+            <text class="cm-side-title">执业档案</text>
+            <text class="cm-side-sub">点击添加</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="cm-stats">
+      <view wx:for="{{stats}}" wx:key="label" class="cm-stat">
+        <text class="cm-stat-value">{{item.value}}</text>
+        <text class="cm-stat-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="cm-menu">
+      <view class="cm-row" bindtap="goApply">
+        <image class="cm-row-icon" src="/assets/counselor/mine-cert.png" mode="aspectFit"></image>
+        <text class="cm-row-label">身份认证</text>
+        <text class="cm-row-arrow">›</text>
+      </view>
+      <view class="cm-row" data-label="我的相册" bindtap="goAlbum">
+        <image class="cm-row-icon" src="/assets/counselor/mine-album.png" mode="aspectFit"></image>
+        <text class="cm-row-label">我的相册</text>
+        <text class="cm-row-arrow">›</text>
+      </view>
+      <view class="cm-row" data-label="联系客服" bindtap="goContactService">
+        <image class="cm-row-icon" src="/assets/counselor/mine-service.png" mode="aspectFit"></image>
+        <text class="cm-row-label">联系客服</text>
+        <text class="cm-row-arrow">›</text>
+      </view>
+      <view class="cm-row" bindtap="goFeedback">
+        <image class="cm-row-icon" src="/assets/counselor/mine-feedback.png" mode="aspectFit"></image>
+        <text class="cm-row-label">意见反馈</text>
+        <text class="cm-row-arrow">›</text>
+      </view>
+      <view class="cm-row" bindtap="goAbout">
+        <image class="cm-row-icon" src="/assets/counselor/mine-about.png" mode="aspectFit"></image>
+        <text class="cm-row-label">关于我们</text>
+        <text class="cm-row-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="cm-tabbar">
+      <view class="cm-tab" data-tab="work" bindtap="onTabTap">
+        <image class="cm-tab-icon" src="/assets/counselor/tab-work-gray.png" mode="aspectFit"></image>
+        <text>工作台</text>
+      </view>
+      <view class="cm-tab" data-tab="message" bindtap="onTabTap">
+        <image class="cm-tab-icon" src="/assets/counselor/tab-message.png" mode="aspectFit"></image>
+        <text>消息</text>
+      </view>
+      <view class="cm-tab" data-tab="schedule" bindtap="onTabTap">
+        <image class="cm-tab-icon" src="/assets/counselor/tab-schedule.png" mode="aspectFit"></image>
+        <text>日程</text>
+      </view>
+      <view class="cm-tab is-active" data-tab="mine" bindtap="onTabTap">
+        <image class="cm-tab-icon" src="/assets/counselor/tab-mine-active.png" mode="aspectFit"></image>
+        <text>我的</text>
+      </view>
+    </view>
+  </block>
+</view>

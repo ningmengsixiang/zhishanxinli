@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "zs-tag": "../zs-tag/index",
+    "zs-price": "../zs-price/index"
+  }
+}

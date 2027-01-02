@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "咨询商品",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index",
+    "zs-input": "../../components/zs-input/index",
+    "zs-button": "../../components/zs-button/index"
+  }
+}

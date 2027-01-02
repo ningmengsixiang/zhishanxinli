@@ -1,0 +1,9 @@
+# S3 新增测试（6 个 L1 类 32 tests）+ L3 集成测试（S3PersistenceIT 2 tests；AuthPersistenceIT 回归 1 test）
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.317 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.ruoyi.zhishan.s3.AccountProfileServiceTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.ruoyi.zhishan.s3.CounselorAlbumServiceTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.ruoyi.zhishan.s3.CounselorCertificationServiceTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.ruoyi.zhishan.s3.CounselorProfileServiceTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.ruoyi.zhishan.s3.CounselorWorkbenchServiceTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.725 s -- in com.ruoyi.zhishan.s3.S3HttpControllersTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.744 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT

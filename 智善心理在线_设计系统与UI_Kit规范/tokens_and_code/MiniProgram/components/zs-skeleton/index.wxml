@@ -1,0 +1,8 @@
+<view class="zs-skeleton-wrap">
+  <block wx:if="{{circle}}">
+    <view class="zs-skeleton zs-skeleton__circle" style="width: {{size}}rpx; height: {{size}}rpx;"></view>
+  </block>
+  <block wx:else>
+    <view wx:for="{{rows}}" wx:key="index" class="zs-skeleton zs-skeleton__bar" style="width: {{item}}; height: {{height}}rpx;"></view>
+  </block>
+</view>

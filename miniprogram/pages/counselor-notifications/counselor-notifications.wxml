@@ -1,0 +1,21 @@
+<view class="cn-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="cn-nav">
+    <view class="cn-back" bindtap="onBack"><text class="cn-back-icon">‹</text></view>
+    <text class="cn-nav-title">服务通知</text>
+    <view class="cn-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+  <view wx:elif="{{!items.length}}" class="cn-empty">暂无服务通知</view>
+  <view wx:else class="cn-list">
+    <view wx:for="{{items}}" wx:key="notificationId" class="cn-item">
+      <view class="cn-item-head">
+        <text class="cn-item-title">{{item.title}}</text>
+        <text class="cn-item-date">{{item.dateText}}</text>
+      </view>
+      <text class="cn-item-body">{{item.body}}</text>
+    </view>
+    <view wx:if="{{loadingMore}}" class="cn-more">加载中…</view>
+  </view>
+</view>

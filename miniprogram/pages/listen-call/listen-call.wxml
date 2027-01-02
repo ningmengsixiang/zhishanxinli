@@ -1,0 +1,41 @@
+<view class="call-page {{callType === 'VIDEO' ? 'is-video' : ''}}">
+  <view class="call-top">
+    <text class="call-badge">{{callType === 'VIDEO' ? '视频通话' : '语音通话'}}</text>
+    <text class="call-status">{{statusLabel}}</text>
+  </view>
+
+  <view class="call-peer">
+    <view class="call-avatar-ring">
+      <image class="call-avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+    </view>
+    <text class="call-name">{{peerName}}</text>
+    <text class="call-timer">{{status === 'TALKING' ? elapsedText : (starting ? '正在接通…' : '等待对方接听')}}</text>
+    <text wx:if="{{status === 'TALKING' && localSim}}" class="call-sim-tip">本地演示模式 · 未建立真实 RTC 连接</text>
+  </view>
+
+  <view class="call-actions">
+    <view wx:if="{{status !== 'TALKING' && callId && status !== 'ENDED'}}" class="call-secondary" bindtap="onSimAnswer">
+      <text class="call-secondary-icon">接</text>
+      <text class="call-secondary-label">模拟接听(演示)</text>
+    </view>
+    <view class="call-secondary {{muted ? 'is-off' : ''}}" bindtap="toggleMute">
+      <text class="call-secondary-icon">{{muted ? '静' : '麦'}}</text>
+      <text class="call-secondary-label">麦克风</text>
+    </view>
+    <view class="call-secondary {{speaker ? '' : 'is-off'}}" bindtap="toggleSpeaker">
+      <text class="call-secondary-icon">免</text>
+      <text class="call-secondary-label">免提</text>
+    </view>
+    <view class="call-secondary" bindtap="onExtraTime">
+      <text class="call-secondary-icon">+</text>
+      <text class="call-secondary-label">加时</text>
+    </view>
+  </view>
+
+  <view class="call-bottom">
+    <view class="call-hangup" bindtap="hangup">
+      <text class="call-hangup-icon">✕</text>
+      <text class="call-hangup-label">{{status === 'TALKING' ? '挂断' : '取消'}}</text>
+    </view>
+  </view>
+</view>

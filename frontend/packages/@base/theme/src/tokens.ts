@@ -2,36 +2,36 @@
  * 单租户管理平台 — 设计 Token
  *
  * 与 docs/UI规范.md 一一对应，修改需两项目同步。
- * 主色：图灵紫（品牌主色）；辅助色：鎏金 / 铜褐 / 竹青（点缀）。
+ * 主色：智善橙（品牌主色 #FF883D，来自 design-tokens.json）；辅助色：鎏金 / 铜褐 / 竹青（点缀）。
  */
 
-/** 主色:图灵紫(#7c3aed 为 600 基准,呼应图灵软件工厂品牌) */
+/** 主色:智善橙(#FF883D 为 500 基准,对齐 design-tokens.json) */
 export const primary = {
-  50: '#f5f3ff',
-  100: '#ede9fe',
-  200: '#ddd6fe',
-  300: '#c4b5fd',
-  400: '#a78bfa',
-  500: '#8b5cf6',
-  600: '#7c3aed',
-  700: '#6d28d9',
-  800: '#5b21b6',
-  900: '#4c1d95',
-  950: '#2e1065',
+  50: '#FFF7F1',
+  100: '#FFEFE4',
+  200: '#FFD9C0',
+  300: '#FAB484',
+  400: '#F39B63',
+  500: '#FF883D',
+  600: '#F0742A',
+  700: '#D8621F',
+  800: '#B54E18',
+  900: '#8E3D14',
+  950: '#5E280D',
 } as const;
 
-/** 辅助色:鎏金(#C9A55C 为 500 基准) */
+/** 辅助色:鎏金(#E3B64A 为 500 基准,对齐 design-tokens.json) */
 export const gold = {
-  50: '#FAF6EC',
-  100: '#F3EAD2',
-  200: '#E7D5A6',
-  300: '#DABE7A',
-  400: '#D1B16B',
-  500: '#C9A55C',
-  600: '#B08F49',
-  700: '#8F7339',
-  800: '#6F582C',
-  900: '#524220',
+  50: '#FEF9EC',
+  100: '#FBF3DA',
+  200: '#F7E6B8',
+  300: '#F0D58F',
+  400: '#EAC86D',
+  500: '#E3B64A',
+  600: '#C89A34',
+  700: '#9A7420',
+  800: '#735617',
+  900: '#513C0F',
 } as const;
 
 /** 辅助色:铜褐 */
@@ -116,9 +116,9 @@ export const categoricalOrder: CategoricalTone[] = [
 
 /** 语义化快捷引用 */
 export const brandColors = {
-  primary: primary[600],
-  primaryHover: '#8b5cf6',
-  primaryActive: primary[700],
+  primary: primary[500],
+  primaryHover: '#FF9A57',
+  primaryActive: '#E6732B',
   gold: gold[500],
   bronze: bronze.base,
   bamboo: bamboo.base,
@@ -182,15 +182,15 @@ export const borderRadius = {
 
 /** 阴影 */
 export const boxShadow = {
-  sm: '0 1px 4px rgb(76 29 149 / 8%)',
-  md: '0 4px 10px rgb(124 58 237 / 12%)',
-  lg: '0 12px 28px rgb(76 29 149 / 14%)',
+  sm: '0 1px 4px rgb(230 115 43 / 8%)',
+  md: '0 4px 10px rgb(240 116 42 / 12%)',
+  lg: '0 12px 28px rgb(230 115 43 / 14%)',
   /** 卡片柔和阴影(顶栏 / 侧栏 / 内容卡片) */
-  card: '0 6px 24px rgb(91 33 182 / 8%), 0 1px 3px rgb(91 33 182 / 5%)',
+  card: '0 6px 24px rgb(230 115 43 / 8%), 0 1px 3px rgb(230 115 43 / 5%)',
   /** 卡片 hover 上浮 */
-  cardHover: '0 14px 32px rgb(91 33 182 / 13%)',
+  cardHover: '0 14px 32px rgb(230 115 43 / 13%)',
   /** 菜单激活渐变 pill 投影(四周均匀扩散) */
-  menuActive: '0 2px 12px rgb(124 58 237 / 28%)',
+  menuActive: '0 2px 12px rgb(240 116 42 / 28%)',
 } as const;
 
 /** 布局常量(与 vben preferences 对应) */

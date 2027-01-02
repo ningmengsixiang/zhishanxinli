@@ -1,0 +1,23 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.ab-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--zs-bg-card); box-sizing: border-box; }
+.ab-nav { display: flex; align-items: center; height: 88rpx; padding: 0 24rpx; flex-shrink: 0; }
+.ab-back { width: 64rpx; height: 64rpx; display: flex; align-items: center; }
+.ab-back-icon { font-size: 64rpx; line-height: 60rpx; font-weight: 300; color: var(--zs-text-primary); }
+.ab-nav-title { flex: 1; text-align: center; font-size: 34rpx; line-height: 44rpx; font-weight: 600; color: var(--zs-text-primary); }
+.ab-nav-ph { width: 64rpx; }
+
+.ab-body { flex: 1; padding: 6rpx 32rpx 40rpx; box-sizing: border-box; }
+.ab-field { display: flex; align-items: center; padding: 30rpx 0 28rpx; border-bottom: 2rpx solid var(--zs-border-divider); }
+.ab-field-link { justify-content: space-between; }
+.ab-field-main { flex: 1; min-width: 0; }
+.ab-label { display: block; font-size: 28rpx; line-height: 40rpx; color: var(--zs-text-tertiary); }
+.ab-value { display: block; margin-top: 10rpx; font-size: 32rpx; line-height: 44rpx; color: var(--zs-text-primary); word-break: break-all; }
+.ab-value.is-ph { color: var(--zs-text-tertiary); }
+.ab-input { display: block; margin-top: 10rpx; height: 44rpx; min-height: 44rpx; font-size: 32rpx; line-height: 44rpx; color: var(--zs-text-primary); }
+.ab-ph { color: var(--zs-text-tertiary); }
+.ab-arrow { margin-left: 20rpx; font-size: 40rpx; line-height: 40rpx; font-weight: 300; color: var(--zs-text-tertiary); }
+
+.ab-footer { flex-shrink: 0; padding: 16rpx 30rpx calc(24rpx + env(safe-area-inset-bottom)); background: var(--zs-bg-card); }
+.ab-submit { height: 92rpx; line-height: 92rpx; text-align: center; border-radius: var(--zs-radius-pill); background: var(--zs-brand-primary); font-size: 32rpx; font-weight: 600; color: var(--zs-bg-card); }
+.ab-submit.is-loading { opacity: 0.6; }

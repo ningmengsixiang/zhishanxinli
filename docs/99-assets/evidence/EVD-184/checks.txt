@@ -1,0 +1,39 @@
+== 2026-12-29 22:50:42 EVD-184 checks ==
+$ python3 scripts/verify-design-system.py
+DESIGN_SYSTEM_VERIFY_PASS: checks=328 docs=5 logos=3 icons=16 mini_components=6
+rc=0
+$ python3 scripts/verify-tokens.py
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS
+rc=0
+$ bash scripts/verify-doc-baseline.sh
+}
+
+通过：332 行，0 个警告
+
+通过：332 行，0 个警告
+API_CONTRACT_CHECK scope=API-001+ErrorCode+MATRIX+waivers
+api_operations=127 api_ids=120 error_codes=30 error_codes_used=30 code_literals=8
+per_operation_error_codes min=4 max=16 avg=9.9
+matrix_rows=332 api_rows_filled=294 api_rows_waived=38 waiver_categories={"NFR_NO_API": 34, "NO_API_IN_CONTRACT": 1, "UI_DESIGN_SYSTEM": 3}
+API_CONTRACT_PASS
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS
+DOC_BASELINE_PASS
+rc=0
+$ python3 docs/verify_docs.py
+PASS
+{
+  "checks": 153,
+rc=0
+$ python3 docs/verify_selfdev.py
+PASS
+{
+ "markdown_total": 292,
+rc=0
+$ check_matrix
+
+通过：332 行，0 个警告
+rc=0
+== design mockups ==
+App=91 Mini=71 Counselor=93 Total=255
+== release ==
+{  "ok": true,  "identity": "user",  "data": {    "commit_id": "",    "created_at": "1798555801000",    "creator": {      "username": "张猛"    },    "error_logs": [],    "online_url": "https://ucnvwh2b7qqa.doubao.link/app/app_17mx1etqk2c",    "release_id": "7724738267116358865",    "status": "finished",    "updated_at": "1798555813000"  }}

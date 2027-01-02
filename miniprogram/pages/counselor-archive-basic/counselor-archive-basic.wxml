@@ -1,0 +1,89 @@
+<view class="ab-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="ab-nav">
+    <view class="ab-back" bindtap="onBack"><text class="ab-back-icon">‹</text></view>
+    <text class="ab-nav-title">基本信息</text>
+    <view class="ab-nav-ph"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <view wx:else class="ab-body">
+    <view class="ab-field">
+      <text class="ab-label">姓名</text>
+      <input class="ab-input" value="{{realName}}" placeholder="请输入真实姓名" placeholder-class="ab-ph" maxlength="30" data-key="realName" bindinput="onInput" />
+    </view>
+
+    <view class="ab-field ab-field-link" bindtap="goRealName">
+      <view class="ab-field-main">
+        <text class="ab-label">实名认证</text>
+        <text class="ab-value">{{realNameStatusText}}</text>
+      </view>
+      <text class="ab-arrow">›</text>
+    </view>
+
+    <picker mode="selector" range="{{genderOptions}}" range-key="label" value="{{gender === 'FEMALE' ? 1 : (gender === 'UNKNOWN' ? 2 : 0)}}" bindchange="onGenderChange">
+      <view class="ab-field ab-field-link">
+        <view class="ab-field-main">
+          <text class="ab-label">性别</text>
+          <text class="ab-value {{gender ? '' : 'is-ph'}}">{{genderLabel}}</text>
+        </view>
+        <text class="ab-arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="date" value="{{birthday || '1990-01-01'}}" start="1940-01-01" end="2010-12-31" bindchange="onBirthdayChange">
+      <view class="ab-field ab-field-link">
+        <view class="ab-field-main">
+          <text class="ab-label">生日</text>
+          <text class="ab-value {{birthday ? '' : 'is-ph'}}">{{birthday || '请选择生日'}}</text>
+        </view>
+        <text class="ab-arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{marriageOptions}}" range-key="label" value="{{marriageIndex || 0}}" bindchange="onMarriageChange">
+      <view class="ab-field ab-field-link">
+        <view class="ab-field-main">
+          <text class="ab-label">婚姻状况</text>
+          <text class="ab-value">{{maritalLabel}}</text>
+        </view>
+        <text class="ab-arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{ethnicOptions}}" value="{{ethnicIndex || 0}}" bindchange="onEthnicChange">
+      <view class="ab-field ab-field-link">
+        <view class="ab-field-main">
+          <text class="ab-label">民族</text>
+          <text class="ab-value">{{ethnicLabel}}</text>
+        </view>
+        <text class="ab-arrow">›</text>
+      </view>
+    </picker>
+
+    <view class="ab-field">
+      <text class="ab-label">微信号</text>
+      <input class="ab-input" value="{{wechat}}" placeholder="请输入微信号" placeholder-class="ab-ph" maxlength="50" data-key="wechat" bindinput="onInput" />
+    </view>
+
+    <view class="ab-field">
+      <text class="ab-label">邮箱</text>
+      <input class="ab-input" value="{{email}}" placeholder="请输入邮箱" placeholder-class="ab-ph" maxlength="100" data-key="email" bindinput="onInput" />
+    </view>
+
+    <picker mode="region" value="{{region}}" bindchange="onRegionChange">
+      <view class="ab-field ab-field-link">
+        <view class="ab-field-main">
+          <text class="ab-label">所在地</text>
+          <text class="ab-value {{location ? '' : 'is-ph'}}">{{location || '请选择所在地'}}</text>
+        </view>
+        <text class="ab-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view wx:if="{{!loading && !error}}" class="ab-footer">
+    <view class="ab-submit {{submitting ? 'is-loading' : ''}}" bindtap="submit">{{submitting ? '提交中…' : '提交审核'}}</view>
+  </view>
+</view>

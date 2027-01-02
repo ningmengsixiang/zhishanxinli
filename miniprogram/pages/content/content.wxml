@@ -1,0 +1,45 @@
+<view class="content-page">
+  <view class="content-search">
+    <zs-search-bar value="{{keyword}}" placeholder="搜索百科" surface="onGradient" bind:input="onKeywordInput" bind:search="onSearch"></zs-search-bar>
+  </view>
+
+  <view class="content-cats">
+    <view wx:for="{{categories}}" wx:key="category" class="content-cat {{activeCategory === item.category ? 'is-active' : ''}}" data-category="{{item.category}}" bindtap="onCategory">
+      <image class="content-cat-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      <text class="content-cat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="content-all-wrap">
+    <view class="content-all-btn" bindtap="toggleAll">
+      <text>{{categoryLabel}}</text><text class="content-all-arrow">▾</text>
+    </view>
+    <view wx:if="{{allPanel}}" class="content-all-panel">
+      <view class="content-all-chip {{activeCategory === '' ? 'is-active' : ''}}" data-category="" bindtap="onAllOption">全部百科</view>
+      <view wx:for="{{categories}}" wx:key="category" class="content-all-chip {{activeCategory === item.category ? 'is-active' : ''}}" data-category="{{item.category}}" bindtap="onAllOption">{{item.label}}</view>
+    </view>
+  </view>
+  <view wx:if="{{allPanel}}" class="content-all-mask" bindtap="closeAll"></view>
+
+  <view class="content-list">
+    <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+    <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="reload"></zs-state-view>
+    <view wx:elif="{{!items.length}}" class="content-empty">暂无相关内容，试试其他分类</view>
+
+    <view wx:else class="content-grid">
+      <view wx:for="{{items}}" wx:key="contentId" class="content-card" data-id="{{item.contentId}}" bindtap="openDetail">
+        <view class="content-dot" style="background: {{item.dotColor}};"></view>
+        <text class="content-card-title">{{item.title}}</text>
+        <text class="content-card-meta">{{item.category}} · {{item.typeLabel}}</text>
+        <text class="content-card-summary">{{item.summary}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-tabbar">
+    <view wx:for="{{bottomTabs}}" wx:key="key" class="content-tab {{activeTab === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onBottomTab">
+      <image class="content-tab-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      <text class="content-tab-label">{{item.label}}</text>
+    </view>
+  </view>
+</view>

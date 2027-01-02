@@ -1,0 +1,51 @@
+package com.ruoyi.zhishan.presale;
+
+import java.time.LocalDateTime;
+
+/** conversation 表行对象（S4：售前私聊 type=PRESALE、status=OPEN、不计时不计费）。 */
+public class ConversationRow {
+    public static final String TYPE_PRESALE = "PRESALE";
+    public static final String STATUS_OPEN = "OPEN";
+    public static final String STATUS_ENDED = "ENDED";
+
+    private Long id;
+    private String type;
+    private Long orderId;
+    private Long userId;
+    private Long counselorId;
+    private String status;
+    private Boolean readOnly;
+    private LocalDateTime startedAt;
+    private LocalDateTime endedAt;
+    private String endReason;
+    private Integer version;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+    public Long getOrderId() { return orderId; }
+    public void setOrderId(Long orderId) { this.orderId = orderId; }
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
+    public Long getCounselorId() { return counselorId; }
+    public void setCounselorId(Long counselorId) { this.counselorId = counselorId; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public Boolean getReadOnly() { return readOnly; }
+    public void setReadOnly(Boolean readOnly) { this.readOnly = readOnly; }
+    public LocalDateTime getStartedAt() { return startedAt; }
+    public void setStartedAt(LocalDateTime startedAt) { this.startedAt = startedAt; }
+    public LocalDateTime getEndedAt() { return endedAt; }
+    public void setEndedAt(LocalDateTime endedAt) { this.endedAt = endedAt; }
+    public String getEndReason() { return endReason; }
+    public void setEndReason(String endReason) { this.endReason = endReason; }
+    public Integer getVersion() { return version; }
+    public void setVersion(Integer version) { this.version = version; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+}

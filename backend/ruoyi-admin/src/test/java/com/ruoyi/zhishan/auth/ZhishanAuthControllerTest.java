@@ -8,6 +8,7 @@ import com.jayway.jsonpath.JsonPath;
 import com.ruoyi.zhishan.common.ApiExceptionHandler;
 import com.ruoyi.zhishan.common.TraceIdFilter;
 import com.ruoyi.zhishan.common.auth.AppTokenService;
+import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -43,7 +44,8 @@ class ZhishanAuthControllerTest {
         tokens = new AppTokenService("test-secret-1234567890", Duration.ofDays(7), clock);
         AppAuthService service = new AppAuthService(
                 new SmsCodeService(sms, clock), users, new InMemoryLoginLogStore(), new InMemoryConsentStore(),
-                tokens, new MockWechatAuthPort(), new MockMiniappPhonePort(), new PhoneHasher("test-pepper"), clock);
+                tokens, new MockWechatAuthPort(), new MockMiniappPhonePort(), new PhoneHasher("test-pepper"),
+                PhoneCipher.fromKeyText("test-pii-key-material"), clock);
         mvc = MockMvcBuilders.standaloneSetup(new ZhishanAuthController(service))
                 .setControllerAdvice(new ApiExceptionHandler())
                 .addFilters(new TraceIdFilter())
@@ -195,7 +197,7 @@ class ZhishanAuthControllerTest {
 
     @Test void frozenAccountCannotLogin() throws Exception {
         String phone = "13800001234";
-        users.save(new AppUser(0, new PhoneHasher("test-pepper").hash(phone), "用户1234", AppUser.STATUS_FROZEN,
+        users.save(new AppUser(0, new PhoneHasher("test-pepper").hash(phone), null, "用户1234", null, null, null, null, AppUser.STATUS_FROZEN,
                 null, "2026-12", Instant.parse("2026-12-01T00:00:00Z"), null));
         sendCode(phone);
         String code = sms.lastCode(phone).orElseThrow();

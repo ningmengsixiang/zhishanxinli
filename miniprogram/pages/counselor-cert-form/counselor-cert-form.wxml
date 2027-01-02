@@ -1,0 +1,129 @@
+<view class="cf-page {{warmBg ? 'cf-page--warm' : ''}}">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadCert"></zs-state-view>
+
+  <block wx:elif="{{status === 'PENDING'}}">
+    <view class="cf-state">
+      <view class="cf-illus cf-illus--pending">
+        <view class="cf-doc">
+          <view class="cf-doc-line"></view>
+          <view class="cf-doc-line cf-doc-line--short"></view>
+        </view>
+        <view class="cf-clock"><view class="cf-clock-hand"></view></view>
+      </view>
+      <text class="cf-state-title">已提交待审核</text>
+      <text class="cf-state-desc">等待管理员审核中，先完善</text>
+      <text class="cf-state-desc cf-state-desc--line">一下个人信息吧</text>
+      <view class="cf-state-action">
+        <zs-button label="去完善个人信息" bind:tap="goProfile"></zs-button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{status === 'APPROVED'}}">
+    <view class="cf-state">
+      <view class="cf-illus cf-illus--pending">
+        <view class="cf-doc">
+          <view class="cf-doc-line"></view>
+          <view class="cf-doc-line cf-doc-line--short"></view>
+        </view>
+        <view class="cf-clock cf-clock--success"><view class="cf-tick"></view></view>
+      </view>
+      <text class="cf-state-title">恭喜您！审核通过啦！</text>
+      <view class="cf-state-action">
+        <zs-button label="进入首页" bind:tap="goWorkbench"></zs-button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="cf-body">
+      <view wx:if="{{status === 'REJECTED'}}" class="cf-reject">上次认证未通过：{{rejectReason || '请检查资料后重新提交'}}</view>
+
+      <block wx:if="{{isRealName}}">
+        <view class="cf-upload-head">
+          <text class="cf-upload-title">上传身份证</text>
+          <text class="cf-link" bindtap="showShootTips">拍摄要求</text>
+        </view>
+        <text class="cf-upload-hint">根据监管要求身份证照片仅用于实名认证</text>
+
+        <view class="cf-upload-row">
+          <view class="cf-upload-tile" data-side="front" bindtap="pickRealNameImage">
+            <block wx:if="{{idFront.preview}}">
+              <image class="cf-upload-preview" src="{{idFront.preview}}" mode="aspectFill"></image>
+              <text class="cf-upload-tip">{{idFront.uploading ? '上传中…' : '点击更换'}}</text>
+            </block>
+            <block wx:else>
+              <image class="cf-upload-cam" src="/assets/icons/camera.png" mode="aspectFit"></image>
+              <text class="cf-upload-action">点击上传</text>
+              <text class="cf-upload-sub">身份证头像面</text>
+            </block>
+          </view>
+          <view class="cf-upload-tile" data-side="back" bindtap="pickRealNameImage">
+            <block wx:if="{{idBack.preview}}">
+              <image class="cf-upload-preview" src="{{idBack.preview}}" mode="aspectFill"></image>
+              <text class="cf-upload-tip">{{idBack.uploading ? '上传中…' : '点击更换'}}</text>
+            </block>
+            <block wx:else>
+              <image class="cf-upload-cam" src="/assets/icons/camera.png" mode="aspectFit"></image>
+              <text class="cf-upload-action">点击上传</text>
+              <text class="cf-upload-sub">身份证国徽面</text>
+            </block>
+          </view>
+        </view>
+
+        <view class="cf-fields">
+          <view class="cf-field">
+            <text class="cf-label">真实姓名</text>
+            <input class="cf-input" value="{{form.realName}}" data-key="realName" bindinput="onInput" placeholder="请填写真实姓名" placeholder-class="cf-ph" maxlength="30" />
+          </view>
+          <view class="cf-field">
+            <text class="cf-label">证件号码</text>
+            <input class="cf-input" value="{{form.idNumber}}" data-key="idNumber" bindinput="onInput" placeholder="请输入 18 位身份证号" placeholder-class="cf-ph" maxlength="18" />
+          </view>
+          <view class="cf-field">
+            <text class="cf-label">有效期限</text>
+            <input class="cf-input" value="{{form.validPeriod}}" data-key="validPeriod" bindinput="onInput" placeholder="如 2024.07.11-2034.07.11" placeholder-class="cf-ph" maxlength="40" />
+          </view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="cf-upload-head">
+          <text class="cf-upload-title">{{uploadTitle}}</text>
+          <text class="cf-link" bindtap="showShootTips">拍摄要求</text>
+        </view>
+        <text class="cf-upload-hint">根据监管要求证书照片仅用于资质认证</text>
+
+        <view class="cf-upload-card" bindtap="pickCertImage">
+          <block wx:if="{{certImage.preview}}">
+            <image class="cf-upload-card-preview" src="{{certImage.preview}}" mode="aspectFill"></image>
+            <view class="cf-upload-card-tip">{{certImage.uploading ? '上传中…' : '点击更换'}}</view>
+          </block>
+          <block wx:else>
+            <image class="cf-upload-cam" src="/assets/icons/camera.png" mode="aspectFit"></image>
+            <text class="cf-upload-action">点击上传</text>
+            <text class="cf-upload-sub">证书原件照片</text>
+          </block>
+        </view>
+
+        <view class="cf-fields cf-fields--cert">
+          <view class="cf-field">
+            <text class="cf-label">证书编号</text>
+            <input class="cf-input" value="{{form.certNo}}" data-key="certNo" bindinput="onInput" placeholder="请输入证书编号" placeholder-class="cf-ph" maxlength="40" />
+          </view>
+          <picker mode="date" value="{{form.issueDate}}" bindchange="onIssueDateChange">
+            <view class="cf-field">
+              <text class="cf-label">发证时间</text>
+              <text class="cf-input {{form.issueDate ? '' : 'is-placeholder'}}">{{form.issueDate || '请选择发证时间'}}</text>
+            </view>
+          </picker>
+        </view>
+      </block>
+    </view>
+
+    <view class="cf-submit">
+      <zs-button label="{{submitting ? '提交中…' : (isRealName ? '提交' : '提交审核')}}" loading="{{submitting}}" bind:tap="onSubmit"></zs-button>
+    </view>
+  </block>
+</view>

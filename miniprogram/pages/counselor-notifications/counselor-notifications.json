@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "服务通知",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

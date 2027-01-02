@@ -11,12 +11,15 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
  * /api/v1/** 鉴权过滤器：解析 {@code Authorization: Bearer <token>} 写入 AuthContext；
- * 公开路径（/api/v1/app/auth/**）放行；其余 /api/v1/** 未登录直接返回 403 AUTH_FORBIDDEN。
+ * 公开路径（/api/v1/app/auth/**、/api/v1/payments/callback/** 支付回调以验签代替登录）放行；
+ * 其余 /api/v1/** 未登录直接返回 403 AUTH_FORBIDDEN。
  */
 public final class AuthContextFilter extends OncePerRequestFilter {
     public static final String AUTHORIZATION_HEADER = "Authorization";
     public static final String BEARER_PREFIX = "Bearer ";
     public static final String PUBLIC_PREFIX = "/api/v1/app/auth/";
+    /** 支付 / 退款回调公开前缀（TK-017；以回调验签替代登录态）。 */
+    public static final String PUBLIC_CALLBACK_PREFIX = "/api/v1/payments/callback/";
     private static final String API_PREFIX = "/api/v1/";
     private static final String FORBIDDEN_BODY_PREFIX =
             "{\"code\":\"AUTH_FORBIDDEN\",\"msg\":\"无权执行该操作\",\"data\":null,\"traceId\":\"";
@@ -38,7 +41,7 @@ public final class AuthContextFilter extends OncePerRequestFilter {
             }
             String path = request.getRequestURI();
             if (path != null && path.startsWith(API_PREFIX) && !path.startsWith(PUBLIC_PREFIX)
-                    && AuthContextHolder.get() == null) {
+                    && !path.startsWith(PUBLIC_CALLBACK_PREFIX) && AuthContextHolder.get() == null) {
                 writeForbidden(request, response);
                 return;
             }

@@ -1,0 +1,18 @@
+script: docs gates (verify_docs / verify_selfdev / check_matrix draft 1.0.0 / check_api_contract)
+verify_docs_rc=0
+  "sdd_mermaid": 4,
+  "sdd_ddl": 5
+}
+verify_selfdev_rc=0
+ "api_rows_filled": 294,
+ "check_matrix_draft_exit": 0
+}
+check_matrix_rc=0
+
+通过：332 行，0 个警告
+check_api_contract_rc=0
+API_CONTRACT_CHECK scope=API-001+ErrorCode+MATRIX+waivers
+api_operations=127 api_ids=120 error_codes=30 error_codes_used=30 code_literals=8
+per_operation_error_codes min=4 max=16 avg=9.9
+matrix_rows=332 api_rows_filled=294 api_rows_waived=38 waiver_categories={"NFR_NO_API": 34, "NO_API_IN_CONTRACT": 1, "UI_DESIGN_SYSTEM": 3}
+API_CONTRACT_PASS

@@ -1,0 +1,41 @@
+<view class="av-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="av-nav">
+    <view class="av-back" bindtap="onBack"><text class="av-back-icon">‹</text></view>
+    <text class="av-nav-title">咨询场地</text>
+    <view class="av-nav-ph"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <view wx:else class="av-body">
+    <picker mode="selector" range="{{venueOptions}}" value="{{venueIndex}}" bindchange="onVenueChange">
+      <view class="av-field av-field-link">
+        <view class="av-field-main">
+          <text class="av-label">咨询场地</text>
+          <text class="av-value {{venueType ? '' : 'is-ph'}}">{{venueType || '请选择咨询场地'}}</text>
+        </view>
+        <text class="av-arrow">›</text>
+      </view>
+    </picker>
+
+    <picker mode="region" value="{{region}}" bindchange="onRegionChange">
+      <view class="av-field av-field-link">
+        <view class="av-field-main">
+          <text class="av-label">所在地区</text>
+          <text class="av-value {{venueRegion ? '' : 'is-ph'}}">{{venueRegion || '请选择所在地区'}}</text>
+        </view>
+        <text class="av-arrow">›</text>
+      </view>
+    </picker>
+
+    <view class="av-field">
+      <text class="av-label">详细地址</text>
+      <input class="av-input" value="{{venueAddress}}" placeholder="请输入详细地址" placeholder-class="av-ph" maxlength="200" bindinput="onAddressInput" />
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !error}}" class="av-footer">
+    <view class="av-save {{saving ? 'is-loading' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+  </view>
+</view>

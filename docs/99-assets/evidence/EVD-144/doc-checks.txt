@@ -1,0 +1,8 @@
+--- verify_docs.py ---
+  "sdd_mermaid": 4,
+  "sdd_ddl": 5
+}
+--- verify_selfdev.py ---
+ "api_rows_filled": 294,
+ "check_matrix_draft_exit": 0
+}

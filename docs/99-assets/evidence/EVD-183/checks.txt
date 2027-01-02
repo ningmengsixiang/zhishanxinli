@@ -1,0 +1,28 @@
+### verify-design-system
+DESIGN_SYSTEM_VERIFY_PASS: checks=278 docs=5 logos=3 icons=16 mini_components=6
+rc=0
+### verify-tokens
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS
+rc=0
+### verify-doc-baseline
+通过：332 行，0 个警告
+API_CONTRACT_CHECK scope=API-001+ErrorCode+MATRIX+waivers
+api_operations=127 api_ids=120 error_codes=30 error_codes_used=30 code_literals=8
+per_operation_error_codes min=4 max=16 avg=9.9
+matrix_rows=332 api_rows_filled=294 api_rows_waived=38 waiver_categories={"NFR_NO_API": 34, "NO_API_IN_CONTRACT": 1, "UI_DESIGN_SYSTEM": 3}
+API_CONTRACT_PASS
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS
+DOC_BASELINE_PASS
+rc=0
+### verify_docs
+rc=0
+  "sdd_ddl": 5
+}
+### verify_selfdev
+rc=0
+ "check_matrix_draft_exit": 0
+}
+### check_matrix
+rc=0
+
+通过：332 行，0 个警告

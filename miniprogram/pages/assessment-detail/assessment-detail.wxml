@@ -1,0 +1,94 @@
+<view class="ad-page {{stage === 'intro' ? 'is-intro' : ''}}">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadDetail"></zs-state-view>
+
+  <block wx:elif="{{stage === 'intro'}}">
+    <view class="ad-hero">
+      <image class="ad-hero-img" src="/assets/design/assessment-hero.jpg" mode="aspectFill"></image>
+    </view>
+    <view class="ad-intro-sheet">
+      <view class="ad-price-row">
+        <text class="ad-price" wx:if="{{!assessment.isFree}}"><text class="sym">¥</text>{{assessment.priceText}}</text>
+        <text class="ad-price" wx:else>免费测评</text>
+      </view>
+      <text class="ad-title">{{assessment.title}}</text>
+      <text class="ad-desc">{{assessment.description}}</text>
+      <view class="ad-meta-row">
+        <view class="ad-meta"><text class="ad-meta-icon">≡</text><text>题目 {{assessment.questionCount}} 道</text></view>
+        <view class="ad-meta"><text class="ad-meta-icon">◷</text><text>约 {{assessment.estimatedMinutes}} 分钟</text></view>
+        <view class="ad-meta"><text class="ad-meta-icon">▤</text><text>专业报告</text></view>
+      </view>
+      <view class="ad-divider"></view>
+      <text class="ad-intro-title">测评介绍</text>
+      <text class="ad-intro-text">{{assessment.description}}</text>
+      <text class="ad-disclaimer">{{assessment.disclaimer}}</text>
+    </view>
+    <view class="ad-bottom-space"></view>
+    <view class="ad-intro-bar">
+      <view class="ad-start-btn {{starting ? 'is-disabled' : ''}}" bindtap="startAssessment">立即测试</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{stage === 'answering'}}">
+    <view class="ad-quiz-title">{{assessment.title}}</view>
+    <view class="ad-quiz-card">
+      <view class="ad-quiz-progress-row">
+        <text class="ad-quiz-count">{{currentIndex + 1}}<text class="ad-quiz-total">/{{questions.length}}</text></text>
+        <text class="ad-quiz-percent">{{percent}}%</text>
+      </view>
+      <view class="ad-progress-track"><view class="ad-progress-fill" style="width: {{percent}}%;"></view></view>
+      <text class="ad-question">{{currentQuestion.title}}</text>
+      <view class="ad-options">
+        <view wx:for="{{currentOptions}}" wx:key="key" class="ad-option {{item.selected ? 'is-selected' : ''}}" data-key="{{item.key}}" bindtap="selectOption">
+          <view class="ad-radio {{item.selected ? 'is-checked' : ''}}"><text wx:if="{{item.selected}}">✓</text></view>
+          <text class="ad-option-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="ad-quiz-actions">
+      <view class="ad-quiz-btn ad-quiz-prev {{currentIndex === 0 ? 'is-disabled' : ''}}" bindtap="prevQuestion">上一题</view>
+      <view class="ad-quiz-btn ad-quiz-next {{saving ? 'is-disabled' : ''}}" bindtap="nextQuestion">{{nextLabel}}</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{stage === 'report'}}">
+    <view class="ad-report-head">
+      <view class="ad-report-left">
+        <text class="ad-report-tag">测评结果</text>
+        <text class="ad-report-title">{{report.title}}</text>
+        <view class="ad-score-row">
+          <text class="ad-score-num">{{report.totalScore}}</text>
+          <text class="ad-score-max">/ {{report.maxScore}} 分</text>
+        </view>
+        <view class="ad-level" wx:if="{{report.level}}">{{report.level}}</view>
+      </view>
+      <image class="ad-report-art" src="/assets/design/assessment-cover.jpg" mode="aspectFill"></image>
+    </view>
+
+    <view class="ad-report-card">
+      <view class="ad-bar-label"><text>得分分布</text><text>{{report.scorePercent}}%</text></view>
+      <view class="ad-bar-track"><view class="ad-bar-fill" style="width: {{report.scorePercent}}%;"></view></view>
+      <view class="ad-bar-scale"><text>0</text><text>{{report.maxScore}}</text></view>
+    </view>
+
+    <view class="ad-report-block">
+      <text class="ad-block-title"><text class="ad-block-highlight"></text>结果解读</text>
+      <text class="ad-paragraph">{{report.interpretation || '暂无解读内容'}}</text>
+    </view>
+
+    <view class="ad-report-block" wx:if="{{report.suggestions.length}}">
+      <text class="ad-block-title"><text class="ad-block-highlight"></text>建议</text>
+      <view wx:for="{{report.suggestions}}" wx:key="*this" class="ad-suggestion">
+        <view class="ad-suggestion-num">{{index + 1}}</view>
+        <text class="ad-suggestion-text">{{item}}</text>
+      </view>
+    </view>
+
+    <text class="ad-disclaimer">{{report.disclaimer}}</text>
+
+    <view class="ad-report-actions">
+      <view class="ad-report-btn ad-report-outline" bindtap="restartAssessment">重新测评</view>
+      <view class="ad-report-btn ad-report-primary" bindtap="goConsult">预约咨询</view>
+    </view>
+  </block>
+</view>

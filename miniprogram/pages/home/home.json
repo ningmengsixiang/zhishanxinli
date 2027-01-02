@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#DDF5DA",
+  "usingComponents": {
+    "zs-search-bar": "../../components/zs-search-bar/index",
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

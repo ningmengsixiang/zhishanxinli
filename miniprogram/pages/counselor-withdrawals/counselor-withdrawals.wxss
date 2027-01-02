@@ -1,0 +1,18 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.list-page { min-height: 100vh; padding: 24rpx; background: var(--zs-bg-page); box-sizing: border-box; }
+.list-tip { padding: 28rpx 0; text-align: center; font-size: 24rpx; color: var(--zs-text-tertiary); }
+.list-empty { padding: 160rpx 40rpx 0; display: flex; flex-direction: column; align-items: center; }
+.list-empty-title { font-size: 32rpx; line-height: 44rpx; color: var(--zs-text-primary); font-weight: 600; }
+.list-empty-sub { margin-top: 12rpx; font-size: 26rpx; line-height: 38rpx; color: var(--zs-text-secondary); text-align: center; }
+.item-card { margin-bottom: 20rpx; padding: 24rpx; border-radius: var(--zs-radius-md); background: var(--zs-bg-card); box-shadow: var(--zs-shadow-card); }
+.item-head { display: flex; align-items: center; justify-content: space-between; }
+.item-title { font-size: 30rpx; line-height: 42rpx; font-weight: 600; color: var(--zs-text-primary); }
+.item-status { font-size: 24rpx; line-height: 34rpx; padding: 4rpx 14rpx; border-radius: 9999rpx; background: var(--zs-bg-page-muted); color: var(--zs-text-secondary); }
+.status-PAID { background: var(--zs-bg-counselor-data); color: var(--zs-state-primary-accessible); }
+.status-REJECTED { background: var(--zs-bg-counselor-earnings); color: var(--zs-semantic-price); }
+.item-amount { display: block; margin: 14rpx 0 12rpx; font-size: 44rpx; line-height: 54rpx; font-weight: 700; color: var(--zs-text-primary); font-variant-numeric: tabular-nums; }
+.item-line { display: flex; justify-content: space-between; margin-top: 8rpx; font-size: 26rpx; line-height: 38rpx; }
+.item-label { color: var(--zs-text-tertiary); flex-shrink: 0; margin-right: 20rpx; }
+.item-value { color: var(--zs-text-body); text-align: right; word-break: break-all; }
+.item-reason { margin-top: 14rpx; padding: 14rpx 16rpx; border-radius: var(--zs-radius-sm); background: var(--zs-bg-counselor-earnings); color: var(--zs-state-primary-accessible); font-size: 24rpx; line-height: 36rpx; }

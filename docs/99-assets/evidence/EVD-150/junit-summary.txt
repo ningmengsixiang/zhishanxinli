@@ -1,0 +1,10 @@
+# M3-IM 新增测试（3 个 L1/L2 类 32 tests）+ L3 集成测试（ImPersistenceIT 2 tests；AuthPersistenceIT 1 + S3PersistenceIT 2 + S4PersistenceIT 2 + M2PersistenceIT 2 回归）
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in com.ruoyi.zhishan.m3.ImHttpControllersTest
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.223 s -- in com.ruoyi.zhishan.m3.ImMessageServiceTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.ruoyi.zhishan.m3.ImSessionServiceTest
+
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.234 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.133 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.886 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.514 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 s -- in com.ruoyi.zhishan.m3.ImPersistenceIT

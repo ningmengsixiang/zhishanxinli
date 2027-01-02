@@ -1,0 +1,40 @@
+<view class="sr-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="sr-nav">
+    <view class="sr-back" bindtap="onBack"><text class="sr-back-icon">‹</text></view>
+    <text class="sr-nav-title">特殊约定</text>
+    <view class="sr-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadRules"></zs-state-view>
+
+  <block wx:else>
+    <view class="sr-section-head">
+      <text class="sr-section-title">平台约定</text>
+      <text class="sr-section-sub">默认开启，对所有咨询师适用</text>
+    </view>
+    <view wx:for="{{platform}}" wx:key="type" class="sr-card">
+      <text class="sr-card-title">{{item.title}}</text>
+      <text class="sr-card-desc">{{item.content}}</text>
+    </view>
+
+    <view class="sr-section-head sr-section-gap">
+      <text class="sr-section-title">自拟约定</text>
+      <text class="sr-section-sub">自定义规则，仅适用于咨询师本人</text>
+    </view>
+    <view wx:if="{{!customRules.length}}" class="sr-empty">暂无自拟约定，可点击下方按钮新增</view>
+    <view wx:for="{{customRules}}" wx:key="id" class="sr-card sr-card-rule" data-id="{{item.id}}" bindtap="onEditRule">
+      <view class="sr-rule-main">
+        <text class="sr-card-title">{{item.title}}</text>
+        <text class="sr-card-desc">{{item.content}}</text>
+      </view>
+      <view class="sr-rule-switch" catchtap="noop">
+        <switch checked="{{item.enabled}}" color="#55CD79" data-id="{{item.id}}" bindchange="onToggle"></switch>
+      </view>
+    </view>
+
+    <view class="sr-bottom">
+      <view class="sr-add-btn" bindtap="onAddRule">新增特殊约定</view>
+    </view>
+  </block>
+</view>

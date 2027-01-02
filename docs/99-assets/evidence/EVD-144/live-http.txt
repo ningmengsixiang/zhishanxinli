@@ -1,0 +1,21 @@
+## live app @ 127.0.0.1:18080 (MySQL 127.0.0.1:3307/zhishanxinli, Redis 127.0.0.1:6380)
+
+### 1) POST /api/v1/app/auth/login/wechat (new openid live-e2e-002)
+HTTP/1.1 200 
+X-Trace-Id: a843d300-d0b4-46a3-8c1f-61bcf782ff70
+{"code":0,"msg":"ok","data":{"token":"M3xVU0VSfDE3OTg5NjIxMzZ8MmQ4ODIxNTVjMzIzNDQwYjhlYmIyNjRjZjE0YTA3ZDQ.kSxQT9fQM09FQdK3mlC7RzTOnMfkVpJEvfdaM9eAAoA","accessToken":"M3xVU0VSfDE3OTg5NjIxMzZ8MmQ4ODIxNTVjMzIzNDQwYjhlYmIyNjRjZjE0YTA3ZDQ.kSxQT9fQM09FQdK3mlC7RzTOnMfkVpJEvfdaM9eAAoA","expiresIn":604800,"isNew":true,"home":true,"profileGuide":true,"loginLogCount":1,"user":{"nickname":"微信用户e002","isNew":true,"id":3}},"traceId":"a843d300-d0b4-46a3-8c1f-61bcf782ff70"}
+
+### 2) POST /api/v1/app/auth/sms/send 13800001234 (new code after cooldown) 
+HTTP/1.1 200 
+X-Trace-Id: a98d1c76-0128-4992-8d9c-9d28700b5399
+{"code":0,"msg":"ok","data":{"sent":true,"expiresIn":300,"expiresInSec":300,"nextSendIn":60},"traceId":"a98d1c76-0128-4992-8d9c-9d28700b5399"}
+
+### 3) POST /api/v1/app/auth/login/sms wrong code
+HTTP/1.1 400 
+X-Trace-Id: 63b0cc54-e1b1-4d4c-a681-3e6c3f7483be
+{"code":"AUTH_CODE_INVALID","msg":"验证码错误，请重新输入","data":null,"traceId":"63b0cc54-e1b1-4d4c-a681-3e6c3f7483be"}
+
+### 4) POST /api/v1/app/auth/logout
+HTTP/1.1 200 
+X-Trace-Id: 20f843cd-fd09-41b5-b62a-9cbefd4df058
+{"code":0,"msg":"ok","data":{"loggedOut":true},"traceId":"20f843cd-fd09-41b5-b62a-9cbefd4df058"}

@@ -1,0 +1,33 @@
+# EVD-187 checks · 2026-12-31
+
+## 服务
+- backend 8080 LISTEN (Spring Boot ruoyi-admin.jar) — up
+- admin 5778 LISTEN (vite base-web dev) — up
+- MySQL 127.0.0.1:3307 zhishanxinli — up
+- Redis 127.0.0.1:6380 — up
+
+## 管理端全模块 E2E
+命令：cd frontend && EVD_DIR=/tmp/zs-admin-e2e-20261231 node scripts/zhishan-admin-e2e.mjs
+结果：ALL DONE；PASS 数 56；pageErrors=0；unexpected=[]（日志见 admin-e2e.log）
+
+## 管理端新增数据可见性（Playwright）
+- 订单管理列表出现 LS20261231990058 / 990058 / 用户8888 / 138****8888 / 测试倾听师 / 在线倾听 / ¥30.00 / 已完成
+- 咨询师管理列表出现 测试倾听师 ID 21，认证摘要 LISTENER·APPROVED、REAL_NAME·APPROVED
+- 派单监管出现 990054 / LS20261231990058 / 测试倾听师 / 接单成功 / 正常
+- 菜单仅：工作台/数据看板/账号与权限/用户管理/咨询师管理/认证与资料审核/商品审核/内容与运营位/订单管理/派单监管/投诉举报与工单/钱包与财务/营销配置/系统配置/审计日志（无倾听服务包管理）
+
+## 倾听师入驻 + 用户购买全链路（真实本地接口）
+- 新用户 13800139999 登录成功（uid=154）
+- 提交 REAL_NAME、LISTENER 认证 → 运营审核通过（CERT-31/32）
+- 提交 PRACTICE_INTRO、SPECIALTY、PRACTICE_BASIC → 审核通过；姓名回写“测试倾听师”；gender/city/education/yearsExp 仍为 null
+- work-status：ONLINE、switchListen=true、canReceiveDispatch=true
+- GET/POST /api/v1/app/counselor/listening-packages → HTTP 200，body code=500「No static resource ...」（接口不存在）
+- 本地 SQL 插入 listening_package id=4（counselor 21，30 分钟，3000 分，ON_SALE）
+- listener 页面加载：CTA「立即倾诉 ¥30」，服务包 [30分钟深度倾听]
+- createOrder → 订单 990058（PENDING_PAY）→ payOrder（模拟支付）→ PENDING_SERVE
+- dispatch 990054 接单 → ACCEPTED / SERVING / conversationId=18
+- chat 页面发送消息成功（1 条上屏，draft 清空）；倾听师 API 回复成功
+- 结束服务 → PENDING_EVALUATE；用户评价 → COMPLETED
+- 另：订单 990057 同样走完；评价总数 2 / 平均分 5.0
+- 缺陷：两单 COMPLETED 后 counselorIncomeCent=0；GET /wallet 全 0；/wallet/transactions 为空；scanSettlement() 生产代码无调用方/定时任务
+- 缺陷：serviceCount=0（2 笔已完成订单后仍为 0）；listener.wxml certificates 输出 [object Object]

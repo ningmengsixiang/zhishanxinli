@@ -1,0 +1,3 @@
+<view class="zs-progress" role="progressbar" aria-valuenow="{{percent}}">
+  <view class="zs-progress__fill" style="width: {{percent}}%; background: {{color}};"></view>
+</view>

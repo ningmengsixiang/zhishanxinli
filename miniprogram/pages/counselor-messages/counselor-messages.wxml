@@ -1,0 +1,81 @@
+<view class="cm-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="cm-head">
+    <view class="cm-tab {{mainTab === 'chat' ? 'is-active' : ''}}" data-tab="chat" bindtap="onMainTab">
+      <text class="cm-tab-text">私聊</text>
+      <view wx:if="{{mainTab === 'chat'}}" class="cm-tab-line"></view>
+    </view>
+    <view class="cm-tab {{mainTab === 'notify' ? 'is-active' : ''}}" data-tab="notify" bindtap="onMainTab">
+      <text class="cm-tab-text">通知</text>
+      <view wx:if="{{mainTab === 'notify'}}" class="cm-tab-line"></view>
+    </view>
+  </view>
+
+  <block wx:if="{{mainTab === 'chat'}}">
+    <view class="cm-filters">
+      <view wx:for="{{filters}}" wx:key="key" class="cm-filter {{filter === item.key ? 'is-active' : ''}}" data-key="{{item.key}}" bindtap="onFilterTap">{{item.label}}</view>
+    </view>
+
+    <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+    <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadSessions"></zs-state-view>
+    <view wx:elif="{{!sessions.length}}" class="cm-empty">暂无私聊消息</view>
+    <view wx:else class="cm-list">
+      <view wx:for="{{sessions}}" wx:key="sessionId" class="cm-row" data-id="{{item.sessionId}}" bindtap="onSessionTap">
+        <view class="cm-avatar-wrap">
+          <image class="cm-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <text wx:if="{{item.unread > 0}}" class="cm-badge">{{item.badgeText}}</text>
+        </view>
+        <view class="cm-row-main">
+          <text class="cm-name">{{item.title}}</text>
+          <text class="cm-last">{{item.lastMessage}}</text>
+        </view>
+        <text class="cm-date">{{item.dateText}}</text>
+      </view>
+      <view wx:if="{{loadingMore}}" class="cm-more">加载中…</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="cm-notify-list">
+      <view class="cm-notify-row" bindtap="onServiceNotify">
+        <image class="cm-notify-icon" src="/assets/counselor/notify-bell.png" mode="aspectFit"></image>
+        <view class="cm-notify-main">
+          <text class="cm-notify-title">服务通知</text>
+          <text class="cm-notify-sub">{{notifySubtitle}}</text>
+        </view>
+        <view class="cm-notify-right">
+          <text class="cm-date">{{notifyDate}}</text>
+          <view wx:if="{{notifyUnread}}" class="cm-red-dot"></view>
+        </view>
+      </view>
+      <view class="cm-notify-row" bindtap="onCustomerService">
+        <image class="cm-notify-icon" src="/assets/counselor/notify-service.png" mode="aspectFit"></image>
+        <view class="cm-notify-main">
+          <text class="cm-notify-title">客服消息</text>
+          <text class="cm-notify-sub">暂无新的客服消息</text>
+        </view>
+        <view class="cm-notify-right">
+          <text class="cm-date"></text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="cm-tabbar">
+    <view class="cm-tabbar-item" data-tab="work" bindtap="onTabTap">
+      <image class="cm-tabbar-icon" src="/assets/counselor/tab-work-gray.png" mode="aspectFit"></image>
+      <text>工作台</text>
+    </view>
+    <view class="cm-tabbar-item is-active" data-tab="message" bindtap="onTabTap">
+      <image class="cm-tabbar-icon" src="/assets/counselor/tab-message-active.png" mode="aspectFit"></image>
+      <text>消息</text>
+    </view>
+    <view class="cm-tabbar-item" data-tab="schedule" bindtap="onTabTap">
+      <image class="cm-tabbar-icon" src="/assets/counselor/tab-schedule.png" mode="aspectFit"></image>
+      <text>日程</text>
+    </view>
+    <view class="cm-tabbar-item" data-tab="mine" bindtap="onTabTap">
+      <image class="cm-tabbar-icon" src="/assets/counselor/tab-mine.png" mode="aspectFit"></image>
+      <text>我的</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,105 @@
+<view class="al-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="al-nav">
+    <view class="al-back" bindtap="onBack"><text class="al-back-icon">‹</text></view>
+    <text class="al-nav-title">我的相册</text>
+    <text class="al-top-action" bindtap="onTopAction">{{mode === 'normal' ? '编辑' : '取消'}}</text>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <block wx:else>
+    <view wx:if="{{!items.length}}" class="al-empty">
+      <text class="al-empty-title">相册还是空的</text>
+      <text class="al-empty-sub">点击右下角 + 上传你的第一张照片</text>
+    </view>
+
+    <view class="al-grid">
+      <view wx:for="{{items}}" wx:key="id" class="al-card">
+        <view class="al-img-wrap" data-index="{{index}}" bindtap="onCardTap">
+          <image class="al-img" src="{{item.imageUrl}}" mode="aspectFill"></image>
+          <text wx:if="{{item.isCover}}" class="al-cover-badge">封面</text>
+          <view wx:if="{{mode === 'edit'}}" class="al-check {{item.selected ? 'is-selected' : ''}}">
+            <text wx:if="{{item.selected}}">✓</text>
+          </view>
+          <view wx:if="{{mode === 'normal'}}" class="al-more" data-id="{{item.id}}" catchtap="onMoreTap">···</view>
+          <view wx:if="{{mode === 'sort'}}" class="al-sort-ctrl">
+            <view class="al-sort-btn" data-index="{{index}}" data-dir="-1" catchtap="onMove">↑</view>
+            <view class="al-sort-btn" data-index="{{index}}" data-dir="1" catchtap="onMove">↓</view>
+          </view>
+        </view>
+        <text class="al-title {{item.title ? '' : 'is-placeholder'}}" data-id="{{item.id}}" bindtap="onTitleTap">{{item.titleDisplay}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'normal'}}" class="al-fab {{uploading ? 'is-disabled' : ''}}" bindtap="onAddTap">{{uploading ? '…' : '+'}}</view>
+
+    <view wx:if="{{mode === 'normal'}}" class="al-bottom">
+      <view class="al-tab" bindtap="onPreview">
+        <text class="al-tab-icon">◉</text><text class="al-tab-text">预览</text>
+      </view>
+      <view class="al-tab" bindtap="onSort">
+        <text class="al-tab-icon">≡</text><text class="al-tab-text">排序</text>
+      </view>
+      <view class="al-tab" bindtap="onShare">
+        <text class="al-tab-icon">↗</text><text class="al-tab-text">分享</text>
+      </view>
+    </view>
+
+    <view wx:elif="{{mode === 'edit'}}" class="al-bottom al-bottom-edit">
+      <view class="al-select-all" bindtap="onSelectAll">
+        <view class="al-circle {{allSelected ? 'is-selected' : ''}}"><text wx:if="{{allSelected}}">✓</text></view>
+        <text class="al-select-text">全选</text>
+      </view>
+      <text class="al-delete {{selectedCount ? '' : 'is-disabled'}}" bindtap="onDeleteSelected">删除{{selectedCount ? '(' + selectedCount + ')' : ''}}</text>
+    </view>
+
+    <view wx:elif="{{mode === 'sort'}}" class="al-bottom al-bottom-edit">
+      <view class="al-sort-cancel" bindtap="onCancelSort">取消</view>
+      <view class="al-sort-done" bindtap="onDoneSort">完成排序</view>
+    </view>
+  </block>
+
+  <view wx:if="{{showUploadSheet}}" class="al-mask al-mask-bottom" bindtap="closeUploadSheet">
+    <view class="al-sheet-wrap" catchtap="stopClose">
+      <view class="al-action-sheet">
+        <view class="al-action-item" data-source="camera" bindtap="chooseUpload">拍照</view>
+        <view class="al-action-line"></view>
+        <view class="al-action-item" data-source="album" bindtap="chooseUpload">相册</view>
+      </view>
+      <view class="al-action-sheet al-action-cancel" bindtap="closeUploadSheet">取消</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showShareSheet}}" class="al-mask" bindtap="closeShareSheet">
+    <view class="al-share-panel" catchtap="stopClose">
+      <text class="al-share-title">分享到</text>
+      <view class="al-share-row">
+        <view class="al-share-opt" data-type="wechat" bindtap="onShareTap">
+          <view class="al-share-circle is-wechat">微</view><text class="al-share-label">微信</text>
+        </view>
+        <view class="al-share-opt" data-type="moments" bindtap="onShareTap">
+          <view class="al-share-circle is-moments">圈</view><text class="al-share-label">朋友圈</text>
+        </view>
+        <view class="al-share-opt" data-type="qq" bindtap="onShareTap">
+          <view class="al-share-circle is-qq">Q</view><text class="al-share-label">QQ</text>
+        </view>
+        <view class="al-share-opt" data-type="weibo" bindtap="onShareTap">
+          <view class="al-share-circle is-weibo">博</view><text class="al-share-label">微博</text>
+        </view>
+      </view>
+      <view class="al-share-cancel" bindtap="closeShareSheet">取消</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showTitleModal}}" class="al-mask" bindtap="closeTitleModal">
+    <view class="al-modal" catchtap="stopClose">
+      <text class="al-modal-title">修改图片标题</text>
+      <input class="al-modal-input" value="{{titleDraft}}" maxlength="50" placeholder="请输入标题（最多 50 字）" placeholder-class="al-modal-ph" bindinput="onTitleInput" focus></input>
+      <view class="al-modal-actions">
+        <view class="al-modal-cancel" bindtap="closeTitleModal">取消</view>
+        <view class="al-modal-ok" bindtap="saveTitle">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.ms-page { min-height: 100vh; background: var(--zs-bg-page-muted); padding-bottom: 60rpx; box-sizing: border-box; }
+.ms-nav { display: flex; align-items: center; height: 88rpx; padding: 0 24rpx; }
+.ms-back { width: 64rpx; height: 64rpx; display: flex; align-items: center; }
+.ms-back-icon { font-size: 64rpx; line-height: 60rpx; font-weight: 300; color: var(--zs-text-primary); }
+.ms-nav-title { flex: 1; text-align: center; font-size: 34rpx; line-height: 44rpx; font-weight: 700; color: var(--zs-text-primary); }
+.ms-nav-placeholder { width: 64rpx; }
+
+.ms-row { display: flex; align-items: center; justify-content: space-between; margin-top: 26rpx; padding: 30rpx 28rpx; background: var(--zs-bg-card); }
+.ms-row-gap { margin-top: 24rpx; }
+.ms-row-line { margin-top: 0; padding-top: 18rpx; padding-bottom: 18rpx; border-top: 2rpx solid var(--zs-border-divider); }
+.ms-label { font-size: 34rpx; line-height: 46rpx; color: var(--zs-text-primary); }
+.ms-desc { padding: 14rpx 28rpx 18rpx; font-size: 26rpx; line-height: 38rpx; color: var(--zs-text-tertiary); background: var(--zs-bg-card); border-top: 2rpx solid var(--zs-border-divider); }

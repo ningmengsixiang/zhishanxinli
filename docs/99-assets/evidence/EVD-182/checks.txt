@@ -1,0 +1,10 @@
+date: 2026-12-29 22:16:33 +0800
+== unit test AppAuthServiceTest ==
+test_rc=0
+== long UA (422 chars) miniapp login against 8080 ==
+ua_len=422
+code= 0 msg= ok user= {'isNew': False, 'id': 148, 'nickname': '用户8000'} token_present= True
+== DB latest user_login_log.ua char length ==
+255
+== admin login via 5778 proxy ==
+code= 0 admin= admin

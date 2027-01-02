@@ -1,0 +1,115 @@
+{
+  "tool": "playwright",
+  "url": "http://127.0.0.1:5778/zhishan-pdd-walkthrough",
+  "screenshots": [
+    "01-pdd-user.png",
+    "02-pdd-counselor.png",
+    "03-pdd-admin.png",
+    "04-pdd-miniprogram.png"
+  ],
+  "requiredStates": [
+    "loading",
+    "empty",
+    "error",
+    "forbidden",
+    "submitting",
+    "success",
+    "readonly"
+  ],
+  "endResults": [
+    {
+      "key": "user",
+      "shot": "01-pdd-user.png",
+      "width": 430,
+      "height": 1200,
+      "end": "user",
+      "activeTab": "用户端",
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "submitting",
+        "success",
+        "readonly"
+      ],
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "statesComplete": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "key": "counselor",
+      "shot": "02-pdd-counselor.png",
+      "width": 430,
+      "height": 1200,
+      "end": "counselor",
+      "activeTab": "咨询师端",
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "submitting",
+        "success",
+        "readonly"
+      ],
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "statesComplete": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "key": "admin",
+      "shot": "03-pdd-admin.png",
+      "width": 1440,
+      "height": 1000,
+      "end": "admin",
+      "activeTab": "运营后台",
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "submitting",
+        "success",
+        "readonly"
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "statesComplete": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "key": "miniprogram",
+      "shot": "04-pdd-miniprogram.png",
+      "width": 430,
+      "height": 1200,
+      "end": "miniprogram",
+      "activeTab": "小程序端",
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "submitting",
+        "success",
+        "readonly"
+      ],
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "statesComplete": true,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "checks": {
+    "fourEndsCaptured": true,
+    "endQueryHonored": true,
+    "sevenStatesRendered": true,
+    "adminFullWidth": true,
+    "mobileNoOverflow": true,
+    "noPageErrors": true
+  },
+  "pageErrors": [],
+  "result": "pass"
+}

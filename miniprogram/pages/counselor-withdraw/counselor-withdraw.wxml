@@ -1,0 +1,37 @@
+<view class="zw-page">
+  <view class="zw-summary">
+    <text class="zw-summary-label">{{balanceLabel}} · 可提现</text>
+    <text class="zw-summary-amount">¥{{availableText}}</text>
+    <text class="zw-summary-tip">单笔最低提现 {{minWithdrawText}} 元，超过阈值需财务双人复核</text>
+  </view>
+
+  <view class="zw-card">
+    <view class="zw-field">
+      <text class="zw-label">提现金额</text>
+      <view class="zw-input-row">
+        <text class="zw-prefix">¥</text>
+        <input class="zw-input" type="digit" placeholder="请输入提现金额" value="{{form.amount}}" data-field="amount" bindinput="onInput" />
+        <text class="zw-all" bindtap="fillAll">全部提现</text>
+      </view>
+    </view>
+    <view class="zw-field">
+      <text class="zw-label">开户银行</text>
+      <input class="zw-input" placeholder="如：中国工商银行" value="{{form.bankName}}" data-field="bankName" bindinput="onInput" />
+    </view>
+    <view class="zw-field">
+      <text class="zw-label">开户人姓名</text>
+      <input class="zw-input" placeholder="请输入银行卡开户人姓名" value="{{form.accountName}}" data-field="accountName" bindinput="onInput" />
+    </view>
+    <view class="zw-field">
+      <text class="zw-label">银行卡号</text>
+      <input class="zw-input" type="number" maxlength="19" placeholder="请输入 16-19 位银行卡号" value="{{form.cardNo}}" data-field="cardNo" bindinput="onInput" />
+    </view>
+    <view class="zw-field">
+      <text class="zw-label">预留手机号</text>
+      <input class="zw-input" type="number" maxlength="11" placeholder="请输入银行预留手机号" value="{{form.reservedPhone}}" data-field="reservedPhone" bindinput="onInput" />
+    </view>
+  </view>
+
+  <button class="zw-submit {{submitting ? 'is-disabled' : ''}}" disabled="{{submitting}}" bindtap="onSubmit">{{submitting ? '提交中…' : '提交提现申请'}}</button>
+  <text class="zw-agreement">提交即表示同意平台提现规则，提现申请提交后对应金额将被冻结，驳回后原路退回余额。</text>
+</view>

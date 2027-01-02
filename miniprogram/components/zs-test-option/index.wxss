@@ -1,0 +1,8 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-test-option { display: flex; align-items: center; justify-content: space-between; width: 100%; height: var(--zs-size-control-lg); padding: 0 var(--zs-space-lg); border-radius: var(--zs-radius-pill); background: #FFFFFF; border: 2rpx solid var(--zs-border-card); box-sizing: border-box; }
+.zs-test-option.is-selected { background: var(--zs-brand-tint-bg); border-color: var(--zs-brand-tint-border); }
+.zs-test-option__text { font-size: var(--zs-font-body); color: var(--zs-text-primary); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zs-test-option__radio { width: 36rpx; height: 36rpx; border-radius: 50%; border: 3rpx solid var(--zs-state-disabled-text); display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.zs-test-option.is-selected .zs-test-option__radio { border-color: var(--zs-brand-primary); }
+.zs-test-option__dot { width: 18rpx; height: 18rpx; border-radius: 50%; background: var(--zs-brand-primary); }

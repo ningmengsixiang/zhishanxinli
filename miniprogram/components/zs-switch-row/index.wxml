@@ -1,0 +1,7 @@
+<view class="zs-switch-row" bindtap="onToggle">
+  <view class="zs-switch-row__text">
+    <text class="zs-switch-row__title">{{title}}</text>
+    <text wx:if="{{subtitle}}" class="zs-switch-row__subtitle">{{subtitle}}</text>
+  </view>
+  <switch checked="{{checked}}" color="#FF883D" catchchange="onChange" />
+</view>

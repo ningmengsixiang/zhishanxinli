@@ -1,0 +1,6 @@
+EVD-145 doc gates (re-captured 2026-12-27 during S2):
+$ python3 docs/verify_docs.py -> PASS
+$ python3 docs/verify_selfdev.py -> PASS (0 error, 0 warning)
+$ python3 docs/03-quality/tools/check_matrix.py ... --stage draft -> PASS 332 rows 0 warnings
+$ python3 docs/03-quality/tools/check_matrix.py ... --stage frozen -> PASS 332 rows 0 warnings
+ALL_DOC_CHECKS_PASS

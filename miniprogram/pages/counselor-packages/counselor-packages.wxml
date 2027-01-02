@@ -1,0 +1,106 @@
+<view class="pk-page">
+  <view class="pk-tabs">
+    <view class="pk-tab {{activeTab === 'ON_SALE' ? 'is-active' : ''}}" data-tab="ON_SALE" bindtap="switchTab">
+      <text>销售中({{onSaleCount}})</text>
+      <view wx:if="{{activeTab === 'ON_SALE'}}" class="pk-tab-line"></view>
+    </view>
+    <view class="pk-tab {{activeTab === 'OFF_SHELF' ? 'is-active' : ''}}" data-tab="OFF_SHELF" bindtap="switchTab">
+      <text>待上架({{offShelfCount}})</text>
+      <view wx:if="{{activeTab === 'OFF_SHELF'}}" class="pk-tab-line"></view>
+    </view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+  <block wx:else>
+    <view wx:if="{{!items.length}}" class="pk-empty">
+      <text class="pk-empty-title">{{activeTab === 'ON_SALE' ? '暂无销售中的商品' : '暂无待上架的商品'}}</text>
+      <text class="pk-empty-sub">点击下方「发布新商品」，配置咨询方式、时长与价格</text>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="id" class="pk-card">
+      <text class="pk-name">{{item.title}}</text>
+      <view class="pk-row">
+        <text class="pk-row-label">咨询方式</text>
+        <text class="pk-row-value">{{item.modeText}}</text>
+      </view>
+      <view class="pk-row">
+        <text class="pk-row-label">咨询单价</text>
+        <text class="pk-row-value">{{item.priceText}}</text>
+      </view>
+      <view class="pk-card-foot">
+        <text class="pk-meta">{{item.updatedText || item.statusLabel}}</text>
+        <view class="pk-actions">
+          <block wx:if="{{item.onSale}}">
+            <view class="pk-chip-btn" bindtap="onSortTap">排序</view>
+            <view class="pk-chip-btn" data-id="{{item.id}}" bindtap="openEdit">编辑</view>
+          </block>
+          <block wx:else>
+            <view class="pk-chip-btn" data-id="{{item.id}}" bindtap="openEdit">编辑</view>
+            <view wx:if="{{item.primaryAction}}" class="pk-chip-btn pk-chip-btn--primary" data-id="{{item.id}}" data-action="{{item.primaryActionKind}}" bindtap="primaryAction">{{item.primaryAction}}</view>
+            <view wx:elif="{{item.pending}}" class="pk-chip-btn pk-chip-btn--disabled">审核中</view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="pk-bottom">
+      <zs-button label="发布新商品" type="outline" bind:tap="openCreate"></zs-button>
+    </view>
+  </block>
+
+  <view wx:if="{{showForm}}" class="pk-mask" bindtap="closeForm">
+    <view class="pk-sheet" catchtap="noop">
+      <text class="pk-sheet-title">{{editingId ? '编辑商品' : '发布新商品'}}</text>
+      <scroll-view scroll-y class="pk-sheet-body">
+        <view class="pk-field">
+          <zs-input label="商品名称" value="{{form.title}}" placeholder="如：情绪管理 实现自我成长" maxlength="50" data-key="title" bind:input="onInput"></zs-input>
+        </view>
+        <view class="pk-field">
+          <zs-input label="咨询分类" value="{{form.category}}" placeholder="如：情绪管理" maxlength="30" data-key="category" bind:input="onInput"></zs-input>
+        </view>
+        <view class="pk-field">
+          <text class="pk-field-label">咨询方式</text>
+          <view class="pk-options">
+            <view wx:for="{{modeOptions}}" wx:key="value" class="pk-option {{form.mode === item.value ? 'is-on' : ''}}" data-value="{{item.value}}" bindtap="selectMode">{{item.label}}</view>
+          </view>
+        </view>
+        <view class="pk-field">
+          <zs-input label="咨询单价（元）" type="digit" value="{{form.priceYuan}}" placeholder="如：399" maxlength="8" data-key="priceYuan" bind:input="onInput"></zs-input>
+        </view>
+        <view class="pk-field">
+          <text class="pk-field-label">咨询时长</text>
+          <view class="pk-options">
+            <view wx:for="{{durationOptions}}" wx:key="*this" class="pk-option {{form.durationMin === item ? 'is-on' : ''}}" data-value="{{item}}" bindtap="selectDuration">{{item}}分钟</view>
+          </view>
+        </view>
+        <view class="pk-field">
+          <text class="pk-field-label">商品说明</text>
+          <textarea class="pk-textarea" value="{{form.description}}" placeholder="介绍适合人群、咨询目标与注意事项" placeholder-class="pk-textarea-ph" maxlength="2000" data-key="description" bindinput="onInput"></textarea>
+        </view>
+      </scroll-view>
+      <view class="pk-sheet-actions">
+        <zs-button label="{{submitting ? '保存中…' : (editingId ? '保存修改' : '保存并提交审核')}}" loading="{{submitting}}" bind:tap="submitForm"></zs-button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showSort}}" class="pk-mask" bindtap="closeSort">
+    <view class="pk-sheet" catchtap="noop">
+      <text class="pk-sheet-title">销售中商品排序</text>
+      <scroll-view scroll-y class="pk-sort-list">
+        <view wx:for="{{sortItems}}" wx:key="id" class="pk-sort-row">
+          <text class="pk-sort-index">{{index + 1}}</text>
+          <text class="pk-sort-title">{{item.title}}</text>
+          <view class="pk-sort-btn {{index === 0 ? 'is-disabled' : ''}}" data-index="{{index}}" data-dir="-1" bindtap="onSortMove">↑</view>
+          <view class="pk-sort-btn {{index === sortItems.length - 1 ? 'is-disabled' : ''}}" data-index="{{index}}" data-dir="1" bindtap="onSortMove">↓</view>
+        </view>
+      </scroll-view>
+      <view class="pk-sheet-actions pk-sort-actions">
+        <view class="pk-sort-cancel" bindtap="closeSort">取消</view>
+        <view class="pk-sort-save {{sortSaving ? 'is-disabled' : ''}}" bindtap="saveSort">{{sortSaving ? '保存中…' : '保存排序'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

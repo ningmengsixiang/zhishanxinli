@@ -1,0 +1,6 @@
+<view class="zs-chat-bubble {{mine ? 'is-mine' : ''}}">
+  <view class="zs-chat-bubble__body">
+    <text class="zs-chat-bubble__text" user-select>{{text}}</text>
+  </view>
+  <text wx:if="{{time}}" class="zs-chat-bubble__time">{{time}}</text>
+</view>

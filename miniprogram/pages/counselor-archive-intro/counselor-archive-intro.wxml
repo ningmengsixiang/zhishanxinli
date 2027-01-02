@@ -1,0 +1,23 @@
+<view class="ai-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="ai-nav">
+    <view class="ai-back" bindtap="onBack"><text class="ai-back-icon">‹</text></view>
+    <text class="ai-nav-title">{{title}}</text>
+    <view class="ai-nav-ph"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <view wx:else class="ai-body">
+    <view class="ai-card">
+      <textarea class="ai-textarea" value="{{value}}" placeholder="{{placeholder}}" placeholder-class="ai-ph" maxlength="{{max}}" auto-height="{{false}}" bindinput="onInput"></textarea>
+      <text class="ai-count">{{count}}/{{max}}</text>
+    </view>
+    <view class="ai-sample" bindtap="onSample">看看别人怎么写</view>
+  </view>
+
+  <view wx:if="{{!loading && !error}}" class="ai-footer">
+    <view class="ai-btn ai-btn-clear" bindtap="onClear">清空</view>
+    <view class="ai-btn ai-btn-save {{saving ? 'is-loading' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+  </view>
+</view>

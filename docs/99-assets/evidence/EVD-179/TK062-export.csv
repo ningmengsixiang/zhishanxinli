@@ -1,0 +1,28 @@
+﻿# 水印：超级管理员(admin) 2026-12-29 09:13:36
+# 导出原因：TK-062 验收运营数据导出
+# 导出时间：2026-12-29 09:13:36
+
+## 对账汇总
+指标,值
+期间,2026-12-29
+渠道,ALL
+orderIncomeCent,255000
+extraTimeIncomeCent,1500
+refundCent,166000
+commissionCent,4000
+withdrawalCent,60000
+platformBalanceCent,61000
+walletPlatformCent,5000
+walletWechatCent,56000
+walletFrozenCent,0
+localNetCent,130000
+channelBillAmountCent,130000
+diffAmountCent,0
+totalCount,16
+batchCount,2
+diffCount,0
+
+## 差异清单
+差异ID,渠道,业务日,类型,单号,本地金额(分),渠道金额(分),差异(分),差异类型,状态
+
+# 水印：超级管理员(admin) 2026-12-29 09:13:36 原因：TK-062 验收运营数据导出

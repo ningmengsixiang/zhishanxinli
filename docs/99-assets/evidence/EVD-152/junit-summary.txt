@@ -1,0 +1,11 @@
+# M5 新增测试（2 个 L1/L2 类 15 tests）+ L3 集成测试（EvaluationPersistenceIT 1 test；既有 Auth/S3/S4/M2/Im/Serving 全量回归）
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.218 s -- in com.ruoyi.zhishan.m5.OrderEvaluationServiceTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in com.ruoyi.zhishan.m5.EvaluationHttpControllersTest
+
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.190 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.981 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.803 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.382 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.268 s -- in com.ruoyi.zhishan.m3.ImPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.274 s -- in com.ruoyi.zhishan.m4.ServingPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.279 s -- in com.ruoyi.zhishan.m5.EvaluationPersistenceIT

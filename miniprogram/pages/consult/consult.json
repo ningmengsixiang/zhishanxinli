@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "咨询",
+  "navigationBarBackgroundColor": "#FFE5D2",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "zs-search-bar": "../../components/zs-search-bar/index",
+    "zs-state-view": "../../components/zs-state-view/index"
+  }
+}

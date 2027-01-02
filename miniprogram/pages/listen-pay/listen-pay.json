@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "倾诉付款",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "zs-state-view": "../../components/zs-state-view/index",
+    "zs-avatar": "../../components/zs-avatar/index",
+    "zs-button": "../../components/zs-button/index"
+  }
+}

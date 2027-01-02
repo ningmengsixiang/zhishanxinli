@@ -1,0 +1,4 @@
+<view class="zs-tag zs-tag--{{type}}">
+  <text wx:if="{{text}}">{{text}}</text>
+  <slot wx:else></slot>
+</view>

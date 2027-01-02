@@ -1,0 +1,15 @@
+# M10 新增测试（2 个 L1/L2 类 7 tests）+ L3 集成测试（ContentPersistenceIT 1 test；既有 11 个 IT 全量回归；2026-12-28）
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in com.ruoyi.zhishan.m10.ContentHttpControllersTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in com.ruoyi.zhishan.m10.ContentServiceTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.109 s -- in com.ruoyi.zhishan.auth.AuthPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.ruoyi.zhishan.m10.ContentPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.365 s -- in com.ruoyi.zhishan.m2.M2PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.263 s -- in com.ruoyi.zhishan.m3.ImPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.254 s -- in com.ruoyi.zhishan.m4.ServingPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.194 s -- in com.ruoyi.zhishan.m5.EvaluationPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.322 s -- in com.ruoyi.zhishan.m6.ListenPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in com.ruoyi.zhishan.m7.WalletPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.237 s -- in com.ruoyi.zhishan.m8.NotifyPersistenceIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s -- in com.ruoyi.zhishan.m9.AssessmentPersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.966 s -- in com.ruoyi.zhishan.s3.S3PersistenceIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.751 s -- in com.ruoyi.zhishan.s4.S4PersistenceIT

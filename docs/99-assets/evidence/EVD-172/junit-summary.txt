@@ -1,0 +1,11 @@
+[INFO] Tests run: 543, Failures: 0, Errors: 0, Skipped: 0
+--- ContentSafetyPersistenceIT ---
+-------------------------------------------------------------------------------
+Test set: com.ruoyi.zhishan.safety.ContentSafetyPersistenceIT
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.144 s -- in com.ruoyi.zhishan.safety.ContentSafetyPersistenceIT
+--- ContentSafetyServiceTest ---
+-------------------------------------------------------------------------------
+Test set: com.ruoyi.zhishan.safety.ContentSafetyServiceTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in com.ruoyi.zhishan.safety.ContentSafetyServiceTest

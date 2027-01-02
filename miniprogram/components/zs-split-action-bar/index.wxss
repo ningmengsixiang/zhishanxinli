@@ -1,0 +1,5 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-split-action-bar { display: flex; align-items: center; width: 100%; padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom)); background: #FFFFFF; box-shadow: 0 -4rpx 16rpx rgba(0,0,0,.05); box-sizing: border-box; gap: 20rpx; }
+.zs-split-action-bar__left { flex: 1; height: 84rpx; line-height: 80rpx; text-align: center; border-radius: var(--zs-radius-pill); border: 2rpx solid var(--zs-border-card); font-size: var(--zs-font-body); font-weight: 600; color: var(--zs-text-primary); box-sizing: border-box; }
+.zs-split-action-bar__right { flex: 1.2; height: 84rpx; line-height: 84rpx; text-align: center; border-radius: var(--zs-radius-pill); background: var(--zs-brand-primary); font-size: var(--zs-font-body); font-weight: 700; color: #FFFFFF; }

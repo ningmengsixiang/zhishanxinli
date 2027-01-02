@@ -1,0 +1,6 @@
+<view class="zs-quick-grid">
+  <view wx:for="{{list}}" wx:key="title" class="zs-quick-item" data-index="{{index}}" bindtap="onTap">
+    <view class="zs-quick-item__icon" style="background: {{item.bg || '#FFF7F1'}}; color: {{item.color || '#FF883D'}};">{{item.glyph}}</view>
+    <text class="zs-quick-item__title">{{item.title}}</text>
+  </view>
+</view>

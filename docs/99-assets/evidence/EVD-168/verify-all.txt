@@ -1,0 +1,9 @@
+script: ./scripts/verify-all.sh (clean database reset before run)
+rc: 0
+ALL_DOC_CHECKS_PASS
+L1_UNIT_PASS
+API_CONTRACT_PASS
+L2_CONTRACT_PASS
+L3_INTEGRATION_PASS
+L4_INVARIANTS_PASS: 20/20 项 0 违例
+VERIFY_ALL_PASS

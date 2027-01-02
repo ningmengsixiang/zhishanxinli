@@ -1,0 +1,75 @@
+<view class="msg-page">
+  <block wx:if="{{view === 'list'}}">
+    <view class="msg-service-list">
+      <view class="msg-row" bindtap="openService">
+        <image class="msg-avatar-img" src="/assets/design/msg-service.jpg" mode="aspectFill"></image>
+        <view class="msg-row-main">
+          <view class="msg-row-top">
+            <text class="msg-row-title">服务通知</text>
+            <text class="msg-date">{{latestNoticeDate}}</text>
+          </view>
+          <view class="msg-row-bottom">
+            <text class="msg-row-desc">{{latestNotice}}</text>
+            <view wx:if="{{unreadTotal > 0}}" class="msg-unread-badge">{{unreadTotal > 99 ? '99+' : unreadTotal}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="msg-row" bindtap="openSupport">
+        <image class="msg-avatar-img" src="/assets/design/msg-support.jpg" mode="aspectFill"></image>
+        <view class="msg-row-main">
+          <view class="msg-row-top">
+            <text class="msg-row-title">客服消息</text>
+          </view>
+          <view class="msg-row-bottom">
+            <text class="msg-row-desc">暂无新的客服消息</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="msg-session-list">
+      <view wx:if="{{loadingSessions}}" class="msg-tip">消息加载中…</view>
+      <view wx:elif="{{!sessions.length}}" class="msg-empty">
+        <text class="msg-empty-title">暂无会话消息</text>
+        <text class="msg-empty-desc">预约咨询或倾诉后，会话会出现在这里</text>
+        <view class="msg-empty-btn" bindtap="goConsult">去预约咨询师</view>
+      </view>
+
+      <view wx:for="{{sessions}}" wx:key="sessionId" class="msg-session" data-id="{{item.sessionId}}" data-title="{{item.title}}" bindtap="openChat">
+        <view class="msg-session-avatar-wrap">
+          <image class="msg-session-avatar" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+          <view wx:if="{{item.unread > 0}}" class="msg-unread-badge msg-avatar-badge">{{item.unread > 99 ? '99+' : item.unread}}</view>
+        </view>
+        <view class="msg-session-main">
+          <view class="msg-row-top">
+            <text class="msg-session-name">{{item.title}}</text>
+            <text class="msg-date">{{item.dateText}}</text>
+          </view>
+          <text class="msg-session-desc">{{item.lastText}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="msg-notice-head">
+      <text class="msg-notice-back" bindtap="backList">‹ 返回</text>
+      <text class="msg-notice-title">服务通知</text>
+      <text class="msg-notice-read" bindtap="markAllRead">全部已读</text>
+    </view>
+    <view wx:if="{{loadingNotifications}}" class="msg-tip">通知加载中…</view>
+    <view wx:elif="{{!notifications.length}}" class="msg-empty">
+      <text class="msg-empty-title">暂无服务通知</text>
+      <text class="msg-empty-desc">订单状态、服务提醒会显示在这里</text>
+    </view>
+    <view wx:for="{{notifications}}" wx:key="notificationId" class="msg-notice-card {{item.read ? 'is-read' : ''}}" data-id="{{item.notificationId}}" bindtap="openNotification">
+      <view class="msg-notice-card-head">
+        <view class="msg-notice-dot"></view>
+        <text class="msg-notice-card-title">{{item.title}}</text>
+        <text class="msg-date">{{item.dateText}}</text>
+      </view>
+      <text class="msg-notice-body">{{item.body}}</text>
+    </view>
+  </block>
+</view>

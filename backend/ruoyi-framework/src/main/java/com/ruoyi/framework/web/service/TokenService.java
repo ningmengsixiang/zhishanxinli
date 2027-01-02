@@ -70,6 +70,12 @@ public class TokenService
         String token = getToken(request);
         if (StringUtils.isNotEmpty(token))
         {
+            if (!isCompactJwt(token))
+            {
+                // 非 JWT 三段式令牌（如智善 App token）不属于管理端会话，静默忽略，不按解析异常记 ERROR
+                log.debug("忽略非 JWT 令牌（长度 {}）", token.length());
+                return null;
+            }
             try
             {
                 Claims claims = parseToken(token);
@@ -85,6 +91,16 @@ public class TokenService
             }
         }
         return null;
+    }
+
+    /** 紧凑 JWT 必须恰好为 header.payload.signature 三段（两个点号）。 */
+    public static boolean isCompactJwt(String token)
+    {
+        if (token == null) return false;
+        int first = token.indexOf('.');
+        if (first <= 0) return false;
+        int second = token.indexOf('.', first + 1);
+        return second > first + 1 && second < token.length() - 1 && token.indexOf('.', second + 1) < 0;
     }
 
     /**

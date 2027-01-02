@@ -1,0 +1,54 @@
+<view class="pe-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="pe-nav">
+    <view class="pe-back" bindtap="onBack"><text class="pe-back-icon">‹</text></view>
+    <text class="pe-nav-title">{{title}}</text>
+    <view class="pe-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadExisting"></zs-state-view>
+
+  <block wx:else>
+    <view class="pe-form">
+      <view wx:for="{{fields}}" wx:key="key" class="pe-field">
+        <block wx:if="{{item.type === 'text'}}">
+          <text class="pe-label">{{item.label}}<text wx:if="{{item.required}}" class="pe-star">*</text></text>
+          <input class="pe-input" type="{{item.inputType || 'text'}}" value="{{item.value}}" maxlength="{{item.maxlength || 100}}" placeholder="{{item.placeholder || '请输入' + item.label}}" placeholder-class="pe-ph" data-index="{{index}}" bindinput="onInput"></input>
+        </block>
+        <block wx:elif="{{item.type === 'textarea'}}">
+          <text class="pe-label">{{item.label}}<text wx:if="{{item.required}}" class="pe-star">*</text></text>
+          <textarea class="pe-textarea" value="{{item.value}}" maxlength="{{item.maxlength || 500}}" placeholder="请输入{{item.label}}" placeholder-class="pe-ph" data-index="{{index}}" bindinput="onInput"></textarea>
+        </block>
+        <block wx:elif="{{item.type === 'picker'}}">
+          <text class="pe-label">{{item.label}}<text wx:if="{{item.required}}" class="pe-star">*</text></text>
+          <picker mode="selector" range="{{item.options}}" range-key="label" value="{{item.pickerIndex}}" data-index="{{index}}" bindchange="onPickerChange">
+            <view class="pe-picker"><text class="{{item.value === '' && item.placeholder !== '请选择' ? 'pe-ph' : ''}}">{{item.valueLabel || item.placeholder}}</text><text class="pe-arrow">›</text></view>
+          </picker>
+        </block>
+        <block wx:elif="{{item.type === 'tags'}}">
+          <text class="pe-label">{{item.label}}<text wx:if="{{item.required}}" class="pe-star">*</text></text>
+          <input class="pe-input" value="{{item.value}}" maxlength="300" placeholder="{{item.placeholder}}" placeholder-class="pe-ph" data-index="{{index}}" bindinput="onInput"></input>
+          <text class="pe-hint">多项用逗号分隔，最多 {{item.maxCount}} 项，每项不超过 {{item.maxLen}} 字</text>
+        </block>
+        <block wx:elif="{{item.type === 'images'}}">
+          <text class="pe-label">{{item.label}}<text wx:if="{{item.required}}" class="pe-star">*</text></text>
+          <view class="pe-img-grid">
+            <view wx:for="{{item.images}}" wx:for-item="img" wx:for-index="imgIdx" wx:key="*this" class="pe-img-item">
+              <image class="pe-img" src="{{img}}" mode="aspectFill"></image>
+              <view class="pe-img-del" data-index="{{index}}" data-img="{{imgIdx}}" catchtap="onRemoveImage">×</view>
+            </view>
+            <view wx:if="{{item.images.length < item.maxCount}}" class="pe-img-add" data-index="{{index}}" bindtap="onChooseImages">
+              <text class="pe-img-plus">{{item.uploading ? '…' : '+'}}</text>
+              <text class="pe-img-add-text">{{item.uploading ? '上传中' : '上传图片'}}</text>
+            </view>
+          </view>
+          <text class="pe-hint">已上传 {{item.images.length}}/{{item.maxCount}}{{item.minCount > 0 ? '，至少 ' + item.minCount + ' 张' : ''}}</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="pe-bottom">
+      <view class="pe-submit {{submitting ? 'is-disabled' : ''}}" bindtap="onSubmit">{{submitting ? '提交中…' : (audited ? '提交审核' : '保存')}}</view>
+    </view>
+  </block>
+</view>

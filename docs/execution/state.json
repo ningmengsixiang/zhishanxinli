@@ -2,9 +2,9 @@
   "project_id": "zhishanxinli-v2",
   "spec_version": "1.1.0",
   "status": "已冻结",
-  "updated_at": "2026-12-17",
+  "updated_at": "2027-01-02",
   "phase": "development",
-  "milestone": "M1 开发中",
+  "milestone": "M17 小程序咨询师端独立二级子页还原（专业信息 6 维 / 执业档案 5 子页 / 相册交互）已完成并通过静态与接口自检（EVD-192）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,19 +24,24 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 143,
+    "EVD": 192,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
-    "ERROR_CODES": 31,
+    "ERROR_CODES": 30,
     "API_ROWS_FILLED": 294,
     "API_ROWS_BLANK": 38,
-    "RESULT_FAIL": 0
+    "RESULT_FAIL": 0,
+    "ERROR_CODE_ALIASES": 1,
+    "API_ROWS_WAIVED": 38,
+    "API_ROWS_UNRESOLVED": 0
   },
   "blockers": [],
   "next_action": [
-    "可选：人类签署、生产级 E2E 与外部审计",
-    "持续维护"
+    "猛爷在微信开发者工具重新编译小程序，逐页走查咨询师端新增 6 页：专业信息 6 个擅长维度 → 执业档案个人介绍/寄语/基本信息/头衔/咨询场地 → 相册上传/分享/预览 → 个人主页预览/修改封面/分享",
+    "继续按设计稿拆分独立二级子页补足：专业信息 9 类经历独立表单页、个人主页咨询须知/查看全部、数据卡详情（个人受训/个人体验/服务时长）、私聊-2、来访主页咨询/倾诉分版、视频/日程/评价独立页",
+    "用真实 CONSULT 订单跑一遍：用户下单支付 → 咨询师接单 → 预约到点开始 → 提交咨询记录 → 结束 → 评价 → 钱包结算",
+    "补做微信开发者工具模拟器/真机截图验收，全站老页面裸色值清理与用户端剩余设计稿核对"
   ],
   "validations": {
     "verify_docs": "PASS 153",
@@ -44,27 +49,34 @@
     "check_matrix_draft": "PASS 332 rows 0 warnings",
     "check_matrix_frozen_preflight": "PASS 332 rows 0 warnings (preflight only, not frozen)",
     "log": "docs/execution/l0-validation-2026-12-17.log",
-    "github_actions_docs_check": "success run 49998828480 (6b30b53)",
-    "github_actions_latest": "acd1c32: docs-check success; m0-smoke success (2026-12-18 check)"
+    "github_actions_docs_check": "success run 52424878780 (02d0e68)",
+    "github_actions_latest": "02d0e68: docs-check success; m0-smoke success run 52424878824",
+    "miniprogram_design_restore": "EVD-186 PASS: MINI_STATIC_PAGES=19 bad=0; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS; verify_selfdev PASS; check_matrix 332 rows 0 warnings; api mapping smoke PASS (12 modes); 未在微信开发者工具实际编译",
+    "e2e_user_journey_20261231": "EVD-187 FAIL(闭环未通): admin E2E 56 PASS; journey 990057/990058 PASS to COMPLETED; wallet/income 0; serviceCount 0; no counselor client; no listening package API; no settlement trigger; listener certificates [object Object]",
+    "e2e_business_loop_20261231": "EVD-188 PASS：990059 全链路 下单→支付→接单→会话 19→结束→评价 COMPLETED；settle 2400 分入账（balance 7200）；service_count=1；管理端倾听服务包上下架 PASS；后端 Listening/Counselor 单测 PASS",
+    "miniprogram_counselor_restore_evd190": "EVD-190 PASS: node --check 全部改动 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; verify_docs PASS; verify_selfdev PASS; check_matrix 332 行 0 警告; PAGES=31 MISSING_PAGE_FILES=0 MISSING_ASSETS=0 MISSING_HANDLERS=0; wallet GET 实测通过; 未在微信开发者工具截图验收",
+    "miniprogram_counselor_restore_evd191": "EVD-191 PASS: node --check 全部小程序 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS(exit 0); verify_selfdev PASS(exit 0); check_matrix 332 行 0 警告; app.json PAGES=50 其中 counselor=29; 全仓路由 0 缺失; 占位「即将开放」0 处; 后端定向单测 PASS; profile/visitors/albums/chat-settings/schedule/orders 实测 HTTP 200; 微信开发者工具模拟器截图未验证",
+    "miniprogram_counselor_subpages_evd192": "EVD-192 PASS: node --check 全部小程序 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; verify_docs PASS(exit 0); verify_selfdev PASS(exit 0); check_matrix 332 行 0 警告; app.json PAGES=56 其中 counselor=36; 静态审计 MISSING_FILES=0 MISSING_HANDLERS=0 MISSING_ASSETS=0 UNDEFINED_TOKENS=0 ROUTES_NOT_IN_APP=0 JS_ERRORS=0 BARE_HEX_NEW_PAGES=0; CounselorProfileServiceTest 7/7, CounselorWorkbenchServiceTest 4/4 PASS; profile/evaluations/products/albums/schedule HTTP 200; SPECIALTY/PRACTICE_INTRO(含清空)/PRACTICE_BASIC/PRACTICE_TITLES PATCH HTTP 200; 测试数据已清理; 微信开发者工具截图未验证"
   },
-  "git_commit": "8e0a984",
+  "git_commit": "1306acb",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
-  "push_status": "pushed: origin/main = 8e0a984",
-  "remote_sha": "8e0a984",
+  "push_status": "pushed: origin/feat/S1-persistence = 1306acb",
+  "remote_sha": "0211060b6bdd70befe660c5c4dc6650db5e53870",
   "github_actions": {
-    "run_id": "49998828480",
+    "run_id": "52424878824",
     "conclusion": "success",
-    "head_sha": "6b30b53298b8f93d2936d3c593958c677cabb9c3",
-    "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/49998828480"
+    "head_sha": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
+    "url": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52424878824",
+    "checks": "api-contract/docs-check/frontend/backend/s1-persistence-it 全 pass"
   },
   "frozen_at": "2026-12-17",
   "wp2_migration": "executed 2026-12-17: MySQL 8.0.46 temporary instance; 48 tables/490 columns; rollback+re-run OK; log docs/execution/wp2-migration-2026-12-17.log; type heuristic un-reviewed; PII not signed",
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 143,
+  "evd_count": 192,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
-  "github_actions_success_commit": "acd1c32",
+  "github_actions_success_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "acceptance_snapshot": {
     "date": "2026-12-18",
     "verdict": "不通过（未满足验收条件）",
@@ -86,12 +98,38 @@
   },
   "development": {
     "date": "2026-12-27",
-    "task": "TK-002 (batch 2) + TK-006 (batch 1)",
-    "status": "in-progress",
-    "done": "TK-002 第二批：AuthContext/AuthContextHolder/AppTokenService/AuthContextFilter/AccessGuard + ZhishanAuthConfiguration + SecurityConfig /api/v1/** 接入；TK-006 第一批：SmsCodeService/AppUser/UserStore/LoginLogStore/ConsentStore/微信与小程序 Mock 适配器/AppAuthService，ZhishanAuthController 真实实现 API-AUTH-01..05（统一响应+traceId）",
-    "next": "业务模块接入 AccessGuard 资源归属校验；TK-007 资料/注销；真实短信/微信适配器与 MySQL/Redis 持久化；DCF-002 待用户确认",
-    "evidence": "EVD-143",
-    "tests": "ZhishanAuthControllerTest 11 + AppAuthServiceTest 9 + AuthContextAndGuardTest 4 = 24; full suite 171/171"
+    "task": "S1 持久化基线（TK-001 本地依赖与环境变量 / TK-002 令牌撤销 / TK-006 登录注册落库）",
+    "status": "completed",
+    "done": "Flyway V1 建 9 表（DCF-003 对齐）；MyBatisUserStore/MybatisLoginLogStore/MybatisConsentStore 替换内存 store；TokenRevocationStore 接口 + RedisTokenRevocationStore（zhishan:token:revoked:<jti>，TTL=剩余有效期）；TraceIdFilter 注册到真实应用；scripts/dev-deps.sh（MySQL 3307 / Redis 6380）；CI 加 s1-persistence-it",
+    "next": "S2 地基：TK-003/004/005 + 补 38 行 API 空白 / 错误码逐 operation 映射（GAP-001-24）",
+    "evidence": "EVD-144",
+    "tests": "TokenRevocationStoreTest 3 + AuthPersistenceIT 1（真实 MySQL/Redis）；full suite 32 类 174/174；EVD-144 全过"
+  },
+  "s1_persistence": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V1__zhishan_m1_base.sql",
+    "tables": [
+      "user",
+      "user_login_log",
+      "consent_record",
+      "counselor",
+      "counselor_cert",
+      "counselor_product",
+      "schedule_slot",
+      "service_order",
+      "state_transition_log"
+    ],
+    "live_verify": "18080 真实应用：Flyway baseline 0 + V1 success；HTTP traceId 非空；user/user_login_log/consent_record 落库；明文手机号 0 命中；Redis 撤销键带 TTL",
+    "dev_deps": "./scripts/dev-deps.sh（MySQL 127.0.0.1:3307 / Redis 127.0.0.1:6380，数据目录 ~/.zhishanxinli-devdb）",
+    "evidence": "EVD-144",
+    "commit": "9df22a9",
+    "pr": "https://github.com/ningmengsixiang/zhishanxinli/pull/22",
+    "pr_base": "feat/REQ-002-auth-login（堆叠在 PR #21 之上）",
+    "ci": "docs pass / frontend pass / backend pass (4m7s) / s1-persistence-it pass (4m20s) @7b09aa0",
+    "ci_run": "https://github.com/ningmengsixiang/zhishanxinli/actions/runs/52076878137",
+    "followup": "EVD-145（2026-12-27）：DCF-003 追认；RuoYi JwtAuthenticationTokenFilter 对 /api/v1/** 与 TokenService 对非 JWT 静默跳过（日志噪声 0）；PhoneCipher AES-256-GCM 写入 user.phone_cipher；全量 34 类 182 tests；AuthPersistenceIT 1/1",
+    "evidence_followup": "EVD-145"
   },
   "github_quality": {
     "reviewed_at": "2026-12-20",
@@ -112,9 +150,37 @@
     "doc": "docs/04-delivery/GITHUB-QUALITY-REVIEW-001.md"
   },
   "open_dcf": [],
-  "dev_branch": "feat/REQ-002-auth-login",
+  "dev_branch": "feat/S1-persistence",
   "dcf_resolved": {
-    "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束"
+    "DCF-002": "2026-12-27 用户确认：以 API-001 为唯一事实源；/login 为 deprecated 别名保留至 M2 结束",
+    "DCF-003": "2026-12-27 猛爷指示先解决遗留再推进下一个：按建议追认；V1__zhishan_m1_base.sql 为实库事实源，phone_cipher 写 AES-256-GCM 密文（EVD-145）",
+    "DCF-004": "2026-12-27 S3 实施中按建议记录并实施：V2 迁移为实库事实源（5 新表+列扩展）；认证口径=实名+5类职业=六类认证；注销保留 phone_hash 并启用用户级 token 失效水位；相册 POST action 复用；待猛爷复核",
+    "DCF-005": "2026-12-27 S4 实施中按建议记录并实施：V3 迁移为实库事实源（5 新表+2 表列扩展）；商品生命周期 DRAFT→PENDING_REVIEW→ON_SALE/OFF_SHELF/REJECTED 并需认证通过才可提交；审核/强制下架与售前消息发送为 service 层（HTTP 分别属 admin/IM TK）；日程卡片订单字段与评价明细 null+note；售前每日每会话限额默认 20 可配；待猛爷复核",
+    "DCF-006": "2026-12-28 M2 实施中按建议记录并实施：V4 迁移为实库事实源（6 新表+service_order 列扩展+conversation 唯一键）；支付回调公开入口 + HMAC-SHA256 验签 + MockRefundGateway；待确认阶段用户不可自助取消；回调日志 REQUIRES_NEW 独立事务；定时扫描 service 已实现并验证；待猛爷复核",
+    "DCF-007": "2026-12-28 M3-IM 实施中按建议记录并实施：V5 迁移为实库事实源（message.client_msg_id VARCHAR(128)+uq_message_client；新建 message_read）；撤回审计落 state_transition_log；订单会话 PENDING 阶段拒发（CALL_OUTSIDE_SERVICE）；消息分页 cursor=m:<seq>/seq 增量/limit 1-50；售前用户侧每日每会话 TEXT 上限默认 20；每用户每秒 3 条限流未实现记待办；待猛爷复核",
+    "DCF-008": "2026-12-28 M4 实施中按建议记录并实施：V6 迁移为实库事实源（conversation.remaining_notified + call_record/extra_time_request/counseling_record）；RTC mock 凭证 mock-rtc-{callId}-{userId}；活跃通话冲突 429 COMMON_RATE_LIMITED、通话状态冲突 409 ORDER_STATE_CONFLICT（不新增错误码）；加时 15/30 分钟、默认 1500 分/15 分钟可配、费用仅记 extra_time_request.amount_cent；仅自动开始服务（无手动接口）；通话/加时/提醒仅会话内 SYSTEM_TIP；counseling_record 应用层按 (order_id, appointment_id) 防重；ImSessionService 读前懒校验；待猛爷复核",
+    "DCF-009": "2026-12-28 M5 实施中按建议记录并实施：V7 迁移 evaluation 表（order_id 唯一、rating TINYINT、tags JSON、anonymous、reply 一次）+ service_order(status,updated_at) 索引；评价期起点用 service_order.updated_at（默认 7 天可配）；重复评价/已回复用 409 ORDER_STATE_CONFLICT（不新增错误码）；提交与到期只置 COMPLETED+completed_at，结算随 TK-036；counselor.rating 回写均分；列表 cursor=e:<offset> PAGE_SIZE=10 + counts{GOOD/MEDIUM/BAD}；匿名列表脱敏；待猛爷复核",
+    "DCF-010": "2026-12-28 M6 实施中按建议记录并实施：V8 迁移为实库事实源（counselor 扩展列 + listening_package + dispatch_record 生成列唯一活跃派单）；0 元直接 PENDING_SERVE/付费 PENDING_PAY 15 分钟；派单 60 秒超时（付费自动全额退款 REFUNDED / 0 元 CANCELED）；目录/详情/订单列表/评价复用口径见 DCF-010；EVD-153",
+    "DCF-011": "2026-12-28 M7 实施中按建议记录并实施：V9 迁移为实库事实源（wallet_account / wallet_transaction / withdrawal）；订单结算以幂等键 settle:{orderId}:INCOME 防重并回写 service_order.counselor_income_cent；API-WALLET-01..04 为 index-only-draft 字段口径按 DCF-011；提现即时冻结 + 银行卡四要素校验 + 脱敏 AES-GCM 密文 bank_info + 每小时 3 次限流 + 大额 ≥50000 分双人复核（同人 403 WALLET_SAME_REVIEWER）；驳回/打款失败释放冻结并写 WITHDRAW_RETURN；打款默认 MockPayoutGateway；admin 提现 HTTP 归 TK-041~050；待猛爷复核",
+    "DCF-012": "2026-12-28 M8 实施中按建议记录并实施：API-NOTIFY-01 列表/已读口径（userType=USER/COUNSELOR 缺省登录角色、cursor=n:<offset>、PAGE_SIZE=20、markRead=true 当前页已读幂等、两箱隔离）；V10 迁移 outbox_event（event_id VARCHAR64 唯一）+ notification 复合索引；NotifyEventPublisher 在订单确认/支付成功/新消息/来电/服务结束写事件；5 类推送占位 MockPushGateway；仅 CONSULT_CONFIRMED 确认短信（phone_cipher 解密、不落明文）；dispatchPending 失败退避重试；待猛爷复核",
+    "DCF-013": "2026-12-28 M9 实施中按建议记录并实施：API-ASSESS-01/02/03 为 index-only-draft，字段与断点保存复用 submit 部分答案（不新增 op）；V11 迁移 assessment_definition/assessment_question/assessment_order + 预置 2 个演示测评（990/1990 分各 3 题）；本地直接支付受理 + 同用户同测评 IN_PROGRESS 复用；题目不下发 score；报告按 result_template 分级含免责声明与 12356/120·110 求助入口；未新增错误码；待猛爷复核",
+    "DCF-014": "2026-12-28 M10 按建议记录并实施：API-CONTENT-01 GET /meditations 承载首页运营位+心理百科类型/分类分页（index-only-draft 字段口径）；V12 建 content_item/home_slot + 2 表 4 索引 + 预置 9 运营位与 13 内容；API-ADMIN-13/14 落 ContentService 服务层，admin HTTP/RBAC/审计归 TK-041~045；不新增错误码；待猛爷复核",
+    "DCF-015": "2026-12-28 M11-TK041 按建议记录并实施：管理端 /admin/** 独立 AdminAuthFilter + AdminTokenService 独立 secret 8h；本地验证码 8888；V13 admin_role/admin_user/admin_audit_log/admin_login_log + 6 角色 + 初始超管 admin/Admin@123456；PBKDF2 120000 迭代；5 次错密锁 15 分钟；RBAC/审计/管理员/角色接口；不新增错误码；待猛爷复核",
+    "DCF-016": "2026-12-28 TK-042 实施中按建议记录并实施：API-ADMIN-03 按权限裁剪概览/待办/入口，SLA 48h/24h/24h/24h/24h/24h/24h/timeout_at，urgency OVERDUE/URGENT/NORMAL 置顶排序，可选 type/urgency 过滤，TICKET 计数 0 待 TK-047；待猛爷复核",
+    "DCF-017": "2026-12-28 TK-043 实施中按建议记录并实施：API-ADMIN-04~08 脱敏 phoneMasked（不返回密文/哈希/明文）、用户/咨询师列表与详情、冻结解冻/限制接单状态迁移与审计（USER_WRITE 复用；USER_FREEZE/USER_UNFREEZE/COUNSELOR_RESTRICT）、RESTRICTED 不改既有订单、新下单拦截留订单域补强；待猛爷复核",
+    "DCF-018": "2026-12-28 TK-044 实施中按建议记录并实施：审核队列以业务表为唯一事实源（认证/档案/商品/内容）、复合 id（CERT-/PROFILE-/PRODUCT-/CONTENT-）、SLA 48h/24h、详情 5 分钟签名 URL+水印「仅供审核」、APPROVE/REJECT（驳回说明≥10字、非 PENDING 409）、内容 PUBLISHED/OFFLINE 并落 review_task/review_log、审计 REVIEW_APPROVE/REVIEW_REJECT；待猛爷复核",
+    "DCF-019": "2026-12-28 TK-045 实施记录（按建议实施，待猛爷复核）：商品强制下架/运营位/百科/测评复用 CONTENT_WRITE/CONTENT_READ 与 ASSESSMENT_READ/ASSESSMENT_WRITE；审计复用 PRODUCT_FORCE_OFF 与 CONTENT_STATUS（subAction 区分）；测评上下架 PUBLISHED/OFFLINE 状态机、下架需原因、乐观锁 409；运营位 payload 映射既有 imageUrl/linkType/linkValue；无新增表/迁移/op/错误码",
+    "DCF-020": "2026-12-28 TK-046 实施中按建议记录并实施：V14 迁移 refund_order.order_type 与 FINANCE REFUND_REVIEW；订单 ID 约定 service 数字 / assessment A{id}；退款申请复用 ORDER_READ、小额直退、大额 ≥50000 分或 ≥实付 50% 双人复核；同人复核按固定 ErrorCode.REFUND_SAME_REVIEWER 返回 HTTP 403；驳回置 REJECTED 不调渠道不改订单；通过/失败联动订单/预约/时段/会话/通知/流水/审计；派单 timeRange TODAY/7D/30D/ALL；不新增 op/错误码；待猛爷复核",
+    "DCF-021": "2026-12-28 TK-047 实施中按建议记录并实施：V15 新增 complaint_ticket/ticket_event/conversation_access_request/conversation_access_log；RISK 追加 ACCESS_APPLY；工单状态机 ACCEPT/RESOLVE/REJECT/CLOSE/REPLY，驳回必填结论+说明、结案写通知与 TICKET_ACTION 审计；调阅申请工单+订单+原因+scope(TEXT/IMAGE/VOICE/CALL)+timeRange(ALL/24H/7D/30D)，同工单+订单待审批 409；审批 ACCESS_REVIEW，申请人自审 403 AUTH_FORBIDDEN，批准 24h；查看仅申请人，scope/timeRange 过滤，撤回保留原文，IMAGE/VOICE 原始 URL 不下发（WATERMARK_ONLY 元信息），写 conversation_access_log 与 ACCESS_VIEW 审计，过期置 EXPIRED 并 410；不新增 op/错误码/审计枚举；待猛爷复核",
+    "DCF-022": "2026-12-28 TK-048 实施中按建议记录并实施：V16 新增 reconciliation_batch/reconciliation_diff/export_task；RISK 追加 WITHDRAWAL_READ；提现列表补 minAmountCent/maxAmountCent；银行卡仅开户行+后4位（不含户名/手机号/密文）；审核驳回必填 reasonCode+note；双人复核阈值沿用 SDD/M7 默认 50000 分（比 PRD 500000 更严格，可配置调整），stage=SECOND 仅 SUPER_ADMIN 且非初审人（同人 403 WALLET_SAME_REVIEWER）；对账 channel ALL/WECHAT/ALIPAY、period 日/月（缺省上海今天），按日×渠道幂等懒生成批次，Mock 渠道账单=本地账，三类差异；导出 DASHBOARD/RECONCILIATION/REVIEW_STATS 分报表校验读权限，reason 必填、filters≤2000、5 次/分钟限流、水印头尾、10000 行截断、export_task + EXPORT 审计，同步返回 content；不新增 op/错误码/审计枚举；待猛爷复核",
+    "DCF-023": "M11-TK049 系统配置：V17 新增 config_item/config_version 两表 + 28 项 9 分组基线种子 + 每项 V1 PUBLISHED/APPROVED；RISK 追加 CONFIG_READ/CONFIG_REVIEW（不授予 WRITE/PUBLISH）；GET /admin/configs 返回 config 快照 JSON 字符串 + versionDraft 最新草稿 id + groups/items/versions[] + couponPlaceholder（promotion.enabled=false 占位）；PUT 支持 configId/configKey、INT/BOOL/JSON/STRING 校验、reason 必填、行锁新增 DRAFT 版本不改线上值、草稿不写审计（原因落 change_reason）；publish 按 decision 分权（SUBMIT CONFIG_PUBLISH / APPROVE·REJECT CONFIG_REVIEW），need_review=1 且 admin.config.dual_review 非 false → 202 CONFIG_APPROVAL_REQUIRED 置 PENDING_REVIEW，同人复核 403 AUTH_FORBIDDEN，REJECT 不改线上值不写审计，发布写 CONFIG_PUBLISH 审计；rollback 仅回滚至历史 PUBLISHED 且非当前版本，当前版本置 ROLLED_BACK，以目标值生成新版本生效、历史保留，写 CONFIG_ROLLBACK 审计；状态沿用 ConfigStatus(DRAFT/PUBLISHED/ROLLED_BACK)；不新增 op/错误码/审计枚举；DCF-023 待猛爷复核",
+    "DCF-024": "M11-TK050 运营数据看板与受控导出：复用 API-ADMIN-03/27，无新迁移/op/错误码/审计枚举；GET /admin/dashboard 新增 range(TODAY/7D/30D/CUSTOM)/from/to/bizType/serviceMode/channel 参数与校验，保留旧 overview/todos 字段；新增 range/filters/metrics(比率 0..1、零分母 0.0)/boards(orders、counselors、listening、evaluationsComplaints、finance)/restrictedBoards/metricDefinitions；按最小权限裁剪（orders/listening→ORDER_READ、counselors→COUNSELOR_READ+Top10 需 ORDER_READ、评价子块→ORDER_READ/投诉子块→TICKET_READ、finance→RECONCILIATION_READ+收入佣金退款需 ORDER_READ、withdrawalSuccessRate→WITHDRAWAL_READ）；channel 暂按支付渠道 WECHAT/ALIPAY，PRD 客户端渠道 App/小程序当前无数据字段不伪造；DASHBOARD 导出与页面同源并追加经营指标/筛选范围/各看板 CSV 段，水印/原因/限流/截断/审计保持；DCF-024 待猛爷复核",
+    "DCF-025": "2026-12-28 TK-051 按建议实施：INV-01~20 只读 SQL 巡检接入 verify-all L4 与 CI；口径校准（INV-10 咨询师 user_id 映射、INV-13 登录审计 admin_id 可空、INV-14 双人复核仅 need_second_review=1 终态不同人、INV-16 允许 CANCELED+refund_status=REFUNDED）；L3 IT 需干净库前置已写入 E2E-REGRESSION-001；待猛爷复核",
+    "DCF-026": "2026-12-28 S1/M11 实施：越权访问他人订单/会话/消息/记录/评价统一 HTTP 404（复用固定错误码 AUTH_FORBIDDEN，不新增错误码；角色不符保持 403）；同会话并发消息 conversation 行锁串行化修复死锁；日志级别 debug→info + 日志脱敏断言；SecurityPerfIT 并入 L3/CI（EVD-169）",
+    "DCF-027": "2026-12-28 M11-TK053 按建议记录并实施：管理端无权限接口统一 HTTP 404（复用固定错误码 AUTH_FORBIDDEN + 资源不存在）；只读审计日志非支持方法返回真实 405（COMMON_PARAM_INVALID 请求方式不支持）；业务角色限制（同人复核/自审/仅申请人/未审批调阅）保持 403；待猛爷复核",
+    "DCF-028": "2026-12-28 M11-TK054 按建议记录并实施：复用 API-COUNSELOR-16 单 op 双用（visitorId/userId 主页）；有服务关系=当前咨询师订单已支付或支付后履约态，未支付取消/其他咨询师订单排除；非咨询师 403、无关系来访者 404 AUTH_FORBIDDEN「资源不存在」；非法参数 400；新增 VisitorPersistenceIT 并入 L3/CI（15 IT/19 tests）；待猛爷复核",
+    "DCF-029": "2026-12-28 S 实现中按建议记录并实施：V18 新增 content_safety_event（不改既有表）；CRISIS 放行+干预卡片（12356/120/110），OFF_SITE/SENSITIVE 400 拦截+独立事务脱敏事件；API-SESSION-13 投诉举报复用 complaint_ticket/ticket_event（参与方校验、每日 10 次、TC 单号+SLA 24h/72h、progress 初始节点）；retention.months 默认 6 下限 6，每日 03:30 清理超期 message/call_record；保留 M0 骨架兼容；登记册 TK-055 TC 列错配以 TC-041/TC-042 为准；待猛爷复核",
+    "DCF-030": "2026-12-28 S 实现中按建议记录并实施：API-001 无反馈/关于我们 op，运行期补充 /api/v1/app/feedback（提交/列表/详情）与 /api/v1/app/about；复用 complaint_ticket/ticket_event（source_type USER_FEEDBACK/USER_SUGGESTION、type OTHER、FB 单号、SLA 24h/72h、SUBMIT 事件），管理端 SOURCE_TYPES 扩展来源标签；V19 增 contact_name/contact_contact，响应仅返回 contactMasked；关于我们含品牌 logo/版本 V1.0/介绍/电话 0537-2215666/工作日 9:00–17:00/注销账号入口/帮助入口；不改固定错误码/审计枚举；待猛爷复核"
   },
   "plan_confirmed": {
     "file": "docs/execution/plan-next-phase-2026-12-27.md",
@@ -125,6 +191,1108 @@
       "S2-foundation",
       "S3-account-counselor",
       "S4-product-schedule"
+    ],
+    "done_steps": [
+      "PR(feat/REQ-002-auth-login)",
+      "S1-persistence",
+      "S2-foundation",
+      "S3-account-counselor",
+      "S4-product-schedule",
+      "M2-order-payment",
+      "M3-IM",
+      "M4-serving",
+      "M5-evaluation",
+      "M6-listen",
+      "M7-wallet",
+      "M8-notify",
+      "M9-assessment",
+      "M10-content",
+      "M11-TK041-admin-foundation",
+      "M11-TK042-dashboard",
+      "M11-TK043-account-counselor",
+      "M11-TK044-review-queue",
+      "M11-TK055-content-safety",
+      "M11-TK056-feedback"
+    ],
+    "current_step": "TK-044 审核队列完成（下一步 TK-045 商品内容测评管理 → TK-046~050 → E2E/合规 TK-051~061）"
+  },
+  "prs_open": {
+    "21": "feat/REQ-002-auth-login（全检查 SUCCESS，可合并）",
+    "22": "feat/S1-persistence（S1–S4 + M2～M10 + M11-TK041 管理端底座 + M11-TK042 管理工作台 + M11-TK043 用户与咨询师管理 + M11-TK044 审核队列 + M11-TK045 商品内容测评管理 + M11-TK046 订单退款派单管理 + M11-TK047 工单会话调阅 + M11-TK048 提现审核与财务对账导出） + M11-TK049 系统配置 + M11-TK050 运营数据看板与受控导出 + M11-TK051 全链路 E2E 与不变量巡检 + M11-TK052 性能冒烟与安全自检 + M11-TK053 运营管理端端到端验收与回归 + M11-TK054 来访管理 + M11-TK055 内容安全与消息留存 + M11-TK056 意见反馈与关于我们 + M11-TK057 文档族基线与 CI 校验 + M11-TK058 四端 Token 同步 + M11-TK059 运营后台品牌主题与 ui-kit 适配 + M11-TK060 PDD 走查七状态 + M11-TK061 图灵标准审计"
+  },
+  "s2_foundation": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-146",
+    "deliverables": [
+      "TK-003: 27 enums (SDD §2), StateMachineRegistry 11 machines / 65 transitions, StateMachineService (idempotency + expectedVersion CAS + transition log, in-memory stores), MoneyCalc, DurationCalc",
+      "TK-004: MutableClock, DeterministicScheduler (8 SDD §7 jobs + coalescing + error isolation), ZhishanJobs, InMemoryKeyedLock",
+      "TK-005: scripts/verify-l1.sh|verify-l2.sh|verify-l3.sh|verify-all.sh, docs/03-quality/tools/check_api_contract.py, CI api-contract job",
+      "ErrorCode enum (30 codes aligned with API-001 info.x-error-codes, AUTH_RATE_LIMITED alias), ApiException(ErrorCode)",
+      "docs/03-quality/api-blank-waivers.json (38 rows: 3 UI + 1 no-api + 34 NFR) + docs/03-quality/API-BLANK-CLOSURE-001.md (GAP-001-13/24 closed)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "42 classes / 227 tests / 0 failures / 0 errors",
+      "l3": "AuthPersistenceIT 1/1",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 8 code literals / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-003",
+      "TK-004",
+      "TK-005"
+    ],
+    "note": "既有业务切片中文状态常量未切换（S3/S4 对应模块任务处理）；state_transition_log 表已在 V1 建好，后续换 MyBatis 仓储。"
+  },
+  "s3_account_counselor": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-147",
+    "task_card": "docs/execution/task-S3-account-counselor.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V2__zhishan_s3_account_counselor.sql",
+    "tables_added": [
+      "counselor_profile_item",
+      "review_task",
+      "review_log",
+      "counselor_album",
+      "account_cancel_log"
+    ],
+    "columns_added": [
+      "counselor.message_notify",
+      "counselor_cert.reason_code/parent_id/notified/reviewed_at/created_at/updated_at",
+      "counselor_profile_item.reject_reason/reason_code/created_at/updated_at"
+    ],
+    "deliverables": [
+      "TK-007: GET/PATCH /api/v1/app/users/me, POST /api/v1/app/users/me/cancel (unfinished-order block, account_cancel_log, phone_hash kept / phone_cipher cleared, user-level token revocation watermark via Redis zhishan:token:user-revoked-before:<uid>)",
+      "TK-008: GET/POST /api/v1/app/counselor/certifications (6 types = REAL_NAME + 5 professional; idNumberCipher AES-256-GCM; review_task/review_log; approve/reject in service layer with optimistic lock)",
+      "TK-009: GET/PATCH /api/v1/app/counselor/profile (13 categories = 10 modules + 3 practice archive; completeness = modules*10; stats APPROVED only) + GET/POST/DELETE /api/v1/app/counselor/albums (action=add/sort/setCover/updateTitle; cover fallback; 403 on foreign album)",
+      "TK-010: GET /api/v1/app/counselor/workbench (switches-gated entries, accepting=ONLINE&&switch&&certified, metrics null, todayIncome from service_order Asia/Shanghai CONSULT excluding CANCELED/REFUNDED), PATCH /work-status, PATCH /chat-settings"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "48 classes / 259 tests / 0 failures / 0 errors (S3 adds 6 classes / 32 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V2/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-007",
+      "TK-008",
+      "TK-009",
+      "TK-010"
+    ],
+    "note": "管理员审核 HTTP 接口属后续 TK（approve/reject 已在 service 层实现并测试）；工作台 metrics 与平台服务时长依赖后续模块，返回 null/0 不伪造；冻结文档未改口径，差异记 DCF-004。"
+  },
+  "s4_catalog_schedule": {
+    "date": "2026-12-27",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-148",
+    "task_card": "docs/execution/task-S4-catalog-schedule.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V3__zhishan_s4_catalog_schedule.sql",
+    "tables_added": [
+      "counselor_special_rule",
+      "counselor_follow",
+      "search_history",
+      "conversation",
+      "message"
+    ],
+    "columns_added": [
+      "counselor_product.category/min_duration_min/reject_reason/force_off_reason/sort_order/created_at",
+      "schedule_slot.created_at/updated_at"
+    ],
+    "deliverables": [
+      "TK-011: GET /counselors (filters + sortBy RECOMMEND/PRICE_ASC/PRICE_DESC/RATING_DESC/EXPERIENCE_DESC + quick tags NOW_AVAILABLE/TODAY_AVAILABLE/PSYCHIATRIST/OVERSEAS + cursor PAGE_SIZE=10), GET /search/counselors (search_history), GET /search/hot (DEFAULT_HOT 8), POST/DELETE /counselors/{id}/follow",
+      "TK-012: GET /counselors/{id} (serviceExperience, tabs PROFILE/SERVICES/EVALUATIONS/ALBUM, evaluationSummary.count=null+note, slotLabel summary, follow state)",
+      "TK-013: GET/POST/PATCH /counselor/products (action SAVE/SUBMIT/OFF_SHELF/RELIST; certState.canListProduct required), GET /counselors/{id}/products, GET /products/{id} (ORDER_PRODUCT_UNAVAILABLE); service-layer approve/reject/forceOffShelf with review_task/review_log",
+      "TK-014: GET /counselors/{id}/slots, GET/POST/DELETE /counselor/slots, GET /counselor/schedule?month= (MORNING/AFTERNOON/EVENING), GET/PUT /counselor/agreements (2 platform locked + custom <=10, minSessions)",
+      "TK-015: POST /counselors/{id}/presale-session (presaleEnabled gate, OPEN reuse), service-layer sendMessage (daily limit default 20 configurable zhishan.presale.daily-message-limit, seq increment)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "53 classes / 288 tests / 0 failures / 0 errors (S4 adds 5 classes / 29 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V3/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-011",
+      "TK-012",
+      "TK-013",
+      "TK-014",
+      "TK-015"
+    ],
+    "note": "M1 收口。admin 审核/强制下架 HTTP 属后续 TK（service 层已实现并测试）；日程卡片订单字段 null+note 待订单 M5；评价明细待 M2；售前发送 HTTP 归 IM TK-022+；冻结文档未改口径，差异记 DCF-005。"
+  },
+  "m2_order_payment": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-149",
+    "task_card": "docs/execution/task-M2-order-payment.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V4__zhishan_m2_order_payment_refund.sql",
+    "tables_added": [
+      "order_snapshot",
+      "order_appointment",
+      "payment_record",
+      "payment_callback_log",
+      "refund_order",
+      "notification"
+    ],
+    "columns_added": [
+      "service_order.contact_name/question_desc/cancel_reason_code/idempotency_key/created_at/updated_at",
+      "conversation uk_conversation_order(order_id)"
+    ],
+    "deliverables": [
+      "TK-016: POST /api/v1/app/consult-orders (Idempotency-Key idempotency, snapshot, slot LOCKED, appointment seq=1, ORDER_IDEMPOTENT_REPLAY) + POST /api/v1/app/orders/{id}/pay (payParams, payment_record PENDING, ORDER_PAY_EXPIRED 410)",
+      "TK-017: POST /api/v1/payments/callback/{channel} public path (AuthContextFilter prefix); PaymentSigner HMAC-SHA256; duplicate callback idempotent; ORDER_PAID notify; ORDER_CLOSED_REFUND; callback log in REQUIRES_NEW tx",
+      "TK-018: GET /api/v1/app/orders (role/tab/subTab/cursor/tab counts) + GET /api/v1/app/orders/{id} (snapshot/appointments/conversation/progress/cancelPolicy/refunds/permissions)",
+      "TK-019: cancel (PENDING_PAY direct; PENDING_CONSULT >24h self-service refund PLATFORM; PENDING_CONFIRM 409), confirm (PENDING_CONSULT + conversation ORDER), reject (full refund COUNSELOR + notifications)",
+      "TK-020: OrderService.scanPayTimeouts / scanConfirmTimeouts",
+      "TK-021: addAppointment (seq+1, BOOKED) + RefundService.fullRefund (idempotent key, MockRefundGateway CHNRF-)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "57 classes / 322 tests / 0 failures / 0 errors (M2 adds 4 classes / 34 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V4/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-016",
+      "TK-017",
+      "TK-018",
+      "TK-019",
+      "TK-020",
+      "TK-021"
+    ],
+    "note": "M2 收口。支付/退款为本地 Mock（PaymentSigner + MockRefundGateway）；定时扫描 service 已实现并验证，调度触发随 DeterministicScheduler 接线；服务中/加时/评价属 M3 RTC / M4 计时与加时 / 评价模块；通知列表 HTTP 属后续 TK；冻结文档未改口径，差异记 DCF-006。"
+  },
+  "m3_im": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-150",
+    "task_card": "docs/execution/task-M3-im.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V5__zhishan_im_session_message.sql",
+    "tables_added": [
+      "message_read"
+    ],
+    "columns_added": [
+      "message.client_msg_id VARCHAR(128) NULL",
+      "message uk_message_client(session_id, client_msg_id)"
+    ],
+    "deliverables": [
+      "TK-022: SessionGuard participant/read-only/service-window guard; ImConversationRow/ImMessageRow/ImMapper",
+      "TK-023: POST /api/v1/app/sessions/{id}/messages (TEXT 1-1000, IMAGE 1-9 urls, VOICE 1-60s; clientMsgId/Idempotency-Key idempotent duplicate=true; seq MAX+1; presale user daily limit 20 -> 429 COMMON_RATE_LIMITED)",
+      "TK-024: POST /api/v1/app/messages/{id}/recall (sender only, 2 min, TEXT/IMAGE/VOICE, recalled_at kept, state_transition_log MESSAGE SENT->RECALLED, MESSAGE_RECALL_EXPIRED); POST /api/v1/app/sessions/{id}/read (message_read monotonic GREATEST); GET /api/v1/app/sessions/{id}/messages (limit<=50, cursor=m:<seq>, seq incremental)",
+      "TK-025: GET /api/v1/app/sessions (type ORDER/PRESALE/ALL, cursor s:<offset>, PAGE_SIZE=20, counts, unreadTotal) + GET /api/v1/app/sessions/{id} (peer/order summary/remainingSec/inputEnabled/recallMinutes/latestSeq/totalMessages)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "60 classes / 354 tests / 0 failures / 0 errors (M3-IM adds 3 classes / 32 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 + ImPersistenceIT 2/2 (real MySQL/Redis/Flyway V1->V5/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-022",
+      "TK-023",
+      "TK-024",
+      "TK-025"
+    ],
+    "note": "M3-IM 收口。订单会话 PENDING->SERVING 由 TK-028 触发（IT 以 JDBC 模拟）；每用户每秒 3 条发送限流未实现（待办）；媒体上传未建；RTC/加时表随 V6；冻结文档未改口径，差异记 DCF-007。"
+  },
+  "m4_serving": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-151",
+    "task_card": "docs/execution/task-M4-serving.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V6__zhishan_service_runtime.sql",
+    "tables_added": [
+      "call_record",
+      "extra_time_request",
+      "counseling_record"
+    ],
+    "columns_added": [
+      "conversation.remaining_notified TINYINT(1)"
+    ],
+    "deliverables": [
+      "TK-026: POST /api/v1/app/sessions/{id}/calls (ORDER session only; refresh+guard; VOICE/VIDEO; lockConversation; active call conflict 429 COMMON_RATE_LIMITED; RINGING + mock rtcToken mock-rtc-{callId}-{userId} + ringTimeoutSeconds + expiresAt)",
+      "TK-027: POST /api/v1/app/hangup (ACCEPT/REJECT/CANCEL/HANGUP|END; timeout->MISSED; role checks; durationSec/billableSec; state machine ORDER_STATE_CONFLICT; CALL_RECORD message; listCalls cursor PAGE_SIZE=20; scanRingTimeouts)",
+      "TK-028: ServiceTimerService (startIfDue auto start on appointment start_at with snapshot duration base; endAt/remainingSec; finishService TIME_EXHAUSTED with grace; scanServiceStart/scanServiceExpire/scanRemainingNotify remaining<=300s once via remaining_notified; lazy refresh in ImSessionService list/detail)",
+      "TK-029: POST /api/v1/app/sessions/{id}/extra-time (15/30 min; amount_cent=1500*(minutes/15); expiresAt=now+120s; old PENDING expired) + POST /api/v1/app/extra-time/{id}/respond (ACCEPT extends extra_duration_sec + remainingSec; REJECT; scanTimeouts EXPIRED)",
+      "TK-030: POST /api/v1/app/sessions/{id}/end (ORDER session, CONSULT counselor only, COUNSELOR_ENDED/USER_ENDED) + POST /api/v1/app/consult-orders/{id}/records (required fields validation; duplicate appointment 409; JSON payload; PENDING_CONSULT->PENDING_EVALUATE + finishService) + GET /api/v1/app/orders/{id}/records"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "65 classes / 401 tests / 0 failures / 0 errors (M4 adds 5 classes / 47 tests)",
+      "l3": "AuthPersistenceIT 1/1 + S3PersistenceIT 2/2 + S4PersistenceIT 2/2 + M2PersistenceIT 2/2 + ImPersistenceIT 2/2 + ServingPersistenceIT 1/1 (real MySQL/Redis/Flyway V1->V6/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-026",
+      "TK-027",
+      "TK-028",
+      "TK-029",
+      "TK-030"
+    ],
+    "note": "M4 收口。RTC 为 mock rtcToken（不接真实 SDK）；加时默认 1500 分/15 分钟可配、费用仅记 extra_time_request.amount_cent；仅自动开始服务（无手动接口）；通话/加时/提醒仅会话内 SYSTEM_TIP；counseling_record 应用层按 (order_id, appointment_id) 防重；定时任务 service 已实现，调度触发随 DeterministicScheduler 接线；冻结文档未改口径，差异记 DCF-008。"
+  },
+  "m5_evaluation": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-152",
+    "task_card": "docs/execution/task-M5-evaluation.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V7__zhishan_evaluation.sql",
+    "tables_added": [
+      "evaluation"
+    ],
+    "indexes_added": [
+      "evaluation.uk_evaluation_order",
+      "evaluation.idx_evaluation_counselor_created",
+      "service_order.idx_service_order_status_updated"
+    ],
+    "deliverables": [
+      "TK-031 API-ORDER-11: POST /api/v1/app/orders/{id}/evaluation (owner only; PENDING_EVALUATE->COMPLETED; one evaluation per order; rating 1-5/tags<=9 each<=20/content<=500/anonymous bool; transition log EVALUATE; counselor rating avg update; notification EVALUATION_RECEIVED)",
+      "TK-031 API-ORDER-12: POST /api/v1/app/evaluations/{id}/reply (counselor of evaluation only; content<=500 required; once only; reply_content + replied_at)",
+      "TK-031 API-ORDER-13: GET /api/v1/app/counselors/{id}/evaluations?cursor=e:<offset> (PAGE_SIZE=10, averageRating/total/counts{ALL,GOOD,MEDIUM,BAD}/items/pageSize/nextCursor, anonymous masked)",
+      "TK-031 evaluationTimeoutJob: OrderEvaluationService.scanEvaluationTimeouts (PENDING_EVALUATE updated_at <= now-7 days -> COMPLETED + completed_at, log EVALUATION_TIMEOUT, notification EVALUATION_TIMEOUT; idempotent)"
+    ],
+    "verify": {
+      "command": "./scripts/verify-all.sh",
+      "result": "VERIFY_ALL_PASS",
+      "unit": "67 classes / 416 tests / 0 failures / 0 errors (M5 adds 2 classes / 15 tests)",
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 (real MySQL/Redis/Flyway V1->V7/HTTP)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 mapped + 38 waived"
+    },
+    "tk_done": [
+      "TK-031"
+    ],
+    "note": "M5 收口。评价期起点用 service_order.updated_at（不新增列）；提交/到期仅置 COMPLETED+completed_at，结算与 counselor_income_cent 随 TK-036；评价不可编辑/删除；CatalogService.evaluationSummary 保持 S4 占位；通知仅站内 notification；evaluationTimeoutJob service 已实现，调度触发随 DeterministicScheduler 接线；冻结文档未改口径，差异记 DCF-009。"
+  },
+  "m6_listen": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-153",
+    "task_card": "docs/execution/task-m6-listen.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V8__zhishan_listening.sql",
+    "tables_added": [
+      "listening_package",
+      "dispatch_record"
+    ],
+    "columns_added": [
+      "counselor.age_range",
+      "counselor.education"
+    ],
+    "indexes_added": [
+      "listening_package.idx_listening_package_counselor_status_price",
+      "dispatch_record.uk_dispatch_waiting_order",
+      "dispatch_record.idx_dispatch_order_status",
+      "dispatch_record.idx_dispatch_counselor_status",
+      "dispatch_record.idx_dispatch_status_timeout"
+    ],
+    "deliverables": [
+      "TK-032 API-LISTEN-01/02: GET /api/v1/app/listening/counselors, GET /api/v1/app/listening/counselors/{id} (visibility/ACTIVE+switch_listen+ONLINE/BUSY+REAL_NAME+LISTENER APPROVED; sort/gender/ageRange/specialties; l:<offset> PAGE_SIZE=10; detail packages/certificates/evaluations; responseRate/welfareCount derived)",
+      "TK-033 API-LISTEN-03: POST /api/v1/app/listening-orders (0-yuan welfare -> PENDING_SERVE + dispatch; paid -> PENDING_PAY 15min; Idempotency-Key listen:{userId}:{key}; offline/busy 409 ORDER_STATE_CONFLICT; orderNo LS+yyyyMMdd+6; snapshot commissionRateBp=2000; OrderPaidHook dispatch on paid callback)",
+      "TK-034 API-LISTEN-04/05: GET /api/v1/app/counselor/dispatch-records, POST /api/v1/app/dispatch/{id}/accept (dispatch status CN/enum; d:<offset>; accept CAS WAITING->ACCEPTED + PENDING_SERVE->SERVING + ORDER conversation SERVING baseDurationSec=durationMin*60; transitions + notification LISTENING_ACCEPTED)",
+      "TK-035 dispatchTimeoutJob: ListeningOrderService.scanDispatchTimeouts (WAITING timeout_at<=now; paid fullRefund DISPATCH_TIMEOUT -> REFUNDED; 0-yuan -> CANCELED; notifications LISTENING_DISPATCH_TIMEOUT)",
+      "Reuse: OrderService cancel/pay-timeout LISTENING; OrderQueryService LISTENING list/detail; OrderEvaluationService LISTENING refType/entityType + timeout scan; EndService/ServiceTimerService SERVICE_ENDED_BY_USER notify counselor; ImMapper.insertServingOrderConversation; CounselorRow/Mapper extension fields; V8 migration; ListeningController + ZhishanListenConfiguration"
+    ],
+    "verify": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "l1_l2": "70 classes 432 tests 0 failures",
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived",
+      "doc_gate": "ALL_DOC_CHECKS_PASS",
+      "matrix": "332 rows 0 warnings"
+    },
+    "tk_done": [
+      "TK-032",
+      "TK-033",
+      "TK-034",
+      "TK-035"
+    ],
+    "note": "DCF-010 已按建议实施，待猛爷复核；下一主线 钱包 TK-036~037 → 通知 TK-038 → 测评 TK-039 → 内容 TK-040 → 管理端 TK-041~050 → E2E/合规 TK-051~061"
+  },
+  "m7_wallet": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-154",
+    "task_card": "docs/execution/task-M7-wallet.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V9__zhishan_wallet.sql",
+    "tables_added": [
+      "wallet_account",
+      "wallet_transaction",
+      "withdrawal"
+    ],
+    "indexes_added": [
+      "wallet_account.uk_wallet_account_counselor",
+      "wallet_transaction.uk_wallet_tx_idem",
+      "wallet_transaction.idx_wallet_tx_account_created",
+      "wallet_transaction.idx_wallet_tx_order",
+      "wallet_transaction.idx_wallet_tx_withdrawal",
+      "withdrawal.uk_withdrawal_no",
+      "withdrawal.uk_withdrawal_idem",
+      "withdrawal.idx_withdrawal_counselor_created",
+      "withdrawal.idx_withdrawal_status"
+    ],
+    "deliverables": [
+      "TK-036 API-WALLET-01/03: GET /api/v1/app/wallet, GET /api/v1/app/wallet/transactions (overview dual balances/frozen/withdrawable; t:<offset> PAGE_SIZE=10; balanceType PLATFORM/WECHAT/ALL; SETTLEMENT_INCOME/WITHDRAW/WITHDRAW_RETURN ledger with status linkage)",
+      "TK-036 settlement: WalletService.scanSettlement/settleOrder (COMPLETED+unrefunded+paid>0; income=paid*(10000-commissionBp)/10000; WECHAT->wechat_balance, other->platform_balance; idempotency settle:{orderId}:INCOME; writeback counselor_income_cent)",
+      "TK-037 API-WALLET-02/04: POST/GET /api/v1/app/wallet/withdrawals (amount>=1000; bankInfo 4 fields validation; optional balanceType; 3/hour rate limit; Idempotency-Key; atomic freeze; WD+yyyyMMdd+6; masked+AES-GCM bank_info; w:<offset> PAGE_SIZE=10)",
+      "TK-037 review service: WalletService.review (single approval payout -> PAID; >=50000 two-stage review, same reviewer 403 WALLET_SAME_REVIEWER; reject requires reason -> REJECTED + release frozen + WITHDRAW_RETURN; payout failure -> FAILED + release; MockPayoutGateway; admin HTTP deferred TK-041~050)",
+      "Persistence: V9__zhishan_wallet.sql wallet_account/wallet_transaction/withdrawal + WalletMapper atomic SQL + OrderMapper.findSettlementCandidateIds/updateCounselorIncome",
+      "Tests: m7 M7Fakes/M7TestStack + WalletSettlementServiceTest(5), WalletWithdrawalServiceTest(7), WalletReviewServiceTest(6), WalletHttpControllersTest(3), WalletPersistenceIT(1); verify-l3.sh + CI workflow updated"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 74,
+      "tests_total": 453,
+      "failures": 0,
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived (API_CONTRACT_PASS)"
+    },
+    "boundaries": [
+      "API-WALLET-01..04 index-only-draft fields per DCF-011",
+      "money integer cent; withdraw freeze on apply; two-person review threshold 50000 cent; min withdraw 1000 cent",
+      "MockPayoutGateway local mock (no real transfer)",
+      "bank card submitted per withdrawal, AES-GCM encrypted cipher + masked only, no bank_card bind table",
+      "admin withdrawal list/detail/review HTTP deferred to TK-041~050 (review service implemented)",
+      "scheduled settlement/payout retry trigger via DeterministicScheduler later"
     ]
+  },
+  "m8_notify": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-155",
+    "task_card": "docs/execution/task-M8-notify.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V10__zhishan_notification_outbox.sql",
+    "tables_added": [
+      "outbox_event"
+    ],
+    "indexes_added": [
+      "outbox_event.uk_outbox_event_event_id",
+      "outbox_event.idx_outbox_event_status_next",
+      "outbox_event.idx_outbox_event_aggregate",
+      "notification.idx_notification_user_created"
+    ],
+    "deliverables": [
+      "TK-038 API-NOTIFY-01: GET /api/v1/app/notifications (userType USER/COUNSELOR default by role; cursor n:<offset>; PAGE_SIZE=20; order created_at DESC,id DESC; items/total/unreadTotal/updatedCount/nextCursor; optional markRead=true marks current page read idempotently; strict user/type isolation)",
+      "Outbox events: NotificationService.publish + NotifyEventPublisher wired at OrderService.confirm (CONSULT_CONFIRMED), PaymentService.notifyCounselor (PAYMENT_SUCCESS), ImMessageService.send (NEW_MESSAGE), CallService.startCall (CALL_RINGING), EndService/ServiceTimerService (SERVICE_ENDED)",
+      "Push placeholder: PushGateway/MockPushGateway covering 5 event types; zhishan.notify.push.enabled default true",
+      "Confirm SMS: NotifySmsGateway/MockNotifySmsGateway, only CONSULT_CONFIRMED when zhishan.notify.sms.events includes it; AppUserPhoneLookup decrypts phone_cipher; no plaintext log/storage",
+      "Dispatcher: NotificationService.dispatchPending(limit) PENDING or due FAILED -> SENT; failure -> FAILED retry_count+1 next_retry_at=now+60s*n; idempotent when empty",
+      "Tests: m8 M8Fakes/M8TestStack + NotificationServiceTest(10), NotifyHttpControllersTest(4), NotifyPersistenceIT(1); verify-l3.sh + CI workflow updated"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 76,
+      "tests_total": 467,
+      "failures": 0,
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived (API_CONTRACT_PASS)"
+    },
+    "boundaries": [
+      "API-NOTIFY-01 index-only-draft fields and markRead=true page-read semantics per DCF-012",
+      "outbox_event event_id VARCHAR(64) UUID unique per DCF-012",
+      "MockPushGateway / MockNotifySmsGateway local placeholders (no real external channel)",
+      "notificationDispatchJob trigger wiring deferred to DeterministicScheduler",
+      "no new error codes; frozen docs unchanged"
+    ]
+  },
+  "m9_assessment": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-156",
+    "task_card": "docs/execution/task-M9-assessment.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V11__zhishan_assessment.sql",
+    "tables_added": [
+      "assessment_definition",
+      "assessment_question",
+      "assessment_order"
+    ],
+    "indexes_added": [
+      "assessment_definition.idx_assessment_def_status_sort",
+      "assessment_question.uk_assessment_question_seq",
+      "assessment_order.uk_assessment_order_no",
+      "assessment_order.uk_assessment_payment_no",
+      "assessment_order.idx_assessment_order_user_assessment",
+      "assessment_order.idx_assessment_order_status"
+    ],
+    "deliverables": [
+      "TK-039 API-ASSESS-01: GET /api/v1/app/assessments + GET /api/v1/app/assessments/{id} (cursor n:<offset>, PAGE_SIZE=20, PUBLISHED only; questions without score; disclaimer; myOrder progress/report)",
+      "TK-039 API-ASSESS-02: POST /api/v1/app/assessment-orders (assessmentId + channel WECHAT/ALIPAY; reuse IN_PROGRESS reused=true; local direct pay accepted -> IN_PROGRESS + paid_at + ASM/ASMPAY orderNo)",
+      "TK-039 API-ASSESS-03: POST /api/v1/app/assessment-orders/{id}/submit (partial answers saved as breakpoint IN_PROGRESS with progress/currentQuestion; all answered -> SUM score + result_template report + COMPLETED; repeat idempotent alreadyCompleted=true; non-owner 403; state conflict 409)",
+      "V11 migration: assessment_definition + assessment_question + assessment_order; 2 preset assessments (id=1 990 cents, id=2 1990 cents, 3 questions each)",
+      "Tests: m9 M9Fakes/M9TestStack + OnlineAssessmentServiceTest(6), AssessmentHttpControllersTest(5), AssessmentPersistenceIT(1); verify-l3.sh + CI workflow updated"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 78,
+      "tests_total": 478,
+      "failures": 0,
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1 + Assessment 1/1 (11 IT, 15 tests)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived (API_CONTRACT_PASS)"
+    },
+    "boundaries": [
+      "API-ASSESS-01/02/03 index-only-draft fields and breakpoint semantics per DCF-013 (reuse submit partial answers, no new op)",
+      "V11 table/columns runtime additions per DCF-013 (DATA-001 frozen)",
+      "local direct payment acceptance without external payment callback; reuse IN_PROGRESS order",
+      "2 preset assessments seeded by V11; admin management deferred to TK-045",
+      "no new error codes; frozen docs unchanged"
+    ]
+  },
+  "m10_content": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-157",
+    "task_card": "docs/execution/task-M10-content.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V12__zhishan_content.sql",
+    "tables_added": [
+      "content_item",
+      "home_slot"
+    ],
+    "indexes_added": [
+      "content_item.idx_content_status_type_sort",
+      "content_item.idx_content_status_category_sort",
+      "home_slot.idx_home_slot_code_status",
+      "home_slot.idx_home_slot_status_sort"
+    ],
+    "seed_data": {
+      "home_slots": 9,
+      "content_items_total": 13,
+      "content_items_published": 11,
+      "breakdown": "ARTICLE 4 / VIDEO 2 / COURSE 2 / MEDITATION 3",
+      "draft_offline": 2
+    },
+    "deliverables": [
+      "TK-040 API-CONTENT-01: GET /api/v1/app/meditations (auth required; type 4 types + Chinese aliases, category exact, cursor c:<offset>, PAGE_SIZE=10; home{banners,services,guides,recommendations} effective slots + questionCategories + tabs + categories + items + total/pageSize/hasMore/nextCursor; PUBLISHED only)",
+      "V12 migration: content_item + home_slot with 4 indexes; 9 home slots + 13 content items",
+      "API-ADMIN-13 service layer: adminListHomeSlots(s:<offset>, PAGE_SIZE=20), adminUpdateHomeSlot (title/status/sort/startAt/endAt validation, end>start, blank clears, live visibility)",
+      "API-ADMIN-14 service layer: adminListContents(type,status,c:<offset>, PAGE_SIZE=20), adminUpdateContentStatus (PUBLISH/OFFLINE, reason<=255, keeps first published_at, live visibility)",
+      "Tests: m10 M10Fakes/M10TestStack + ContentServiceTest(4), ContentHttpControllersTest(3), ContentPersistenceIT(1); verify-l3.sh + CI workflow updated"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 80,
+      "tests_total": 485,
+      "failures": 0,
+      "l3": "Auth 1/1 + S3 2/2 + S4 2/2 + M2 2/2 + Im 2/2 + Serving 1/1 + Evaluation 1/1 + Listen 1/1 + Wallet 1/1 + Notify 1/1 + Assessment 1/1 + Content 1/1 (12 IT, 16 tests)",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294 filled + 38 waived (API_CONTRACT_PASS)"
+    },
+    "boundaries": [
+      "API-CONTENT-01 index-only-draft fields/pagination/filter semantics per DCF-014 (no new op)",
+      "V12 added created_at/updated_at and composite indexes beyond frozen DATA-001 per DCF-014",
+      "API-ADMIN-13/14 service layer only; admin HTTP/RBAC/audit deferred to TK-041~045",
+      "placeholder CDN URLs for images/audio; frontend handles TC-087 failure placeholder/retry",
+      "no new error codes; frozen docs unchanged"
+    ]
+  },
+  "m11_admin_foundation": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-158",
+    "task_card": "docs/execution/task-M11-admin-foundation.md",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V13__zhishan_admin.sql",
+    "tables_added": [
+      "admin_role",
+      "admin_user",
+      "admin_audit_log",
+      "admin_login_log"
+    ],
+    "apis": [
+      "API-ADMIN-01 POST /admin/auth/login",
+      "API-ADMIN-02 POST /admin/auth/logout + GET /admin/auth/me",
+      "API-ADMIN-30 GET /admin/audit-logs",
+      "API-ADMIN-31 GET/POST /admin/admins + POST /admin/admins/{id}/status",
+      "API-ADMIN-32 GET/POST /admin/roles + PUT /admin/roles/{id}/permissions"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 81,
+      "tests_total": 490,
+      "failures": 0,
+      "l3": "13 IT / 17 tests",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294+38"
+    },
+    "boundaries": [
+      "local captcha 8888; initial super admin admin/Admin@123456; Admin token independent secret from user token; admin HTTP only TK-041 groups; TK-042~050 reuse AdminAuthFilter/requirePermission; no new error codes; frozen docs unchanged"
+    ]
+  },
+  "m11_dashboard": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-159",
+    "task_card": "docs/execution/task-M11-dashboard.md",
+    "apis": [
+      "API-ADMIN-03 GET /admin/dashboard"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 82,
+      "tests_total": 495,
+      "failures": 0,
+      "l3": "13 IT / 17 tests",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294+38"
+    },
+    "boundaries": [
+      "DASHBOARD_READ required; overview/todos/entries clipped by ORDER_READ/USER_READ/COUNSELOR_READ/REVIEW_READ/CONTENT_READ/TICKET_READ/WITHDRAWAL_READ/ACCESS_APPLY/CONFIG_READ",
+      "SLA CERT 48h others 24h dispatch timeout_at; OVERDUE/URGENT/NORMAL",
+      "TICKET=0 pending TK-047; no new migration/op/error code; frozen docs unchanged"
+    ]
+  },
+  "m11_account_counselor": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-160",
+    "task_card": "docs/execution/task-M11-account-counselor.md",
+    "apis": [
+      "API-ADMIN-04 GET /admin/users",
+      "API-ADMIN-05 GET /admin/users/{id}",
+      "API-ADMIN-06 POST /admin/users/{id}/status",
+      "API-ADMIN-07 GET /admin/counselors + GET /admin/counselors/{id}",
+      "API-ADMIN-08 POST /admin/counselors/{id}/restrict"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 83,
+      "tests_total": 500,
+      "failures": 0,
+      "l3": "13 IT / 17 tests",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294+38"
+    },
+    "boundaries": [
+      "phoneMasked only; reason required; state transitions 409; USER_WRITE reused for restrict; no new migration/op/error code; frozen docs unchanged"
+    ]
+  },
+  "m11_review_queue": {
+    "date": "2026-12-28",
+    "branch": "feat/S1-persistence",
+    "evidence": "EVD-161",
+    "task_card": "docs/execution/task-M11-review-queue.md",
+    "apis": [
+      "API-ADMIN-09 GET /admin/reviews",
+      "API-ADMIN-10 GET /admin/reviews/{id}",
+      "API-ADMIN-11 POST /admin/reviews/{id}/decision"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "test_classes": 84,
+      "tests_total": 505,
+      "failures": 0,
+      "l3": "13 IT / 17 tests",
+      "contract": "127 ops / 120 api_ids / 30 error codes / 294+38"
+    },
+    "boundaries": [
+      "queue from business tables with composite ids; SLA 48h/24h; reject note>=10; 409 on non-PENDING; content PUBLISHED/OFFLINE with review_task/review_log; admin audit REVIEW_APPROVE/REVIEW_REJECT; no new migration/op/error code; frozen docs unchanged"
+    ]
+  },
+  "current_step": "设计系统与多端原生 UI Kit v2.0 完成（EVD-180 / DCF-036）；PR #22 CI 全绿（02d0e68）；待猛爷复核 DCF-031~036",
+  "done_steps": [
+    "M11-TK045-catalog-content",
+    "M11-TK046-orders-refunds-dispatch",
+    "M11-TK047-tickets-access",
+    "M11-TK048-finance-export",
+    "M11-TK049-config",
+    "M11-TK050-dashboard-export",
+    "M11-TK051-e2e-invariants",
+    "M11-TK052-security-perf",
+    "M11-TK053-admin-acceptance",
+    "M11-TK054-visitors",
+    "M11-TK055-content-safety",
+    "M11-TK056-feedback",
+    "M11-TK057-doc-baseline",
+    "M11-TK058-tokens",
+    "M11-TK059-admin-theme",
+    "M11-TK060-pdd-walkthrough",
+    "M11-TK061-turing-audit",
+    "M11-TK062-admin-pages"
+  ],
+  "m11_catalog_content": {
+    "task": "TK-045",
+    "evd": "EVD-162",
+    "status": "completed",
+    "apis": [
+      "API-ADMIN-12",
+      "API-ADMIN-13-GET",
+      "API-ADMIN-13-PUT",
+      "API-ADMIN-14-GET",
+      "API-ADMIN-14-POST",
+      "API-ADMIN-15-GET",
+      "API-ADMIN-15-POST"
+    ],
+    "files": [
+      "admin/AdminCatalogController.java",
+      "admin/AdminCatalogService.java",
+      "admin/mapper/AdminCatalogMapper.java",
+      "m11/AdminCatalogTest.java"
+    ],
+    "tests": "85 类 510 tests 0 failures；L3 13 IT 17 tests；契约 127/120/30/294+38",
+    "dcf": "DCF-019"
+  },
+  "m11_order_refund_dispatch": {
+    "task": "TK-046",
+    "evd": "EVD-163",
+    "status": "completed",
+    "apis": [
+      "API-ADMIN-16-GET /admin/orders",
+      "API-ADMIN-16-GET /admin/orders/{id}",
+      "API-ADMIN-17 POST /admin/refunds",
+      "API-ADMIN-18 POST /admin/refunds/{id}/review",
+      "API-ADMIN-19 GET /admin/dispatch-records"
+    ],
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V14__zhishan_admin_orders.sql",
+    "files": [
+      "admin/AdminOrderController.java",
+      "admin/AdminOrderService.java",
+      "admin/AdminOrderRow.java",
+      "admin/AdminDispatchRow.java",
+      "admin/mapper/AdminOrderMapper.java",
+      "order/RefundOrderRow.java",
+      "order/mapper/RefundMapper.java",
+      "order/mapper/PaymentMapper.java",
+      "m11/AdminOrderTest.java",
+      "m11/AdminPersistenceIT.java"
+    ],
+    "tests": "86 类 515 tests 0 failures；L3 13 IT 17 tests；契约 127/120/30/294+38",
+    "dcf": "DCF-020"
+  },
+  "m11_tickets_access": {
+    "task": "TK-047",
+    "evd": "EVD-164",
+    "status": "completed",
+    "apis": [
+      "API-ADMIN-20-GET /admin/tickets",
+      "API-ADMIN-20-POST /admin/tickets/{id}/actions",
+      "API-ADMIN-21 POST /admin/conversation-access",
+      "API-ADMIN-22 POST /admin/conversation-access/{id}/review",
+      "API-ADMIN-23 GET /admin/conversations/{id}/messages"
+    ],
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V15__zhishan_admin_tickets_access.sql",
+    "files": [
+      "admin/AdminTicketController.java",
+      "admin/AdminTicketService.java",
+      "admin/AdminTicketRow.java",
+      "admin/TicketEventRow.java",
+      "admin/AdminAccessRequestRow.java",
+      "admin/mapper/AdminTicketMapper.java",
+      "admin/ZhishanAdminConfiguration.java",
+      "m11/AdminTicketTest.java",
+      "m11/AdminPersistenceIT.java"
+    ],
+    "tests": "87 类 520 tests 0 failures；L3 13 IT 17 tests；契约 127/120/30/294+38",
+    "dcf": "DCF-021"
+  },
+  "m11_finance_export": {
+    "task": "TK-048",
+    "evd": "EVD-165",
+    "status": "completed",
+    "apis": [
+      "API-ADMIN-24-GET",
+      "API-ADMIN-25",
+      "API-ADMIN-26",
+      "API-ADMIN-27"
+    ],
+    "migration": "V16__zhishan_admin_finance_export.sql（reconciliation_batch/reconciliation_diff/export_task + RISK WITHDRAWAL_READ）",
+    "files": [
+      "admin/AdminFinanceService.java",
+      "admin/AdminFinanceController.java",
+      "admin/mapper/AdminFinanceMapper.java",
+      "admin/AdminReconBatchRow.java",
+      "admin/AdminReconDiffRow.java",
+      "admin/AdminExportTaskRow.java",
+      "admin/AdminBillItem.java",
+      "admin/ChannelBillGateway.java",
+      "admin/MockChannelBillGateway.java",
+      "ZhishanAdminConfiguration.java"
+    ],
+    "tests": {
+      "unit": "AdminFinanceTest 5 tests",
+      "it": "AdminPersistenceIT 5b-8 实库/HTTP 断言",
+      "verify_all": "88 类 525 tests 0 failures; L3 13 IT 17 tests; 契约 127/120/30/294+38"
+    },
+    "dcf": "DCF-022"
+  },
+  "m11_config": {
+    "task": "TK-049",
+    "evd": "EVD-166",
+    "status": "completed",
+    "apis": [
+      "API-ADMIN-28-GET",
+      "API-ADMIN-28-PUT",
+      "API-ADMIN-29"
+    ],
+    "migration": "V17__zhishan_admin_config.sql（config_item/config_version + 28 项 9 分组种子与 V1 基线 + RISK CONFIG_READ/CONFIG_REVIEW）",
+    "files": [
+      "admin/AdminConfigItemRow.java",
+      "admin/AdminConfigVersionRow.java",
+      "admin/AdminConfigService.java",
+      "admin/AdminConfigController.java",
+      "admin/mapper/AdminConfigMapper.java",
+      "ZhishanAdminConfiguration.java"
+    ],
+    "tests": {
+      "unit": "AdminConfigTest 5 tests",
+      "it": "AdminPersistenceIT 5b-9 实库/HTTP 断言",
+      "verify_all": "89 类 530 tests 0 failures; L3 13 IT 17 tests; 契约 127/120/30/294+38"
+    },
+    "dcf": "DCF-023"
+  },
+  "m11_dashboard_export": {
+    "task": "TK-050",
+    "evd": "EVD-167",
+    "status": "completed",
+    "apis": [
+      "API-ADMIN-03",
+      "API-ADMIN-27"
+    ],
+    "migration": "无（V17 保持最新）",
+    "files": [
+      "admin/mapper/AdminDashboardMetricsMapper.java",
+      "admin/AdminDashboardService.java",
+      "admin/AdminDashboardController.java",
+      "admin/AdminFinanceService.java",
+      "ZhishanAdminConfiguration.java"
+    ],
+    "tests": {
+      "unit": "AdminDashboardMetricsTest 4 tests; AdminFinanceTest 5 tests（8 参 DASHBOARD stub + 筛选透传）",
+      "it": "AdminPersistenceIT 5b-10 实库/HTTP 断言",
+      "verify_all": "90 类 534 tests 0 failures; L3 13 IT 17 tests; 契约 127/120/30/294+38"
+    },
+    "dcf": "DCF-024"
+  },
+  "m11_e2e_invariants": {
+    "task": "TK-051",
+    "evd": "EVD-168",
+    "status": "completed",
+    "scope": [
+      "INV-01~INV-20",
+      "L3 13 IT 全链路回归",
+      "verify-all L4 接入",
+      "CI s1-persistence-it L4 步骤",
+      "E2E-REGRESSION-001 回归清单"
+    ],
+    "files": [
+      "scripts/verify-invariants.py",
+      "scripts/verify-l4.sh",
+      "scripts/verify-e2e.sh",
+      "scripts/verify-all.sh",
+      ".github/workflows/m0-smoke.yml",
+      "docs/03-quality/E2E-REGRESSION-001.md",
+      "docs/README.md"
+    ],
+    "tests": {
+      "invariants": "INV-01~20 20/20 PASS 0 违例",
+      "verify_all": "L0 PASS; L1 534 tests 0 failures; L2 127/120/30/294+38; L3 13 IT 17 tests; L4 20/20 PASS; VERIFY_ALL_PASS",
+      "e2e": "L3_INTEGRATION_PASS + L4_INVARIANTS_PASS + E2E_PASS (clean DB)"
+    },
+    "migration": "无（V17 保持最新）",
+    "dcf": "DCF-025"
+  },
+  "m11_security_perf": {
+    "task": "TK-052",
+    "evd": "EVD-169",
+    "status": "completed",
+    "scope": [
+      "TC-PERM-01 越权 404",
+      "敏感数据/手机号脱敏",
+      "日志脱敏",
+      "100 并发下单",
+      "10 并发消息",
+      "8.4 性能基线",
+      "SecurityPerfIT 并入 L3/CI"
+    ],
+    "files": [
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/nfr/SecurityPerfIT.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/common/ApiException.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/im/SessionGuard.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/im/ImMessageService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/im/mapper/ImMapper.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/order/OrderQueryService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/order/OrderService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/order/PaymentService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/serving/EndService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/evaluation/OrderEvaluationService.java",
+      "backend/ruoyi-admin/src/main/resources/application.yml",
+      "scripts/verify-l3.sh",
+      "scripts/verify-e2e.sh",
+      ".github/workflows/m0-smoke.yml",
+      "docs/03-quality/E2E-REGRESSION-001.md"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "tests_total": 534,
+      "failures": 0,
+      "l3": "14 IT / 18 tests",
+      "l4": "20/20 PASS 0 violations",
+      "selfcheck_perf": {
+        "orderDetailP95": "4.23ms",
+        "messageList50P95": "3.88ms",
+        "messageSendP95": "4.84ms",
+        "concurrentOrder": "ok=1 conflict=99",
+        "concurrentMsg": "10 uniqueSeq=10",
+        "logEvents": 1
+      }
+    },
+    "task_card": "docs/execution/task-M11-security-perf.md",
+    "dcf": "DCF-026"
+  },
+  "m11_admin_acceptance": {
+    "task": "TK-053",
+    "evd": "EVD-170",
+    "status": "completed",
+    "scope": [
+      "RBAC 无权限统一 404",
+      "审计日志只追加 405",
+      "TC-ADMIN-01~14 端到端验收",
+      "AdminPersistenceIT 真实库/HTTP 回归"
+    ],
+    "files": [
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/admin/AdminService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/common/ApiExceptionHandler.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/m11/AdminPersistenceIT.java"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "tests_total": 534,
+      "failures": 0,
+      "l3": "14 IT / 18 tests",
+      "admin_persistence_it": "1 test / 0 failures / 1.695s",
+      "l4": "20/20 PASS 0 violations"
+    },
+    "task_card": "docs/execution/task-M11-admin-acceptance.md",
+    "dcf": "DCF-027"
+  },
+  "m11_visitors": {
+    "task": "TK-054",
+    "evd": "EVD-171",
+    "status": "completed",
+    "scope": [
+      "API-COUNSELOR-16 单 op 双用（列表/来访主页）",
+      "有服务关系访问校验与 404 隐藏",
+      "列表筛选/排序/分页/快捷标签",
+      "来访主页资料/统计/订单/记录/评价"
+    ],
+    "files": [
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/VisitorController.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/VisitorService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/ZhishanVisitConfiguration.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/visit/mapper/VisitorMapper.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/visit/VisitorServiceTest.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/visit/VisitorPersistenceIT.java"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "tests_total": 537,
+      "failures": 0,
+      "l3": "15 IT / 19 tests",
+      "visitor_persistence_it": "1 test / 0 failures / 0.168s",
+      "l4": "20/20 PASS 0 violations"
+    },
+    "task_card": "docs/execution/task-M11-visitors.md",
+    "dcf": "DCF-028"
+  },
+  "m11_content_safety": {
+    "task": "TK-055",
+    "evd": "EVD-172",
+    "status": "completed",
+    "dcf": "DCF-029",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V18__zhishan_content_safety.sql",
+    "scope": [
+      "文本内容筛查（CRISIS/OFF_SITE/SENSITIVE）与危机干预卡片",
+      "站外导流/敏感词拦截与脱敏违规事件",
+      "API-SESSION-13 会话投诉/举报",
+      "内容安全开关默认口径与消息/通话留存清理（≥6 月，每日 03:30）"
+    ],
+    "files": [
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/safety/ModerationLexicon.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/safety/ContentSafetyService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/safety/ContentSafetyEventRow.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/safety/ComplaintTicketRow.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/safety/ZhishanSafetyConfiguration.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/safety/mapper/SafetyMapper.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/im/ImMessageService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/im/ImController.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/im/ZhishanImConfiguration.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/safety/ContentSafetyServiceTest.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/safety/ContentSafetyPersistenceIT.java"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "tests_total": 543,
+      "failures": 0,
+      "l3": "16 IT / 20 tests",
+      "content_safety_it": "1 test / 0 failures / 0.144s",
+      "l4": "20/20 PASS 0 violations"
+    },
+    "task_card": "docs/execution/task-M11-content-safety.md"
+  },
+  "m11_feedback": {
+    "task": "TK-056",
+    "evd": "EVD-173",
+    "status": "completed",
+    "dcf": "DCF-030",
+    "migration": "backend/ruoyi-admin/src/main/resources/db/migration/V19__zhishan_feedback.sql",
+    "scope": [
+      "意见反馈/投诉建议提交（图片/姓名/联系方式，TB 单号进入工单队列）",
+      "反馈记录列表/详情/进度/时间线（仅本人、联系方式脱敏）",
+      "关于我们与帮助入口（品牌 logo/版本/电话/工作日/注销账号入口）"
+    ],
+    "files": [
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackService.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackController.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/ZhishanFeedbackConfiguration.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackTicketRow.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/FeedbackEventRow.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/feedback/mapper/FeedbackMapper.java",
+      "backend/ruoyi-admin/src/main/java/com/ruoyi/zhishan/admin/AdminTicketService.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/feedback/FeedbackServiceTest.java",
+      "backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/feedback/FeedbackPersistenceIT.java"
+    ],
+    "verification": {
+      "verify_all": "VERIFY_ALL_PASS",
+      "tests_total": 548,
+      "failures": 0,
+      "l3": "17 IT / 21 tests",
+      "feedback_it": "1 test / 0 failures / 0.093s",
+      "l4": "20/20 PASS 0 violations"
+    },
+    "task_card": "docs/execution/task-M11-feedback.md"
+  },
+  "m11_doc_baseline": {
+    "status": "done",
+    "evd": "EVD-174",
+    "dcf": "DCF-031",
+    "artifact": "scripts/verify-doc-baseline.sh"
+  },
+  "m11_token_sync": {
+    "status": "done",
+    "evd": "EVD-175",
+    "dcf": "DCF-031",
+    "artifact": "scripts/verify-tokens.py",
+    "detail": "TOKEN_CONSISTENCY_PASS diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS"
+  },
+  "m11_admin_theme": {
+    "status": "done",
+    "evd": "EVD-176",
+    "dcf": "DCF-032",
+    "artifact": "AdminThemePreview.vue / zhishan-admin-theme-walkthrough.mjs",
+    "detail": "智善橙主题 primary500=#ff883d active=#e6732b；Playwright pass"
+  },
+  "m11_pdd_walkthrough": {
+    "status": "done",
+    "evd": "EVD-177",
+    "dcf": "DCF-033",
+    "artifact": "PddWalkthrough.vue / PDD-WALKTHROUGH-001.md",
+    "detail": "四端 × 7 状态；Web 验收视口截图"
+  },
+  "m11_turing_audit": {
+    "status": "done",
+    "evd": "EVD-178",
+    "dcf": "DCF-034",
+    "artifact": "verify-turing.mjs / ADR-002 / TURING-COMPLIANCE-AUDIT-001.md",
+    "detail": "TURING_STANDARD_PASS views=46 modals=43 vxe=26 grid=19 permissionCodes=24 migrations=19 tokenDiff=0"
+  },
+  "m11_admin_pages": {
+    "status": "done",
+    "evd": "EVD-179",
+    "dcf": "DCF-035",
+    "artifact": "zhishan-admin.ts / views/zhishan/admin/* / zhishan-admin-e2e.mjs / EVD-179",
+    "detail": "15 modules real /admin/* APIs; E2E 56 checks PASS, 24 screenshots, pageErrors=0; TUR-03 cleared; verify:turing views=66 modals=45 vxe=26 grid=20 tokenDiff=0"
+  },
+  "design_system_v2": {
+    "date": "2026-12-29",
+    "evidence": "EVD-180",
+    "dcf": "DCF-036",
+    "tokens_version": "2.0.0",
+    "docs": 5,
+    "logos": 3,
+    "icons": 16,
+    "mini_components": 6,
+    "verify": "TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=255; SWIFT_TYPECHECK_PASS; base-web typecheck rc=0; DOC_BASELINE_PASS",
+    "boundary": "五端 Token/参考组件已落盘；Android/HarmonyOS/小程序未建原生工程未编译；UI-001 冻结未改"
+  },
+  "brand_logo_v2_1": {
+    "date": "2026-12-29",
+    "evidence": "EVD-183",
+    "dcf": "DCF-038",
+    "design_system_version": "2.1.0",
+    "source": "猛爷上传 2026-12-29 官方 Logo（金色圆环 + 浅橙/深橙花瓣拥抱造型）",
+    "assets": [
+      "zhishan-logo-mark.svg",
+      "zhishan-logo-horizontal.svg",
+      "zhishan-logo-white.svg",
+      "zhishan-logo-mark.png",
+      "zhishan-logo-horizontal.png",
+      "zhishan-logo-white.png",
+      "zhishan-app-icon.png",
+      "zhishan-logo-source.png"
+    ],
+    "docs": "01-05 规范 v2.1.0 + README + assets/logo/README + design-tokens.json meta 2.1.0",
+    "html": "智善心理在线_设计系统与UI_Kit规范_v2.1.html 复发布 app_17mx1etqk2c (release 7724732721129884601 finished)",
+    "landing": [
+      "frontend/apps/base-web/public/brand + public/home + preferences.ts + Login/AdminShell/DesignPreview/PddWalkthrough",
+      "miniprogram/assets/logo + pages/login|about|chat|mine",
+      "backend ResourcesConfig /static/brand/** + SecurityConfig 放行 + static/brand/zhishan-logo.png"
+    ],
+    "verify": "DESIGN_SYSTEM_VERIFY_PASS checks=278; TOKEN_CONSISTENCY_PASS diff=0; base-web typecheck rc=0; SecurityConfigTest PASS; DOC_BASELINE_PASS; Playwright HTML/admin 0 console error; static logo HTTP 200",
+    "boundary": "未改冻结文档/Token 色值/接口字段/固定错误码/数据库；小程序未在开发者工具真实编译；iOS/Android/HarmonyOS 仅规范与资产落位"
+  },
+  "design_system_v2_2": {
+    "date": "2026-12-29",
+    "evidence": "EVD-184",
+    "dcf": "DCF-039",
+    "design_system_version": "2.2.0",
+    "source": "智善心理/ 255 张页面设计图（App 91 / 小程序 71 / 咨询师端 93）",
+    "tokens": "bg.brandGradientStart/Mid #FFE1CB/#FFEFE3; bento 四组渐变校准; +bg.counselorData #F1F6FF, bg.counselorEarnings #FFF8F4, semantic.workOnline #55CD79; h1/h2/h3 700",
+    "docs": "01-05 + README v2.2.0（新增设计图基准、§5.1 实测规格、§4.9 金刚区/TabBar、治理设计图门禁）",
+    "assets": "assets/mockup_manifest.json（45 托管 URL：11 关键页 + 8 裁剪 + 26 联系表，覆盖 255 张）",
+    "html": "智善心理在线_设计系统与UI_Kit规范_v2.2.html（scripts/build-design-system-html.py 生成）复发布 app_17mx1etqk2c (release 7724738267116358865 finished)",
+    "verify": "DESIGN_SYSTEM_VERIFY_PASS checks=328; TOKEN_CONSISTENCY_PASS diff=0; DOC_BASELINE_PASS; API_CONTRACT_PASS; verify_docs PASS 153; verify_selfdev PASS; check_matrix 332 rows 0 warnings; Playwright 47 imgs 0 broken 0 errors, mobile 390 no overflow",
+    "boundary": "未改冻结文档/接口字段/错误码/数据库/业务代码；iOS/Android/HarmonyOS 未建原生工程；设计图旧双翼 Logo 按官方新 Logo 替换口径"
+  },
+  "design_system_v2_3": {
+    "date": "2026-12-29",
+    "evidence": "EVD-185",
+    "dcf": "DCF-040",
+    "design_system_version": "2.3.0",
+    "native_stacks": [
+      "iOS: Swift 5.9 + UIKit (Swift Package)",
+      "Android: Kotlin + 原生 View/XML (Gradle zhishan-uikit)",
+      "HarmonyOS: ArkTS + ArkUI (源码，未编译)",
+      "MiniProgram: 原生 WXML/WXSS/JS (26 组件 + Gallery 页)",
+      "Web: Vue 3 + AntD + vxe (保持)"
+    ],
+    "tokens": "色值不变；meta.version 2.3.0；meta.platforms [iOS-UIKit, Android-View, HarmonyOS-ArkUI, MiniProgram-Native, Web-Admin]",
+    "docs": "01-05 + README 升 v2.3.0；新增 06_原生UI_Kit组件开发规范（6 份规范文档）",
+    "verify": "TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; iOS xcodebuild BUILD SUCCEEDED; Android assembleDebug BUILD SUCCESSFUL; MINI_JS_SYNTAX_PASS; verify_docs PASS; verify_selfdev PASS; check_matrix 332 行 0 警告",
+    "unverified": "HarmonyOS 无 SDK 未编译；小程序未在微信开发者工具内实际编译；iOS/Android 未跑界面截图或真机",
+    "boundary": "未改冻结文档/接口字段/错误码/数据库/业务页面；未触碰 project.config.json 与 project.private.config.json；删除旧 SwiftUI/Android 目录"
+  },
+  "counselor_cert_onboarding_ui": {
+    "date": "2027-01-02",
+    "evidence": "EVD-189",
+    "dcf": "DCF-042",
+    "branch": "feat/S1-persistence",
+    "pages": [
+      "counselor-apply",
+      "counselor-cert-form",
+      "counselor-workbench",
+      "counselor-dispatches",
+      "counselor-packages",
+      "listen-pay",
+      "listen-call",
+      "mine"
+    ],
+    "backend": [
+      "POST /api/v1/app/files",
+      "/uploads/** static"
+    ],
+    "validations": {
+      "verify_tokens": "PASS diff=0",
+      "verify_design_system": "PASS checks=517",
+      "static_pages": "PASS 26 pages",
+      "docs": "PASS 332/332"
+    }
   }
 }

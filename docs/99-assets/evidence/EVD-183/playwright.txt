@@ -1,0 +1,9 @@
+### HTML / Admin login
+HTML {"errs":[],"title":"智善心理在线 · 品牌与视觉设计系统 & UI Kit v2.1","badge":"BRAND DESIGN SYSTEM · v2.1.0","demos":[{"html":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 586 586\" role=\"im","svg":1,"rect":{"x":376.65625,"y":1386.515625,"width":180,"height":180,"top":1386.515625,"right":556.65625,"bottom":1566.515625,"left":376.65625}},{"html":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 220\" role=\"im","svg":1,"rect":{"x":710.125,"y":1434.4375,"width":267.734375,"height":84.140625,"top":1434.4375,"right":977.859375,"bottom":1518.578125,"left":710.125}},{"html":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 586 586\" role=\"im","svg":1,"rect":{"x":1131.328125,"y":1386.515625,"width":180,"height":180,"top":1386.515625,"right":1311.328125,"bottom":1566.515625,"left":1131.328125}}],"scrollY":0}
+ADMIN {"errs2":[],"url":"http://127.0.0.1:5778/zhishan-admin/login","img":{"src":"/brand/zhishan-logo-white.svg","complete":true,"w":150,"h":150},"title":"运营人员登录"}
+
+### Admin logged-in / design / PDD
+DASH {"url":"http://127.0.0.1:5778/zhishan-admin/dashboard","img":{"src":"/brand/zhishan-logo-mark.svg","complete":true,"w":150,"h":150},"title":"工作台 - 智善心理在线运营管理平台","body":"智善心理在线\n运营管理平台\n总览\n工作台\n数据看板\n用户与供给\n账号与权限\n用户管理\n咨询师管理\n审核与内容\n认证与资料审核\n商品审核\n内容与运营位\n交易与服务\n订单管理\n派单监管\n投诉举报与工单\n财务与配置\n钱包与财务\n营销配置\n系统配置"}
+DESIGN {"url":"http://127.0.0.1:5778/zhishan-design-preview","count":1,"imgs":[{"src":"/brand/zhishan-logo-mark.svg","complete":true,"w":150,"h":150}],"title":"智善心理设计验收页 - 智善心理在线运营管理平台","text":"用户端首页\n咨询师详情\n咨询师工作台\n运营后台工作台\n智善心理\n让每一份情绪被看见\n推荐内容\n此刻，试着照顾自己\n\n专业咨询师为你提供一对一支持\n\n立即预约\n你"}
+PDD {"url":"http://127.0.0.1:5778/zhishan-pdd-walkthrough","count":1,"imgs":[{"src":"/brand/zhishan-logo-mark.svg","complete":true,"w":150,"h":150}],"title":"智善心理PDD页面走查 - 智善心理在线运营管理平台","text":"智善心理在线 v2.0 · PDD 页面走查\n\n四端页面与七状态补齐\n\n用户端 · 首页 / 咨询师详情 / 在线测评 · PD-U-01 / 02 / 03 "}
+ERRS []

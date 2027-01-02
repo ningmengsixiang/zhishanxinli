@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.auth.AppTokenService;
+import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -32,6 +33,7 @@ class AppAuthServiceTest {
     private InMemoryConsentStore consents;
     private AppTokenService tokens;
     private PhoneHasher hasher;
+    private PhoneCipher cipher;
     private AppAuthService service;
 
     @BeforeEach void setUp() {
@@ -42,8 +44,9 @@ class AppAuthServiceTest {
         consents = new InMemoryConsentStore();
         tokens = new AppTokenService("test-secret-1234567890", Duration.ofDays(7), clock);
         hasher = new PhoneHasher("test-pepper");
+        cipher = PhoneCipher.fromKeyText("test-pii-key-material");
         service = new AppAuthService(new SmsCodeService(sms, clock), users, loginLogs, consents, tokens,
-                new MockWechatAuthPort(), new MockMiniappPhonePort(), hasher, clock);
+                new MockWechatAuthPort(), new MockMiniappPhonePort(), hasher, cipher, clock);
     }
 
     private String code() {
@@ -120,6 +123,10 @@ class AppAuthServiceTest {
         AppUser saved = users.findById(1001).orElseThrow();
         assertEquals(AppUser.STATUS_ACTIVE, saved.status());
         assertEquals(hasher.hash(PHONE), saved.phoneHash());
+        assertNotNull(saved.phoneCipher(), "注册时必须写入 phone_cipher 密文");
+        assertTrue(saved.phoneCipher().startsWith(PhoneCipher.PREFIX));
+        assertFalse(saved.phoneCipher().contains(PHONE), "phone_cipher 不得含明文手机号");
+        assertEquals(PHONE, cipher.decrypt(saved.phoneCipher()), "phone_cipher 必须可用同一密钥解回手机号");
         assertNotNull(saved.lastLoginAt());
         assertTrue(consents.has(1001, AppAuthService.DOC_USER_AGREEMENT, "2026-12"));
         assertTrue(consents.has(1001, AppAuthService.DOC_PRIVACY_POLICY, "2026-12"));
@@ -152,7 +159,7 @@ class AppAuthServiceTest {
 
     @Test void frozenAndCanceledAccountsCannotLogin() {
         String hash = hasher.hash(PHONE);
-        users.save(new AppUser(0, hash, "用户1234", AppUser.STATUS_FROZEN, null, "2026-12", clock.instant(), null));
+        users.save(new AppUser(0, hash, null, "用户1234", null, null, null, null, AppUser.STATUS_FROZEN, null, "2026-12", clock.instant(), null));
         service.sendLoginCode(PHONE, true);
         ApiException frozen = assertThrows(ApiException.class,
                 () -> service.loginBySms(PHONE, code(), true, null, "127.0.0.1", "junit"));
@@ -160,7 +167,7 @@ class AppAuthServiceTest {
         assertEquals(403, frozen.httpStatus());
         assertEquals("账号已被限制，请联系客服", frozen.getMessage());
 
-        users.save(new AppUser(1001, hash, "用户1234", AppUser.STATUS_CANCELED, null, "2026-12", clock.instant(), null));
+        users.save(new AppUser(1001, hash, null, "用户1234", null, null, null, null, AppUser.STATUS_CANCELED, null, "2026-12", clock.instant(), null));
         clock.plusSeconds(61);
         service.sendLoginCode(PHONE, true);
         ApiException canceled = assertThrows(ApiException.class,
@@ -192,6 +199,21 @@ class AppAuthServiceTest {
         ApiException invalid = assertThrows(ApiException.class,
                 () -> service.loginByMiniappPhone("mini-1", "abc", true, null, "127.0.0.1", "junit"));
         assertEquals("COMMON_PARAM_INVALID", invalid.errorCode());
+    }
+
+    @Test void miniappPhoneLoginTruncatesLongUserAgentForLoginLog() {
+        String longUa = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) MicroMessenger/8.0.50 "
+                + "x".repeat(400);
+        assertTrue(longUa.length() > 255);
+
+        var result = service.loginByMiniappPhone("mini-ua", PHONE, true, null, "127.0.0.1", longUa);
+        assertTrue(result.isNew());
+        assertEquals(1, result.loginLogCount());
+
+        LoginLog saved = loginLogs.byUserId(result.user().id()).get(0);
+        assertEquals(LoginLog.RESULT_SUCCESS, saved.result());
+        assertEquals(255, saved.userAgent().length(), "UA 应截断到 user_login_log.ua 的 255 字符上限");
+        assertEquals(longUa.substring(0, 255), saved.userAgent());
     }
 
     @Test void logoutRevokesTokenAndRejectsBlankToken() {

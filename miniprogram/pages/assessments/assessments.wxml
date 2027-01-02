@@ -1,0 +1,46 @@
+<view class="assess-page">
+  <view class="assess-search">
+    <zs-search-bar value="{{keyword}}" placeholder="搜索测评" bind:input="onKeywordInput" bind:search="onSearch"></zs-search-bar>
+  </view>
+
+  <view class="assess-body">
+    <scroll-view class="assess-rail" scroll-y>
+      <view wx:for="{{categories}}" wx:key="*this" class="assess-rail-item {{category === item ? 'is-active' : ''}}" data-category="{{item}}" bindtap="onCategory">
+        <view wx:if="{{category === item}}" class="assess-rail-bar"></view>
+        <text>{{item}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="assess-main">
+      <view class="assess-sort-row">
+        <text class="assess-main-title">{{category === '全部' ? '全部' : category}}</text>
+        <view class="assess-sort-btn" bindtap="toggleSort">
+          <text>{{sortLabel}}</text><text class="assess-sort-arrow">▾</text>
+        </view>
+      </view>
+
+      <view wx:if="{{sortOpen}}" class="assess-sort-panel">
+        <view wx:for="{{sortOptions}}" wx:key="value" class="assess-sort-option {{sort === item.value ? 'is-active' : ''}}" data-value="{{item.value}}" bindtap="onSort">{{item.label}}</view>
+      </view>
+      <view wx:if="{{sortOpen}}" class="assess-sort-mask" bindtap="closeSort"></view>
+
+      <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+      <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+      <view wx:elif="{{!items.length}}" class="assess-empty">暂无该分类测评，试试其他分类</view>
+
+      <view wx:else class="assess-list">
+        <view wx:for="{{items}}" wx:key="assessmentId" class="assess-card" data-id="{{item.assessmentId}}" bindtap="openDetail">
+          <image class="assess-cover" src="{{item.coverUrl}}" mode="aspectFill"></image>
+          <view class="assess-info">
+            <text class="assess-title">{{item.title}}</text>
+            <text class="assess-desc">{{item.description}}</text>
+            <view class="assess-bottom">
+              <view class="assess-price"><text class="sym">¥</text><text class="num">{{item.priceText}}</text></view>
+              <text class="assess-meta">{{item.metaText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

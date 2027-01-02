@@ -1,0 +1,13 @@
+== tokens ==
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=SwiftUI,Android,HarmonyOS,MiniProgram,WebCSS
+== design-system ==
+DESIGN_SYSTEM_VERIFY_PASS: checks=255 docs=5 logos=3 icons=16 mini_components=6
+== swift-typecheck ==
+SWIFT_TYPECHECK_PASS
+== base-web typecheck ==
+
+> base-web@5.7.0 typecheck /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/frontend/apps/base-web
+> vue-tsc --noEmit --skipLibCheck
+
+== admin login http ==
+HTTP 200

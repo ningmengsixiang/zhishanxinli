@@ -1,0 +1,60 @@
+PASS 登录失败错误提示 — 账号或密码错误
+PASS 管理员登录成功进入工作台
+PASS 数据看板渲染指标与看板
+PASS 数据看板无后端错误提示
+PASS 新建管理员弹窗自动加载角色选项
+PASS 角色创建与权限编辑成功
+PASS 新建管理员成功
+PASS 禁用管理员成功
+PASS 启用管理员成功
+PASS 用户列表加载
+PASS 用户详情弹窗加载
+PASS 用户冻结成功
+PASS 用户解冻成功
+PASS 咨询师详情加载
+PASS 咨询师详情 tabs 可切换
+PASS 咨询师限制接单成功
+PASS 咨询师解除限制成功
+PASS 认证审核队列加载无错误
+PASS 商品审核详情加载
+PASS 商品审核通过成功
+PASS 商品强制下架二次确认面板可展开
+PASS 运营位列表加载
+PASS 运营位编辑弹窗加载
+PASS 百科内容列表加载
+PASS 内容下架成功
+PASS 内容重新发布成功
+PASS 测评管理列表加载
+PASS 存在可退款订单夹具 — 订单 39 部分退款 50.00 元（触发双人复核）
+PASS 订单详情弹窗加载
+PASS 退款申请列表出现待复核 — 复核按钮 1
+PASS 同人复核被拦截且退款仍待复核 — PENDING_REVIEW
+PASS 退款复核通过并已退回 — REFUNDED
+PASS 派单监管列表加载
+PASS 验收工单列表加载
+PASS 工单详情加载
+PASS 工单接单、回复并办结
+PASS 会话调阅申请已提交 — 已提交：AR20261231000006（ID 6），待审批
+PASS 只读调阅会话加载含水印消息 — AR20261231000006 消息块 60
+PASS 工单关闭成功
+PASS 工单状态落库 CLOSED — CLOSED
+PASS 提现审核列表加载
+PASS 提现详情弹窗加载
+PASS 财务对账查询渲染
+PASS 受控导出生成并显示任务信息
+PASS 受控导出 CSV 下载成功 — bytes=705
+PASS 营销占位页加载
+PASS 系统配置列表加载并定位涉敏配置
+PASS 涉敏配置提交进入待复核且线上值未变
+PASS 复核通过后配置生效为 25 — 25
+PASS 配置回滚恢复为 24 — 24
+PASS 审计日志列表加载
+PASS 审计日志按 CONFIG_ROLLBACK 筛选命中
+PASS 审计详情展示变更明细
+PASS 关键审计动作全部落库 — {"ACCESS_APPLY":1,"ACCESS_REVIEW":1,"ACCESS_VIEW":1,"CONFIG_PUBLISH":1,"CONFIG_ROLLBACK":1,"CONTENT_STATUS":3,"COUNSELOR_RESTRICT":2,"EXPORT":1,"LOGIN":8,"LOGOUT":6,"REFUND_APPLY":1,"REFUND_REVIEW":1,"REVIEW_APPROVE":1,"ROLE_UPDATE":5,"TICKET_ACTION":4,"USER_FREEZE":1,"USER_UNFREEZE":1}
+PASS 全程无未预期页面错误 — []
+PASS 全程无未预期接口错误 — []
+ALL DONE 56 pageErrors 0 serverErrors [
+  '403 http://127.0.0.1:5778/api/admin/auth/login',
+  '403 http://127.0.0.1:5778/api/admin/refunds/990063/review'
+] unexpected []

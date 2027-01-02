@@ -1,0 +1,35 @@
+<view class="login-page">
+  <view class="login-brand">
+    <view class="login-logo-box">
+      <image class="login-logo" src="/assets/logo/zhishan-logo-mark.png" mode="aspectFit" aria-label="智善心理在线"></image>
+    </view>
+    <text class="login-brand-name">智善心理在线</text>
+  </view>
+
+  <view class="login-title">手机号码登录</view>
+
+  <view class="login-field">
+    <input class="login-input" type="number" maxlength="11" value="{{phone}}" placeholder="请输入手机号码" placeholder-class="login-placeholder" bindinput="onPhoneInput" />
+  </view>
+
+  <view class="login-field login-code-row">
+    <text class="login-code-placeholder">验证码</text>
+    <text class="login-code-tip">本地演示 · 免验证</text>
+  </view>
+
+  <view class="login-hint">未注册的手机号验证后，自动创建账号</view>
+
+  <button class="login-btn" hover-class="login-btn-hover" loading="{{loading}}" disabled="{{loading}}" bindtap="onLogin">{{loading ? '登录中…' : '登录'}}</button>
+
+  <view class="login-agreement">
+    <view class="login-check {{agreed ? 'is-checked' : ''}}" bindtap="toggleAgree" aria-label="同意协议">
+      <text wx:if="{{agreed}}">✓</text>
+    </view>
+    <view class="login-agreement-text">
+      <text>登录即同意</text>
+      <text class="login-link" catchtap="openAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="login-link" catchtap="openPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

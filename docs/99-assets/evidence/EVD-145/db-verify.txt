@@ -1,0 +1,16 @@
+### 新注册小程序用户（id=5, phone=13800001235）
+id	phone_hash_16	phone_cipher_prefix	cipher_len	is_v1	nickname	status
+5	30179c06abddeee2	v1:dl1f7cvj61AznGMITfQvN3pbi	55	1	用户1235	ACTIVE
+
+### 明文手机号泄露检查（全表拼接 phone_cipher/phone_hash/nickname/wechat_open_id）
+0
+
+### 全表 phone_cipher 非空统计（按是否 v1: 前缀）
+total	v1_cipher	null_cipher
+5	2	3
+
+### 前端登录日志无明文
+id	user_id	login_type	phone_hash_16	result
+7	5	MINIAPP	30179c06abddeee2	SUCCESS
+6	4	SMS	e670b52ccc6bd3fb	SUCCESS
+5	0	SMS	15acd1264e24a033	FAIL

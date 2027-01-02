@@ -1,0 +1,148 @@
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 118rpx 44rpx 0;
+  background: linear-gradient(180deg, #FFE8D5 0%, #FFF5EB 36%, #FFFFFF 72%, #FFFFFF 100%);
+  box-sizing: border-box;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.login-logo-box {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 30rpx;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 30rpx rgba(255, 136, 61, 0.08);
+}
+
+.login-logo {
+  width: 104rpx;
+  height: 104rpx;
+}
+
+.login-brand-name {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #1E1F23;
+}
+
+.login-title {
+  margin-top: 70rpx;
+  font-size: 46rpx;
+  font-weight: 800;
+  color: #1E1F23;
+  line-height: 1.3;
+}
+
+.login-field {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+  margin-top: 26rpx;
+  padding: 0 38rpx;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  box-shadow: 0 4rpx 22rpx rgba(255, 136, 61, 0.06);
+}
+
+.login-input {
+  flex: 1;
+  height: 100rpx;
+  font-size: 32rpx;
+  color: #1E1F23;
+  line-height: 100rpx;
+}
+
+.login-placeholder {
+  color: #B3B3B3;
+}
+
+.login-code-row {
+  justify-content: space-between;
+}
+
+.login-code-placeholder {
+  font-size: 32rpx;
+  color: #B3B3B3;
+}
+
+.login-code-tip {
+  font-size: 25rpx;
+  color: #E3782E;
+  font-weight: 600;
+}
+
+.login-hint {
+  margin-top: 22rpx;
+  padding-left: 20rpx;
+  font-size: 25rpx;
+  color: #777777;
+}
+
+.login-btn {
+  margin-top: 44rpx;
+  width: 100%;
+  height: 100rpx;
+  line-height: 100rpx;
+  padding: 0;
+  border: none;
+  border-radius: 999rpx;
+  background: #FF883D;
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 700;
+  box-shadow: 0 16rpx 32rpx rgba(255, 136, 61, 0.20);
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.login-btn-hover {
+  background: #E6732B;
+}
+
+.login-agreement {
+  position: fixed;
+  left: 44rpx;
+  right: 44rpx;
+  bottom: calc(60rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.login-check {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 2rpx solid #CCCCCC;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  line-height: 30rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.login-check.is-checked {
+  border-color: #FF883D;
+  background: #FF883D;
+}
+
+.login-agreement-text {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.6;
+}
+
+.login-link {
+  color: #4A90E2;
+}

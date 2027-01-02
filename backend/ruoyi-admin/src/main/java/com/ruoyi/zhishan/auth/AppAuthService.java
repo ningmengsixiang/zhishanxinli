@@ -3,13 +3,14 @@ package com.ruoyi.zhishan.auth;
 import com.ruoyi.zhishan.common.ApiException;
 import com.ruoyi.zhishan.common.auth.AppTokenService;
 import com.ruoyi.zhishan.common.auth.AuthContext;
+import com.ruoyi.zhishan.common.pii.PhoneCipher;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Objects;
 
 /**
  * TK-006 移动端登录注册真实服务：验证码发码/登录（未注册手机号自动注册）、App 微信登录、
- * 小程序手机号授权登录、退出登录；登录日志只落 phone_hash，协议同意写 consent_record（内存适配器）。
+ * 小程序手机号授权登录、退出登录；登录日志只落 phone_hash，注册时把手机号以 AES-256-GCM 密文写入 user.phone_cipher，协议同意写 consent_record。
  */
 public final class AppAuthService {
     public static final String AGREEMENT_REQUIRED_MESSAGE = SmsCodeService.AGREEMENT_REQUIRED_MESSAGE;
@@ -25,6 +26,8 @@ public final class AppAuthService {
     private static final String MSG_PHONE_INVALID = "请输入正确的手机号";
     private static final String MSG_FROZEN = "账号已被限制，请联系客服";
     private static final String MSG_CANCELED = "账号已注销";
+    /** user_login_log.ua 列为 VARCHAR(255)；微信开发者工具等客户端的 User-Agent 常超长，入库前按字符截断。 */
+    private static final int UA_MAX_LENGTH = 255;
 
     private final SmsCodeService smsCodes;
     private final UserStore users;
@@ -34,11 +37,12 @@ public final class AppAuthService {
     private final WechatAuthPort wechat;
     private final MiniappPhonePort miniapp;
     private final PhoneHasher phones;
+    private final PhoneCipher phoneCipher;
     private final Clock clock;
 
     public AppAuthService(SmsCodeService smsCodes, UserStore users, LoginLogStore loginLogs, ConsentStore consents,
                           AppTokenService tokens, WechatAuthPort wechat, MiniappPhonePort miniapp,
-                          PhoneHasher phones, Clock clock) {
+                          PhoneHasher phones, PhoneCipher phoneCipher, Clock clock) {
         this.smsCodes = Objects.requireNonNull(smsCodes);
         this.users = Objects.requireNonNull(users);
         this.loginLogs = Objects.requireNonNull(loginLogs);
@@ -47,6 +51,7 @@ public final class AppAuthService {
         this.wechat = Objects.requireNonNull(wechat);
         this.miniapp = Objects.requireNonNull(miniapp);
         this.phones = Objects.requireNonNull(phones);
+        this.phoneCipher = Objects.requireNonNull(phoneCipher);
         this.clock = Objects.requireNonNull(clock);
     }
 
@@ -84,8 +89,8 @@ public final class AppAuthService {
         AppUser existing = users.findByWechatOpenId(identity.openId()).orElse(null);
         boolean isNew = existing == null;
         AppUser user = isNew
-                ? users.save(new AppUser(0, null, "微信用户" + suffix(identity.openId()), AppUser.STATUS_ACTIVE,
-                        identity.openId(), versionOrDefault(privacyVersion), clock.instant(), null))
+                ? users.save(new AppUser(0, null, null, "微信用户" + suffix(identity.openId()), null, null, null, null,
+                        AppUser.STATUS_ACTIVE, identity.openId(), versionOrDefault(privacyVersion), clock.instant(), null))
                 : existing;
         recordConsent(user.id(), privacyVersion, ip);
         return completeLogin(user, LOGIN_TYPE_WECHAT, isNew, ip, userAgent);
@@ -124,8 +129,8 @@ public final class AppAuthService {
     }
 
     private AppUser registerByPhone(String phone, String phoneHash, String privacyVersion, String ip) {
-        AppUser saved = users.save(new AppUser(0, phoneHash, "用户" + phone.substring(phone.length() - 4),
-                AppUser.STATUS_ACTIVE, null, versionOrDefault(privacyVersion), clock.instant(), null));
+        AppUser saved = users.save(new AppUser(0, phoneHash, phoneCipher.encrypt(phone), "用户" + phone.substring(phone.length() - 4),
+                null, null, null, null, AppUser.STATUS_ACTIVE, null, versionOrDefault(privacyVersion), clock.instant(), null));
         recordConsent(saved.id(), privacyVersion, ip);
         return saved;
     }
@@ -156,7 +161,15 @@ public final class AppAuthService {
 
     private void appendLog(long userId, String phoneHash, String loginType, String ip, String userAgent,
                            String result, String reason) {
-        loginLogs.append(new LoginLog(0, userId, phoneHash, loginType, ip, userAgent, result, reason, clock.instant()));
+        loginLogs.append(new LoginLog(0, userId, phoneHash, loginType, ip, truncateUa(userAgent), result, reason,
+                clock.instant()));
+    }
+
+    private static String truncateUa(String userAgent) {
+        if (userAgent == null || userAgent.length() <= UA_MAX_LENGTH) {
+            return userAgent;
+        }
+        return userAgent.substring(0, UA_MAX_LENGTH);
     }
 
     private static void requireAgreed(boolean agreed) {

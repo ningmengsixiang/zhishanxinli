@@ -1,0 +1,1 @@
+{"result":"pass","checks":{"fourEndsCaptured":true,"endQueryHonored":true,"sevenStatesRendered":true,"adminFullWidth":true,"mobileNoOverflow":true,"noPageErrors":true},"ends":["user:7","counselor:7","admin:7","miniprogram:7"]}

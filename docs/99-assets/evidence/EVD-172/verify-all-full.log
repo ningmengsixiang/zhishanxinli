@@ -1,0 +1,905 @@
+PASS
+{
+  "checks": 153,
+  "prd_h1": 12,
+  "prd_whiteboards": 8,
+  "prd_tables": 16,
+  "ai_h1": 17,
+  "ai_whiteboards": 3,
+  "pdd_page_ids": 17,
+  "bdd_features": 26,
+  "bdd_scenarios": 85,
+  "tdd_mermaid": 2,
+  "sdd_mermaid": 4,
+  "sdd_ddl": 5
+}
+PASS
+{
+ "markdown_total": 265,
+ "yaml_ok": 262,
+ "reqs": 61,
+ "nfrs": 34,
+ "us": 19,
+ "tcs": 134,
+ "scs": 100,
+ "features": 39,
+ "api_operations": 127,
+ "api_ids": 120,
+ "matrix_rows": 332,
+ "result": {
+  "通过": 332
+ },
+ "core": {
+  "是": 298,
+  "否": 34
+ },
+ "evidence_rows": 332,
+ "passed_rows": 332,
+ "api_rows_filled": 294,
+ "check_matrix_draft_exit": 0
+}
+
+通过：332 行，0 个警告
+
+通过：332 行，0 个警告
+ALL_DOC_CHECKS_PASS
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ruoyi                                                              [pom]
+[INFO] ruoyi-common                                                       [jar]
+[INFO] ruoyi-system                                                       [jar]
+[INFO] ruoyi-framework                                                    [jar]
+[INFO] ruoyi-quartz                                                       [jar]
+[INFO] ruoyi-generator                                                    [jar]
+[INFO] ruoyi-flowable                                                     [jar]
+[INFO] ruoyi-admin                                                        [jar]
+[INFO] 
+[INFO] --------------------------< com.ruoyi:ruoyi >---------------------------
+[INFO] Building ruoyi 3.9.2                                               [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------------< com.ruoyi:ruoyi-common >-----------------------
+[INFO] Building ruoyi-common 3.9.2                                        [2/8]
+[INFO]   from ruoyi-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ruoyi-common ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-common/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ruoyi-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ruoyi-common ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-common/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ruoyi-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ruoyi-common ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.ruoyi:ruoyi-system >-----------------------
+[INFO] Building ruoyi-system 3.9.2                                        [3/8]
+[INFO]   from ruoyi-system/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ruoyi-system ---
+[INFO] Copying 22 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ruoyi-system ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ruoyi-system ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-system/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ruoyi-system ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ruoyi-system ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------------< com.ruoyi:ruoyi-framework >----------------------
+[INFO] Building ruoyi-framework 3.9.2                                     [4/8]
+[INFO]   from ruoyi-framework/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ruoyi-framework ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-framework/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ruoyi-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ruoyi-framework ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-framework/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ruoyi-framework ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ruoyi-framework ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.ruoyi:ruoyi-quartz >-----------------------
+[INFO] Building ruoyi-quartz 3.9.2                                        [5/8]
+[INFO]   from ruoyi-quartz/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ruoyi-quartz ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ruoyi-quartz ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug parameters target 17] to target/classes
+[WARNING] 未与 -source 17 一起设置系统模块的位置
+  不设置系统模块的位置可能会导致类文件无法在 JDK 17 上运行
+    建议使用 --release 17 而不是 -source 17 -target 17，因为它会自动设置系统模块的位置
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ruoyi-quartz ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-quartz/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ruoyi-quartz ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ruoyi-quartz ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ---------------------< com.ruoyi:ruoyi-generator >----------------------
+[INFO] Building ruoyi-generator 3.9.2                                     [6/8]
+[INFO]   from ruoyi-generator/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ruoyi-generator ---
+[INFO] Copying 24 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ruoyi-generator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ruoyi-generator ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-generator/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ruoyi-generator ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ruoyi-generator ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------------< com.ruoyi:ruoyi-flowable >----------------------
+[INFO] Building ruoyi-flowable 3.9.2                                      [7/8]
+[INFO]   from ruoyi-flowable/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ruoyi-flowable ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ruoyi-flowable ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ruoyi-flowable ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-flowable/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ruoyi-flowable ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ruoyi-flowable ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.ruoyi:ruoyi-admin >------------------------
+[INFO] Building ruoyi-admin 3.9.2                                         [8/8]
+[INFO]   from ruoyi-admin/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ruoyi-admin ---
+[INFO] Copying 25 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ruoyi-admin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 351 source files with javac [debug parameters target 17] to target/classes
+[WARNING] 未与 -source 17 一起设置系统模块的位置
+  不设置系统模块的位置可能会导致类文件无法在 JDK 17 上运行
+    建议使用 --release 17 而不是 -source 17 -target 17，因为它会自动设置系统模块的位置
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ruoyi-admin ---
+[INFO] skip non existing resourceDirectory /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ruoyi-admin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 132 source files with javac [debug parameters target 17] to target/test-classes
+[WARNING] 未与 -source 17 一起设置系统模块的位置
+  不设置系统模块的位置可能会导致类文件无法在 JDK 17 上运行
+    建议使用 --release 17 而不是 -source 17 -target 17，因为它会自动设置系统模块的位置
+[INFO] /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/common/error/ErrorCodeContractTest.java: /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/common/error/ErrorCodeContractTest.java使用或覆盖了已过时的 API。
+[INFO] /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/common/error/ErrorCodeContractTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/m6/ListeningOrderServiceTest.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin/src/test/java/com/ruoyi/zhishan/m6/ListeningOrderServiceTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ruoyi-admin ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.zhishan.order.ConsultOrderConfirmTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.ruoyi.zhishan.order.ConsultOrderConfirmTest
+[INFO] Running com.ruoyi.zhishan.order.ConsultOrderServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ruoyi.zhishan.order.ConsultOrderServiceTest
+[INFO] Running com.ruoyi.zhishan.s3.S3HttpControllersTest
+00:03:55.056 [main] INFO  o.h.v.i.util.Version - [<clinit>,18] - HV000001: Hibernate Validator 9.1.5.Final
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.872 s -- in com.ruoyi.zhishan.s3.S3HttpControllersTest
+[INFO] Running com.ruoyi.zhishan.s3.AccountProfileServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.ruoyi.zhishan.s3.AccountProfileServiceTest
+[INFO] Running com.ruoyi.zhishan.s3.CounselorCertificationServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.ruoyi.zhishan.s3.CounselorCertificationServiceTest
+[INFO] Running com.ruoyi.zhishan.s3.CounselorWorkbenchServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.ruoyi.zhishan.s3.CounselorWorkbenchServiceTest
+[INFO] Running com.ruoyi.zhishan.s3.CounselorAlbumServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.ruoyi.zhishan.s3.CounselorAlbumServiceTest
+[INFO] Running com.ruoyi.zhishan.s3.CounselorProfileServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.ruoyi.zhishan.s3.CounselorProfileServiceTest
+[INFO] Running com.ruoyi.zhishan.s4.CounselorProductServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.ruoyi.zhishan.s4.CounselorProductServiceTest
+[INFO] Running com.ruoyi.zhishan.s4.S4HttpControllersTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in com.ruoyi.zhishan.s4.S4HttpControllersTest
+[INFO] Running com.ruoyi.zhishan.s4.PresaleChatServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.ruoyi.zhishan.s4.PresaleChatServiceTest
+[INFO] Running com.ruoyi.zhishan.s4.ScheduleServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.ruoyi.zhishan.s4.ScheduleServiceTest
+[INFO] Running com.ruoyi.zhishan.s4.CounselorCatalogServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.ruoyi.zhishan.s4.CounselorCatalogServiceTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrGovernanceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.ruoyi.zhishan.nfr.NfrGovernanceTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrPerfSmoke2Test
+NFR217 p95 list=0.0057ms detail=0.0010ms create=0.0009ms
+NFR219 p95 send=0.0002ms list50=0.0003ms
+NFR218 p95 list=0.0002ms dashboard=0.0001ms exportAsync=0.0012ms
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.ruoyi.zhishan.nfr.NfrPerfSmoke2Test
+[INFO] Running com.ruoyi.zhishan.nfr.SecurityConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.nfr.SecurityConfigTest
+[INFO] Running com.ruoyi.zhishan.nfr.ObservabilityGuardTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.nfr.ObservabilityGuardTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrBehaviorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.ruoyi.zhishan.nfr.NfrBehaviorTest
+[INFO] Running com.ruoyi.zhishan.nfr.NfrPerfSmokeTest
+NFR220 p95 counselor list(1000)=0.0607ms order detail=0.0001ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.ruoyi.zhishan.nfr.NfrPerfSmokeTest
+[INFO] Running com.ruoyi.zhishan.nfr.SloCapacityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.nfr.SloCapacityTest
+[INFO] Running com.ruoyi.zhishan.nfr.CoverageClosureTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.ruoyi.zhishan.nfr.CoverageClosureTest
+[INFO] Running com.ruoyi.zhishan.m8.NotifyHttpControllersTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in com.ruoyi.zhishan.m8.NotifyHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m8.NotificationServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.176 s -- in com.ruoyi.zhishan.m8.NotificationServiceTest
+[INFO] Running com.ruoyi.zhishan.m6.ListeningHttpControllersTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in com.ruoyi.zhishan.m6.ListeningHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m6.ListeningCatalogServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.ruoyi.zhishan.m6.ListeningCatalogServiceTest
+[INFO] Running com.ruoyi.zhishan.m6.ListeningOrderServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.138 s -- in com.ruoyi.zhishan.m6.ListeningOrderServiceTest
+[INFO] Running com.ruoyi.zhishan.m7.WalletReviewServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in com.ruoyi.zhishan.m7.WalletReviewServiceTest
+[INFO] Running com.ruoyi.zhishan.m7.WalletSettlementServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.ruoyi.zhishan.m7.WalletSettlementServiceTest
+[INFO] Running com.ruoyi.zhishan.m7.WalletWithdrawalServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.ruoyi.zhishan.m7.WalletWithdrawalServiceTest
+[INFO] Running com.ruoyi.zhishan.m7.WalletHttpControllersTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.ruoyi.zhishan.m7.WalletHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.archive.ArchivePolicyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.archive.ArchivePolicyTest
+[INFO] Running com.ruoyi.zhishan.m9.AssessmentHttpControllersTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s -- in com.ruoyi.zhishan.m9.AssessmentHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m9.OnlineAssessmentServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.ruoyi.zhishan.m9.OnlineAssessmentServiceTest
+[INFO] Running com.ruoyi.zhishan.auth.ZhishanAuthControllerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.ruoyi.zhishan.auth.ZhishanAuthControllerTest
+[INFO] Running com.ruoyi.zhishan.auth.AppAuthServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.ruoyi.zhishan.auth.AppAuthServiceTest
+[INFO] Running com.ruoyi.zhishan.auth.AuthFlowServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.ruoyi.zhishan.auth.AuthFlowServiceTest
+[INFO] Running com.ruoyi.zhishan.auth.SmsCodeGuardTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.ruoyi.zhishan.auth.SmsCodeGuardTest
+[INFO] Running com.ruoyi.zhishan.counselor.CounselorDirectoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.ruoyi.zhishan.counselor.CounselorDirectoryTest
+[INFO] Running com.ruoyi.zhishan.admin.AdminOps2Test
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.ruoyi.zhishan.admin.AdminOps2Test
+[INFO] Running com.ruoyi.zhishan.admin.AdminOperationsServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.ruoyi.zhishan.admin.AdminOperationsServiceTest
+[INFO] Running com.ruoyi.zhishan.listen.ListenDispatchServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.listen.ListenDispatchServiceTest
+[INFO] Running com.ruoyi.zhishan.assessment.AssessmentServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.ruoyi.zhishan.assessment.AssessmentServiceTest
+[INFO] Running com.ruoyi.zhishan.product.ScheduleProductWalletTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.product.ScheduleProductWalletTest
+[INFO] Running com.ruoyi.zhishan.visit.VisitorServiceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/wanzichanpinjingli/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.15/byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.559 s -- in com.ruoyi.zhishan.visit.VisitorServiceTest
+[INFO] Running com.ruoyi.zhishan.safety.ContentSafetyServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in com.ruoyi.zhishan.safety.ContentSafetyServiceTest
+[INFO] Running com.ruoyi.zhishan.safety.SafetyAndCertTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.ruoyi.zhishan.safety.SafetyAndCertTest
+[INFO] Running com.ruoyi.zhishan.common.pii.PhoneCipherTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.ruoyi.zhishan.common.pii.PhoneCipherTest
+[INFO] Running com.ruoyi.zhishan.common.schedule.KeyedLockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.common.schedule.KeyedLockTest
+[INFO] Running com.ruoyi.zhishan.common.schedule.DeterministicSchedulerTest
+12月 29, 2026 12:03:57 上午 com.ruoyi.zhishan.common.schedule.DeterministicScheduler runDue
+警告: scheduled job failed: bad
+java.lang.IllegalStateException: boom
+	at com.ruoyi.zhishan.common.schedule.DeterministicSchedulerTest.lambda$failingJobIsIsolatedAndRecovers$0(DeterministicSchedulerTest.java:85)
+	at com.ruoyi.zhishan.common.schedule.DeterministicScheduler.runDue(DeterministicScheduler.java:53)
+	at com.ruoyi.zhishan.common.schedule.DeterministicSchedulerTest.failingJobIsIsolatedAndRecovers(DeterministicSchedulerTest.java:88)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.ruoyi.zhishan.common.schedule.DeterministicSchedulerTest
+[INFO] Running com.ruoyi.zhishan.common.auth.TokenRevocationStoreTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.155 s -- in com.ruoyi.zhishan.common.auth.TokenRevocationStoreTest
+[INFO] Running com.ruoyi.zhishan.common.auth.RuoyiJwtFilterIsolationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.ruoyi.zhishan.common.auth.RuoyiJwtFilterIsolationTest
+[INFO] Running com.ruoyi.zhishan.common.auth.AuthContextAndGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.ruoyi.zhishan.common.auth.AuthContextAndGuardTest
+[INFO] Running com.ruoyi.zhishan.common.statemachine.StateMachineRegistryTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.ruoyi.zhishan.common.statemachine.StateMachineRegistryTest
+[INFO] Running com.ruoyi.zhishan.common.statemachine.StateMachineServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.ruoyi.zhishan.common.statemachine.StateMachineServiceTest
+[INFO] Running com.ruoyi.zhishan.common.enums.EnumDictionaryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.ruoyi.zhishan.common.enums.EnumDictionaryTest
+[INFO] Running com.ruoyi.zhishan.common.money.MoneyCalcTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.ruoyi.zhishan.common.money.MoneyCalcTest
+[INFO] Running com.ruoyi.zhishan.common.money.DurationCalcTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.common.money.DurationCalcTest
+[INFO] Running com.ruoyi.zhishan.common.ApiFoundationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.ruoyi.zhishan.common.ApiFoundationTest
+[INFO] Running com.ruoyi.zhishan.common.error.ErrorCodeContractTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in com.ruoyi.zhishan.common.error.ErrorCodeContractTest
+[INFO] Running com.ruoyi.zhishan.supplement.DesignTokenConsistencyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.ruoyi.zhishan.supplement.DesignTokenConsistencyTest
+[INFO] Running com.ruoyi.zhishan.supplement.SupplementalViewsTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ruoyi.zhishan.supplement.SupplementalViewsTest
+[INFO] Running com.ruoyi.zhishan.m5.OrderEvaluationServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.197 s -- in com.ruoyi.zhishan.m5.OrderEvaluationServiceTest
+[INFO] Running com.ruoyi.zhishan.m5.EvaluationHttpControllersTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.096 s -- in com.ruoyi.zhishan.m5.EvaluationHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m2.M2HttpControllersTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in com.ruoyi.zhishan.m2.M2HttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m2.OrderServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in com.ruoyi.zhishan.m2.OrderServiceTest
+[INFO] Running com.ruoyi.zhishan.m2.OrderQueryServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.ruoyi.zhishan.m2.OrderQueryServiceTest
+[INFO] Running com.ruoyi.zhishan.m2.PaymentServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in com.ruoyi.zhishan.m2.PaymentServiceTest
+[INFO] Running com.ruoyi.zhishan.m3.ImHttpControllersTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.ruoyi.zhishan.m3.ImHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m3.ImMessageServiceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.205 s -- in com.ruoyi.zhishan.m3.ImMessageServiceTest
+[INFO] Running com.ruoyi.zhishan.m3.ImSessionServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in com.ruoyi.zhishan.m3.ImSessionServiceTest
+[INFO] Running com.ruoyi.zhishan.m4.EndServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.122 s -- in com.ruoyi.zhishan.m4.EndServiceTest
+[INFO] Running com.ruoyi.zhishan.m4.ServiceTimerServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in com.ruoyi.zhishan.m4.ServiceTimerServiceTest
+[INFO] Running com.ruoyi.zhishan.m4.ExtraTimeServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in com.ruoyi.zhishan.m4.ExtraTimeServiceTest
+[INFO] Running com.ruoyi.zhishan.m4.ServingHttpControllersTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in com.ruoyi.zhishan.m4.ServingHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m4.CallServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.165 s -- in com.ruoyi.zhishan.m4.CallServiceTest
+[INFO] Running com.ruoyi.zhishan.evaluation.CancelAndEvaluationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.evaluation.CancelAndEvaluationTest
+[INFO] Running com.ruoyi.zhishan.im.NfrWeakNetworkTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.im.NfrWeakNetworkTest
+[INFO] Running com.ruoyi.zhishan.im.MessageAndCallTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.ruoyi.zhishan.im.MessageAndCallTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminDashboardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.001 s -- in com.ruoyi.zhishan.m11.AdminDashboardTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminReviewTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.310 s -- in com.ruoyi.zhishan.m11.AdminReviewTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminDashboardMetricsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.182 s -- in com.ruoyi.zhishan.m11.AdminDashboardMetricsTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminCatalogTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.ruoyi.zhishan.m11.AdminCatalogTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminAccountTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.ruoyi.zhishan.m11.AdminAccountTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminOrderTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.294 s -- in com.ruoyi.zhishan.m11.AdminOrderTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminFoundationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.268 s -- in com.ruoyi.zhishan.m11.AdminFoundationTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminTicketTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in com.ruoyi.zhishan.m11.AdminTicketTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminFinanceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.179 s -- in com.ruoyi.zhishan.m11.AdminFinanceTest
+[INFO] Running com.ruoyi.zhishan.m11.AdminConfigTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.ruoyi.zhishan.m11.AdminConfigTest
+[INFO] Running com.ruoyi.zhishan.m10.ContentHttpControllersTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in com.ruoyi.zhishan.m10.ContentHttpControllersTest
+[INFO] Running com.ruoyi.zhishan.m10.ContentServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in com.ruoyi.zhishan.m10.ContentServiceTest
+[INFO] Running com.ruoyi.zhishan.session.SessionTimerServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.zhishan.session.SessionTimerServiceTest
+[INFO] Running com.ruoyi.m0.M0BaselineTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.ruoyi.m0.M0BaselineTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 543, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ruoyi 3.9.2:
+[INFO] 
+[INFO] ruoyi .............................................. SUCCESS [  0.000 s]
+[INFO] ruoyi-common ....................................... SUCCESS [  0.595 s]
+[INFO] ruoyi-system ....................................... SUCCESS [  0.052 s]
+[INFO] ruoyi-framework .................................... SUCCESS [  0.091 s]
+[INFO] ruoyi-quartz ....................................... SUCCESS [  0.707 s]
+[INFO] ruoyi-generator .................................... SUCCESS [  0.052 s]
+[INFO] ruoyi-flowable ..................................... SUCCESS [  0.155 s]
+[INFO] ruoyi-admin ........................................ SUCCESS [ 12.751 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.561 s
+[INFO] Finished at: 2026-12-29T00:04:02+08:00
+[INFO] ------------------------------------------------------------------------
+L1_UNIT_PASS
+API_CONTRACT_CHECK scope=API-001+ErrorCode+MATRIX+waivers
+api_operations=127 api_ids=120 error_codes=30 error_codes_used=30 code_literals=8
+per_operation_error_codes min=4 max=16 avg=9.9
+matrix_rows=332 api_rows_filled=294 api_rows_waived=38 waiver_categories={"NFR_NO_API": 34, "NO_API_IN_CONTRACT": 1, "UI_DESIGN_SYSTEM": 3}
+API_CONTRACT_PASS
+L2_CONTRACT_PASS
+MySQL: UP 127.0.0.1:3307
+Redis: UP 127.0.0.1:6380
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+00:04:16.595 [background-preinit] INFO  o.h.v.i.util.Version - [<clinit>,18] - HV000001: Hibernate Validator 9.1.5.Final
+00:04:16.615 [main] INFO  c.r.z.s.S3PersistenceIT - [logStarting,42] - Starting S3PersistenceIT using Java 25.0.2 with PID 966 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+00:04:16.615 [main] INFO  c.r.z.s.S3PersistenceIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+00:04:17.933 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-1"]
+00:04:17.934 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+00:04:17.934 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+00:04:18.040 [main] WARN  i.n.r.d.DnsServerAddressStreamProviders - [<clinit>,70] - Can not find io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider in the classpath, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'
+00:04:18.592 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-1} inited
+00:04:19.089 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+00:04:19.144 [main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - [info,41] - Schema history table `zhishanxinli`.`flyway_schema_history` does not exist yet
+00:04:19.146 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 18 migrations (execution time 00:00.019s)
+00:04:19.167 [main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - [info,41] - Creating Schema History table `zhishanxinli`.`flyway_schema_history` with baseline ...
+00:04:19.212 [main] INFO  o.f.c.i.c.DbBaseline - [info,41] - Successfully baselined schema with version: 0
+00:04:19.226 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 0
+00:04:19.237 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "1 - zhishan m1 base"
+00:04:19.438 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "2 - zhishan s3 account counselor"
+00:04:19.484 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.506 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.523 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "3 - zhishan s4 catalog schedule"
+00:04:19.543 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.553 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.570 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "4 - zhishan m2 order payment refund"
+00:04:19.598 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.618 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "5 - zhishan im session message"
+00:04:19.639 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "6 - zhishan service runtime"
+00:04:19.647 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.669 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "7 - zhishan evaluation"
+00:04:19.673 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.688 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "8 - zhishan listening"
+00:04:19.701 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.718 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "9 - zhishan wallet"
+00:04:19.733 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.743 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "10 - zhishan notification outbox"
+00:04:19.761 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "11 - zhishan assessment"
+00:04:19.786 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "12 - zhishan content"
+00:04:19.813 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "13 - zhishan admin"
+00:04:19.831 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.844 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "14 - zhishan admin orders"
+00:04:19.868 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "15 - zhishan admin tickets access"
+00:04:19.899 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "16 - zhishan admin finance export"
+00:04:19.913 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.924 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "17 - zhishan admin config"
+00:04:19.930 [main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - [warn,46] - DB: Integer display width is deprecated and will be removed in a future release. (SQL State: HY000 - Error Code: 1681)
+00:04:19.966 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Migrating schema `zhishanxinli` to version "18 - zhishan content safety"
+00:04:19.981 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Successfully applied 18 migrations to schema `zhishanxinli`, now at version v18 (execution time 00:00.437s)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.alibaba.fastjson2.util.JDKUtils (file:/Users/wanzichanpinjingli/.m2/repository/com/alibaba/fastjson2/fastjson2/2.0.66/fastjson2-2.0.66.jar)
+WARNING: Please consider reporting this to the maintainers of class com.alibaba.fastjson2.util.JDKUtils
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+00:04:20.400 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:20.559 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:20.584 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+00:04:20.585 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+00:04:20.586 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+00:04:20.697 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+00:04:20.698 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:20.698 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:20.698 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:20.700 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:21.160 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:21.169 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+00:04:21.169 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:21.175 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+00:04:21.200 [main] INFO  o.f.c.e.i.d.CommonDbSchemaManager - [executeSchemaResource,242] - performing create on common with resource org/flowable/common/db/create/flowable.mysql.create.common.sql
+00:04:21.200 [main] INFO  o.f.c.e.i.d.CommonDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+00:04:21.614 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,242] - performing create on engine with resource org/flowable/db/create/flowable.mysql.create.engine.sql
+00:04:21.614 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+00:04:22.101 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,242] - performing create on history with resource org/flowable/db/create/flowable.mysql.create.history.sql
+00:04:22.101 [main] INFO  o.f.e.i.d.ProcessDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+00:04:22.253 [main] INFO  o.f.i.e.i.d.IdmDbSchemaManager - [executeSchemaResource,242] - performing create on identity with resource org/flowable/idm/db/create/flowable.mysql.create.identity.sql
+00:04:22.254 [main] INFO  o.f.i.e.i.d.IdmDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+00:04:22.302 [main] INFO  o.f.e.i.d.EventDbSchemaManager - [executeSchemaResource,242] - performing create on eventregistry with resource org/flowable/eventregistry/db/create/flowable.mysql.create.eventregistry.sql
+00:04:22.303 [main] INFO  o.f.e.i.d.EventDbSchemaManager - [executeSchemaResource,259] - Found MySQL: majorVersion=8 minorVersion=0
+00:04:22.329 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+00:04:22.337 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+00:04:22.778 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+00:04:23.094 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+00:04:23.095 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+00:04:23.095 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+00:04:23.095 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+00:04:23.096 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@3220ea38
+00:04:23.592 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+00:04:23.597 [Thread-5] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+00:04:23.597 [Thread-3] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+00:04:23.597 [Thread-4] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+00:04:23.597 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-1"]
+00:04:23.613 [main] INFO  c.r.z.s.S3PersistenceIT - [logStarted,48] - Started S3PersistenceIT in 7.159 seconds (process running for 8.03)
+00:04:23.614 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/wanzichanpinjingli/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.15/byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+00:04:24.048 [http-nio-auto-1-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+00:04:24.504 [main] INFO  c.r.z.s.S4PersistenceIT - [logStarting,42] - Starting S4PersistenceIT using Java 25.0.2 with PID 966 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+00:04:24.504 [main] INFO  c.r.z.s.S4PersistenceIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+00:04:24.778 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-2"]
+00:04:24.779 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+00:04:24.779 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+00:04:24.918 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-2} inited
+00:04:25.018 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+00:04:25.041 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 19 migrations (execution time 00:00.011s)
+00:04:25.048 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 18
+00:04:25.049 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Schema `zhishanxinli` is up to date. No migration necessary.
+00:04:25.101 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:25.169 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:25.181 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+00:04:25.181 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+00:04:25.181 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+00:04:25.239 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+00:04:25.240 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:25.240 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:25.240 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:25.241 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:25.398 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:25.399 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+00:04:25.399 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:25.399 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+00:04:25.425 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+00:04:25.427 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+00:04:25.600 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+00:04:25.720 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+00:04:25.721 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+00:04:25.721 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+00:04:25.721 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+00:04:25.721 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@3027ba9b
+00:04:25.918 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+00:04:25.920 [Thread-7] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+00:04:25.920 [Thread-8] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+00:04:25.920 [Thread-9] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+00:04:25.921 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-2"]
+00:04:25.927 [main] INFO  c.r.z.s.S4PersistenceIT - [logStarted,48] - Started S4PersistenceIT in 1.436 seconds (process running for 10.345)
+00:04:25.928 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+00:04:25.933 [http-nio-auto-2-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+00:04:26.542 [main] INFO  c.r.z.n.SecurityPerfIT - [logStarting,42] - Starting SecurityPerfIT using Java 25.0.2 with PID 966 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+00:04:26.542 [main] INFO  c.r.z.n.SecurityPerfIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+00:04:26.771 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-3"]
+00:04:26.771 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+00:04:26.772 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+00:04:26.884 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-3} inited
+00:04:26.980 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+00:04:27.007 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 19 migrations (execution time 00:00.015s)
+00:04:27.013 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 18
+00:04:27.014 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Schema `zhishanxinli` is up to date. No migration necessary.
+00:04:27.057 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:27.118 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:27.129 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+00:04:27.129 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+00:04:27.129 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+00:04:27.186 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+00:04:27.186 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:27.186 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:27.186 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:27.187 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:27.308 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:27.309 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+00:04:27.309 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:27.309 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+00:04:27.325 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+00:04:27.327 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+00:04:27.474 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+00:04:27.576 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+00:04:27.577 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+00:04:27.577 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+00:04:27.577 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+00:04:27.577 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@4baa45cf
+00:04:27.752 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+00:04:27.754 [Thread-11] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+00:04:27.754 [Thread-12] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+00:04:27.754 [Thread-13] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+00:04:27.754 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-3"]
+00:04:27.760 [main] INFO  c.r.z.n.SecurityPerfIT - [logStarted,48] - Started SecurityPerfIT in 1.229 seconds (process running for 12.177)
+00:04:27.760 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+00:04:27.766 [http-nio-auto-3-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+SELFCHECK_PERF orderDetailP95=5.22ms messageList50P95=4.89ms messageSendP95=5.30ms concurrentOrder ok=1 conflict=99; concurrentMsg=10 uniqueSeq=10; logEvents=1
+Application Version: 3.9.2
+Spring Boot Version: 4.1.2
+////////////////////////////////////////////////////////////////////
+//                          _ooOoo_                               //
+//                         o8888888o                              //
+//                         88" . "88                              //
+//                         (| ^_^ |)                              //
+//                         O\  =  /O                              //
+//                      ____/`---'\____                           //
+//                    .'  \\|     |//  `.                         //
+//                   /  \\|||  :  |||//  \                        //
+//                  /  _||||| -:- |||||-  \                       //
+//                  |   | \\\  -  /// |   |                       //
+//                  | \_|  ''\---/''  |   |                       //
+//                  \  .-\__  `-`  ___/-. /                       //
+//                ___`. .'  /--.--\  `. . ___                     //
+//              ."" '<  `.___\_<|>_/___.'  >'"".                  //
+//            | | :  `- \`.;`\ _ /`;.`/ - ` : | |                 //
+//            \  \ `-.   \_ __\ /__ _/   .-` /  /                 //
+//      ========`-.____`-.___\_____/___.-`____.-'========         //
+//                           `=---='                              //
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+//             佛祖保佑       永不宕机      永无BUG               //
+////////////////////////////////////////////////////////////////////
+00:04:29.181 [main] INFO  c.r.z.a.AuthPersistenceIT - [logStarting,42] - Starting AuthPersistenceIT using Java 25.0.2 with PID 966 (started by wanzichanpinjingli in /Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/backend/ruoyi-admin)
+00:04:29.182 [main] INFO  c.r.z.a.AuthPersistenceIT - [logStartupProfileInfo,646] - The following 1 profile is active: "druid"
+00:04:29.399 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Initializing ProtocolHandler ["http-nio-auto-4"]
+00:04:29.399 [main] INFO  o.a.c.c.StandardService - [log,168] - Starting service [Tomcat]
+00:04:29.399 [main] INFO  o.a.c.c.StandardEngine - [log,168] - Starting Servlet engine: [Apache Tomcat/11.0.27]
+00:04:29.506 [main] INFO  c.a.d.p.DruidDataSource - [init,865] - {dataSource-4} inited
+00:04:29.636 [main] INFO  o.f.c.FlywayExecutor - [info,41] - Database: jdbc:mysql://127.0.0.1:3307/zhishanxinli?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai (MySQL 8.0)
+00:04:29.657 [main] INFO  o.f.c.i.c.DbValidate - [info,41] - Successfully validated 19 migrations (execution time 00:00.011s)
+00:04:29.662 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Current version of schema `zhishanxinli`: 18
+00:04:29.663 [main] INFO  o.f.c.i.c.DbMigrate - [info,41] - Schema `zhishanxinli` is up to date. No migration necessary.
+00:04:29.708 [main] INFO  o.f.s.b.e.EventRegistryAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:29.768 [main] INFO  o.f.s.b.ProcessEngineAutoConfiguration - [discoverDeploymentResources,106] - No deployment resources were found for autodeployment
+00:04:29.778 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,132] - Creating thread pool queue of size 100
+00:04:29.779 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,138] - Creating thread factory with naming pattern flowable-async-task-invoker-%d
+00:04:29.779 [main] INFO  o.f.c.e.i.a.DefaultAsyncTaskExecutor - [initializeExecutor,146] - Creating executor service with corePoolSize 8, maxPoolSize 8 and keepAliveTime 5000
+00:04:29.836 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1075] - Found 2 Engine Configurators in total:
+00:04:29.836 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:29.837 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [initConfigurators,1077] - class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:29.837 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:29.838 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsBeforeInit,1103] - Executing beforeInit() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:29.953 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.eventregistry.spring.configurator.SpringEventRegistryConfigurator (priority:100000)
+00:04:29.954 [main] INFO  o.f.e.i.EventRegistryEngineImpl - [<init>,53] - EventRegistryEngine default created
+00:04:29.954 [main] INFO  o.f.s.SpringProcessEngineConfiguration - [configuratorsAfterInit,1110] - Executing configure() of class org.flowable.idm.engine.configurator.IdmEngineConfigurator (priority:150000)
+00:04:29.954 [main] INFO  o.f.i.e.i.IdmEngineImpl - [<init>,52] - IdmEngine default created
+00:04:29.980 [main] INFO  o.f.e.i.ProcessEngineImpl - [<init>,89] - ProcessEngine default created
+00:04:29.983 [main] INFO  o.f.e.i.c.ValidateV5EntitiesCmd - [execute,43] - Total of v5 deployments found: 0
+00:04:30.118 [main] WARN  c.r.z.a.ZhishanAuthConfiguration - [phoneCipher,94] - zhishan.pii.enc-key / PII_ENC_KEY 未配置，使用本地开发默认密钥（生产必须配置 32 字节 Base64 密钥）
+00:04:30.215 [main] INFO  o.q.c.SchedulerSignalerImpl - [<init>,62] - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+00:04:30.215 [main] INFO  o.q.c.QuartzScheduler - [<init>,224] - Quartz Scheduler v2.5.2 created.
+00:04:30.215 [main] INFO  o.q.s.RAMJobStore - [initialize,152] - RAMJobStore initialized.
+00:04:30.215 [main] INFO  o.q.c.QuartzScheduler - [initialize,289] - Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+00:04:30.215 [main] INFO  o.q.c.QuartzScheduler - [setJobFactory,2250] - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@6b0b6001
+00:04:30.415 [main] INFO  o.f.j.s.i.a.AbstractAsyncExecutor - [start,102] - Starting up the async job executor [org.flowable.spring.job.service.SpringAsyncExecutor] for engine bpmn
+00:04:30.416 [Thread-15] INFO  o.f.j.s.i.a.AcquireAsyncJobsDueRunnable - [run,106] - starting to acquire async jobs due for engine bpmn
+00:04:30.416 [Thread-17] INFO  o.f.j.s.i.a.ResetExpiredJobsRunnable - [run,63] - starting to reset expired jobs for engine bpmn
+00:04:30.416 [Thread-16] INFO  o.f.j.s.i.a.AcquireTimerJobsRunnable - [run,109] - starting to acquire async jobs due for engine bpmn
+00:04:30.417 [main] INFO  o.a.c.h.Http11NioProtocol - [log,168] - Starting ProtocolHandler ["http-nio-auto-4"]
+00:04:30.423 [main] INFO  c.r.z.a.AuthPersistenceIT - [logStarted,48] - Started AuthPersistenceIT in 1.252 seconds (process running for 14.841)
+00:04:30.424 [main] WARN  o.s.c.e.SpringDocAppInitializer - [init,83] - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+00:04:30.427 [http-nio-auto-4-exec-1] INFO  o.a.c.c.C.[.[.[/] - [log,168] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+00:04:33.774 [SpringApplicationShutdownHook] INFO  o.q.c.QuartzScheduler - [shutdown,656] - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+00:04:33.774 [SpringApplicationShutdownHook] INFO  o.q.c.QuartzScheduler - [standby,576] - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+00:04:33.774 [SpringApplicationShutdownHook] INFO  o.q.c.QuartzScheduler - [shutdown,728] - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+00:04:33.775 [SpringApplicationShutdownHook] INFO  sys-user - [shutdownAsyncManager,31] - ====关闭后台任务任务线程池====
+[ERROR] Surefire is going to kill self fork JVM. The exit has elapsed 30 seconds after System.exit(0).
+L3_INTEGRATION_PASS
+== L4 不变量巡检 · DB=127.0.0.1:3307/zhishanxinli · 20 项 ==
+INV-01 PASS 一个订单最多一个订单会话；售前私聊不绑定订单；conversation.order_id 唯一
+INV-02 PASS 服务时段开始前订单会话只读展示预约信息，不可发消息/发起通话
+INV-03 PASS 订单取消/退款或会话结束后会话立即只读
+INV-04 PASS 服务时长用尽且未加时在宽限期结束会话并置只读（终态会话必须有结束时间且只读）
+INV-05 PASS 加时未经对方同意不得延长服务时长；拒绝/超时按原时长结束
+INV-06 PASS 同一订单同一时刻最多一通活跃通话（RINGING/ACCEPTED）；同一用户同一时刻只参与一通通话
+INV-07 PASS 只有订单进入已完成才允许生成结算收入流水；服务中/待评价不得入账
+INV-08 PASS 待付款订单超时未支付自动关闭并释放预约时段；释放后时段可再次预约
+INV-09 PASS 语音/视频通话只能在会话状态为服务中时发起；未到服务时间/已结束/只读时拒绝
+INV-10 PASS 用户只能访问自己订单/会话/报告；咨询师只能访问有服务关系对象（归属一致性）
+INV-11 PASS 钱包余额与流水一致，任一余额与冻结金额不得为负；金额用整数分
+INV-12 PASS 订单/会话/通话/加时/预约只沿状态机合法状态存在；非法迁移不落库
+INV-13 PASS 管理端写操作经 RBAC/数据范围并写审计；admin_audit_log 只追加且关键字段完整
+INV-14 PASS 审核/工单/退款/提现/调阅/配置只能沿状态机迁移；双人复核角色不得同人
+INV-15 PASS 退款金额大于 0 且累计退款不超过实付；达到双人复核阈值必须不同管理员复核
+INV-16 PASS 退款完成后订单终态为 REFUNDED（取消退款路径为 CANCELED+refund_status=REFUNDED）、会话只读、预约/时段释放、不产生新结算
+INV-17 PASS 会话调阅未经审批不可读取；批准后只读、带操作人水印、最长 24 小时有效，每次查看写访问日志
+INV-18 PASS 提现审核通过后才扣减冻结并置 PAID；驳回/失败必须释放冻结；余额与流水一致且不为负
+INV-19 PASS 系统配置发布只新增版本不修改历史；回滚生成新版本；当前版本与线上值一致
+INV-20 PASS 管理端不得直接改订单状态/余额/消息/评价原文；审计动作必须属于固定枚举（无直接改表动作）
+L4_INVARIANTS_PASS: 20/20 项 0 违例
+VERIFY_ALL_PASS

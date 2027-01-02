@@ -1,0 +1,6 @@
+### backend static logo
+http=200 size=49057
+### admin vite logo svg
+http=200 size=10111
+### admin vite home logo
+http=200 size=49057

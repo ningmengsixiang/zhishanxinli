@@ -1,0 +1,304 @@
+{
+  "accessRequestId": "5",
+  "accessRequestNo": "AR20261229000005",
+  "auditSummary": {
+    "ACCESS_APPLY": 3,
+    "ACCESS_REVIEW": 3,
+    "ACCESS_VIEW": 3,
+    "CONFIG_PUBLISH": 3,
+    "CONFIG_ROLLBACK": 3,
+    "CONTENT_STATUS": 42,
+    "COUNSELOR_RESTRICT": 36,
+    "EXPORT": 3,
+    "LOGIN": 77,
+    "LOGOUT": 20,
+    "REFUND_APPLY": 12,
+    "REFUND_REVIEW": 11,
+    "REVIEW_APPROVE": 16,
+    "ROLE_UPDATE": 110,
+    "TICKET_ACTION": 12,
+    "USER_FREEZE": 21,
+    "USER_UNFREEZE": 20
+  },
+  "checks": [
+    {
+      "detail": "账号或密码错误",
+      "name": "登录失败错误提示",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "管理员登录成功进入工作台",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "数据看板渲染指标与看板",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "数据看板无后端错误提示",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "新建管理员弹窗自动加载角色选项",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "角色创建与权限编辑成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "新建管理员成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "禁用管理员成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "启用管理员成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "用户列表加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "用户详情弹窗加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "用户冻结成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "用户解冻成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "咨询师详情加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "咨询师详情 tabs 可切换",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "咨询师限制接单成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "咨询师解除限制成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "认证审核队列加载无错误",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "商品审核详情加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "商品审核通过成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "商品强制下架二次确认面板可展开",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "运营位列表加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "运营位编辑弹窗加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "百科内容列表加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "内容下架成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "内容重新发布成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "测评管理列表加载",
+      "ok": true
+    },
+    {
+      "detail": "订单 38 部分退款 50.00 元（触发双人复核）",
+      "name": "存在可退款订单夹具",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "订单详情弹窗加载",
+      "ok": true
+    },
+    {
+      "detail": "复核按钮 1",
+      "name": "退款申请列表出现待复核",
+      "ok": true
+    },
+    {
+      "detail": "PENDING_REVIEW",
+      "name": "同人复核被拦截且退款仍待复核",
+      "ok": true
+    },
+    {
+      "detail": "REFUNDED",
+      "name": "退款复核通过并已退回",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "派单监管列表加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "验收工单列表加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "工单详情加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "工单接单、回复并办结",
+      "ok": true
+    },
+    {
+      "detail": "已提交：AR20261229000005（ID 5），待审批",
+      "name": "会话调阅申请已提交",
+      "ok": true
+    },
+    {
+      "detail": "AR20261229000005 消息块 60",
+      "name": "只读调阅会话加载含水印消息",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "工单关闭成功",
+      "ok": true
+    },
+    {
+      "detail": "CLOSED",
+      "name": "工单状态落库 CLOSED",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "提现审核列表加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "提现详情弹窗加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "财务对账查询渲染",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "受控导出生成并显示任务信息",
+      "ok": true
+    },
+    {
+      "detail": "bytes=725",
+      "name": "受控导出 CSV 下载成功",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "营销占位页加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "系统配置列表加载并定位涉敏配置",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "涉敏配置提交进入待复核且线上值未变",
+      "ok": true
+    },
+    {
+      "detail": "25",
+      "name": "复核通过后配置生效为 25",
+      "ok": true
+    },
+    {
+      "detail": "24",
+      "name": "配置回滚恢复为 24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "审计日志列表加载",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "审计日志按 CONFIG_ROLLBACK 筛选命中",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "审计详情展示变更明细",
+      "ok": true
+    },
+    {
+      "detail": "{\"ACCESS_APPLY\":3,\"ACCESS_REVIEW\":3,\"ACCESS_VIEW\":3,\"CONFIG_PUBLISH\":3,\"CONFIG_ROLLBACK\":3,\"CONTENT_STATUS\":42,\"COUNSELOR_RESTRICT\":36,\"EXPORT\":3,\"LOGIN\":77,\"LOGOUT\":20,\"REFUND_APPLY\":12,\"REFUND_REVIEW\":11,\"REVIEW_APPROVE\":16,\"ROLE_UPDATE\":110,\"TICKET_ACTION\":12,\"USER_FREEZE\":21,\"USER_UNFREEZE\":20}",
+      "name": "关键审计动作全部落库",
+      "ok": true
+    }
+  ],
+  "csvPath": "/Users/wanzichanpinjingli/Desktop/zhishanxinli_v2.0/docs/99-assets/evidence/EVD-179/TK062-export.csv",
+  "finishedAt": "2026-12-29T01:14:00.419Z",
+  "pageErrors": [],
+  "refundOrderId": "38",
+  "serverErrors": [
+    "403 http://127.0.0.1:5778/api/admin/auth/login",
+    "403 http://127.0.0.1:5778/api/admin/refunds/990062/review"
+  ],
+  "unexpectedServerErrors": []
+}

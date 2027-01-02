@@ -1,0 +1,23 @@
+<view class="cert-page">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadCerts"></zs-state-view>
+
+  <block wx:else>
+    <view class="cert-list">
+      <view wx:for="{{items}}" wx:key="type" class="cert-row" data-type="{{item.type}}" bindtap="openCert" hover-class="cert-row--hover">
+        <view class="cert-icon">
+          <image class="cert-icon-img" src="{{item.icon}}" mode="aspectFit"></image>
+        </view>
+        <view class="cert-info">
+          <text class="cert-title">{{item.label}}</text>
+          <text class="cert-sub">{{item.sub}}</text>
+        </view>
+        <view class="cert-chip cert-chip--{{item.tone}}">{{item.cta}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{canEnter}}" class="cert-footer">
+      <zs-button label="进入工作台" type="outline" bind:tap="goWorkbench"></zs-button>
+    </view>
+  </block>
+</view>

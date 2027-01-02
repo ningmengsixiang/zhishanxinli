@@ -1,0 +1,5 @@
+### /tmp/zhishan-app2.log 中 JWT 噪声关键字计数（修复后应为 0）
+Invalid compact JWT string: 0
+获取用户信息异常: 0
+PII_ENC_KEY 未配置告警（显式配置时应为 0）: 0
+启动成功: 1

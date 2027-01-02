@@ -1,0 +1,94 @@
+<view class="wb-page" style="padding-top: {{statusBarHeight}}px;">
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadData"></zs-state-view>
+
+  <block wx:else>
+    <view class="wb-header">
+      <view class="wb-top">
+        <image class="wb-avatar" src="{{avatarSrc}}" mode="aspectFill"></image>
+        <view class="wb-user-info">
+          <text class="wb-hello">{{greeting}}</text>
+          <view class="wb-pills">
+            <view class="wb-pill {{accepting.consult ? 'is-on' : ''}}"><text class="wb-pill-dot"></text><text>咨询</text></view>
+            <view class="wb-pill {{accepting.listen ? 'is-on' : ''}}"><text class="wb-pill-dot"></text><text>倾诉</text></view>
+            <view class="wb-pill {{accepting.dispatch ? 'is-on' : ''}}"><text class="wb-pill-dot"></text><text>派单</text></view>
+          </view>
+        </view>
+        <view class="wb-side">
+          <view class="wb-status">
+            <view class="wb-status-label"><text>工作</text><text>状态</text></view>
+            <view class="wb-switch {{online ? 'is-on' : ''}}" bindtap="toggleOnline"><view class="wb-switch-knob"></view></view>
+          </view>
+          <view class="wb-collapse" bindtap="togglePanel">
+            <text>{{panelOpen ? '收起' : '展开'}}</text>
+            <text class="wb-caret {{panelOpen ? '' : 'is-down'}}">▴</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{panelOpen}}" class="wb-panel">
+        <view class="wb-panel-row" data-key="switchConsult" bindtap="toggleSwitch">
+          <text class="wb-panel-label">咨询</text>
+          <view class="wb-big-switch {{switches.switchConsult ? 'is-on' : ''}}"><view class="wb-big-knob"></view></view>
+        </view>
+        <view class="wb-panel-row" data-key="switchListen" bindtap="toggleSwitch">
+          <text class="wb-panel-label">倾诉</text>
+          <view class="wb-big-switch {{switches.switchListen ? 'is-on' : ''}}"><view class="wb-big-knob"></view></view>
+        </view>
+        <view class="wb-panel-row" data-key="switchDispatch" bindtap="toggleSwitch">
+          <text class="wb-panel-label">派单</text>
+          <view class="wb-big-switch {{switches.switchDispatch ? 'is-on' : ''}}"><view class="wb-big-knob"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="wb-body">
+      <view wx:if="{{!cert.canReceiveDispatch}}" class="wb-cert" bindtap="goApply">
+        <view class="wb-cert-text">
+          <text class="wb-cert-title">完成入驻认证</text>
+          <text class="wb-cert-sub">实名认证 + 任一职业认证后即可上线接单</text>
+        </view>
+        <view class="wb-cert-btn">去认证</view>
+      </view>
+
+      <view class="wb-cards">
+        <zs-data-card title="咨询数据" theme="blue" icon-image="/assets/counselor/data-consult.png" metrics="{{consultMetrics}}"></zs-data-card>
+        <zs-data-card title="今日预计收益" theme="orange" icon-image="/assets/counselor/data-earnings.png" metrics="{{earningsMetrics}}"></zs-data-card>
+      </view>
+
+      <view class="wb-quick">
+        <view wx:for="{{quickItems}}" wx:key="key" class="wb-quick-item" data-key="{{item.key}}" bindtap="onEntryTap" hover-class="wb-quick-item--hover">
+          <image class="wb-quick-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <text class="wb-quick-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <text class="wb-section-title">常用功能</text>
+      <view class="wb-tools">
+        <view wx:for="{{functions}}" wx:key="key" class="wb-tool" data-key="{{item.key}}" data-label="{{item.label}}" bindtap="onToolTap" hover-class="wb-tool--hover">
+          <image class="wb-tool-icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <text class="wb-tool-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="wb-tabbar">
+      <view class="wb-tab is-active" data-tab="work" bindtap="onTabTap">
+        <image class="wb-tab-icon" src="/assets/counselor/tab-work.png" mode="aspectFit"></image>
+        <text>工作台</text>
+      </view>
+      <view class="wb-tab" data-tab="message" bindtap="onTabTap">
+        <image class="wb-tab-icon" src="/assets/counselor/tab-message.png" mode="aspectFit"></image>
+        <text>消息</text>
+      </view>
+      <view class="wb-tab" data-tab="schedule" bindtap="onTabTap">
+        <image class="wb-tab-icon" src="/assets/counselor/tab-schedule.png" mode="aspectFit"></image>
+        <text>日程</text>
+      </view>
+      <view class="wb-tab" data-tab="mine" bindtap="onTabTap">
+        <image class="wb-tab-icon" src="/assets/counselor/tab-mine.png" mode="aspectFit"></image>
+        <text>我的</text>
+      </view>
+    </view>
+  </block>
+</view>

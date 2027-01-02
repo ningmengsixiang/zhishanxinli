@@ -1,0 +1,43 @@
+date: 2026-12-29 17:20:45 +0800
+== JS syntax (node --check, pages+utils+app, excluding official zs components) ==
+checked=24 failed=0
+== JSON parse ==
+json_ok 27
+== app.json pages & component refs ==
+pages 18 missing_files []
+== page-load harness (all 18 pages) ==
+login token= true user= 用户0029
+OK  home | keys=loading,error,keyword,greeting,nickname,initial,banners,guide,contents,counselors
+OK  consult | keys=keyword,categories,category,sortOptions,sort,items,total,nextCursor,hasMore,loading,error
+OK  counselor | keys=id,loading,error,counselor,slots,selectedSlot,services,evaluation
+OK  booking | keys=counselorId,presetProductId,presetSlotId,loading,error,counselor,services,selectedProductId,modes,selectedMode,unitPriceCent,slots,slotMessage,selectedSlotId,quantity,consultationPerson,questionDesc,totalText,submitting
+OK  listen | keys=sortOptions,sort,genderOptions,gender,items,total,nextCursor,hasMore,loading,error
+OK  listener | keys=id,loading,error,item,packages,selectedPackageId,selectedPackage,modes,selectedMode,evaluations,submitting
+OK  assessments | keys=loading,error,items
+OK  content | keys=tabs,type,items,nextCursor,hasMore,loading,error
+OK  content-detail | keys=id,loading,error,item,paragraphs
+OK  messages | keys=tab,sessions,sessionUnread,loadingSessions,notifications,unreadTotal,loadingNotifications
+OK  orders | keys=orderType,tabs,tab,counts,items,loading,error
+OK  order-detail | keys=id,loading,error,order,paying,devMockPay,showEval,starList,evalRating,evalTagOptions,evalTagsMap,evalContent,evalAnonymous
+OK  chat | keys=sessionId,title,initial,session,messages,draft,loading,sending,scrollTarget,viewerRole,latestSeq
+OK  mine | keys=user,initial,avatarUrl
+OK  profile | keys=phoneMasked,avatarUrl,initial,saving,form,genders,ageRanges
+OK  about | keys=mode,about,fbType,content,contact,submitting
+OK  about-agreement | keys=mode,about,fbType,content,contact,submitting
+OK  about-feedback | keys=mode,about,fbType,content,contact,submitting
+== action harness (login/booking/pay/assessment/feedback/profile) ==
+LOGIN true 用户8056
+PICK counselor 3
+BOOKING loaded  services 1 slots 2 mode VIDEO total 300
+BOOKING redirectTo:/pages/order-detail/order-detail?id=990056&created=1
+ORDER before PENDING_PAY 待付款 canPay true
+ORDER after PENDING_CONFIRM 待确认 [ 'toast:注册成功', 'toast:支付成功' ]
+ASSESS stage intro qs 3
+ASSESS started answering idx 0
+ASSESS final stage report guard 3 report 状态平稳 0
+FEEDBACK [ 'toast:支付成功', 'toast:提交成功，感谢你的反馈' ]
+PROFILE 猛爷测试号 [ 'toast:资料已保存' ]
+TOASTS [ 'toast:注册成功', 'toast:支付成功', 'toast:提交成功，感谢你的反馈', 'toast:资料已保存' ]
+== hmac cross-check (python hmac == miniprogram dev-pay.js) ==
+py   216a8674655540c6d0b28cb6cf6280e6e184a2f92fd91460a3e93692fc878016
+node 216a8674655540c6d0b28cb6cf6280e6e184a2f92fd91460a3e93692fc878016

@@ -1,0 +1,12 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-state { display: flex; flex-direction: column; align-items: center; gap: var(--zs-space-md); padding: var(--zs-space-xxl); text-align: center; }
+.zs-state-line { height: 28rpx; border-radius: 14rpx; background: var(--zs-state-skeleton); animation: zs-state-pulse 1.2s ease-in-out infinite; }
+@keyframes zs-state-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.zs-state-icon { width: 112rpx; height: 112rpx; line-height: 112rpx; border-radius: 50%; background: var(--zs-bg-input); font-size: 52rpx; color: var(--zs-text-tertiary); text-align: center; }
+.zs-state-icon--error { color: var(--zs-semantic-warning); }
+.zs-state-icon--success { color: var(--zs-semantic-success); background: var(--zs-state-success-bg); }
+.zs-state-title { font-size: var(--zs-font-h3); font-weight: 700; color: var(--zs-text-primary); }
+.zs-state-message { font-size: var(--zs-font-body); color: var(--zs-text-secondary); }
+.zs-state-action { height: 80rpx; padding: 0 var(--zs-space-xl); font-size: var(--zs-font-body); color: var(--zs-brand-primary); background: transparent; border: 2rpx solid var(--zs-brand-primary); border-radius: var(--zs-radius-pill); line-height: 76rpx; }
+.zs-state-action::after { border: none; }

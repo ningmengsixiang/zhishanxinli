@@ -1,0 +1,24 @@
+<view class="cs-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="cs-nav">
+    <view class="cs-back" bindtap="onBack"><text class="cs-back-icon">‹</text></view>
+    <text class="cs-nav-title">聊天设置</text>
+    <view class="cs-nav-placeholder"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="loadSettings"></zs-state-view>
+
+  <block wx:else>
+    <view class="cs-seg">
+      <view class="cs-seg-item {{tab === 'first' ? 'is-active' : ''}}" data-tab="first" bindtap="onTabTap">首次私聊回复</view>
+      <view class="cs-seg-item {{tab === 'offline' ? 'is-active' : ''}}" data-tab="offline" bindtap="onTabTap">离线自动回复</view>
+    </view>
+    <view class="cs-card">
+      <textarea class="cs-textarea" value="{{currentText}}" maxlength="500" placeholder="{{tab === 'first' ? '访客首次给您发私聊消息时，系统自动回复的内容' : '您不在线时，系统自动回复访客的内容'}}" placeholder-class="cs-textarea-ph" bindinput="onInput"></textarea>
+      <text class="cs-counter">{{count}}/500</text>
+    </view>
+    <view class="cs-bottom">
+      <view class="cs-save {{saving ? 'is-disabled' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+    </view>
+  </block>
+</view>

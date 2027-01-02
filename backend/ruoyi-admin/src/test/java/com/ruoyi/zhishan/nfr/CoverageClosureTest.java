@@ -89,8 +89,8 @@ class CoverageClosureTest {
     var fixedClock=java.time.Clock.fixed(java.time.Instant.parse("2026-12-27T08:00:00Z"), java.time.ZoneOffset.UTC);
     var sms=new com.ruoyi.zhishan.auth.MockSmsSender(); var users=new com.ruoyi.zhishan.auth.InMemoryUserStore();
     var hasher=new com.ruoyi.zhishan.auth.PhoneHasher("test-pepper");
-    users.save(new com.ruoyi.zhishan.auth.AppUser(0,hasher.hash("13800001234"),"用户1234",com.ruoyi.zhishan.auth.AppUser.STATUS_CANCELED,null,"2026-12",fixedClock.instant(),null));
-    var authSvc=new com.ruoyi.zhishan.auth.AppAuthService(new com.ruoyi.zhishan.auth.SmsCodeService(sms,fixedClock),users,new com.ruoyi.zhishan.auth.InMemoryLoginLogStore(),new com.ruoyi.zhishan.auth.InMemoryConsentStore(),new com.ruoyi.zhishan.common.auth.AppTokenService("test-secret-1234567890",java.time.Duration.ofDays(7),fixedClock),new com.ruoyi.zhishan.auth.MockWechatAuthPort(),new com.ruoyi.zhishan.auth.MockMiniappPhonePort(),hasher,fixedClock);
+    users.save(new com.ruoyi.zhishan.auth.AppUser(0,hasher.hash("13800001234"),null,"用户1234",null,null,null,null,com.ruoyi.zhishan.auth.AppUser.STATUS_CANCELED,null,"2026-12",fixedClock.instant(),null));
+    var authSvc=new com.ruoyi.zhishan.auth.AppAuthService(new com.ruoyi.zhishan.auth.SmsCodeService(sms,fixedClock),users,new com.ruoyi.zhishan.auth.InMemoryLoginLogStore(),new com.ruoyi.zhishan.auth.InMemoryConsentStore(),new com.ruoyi.zhishan.common.auth.AppTokenService("test-secret-1234567890",java.time.Duration.ofDays(7),fixedClock),new com.ruoyi.zhishan.auth.MockWechatAuthPort(),new com.ruoyi.zhishan.auth.MockMiniappPhonePort(),hasher,com.ruoyi.zhishan.common.pii.PhoneCipher.fromKeyText("test-pii-key-material"),fixedClock);
     var ctl=new com.ruoyi.zhishan.auth.ZhishanAuthController(authSvc);
     authSvc.sendLoginCode("13800001234",true); String canceledCode=sms.lastCode("13800001234").orElseThrow();
     var canceled=assertThrows(com.ruoyi.zhishan.common.ApiException.class,()->ctl.loginSms(java.util.Map.of("phone","13800001234","code",canceledCode,"agreed",true),new org.springframework.mock.web.MockHttpServletRequest()));

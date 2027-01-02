@@ -1,0 +1,9 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.zs-chat-bubble { display: flex; align-items: flex-end; gap: 12rpx; max-width: 78%; }
+.zs-chat-bubble.is-mine { margin-left: auto; flex-direction: row-reverse; }
+.zs-chat-bubble__body { padding: 20rpx 24rpx; border-radius: var(--zs-radius-md); background: #FFFFFF; box-shadow: 0 2rpx 10rpx rgba(0,0,0,.04); }
+.zs-chat-bubble.is-mine .zs-chat-bubble__body { background: var(--zs-brand-primary); }
+.zs-chat-bubble__text { font-size: var(--zs-font-body); line-height: var(--zs-line-body); color: var(--zs-text-primary); word-break: break-word; }
+.zs-chat-bubble.is-mine .zs-chat-bubble__text { color: #FFFFFF; }
+.zs-chat-bubble__time { font-size: var(--zs-font-caption); color: var(--zs-text-tertiary); flex-shrink: 0; }
