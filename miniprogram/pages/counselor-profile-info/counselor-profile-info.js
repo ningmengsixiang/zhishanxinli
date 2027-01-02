@@ -125,8 +125,11 @@ Page({
 
   onBack() { C.goBack('/pages/counselor-mine/counselor-mine'); },
 
-  onSpecialtyTap() {
-    wx.navigateTo({ url: '/pages/counselor-profile-edit/counselor-profile-edit?category=SPECIALTY' });
+  onSpecialtyTap(e) {
+    const key = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.key) || 'specialties';
+    const allowed = ['specialties', 'audience', 'styles', 'services', 'schools', 'languages'];
+    const dimension = allowed.indexOf(key) >= 0 ? key : 'specialties';
+    wx.navigateTo({ url: `/pages/counselor-specialty-tags/counselor-specialty-tags?dimension=${dimension}` });
   },
 
   onAddTap(e) {

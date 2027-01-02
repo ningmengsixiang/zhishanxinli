@@ -1,0 +1,23 @@
+@import "../../styles/zhishan-tokens.wxss";
+
+.av-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--zs-bg-card); box-sizing: border-box; }
+.av-nav { display: flex; align-items: center; height: 88rpx; padding: 0 24rpx; flex-shrink: 0; }
+.av-back { width: 64rpx; height: 64rpx; display: flex; align-items: center; }
+.av-back-icon { font-size: 64rpx; line-height: 60rpx; font-weight: 300; color: var(--zs-text-primary); }
+.av-nav-title { flex: 1; text-align: center; font-size: 34rpx; line-height: 44rpx; font-weight: 600; color: var(--zs-text-primary); }
+.av-nav-ph { width: 64rpx; }
+
+.av-body { flex: 1; padding: 6rpx 32rpx 40rpx; box-sizing: border-box; }
+.av-field { padding: 30rpx 0 28rpx; border-bottom: 2rpx solid var(--zs-border-divider); }
+.av-field-link { display: flex; align-items: center; justify-content: space-between; }
+.av-field-main { flex: 1; min-width: 0; }
+.av-label { display: block; font-size: 28rpx; line-height: 40rpx; color: var(--zs-text-tertiary); }
+.av-value { display: block; margin-top: 10rpx; font-size: 32rpx; line-height: 44rpx; color: var(--zs-text-primary); word-break: break-all; }
+.av-value.is-ph { color: var(--zs-text-tertiary); }
+.av-input { display: block; margin-top: 10rpx; height: 44rpx; min-height: 44rpx; font-size: 32rpx; line-height: 44rpx; color: var(--zs-text-primary); }
+.av-ph { color: var(--zs-text-tertiary); }
+.av-arrow { margin-left: 20rpx; font-size: 40rpx; line-height: 40rpx; font-weight: 300; color: var(--zs-text-tertiary); }
+
+.av-footer { flex-shrink: 0; padding: 16rpx 30rpx calc(24rpx + env(safe-area-inset-bottom)); background: var(--zs-bg-card); }
+.av-save { height: 92rpx; line-height: 92rpx; text-align: center; border-radius: var(--zs-radius-pill); background: var(--zs-brand-primary); font-size: 32rpx; font-weight: 600; color: var(--zs-bg-card); }
+.av-save.is-loading { opacity: 0.6; }

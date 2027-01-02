@@ -4,7 +4,7 @@
   "status": "已冻结",
   "updated_at": "2027-01-02",
   "phase": "development",
-  "milestone": "M16 小程序咨询师端功能补全（第二批 19 页：时间设置/日程/评价/聊天与消息设置/特殊约定/消息/订单/咨询记录/来访管理/专业信息/执业档案/相册/意见反馈）已完成并通过静态与接口自检（EVD-191）",
+  "milestone": "M17 小程序咨询师端独立二级子页还原（专业信息 6 维 / 执业档案 5 子页 / 相册交互）已完成并通过静态与接口自检（EVD-192）",
   "gates": {
     "G1": "通过（文档级）",
     "G2": "已通过：1.0.0 冻结",
@@ -24,7 +24,7 @@
     "MATRIX_ROWS": 332,
     "RESULT_PASS": 332,
     "RESULT_UNEXECUTED": 0,
-    "EVD": 191,
+    "EVD": 192,
     "features": 39,
     "API_IDS": 120,
     "API_OPERATIONS": 127,
@@ -38,9 +38,9 @@
   },
   "blockers": [],
   "next_action": [
-    "猛爷在微信开发者工具重新编译小程序，逐页走查咨询师端：工作台各快捷入口与数据卡 → 来访管理/来访主页 → 订单列表/订单详情/咨询记录 → 消息/通知 → 日程/时间设置 → 服务评价 → 聊天设置/消息设置/特殊约定 → 我的/专业信息/执业档案/我的相册/意见反馈",
+    "猛爷在微信开发者工具重新编译小程序，逐页走查咨询师端新增 6 页：专业信息 6 个擅长维度 → 执业档案个人介绍/寄语/基本信息/头衔/咨询场地 → 相册上传/分享/预览 → 个人主页预览/修改封面/分享",
+    "继续按设计稿拆分独立二级子页补足：专业信息 9 类经历独立表单页、个人主页咨询须知/查看全部、数据卡详情（个人受训/个人体验/服务时长）、私聊-2、来访主页咨询/倾诉分版、视频/日程/评价独立页",
     "用真实 CONSULT 订单跑一遍：用户下单支付 → 咨询师接单 → 预约到点开始 → 提交咨询记录 → 结束 → 评价 → 钱包结算",
-    "继续按设计稿拆分独立二级子页补足：专业信息各维度独立上传页、执业档案 4 个独立子页、相册预览/修改封面/上传/分享、提现-2/财务小二/收支明细等",
     "补做微信开发者工具模拟器/真机截图验收，全站老页面裸色值清理与用户端剩余设计稿核对"
   ],
   "validations": {
@@ -55,7 +55,8 @@
     "e2e_user_journey_20261231": "EVD-187 FAIL(闭环未通): admin E2E 56 PASS; journey 990057/990058 PASS to COMPLETED; wallet/income 0; serviceCount 0; no counselor client; no listening package API; no settlement trigger; listener certificates [object Object]",
     "e2e_business_loop_20261231": "EVD-188 PASS：990059 全链路 下单→支付→接单→会话 19→结束→评价 COMPLETED；settle 2400 分入账（balance 7200）；service_count=1；管理端倾听服务包上下架 PASS；后端 Listening/Counselor 单测 PASS",
     "miniprogram_counselor_restore_evd190": "EVD-190 PASS: node --check 全部改动 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; verify_docs PASS; verify_selfdev PASS; check_matrix 332 行 0 警告; PAGES=31 MISSING_PAGE_FILES=0 MISSING_ASSETS=0 MISSING_HANDLERS=0; wallet GET 实测通过; 未在微信开发者工具截图验收",
-    "miniprogram_counselor_restore_evd191": "EVD-191 PASS: node --check 全部小程序 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS(exit 0); verify_selfdev PASS(exit 0); check_matrix 332 行 0 警告; app.json PAGES=50 其中 counselor=29; 全仓路由 0 缺失; 占位「即将开放」0 处; 后端定向单测 PASS; profile/visitors/albums/chat-settings/schedule/orders 实测 HTTP 200; 微信开发者工具模拟器截图未验证"
+    "miniprogram_counselor_restore_evd191": "EVD-191 PASS: node --check 全部小程序 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517; verify_docs PASS(exit 0); verify_selfdev PASS(exit 0); check_matrix 332 行 0 警告; app.json PAGES=50 其中 counselor=29; 全仓路由 0 缺失; 占位「即将开放」0 处; 后端定向单测 PASS; profile/visitors/albums/chat-settings/schedule/orders 实测 HTTP 200; 微信开发者工具模拟器截图未验证",
+    "miniprogram_counselor_subpages_evd192": "EVD-192 PASS: node --check 全部小程序 JS PASS; TOKEN_CONSISTENCY_PASS diff=0; DESIGN_SYSTEM_VERIFY_PASS checks=517 docs=6 logos=3 icons=16 mini_components=26; verify_docs PASS(exit 0); verify_selfdev PASS(exit 0); check_matrix 332 行 0 警告; app.json PAGES=56 其中 counselor=36; 静态审计 MISSING_FILES=0 MISSING_HANDLERS=0 MISSING_ASSETS=0 UNDEFINED_TOKENS=0 ROUTES_NOT_IN_APP=0 JS_ERRORS=0 BARE_HEX_NEW_PAGES=0; CounselorProfileServiceTest 7/7, CounselorWorkbenchServiceTest 4/4 PASS; profile/evaluations/products/albums/schedule HTTP 200; SPECIALTY/PRACTICE_INTRO(含清空)/PRACTICE_BASIC/PRACTICE_TITLES PATCH HTTP 200; 测试数据已清理; 微信开发者工具截图未验证"
   },
   "git_commit": "52e3466",
   "git_remote": "https://github.com/ningmengsixiang/zhishanxinli.git",
@@ -73,7 +74,7 @@
   "m0_status": "passed (document-level): backend compile, JUnit, Vitest, m0-smoke success, EVD-001",
   "adr_001": "docs/02-design/ADR-001-technology-baseline.md",
   "m0_validation": "m0-smoke success (JUnit + Vitest); EVD-001 baseline evidence; backend compiles; frontend installed",
-  "evd_count": 190,
+  "evd_count": 192,
   "nfr_status": "NFR-STATUS-001.md: 4(201/209/211/234)+5(206/208/210/214/216)+6(202/203/205/207/223/232)+4(212/213/215/233) passed; 17 unexecuted",
   "github_actions_success_commit": "02d0e6837090fbf6541a5e8a3757d37a3b9a2239",
   "acceptance_snapshot": {

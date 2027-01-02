@@ -17,7 +17,7 @@
         <view class="pi-plus" bindtap="onSpecialtyTap">+</view>
       </view>
       <view class="pi-spec-status"><text class="pi-status {{specialty.statusClass}}">{{specialty.statusText}}</text></view>
-      <view wx:for="{{specialty.rows}}" wx:key="key" class="pi-spec-row" bindtap="onSpecialtyTap">
+      <view wx:for="{{specialty.rows}}" wx:key="key" class="pi-spec-row" data-key="{{item.key}}" bindtap="onSpecialtyTap">
         <text class="pi-spec-label">{{item.label}}</text>
         <text class="pi-spec-value {{item.missing ? 'is-missing' : ''}}">{{item.value}}</text>
         <text class="pi-chevron">›</text>

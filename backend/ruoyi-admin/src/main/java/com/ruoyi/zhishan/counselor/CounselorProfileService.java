@@ -122,8 +122,9 @@ public final class CounselorProfileService {
         if (category == ProfileCategory.PRACTICE_INTRO) {
             String avatar = textOrNull(normalized.get("avatar"));
             String intro = textOrNull(normalized.get("intro"));
+            String nextBio = normalized.containsKey("intro") ? (intro == null ? "" : intro) : counselor.bio();
             accounts.updateBasics(counselor.id(), counselor.name(),
-                    avatar != null ? avatar : counselor.avatar(), intro != null ? intro : counselor.bio());
+                    avatar != null ? avatar : counselor.avatar(), nextBio);
         }
         if (category == ProfileCategory.SPECIALTY) {
             accounts.updateSpecialties(counselor.id(), stringList(normalized.get("specialties")));

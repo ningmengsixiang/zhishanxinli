@@ -60,6 +60,38 @@
     </view>
   </block>
 
+  <view wx:if="{{showUploadSheet}}" class="al-mask al-mask-bottom" bindtap="closeUploadSheet">
+    <view class="al-sheet-wrap" catchtap="stopClose">
+      <view class="al-action-sheet">
+        <view class="al-action-item" data-source="camera" bindtap="chooseUpload">拍照</view>
+        <view class="al-action-line"></view>
+        <view class="al-action-item" data-source="album" bindtap="chooseUpload">相册</view>
+      </view>
+      <view class="al-action-sheet al-action-cancel" bindtap="closeUploadSheet">取消</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showShareSheet}}" class="al-mask" bindtap="closeShareSheet">
+    <view class="al-share-panel" catchtap="stopClose">
+      <text class="al-share-title">分享到</text>
+      <view class="al-share-row">
+        <view class="al-share-opt" data-type="wechat" bindtap="onShareTap">
+          <view class="al-share-circle is-wechat">微</view><text class="al-share-label">微信</text>
+        </view>
+        <view class="al-share-opt" data-type="moments" bindtap="onShareTap">
+          <view class="al-share-circle is-moments">圈</view><text class="al-share-label">朋友圈</text>
+        </view>
+        <view class="al-share-opt" data-type="qq" bindtap="onShareTap">
+          <view class="al-share-circle is-qq">Q</view><text class="al-share-label">QQ</text>
+        </view>
+        <view class="al-share-opt" data-type="weibo" bindtap="onShareTap">
+          <view class="al-share-circle is-weibo">博</view><text class="al-share-label">微博</text>
+        </view>
+      </view>
+      <view class="al-share-cancel" bindtap="closeShareSheet">取消</view>
+    </view>
+  </view>
+
   <view wx:if="{{showTitleModal}}" class="al-mask" bindtap="closeTitleModal">
     <view class="al-modal" catchtap="stopClose">
       <text class="al-modal-title">修改图片标题</text>

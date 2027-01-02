@@ -1,0 +1,29 @@
+<view class="at-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="at-nav">
+    <view class="at-back" bindtap="onBack"><text class="at-back-icon">‹</text></view>
+    <text class="at-nav-title">个人头衔</text>
+    <view class="at-nav-ph"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <view wx:else class="at-body">
+    <view class="at-input-card">
+      <input class="at-input" value="{{draft}}" placeholder="请添加个人头衔" placeholder-class="at-ph" maxlength="20" confirm-type="done" bindinput="onDraftInput" bindconfirm="onDraftConfirm" />
+      <view class="at-add" bindtap="addDraft">添加</view>
+    </view>
+    <text class="at-hint">已添加的头衔标签，审核通过后展示({{titles.length}}/3)</text>
+    <view class="at-tags">
+      <view wx:for="{{titles}}" wx:key="*this" class="at-tag">
+        <text>{{item}}</text>
+        <text class="at-tag-x" data-index="{{index}}" bindtap="removeTitle">×</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !error}}" class="at-footer">
+    <view class="at-btn at-btn-clear" bindtap="onClear">清空</view>
+    <view class="at-btn at-btn-save {{submitting ? 'is-loading' : ''}}" bindtap="submit">{{submitting ? '提交中…' : '提交审核'}}</view>
+  </view>
+</view>

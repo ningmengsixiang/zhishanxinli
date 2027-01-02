@@ -1,0 +1,200 @@
+<view class="hp-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="hp-nav">
+    <view class="hp-back" bindtap="onBack"><text class="hp-back-icon">‹</text></view>
+    <text class="hp-nav-title">{{vm ? vm.name : '个人主页预览'}}</text>
+    <view class="hp-nav-ph"></view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <view wx:elif="{{vm}}" class="hp-content">
+    <image class="hp-cover" src="{{vm.cover}}" mode="aspectFill"></image>
+
+    <view class="hp-sheet">
+      <view class="hp-trust">
+        <view class="hp-trust-badge"><view class="hp-trust-dot"></view></view>
+        <text class="hp-trust-title">交易保障</text>
+        <text class="hp-trust-desc">严选咨询师 · 效果可视 · 隐私保障</text>
+      </view>
+
+      <view class="hp-head">
+        <view class="hp-head-main">
+          <view class="hp-name-row">
+            <text class="hp-name">{{vm.name}}</text>
+            <text class="hp-audit">已通过审核</text>
+          </view>
+          <text class="hp-subtitle">{{vm.subtitle}}</text>
+        </view>
+        <text class="hp-price">{{vm.priceText}}</text>
+      </view>
+      <view wx:if="{{vm.tags.length}}" class="hp-head-tags">
+        <text wx:for="{{vm.tags}}" wx:key="*this" class="hp-head-tag">{{item}}</text>
+      </view>
+
+      <view class="hp-stats">
+        <view class="hp-stats-head"><text class="hp-stats-badge">服务经验</text></view>
+        <view class="hp-stats-grid">
+          <view class="hp-stat"><text class="hp-stat-val">{{vm.serviceHoursText}}</text><text class="hp-stat-label">服务时长</text></view>
+          <view class="hp-stat"><text class="hp-stat-val">{{vm.yearsText}}</text><text class="hp-stat-label">从业年限</text></view>
+          <view class="hp-stat"><text class="hp-stat-val">{{vm.trainingText}}</text><text class="hp-stat-label">培训经历</text></view>
+          <view class="hp-stat"><text class="hp-stat-val">{{vm.goodRate}}</text><text class="hp-stat-label">好评率</text></view>
+        </view>
+        <view class="hp-stats-foot">
+          <text class="hp-stats-link" bindtap="goTime">查看可约时间 ›</text>
+          <text class="hp-stats-loc">{{vm.location}}</text>
+        </view>
+      </view>
+
+      <scroll-view scroll-x class="hp-tabs" enhanced show-scrollbar="{{false}}">
+        <view wx:for="{{tabs}}" wx:key="key" class="hp-tab {{activeTab === item.key ? 'is-on' : ''}}" data-key="{{item.key}}" bindtap="switchTab">
+          <text>{{item.label}}</text>
+          <view wx:if="{{activeTab === item.key}}" class="hp-tab-line"></view>
+        </view>
+      </scroll-view>
+
+      <view wx:if="{{activeTab === 'intro'}}" class="hp-section">
+        <view class="hp-block">
+          <view class="hp-block-title"><view class="hp-dot"></view><text>个人介绍</text></view>
+          <text wx:if="{{vm.intro}}" class="hp-text">{{vm.intro}}</text>
+          <text wx:else class="hp-empty-text">暂未填写个人介绍</text>
+        </view>
+
+        <view class="hp-block">
+          <view class="hp-block-title"><view class="hp-dot"></view><text>培训经历</text></view>
+          <view wx:if="{{vm.trainingItems.length}}" class="hp-train-list">
+            <view wx:for="{{vm.trainingItems}}" wx:key="id" class="hp-train-item">
+              <view class="hp-train-dot"></view>
+              <view class="hp-train-main">
+                <text class="hp-train-range">{{item.range}}</text>
+                <text class="hp-train-name">{{item.name}}</text>
+              </view>
+            </view>
+          </view>
+          <text wx:else class="hp-empty-text">暂未添加培训经历</text>
+        </view>
+
+        <view class="hp-block">
+          <view class="hp-block-title"><view class="hp-dot"></view><text>擅长领域</text></view>
+          <view wx:if="{{vm.specGroups.length}}" class="hp-field-list">
+            <view wx:for="{{vm.specGroups}}" wx:key="key" class="hp-field-card">
+              <text class="hp-field-head">#{{item.label}}</text>
+              <text class="hp-field-tags">{{item.tagsText}}</text>
+            </view>
+          </view>
+          <text wx:else class="hp-empty-text">暂未添加擅长领域</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{activeTab === 'specialty'}}" class="hp-section">
+        <view class="hp-block">
+          <view class="hp-block-title"><view class="hp-dot"></view><text>专业擅长</text></view>
+          <view wx:if="{{vm.specGroups.length}}" class="hp-spec-list">
+            <view wx:for="{{vm.specGroups}}" wx:key="key" class="hp-spec-row">
+              <text class="hp-spec-label">{{item.label}}</text>
+              <view class="hp-spec-tags">
+                <text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="hp-spec-tag">{{t}}</text>
+              </view>
+            </view>
+          </view>
+          <text wx:else class="hp-empty-text">暂未添加专业擅长</text>
+        </view>
+        <view class="hp-block">
+          <view class="hp-block-title"><view class="hp-dot"></view><text>咨询场地</text></view>
+          <text class="hp-text">{{vm.venueText}}</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{activeTab === 'columns'}}" class="hp-section">
+        <view class="hp-block">
+          <view class="hp-block-title"><view class="hp-dot"></view><text>咨询师寄语</text></view>
+          <view wx:if="{{vm.message}}" class="hp-column-card">
+            <text class="hp-column-q">寄语</text>
+            <text class="hp-column-text">{{vm.message}}</text>
+          </view>
+          <text wx:else class="hp-empty-text">暂未填写咨询师寄语，可到执业档案中完善</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{activeTab === 'reviews'}}" class="hp-section">
+        <view class="hp-block">
+          <view class="hp-block-head">
+            <view class="hp-block-title"><view class="hp-dot"></view><text>咨询感受</text></view>
+            <text class="hp-more" bindtap="goReviews">查看全部 ›</text>
+          </view>
+          <view wx:if="{{evaluations.length}}" class="hp-review-list">
+            <view wx:for="{{evaluations}}" wx:key="evaluationId" class="hp-review">
+              <view class="hp-review-head">
+                <view class="hp-review-avatar">{{item.avatarText}}</view>
+                <view class="hp-review-meta">
+                  <view class="hp-review-line">
+                    <text class="hp-review-name">{{item.userName}}</text>
+                    <text class="hp-review-badge">{{item.ratingText}}</text>
+                  </view>
+                  <text class="hp-review-date">{{item.date}}</text>
+                </view>
+              </view>
+              <text class="hp-review-text">{{item.content}}</text>
+            </view>
+          </view>
+          <text wx:else class="hp-empty-text">暂无来访评价</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{activeTab === 'time'}}" class="hp-section">
+        <view class="hp-block">
+          <view class="hp-block-title"><view class="hp-dot"></view><text>可约时间</text></view>
+          <text class="hp-notice">如果您暂时无法确定具体咨询时间，可在预约服务成功后，再与咨询师协商确定具体咨询时间。</text>
+          <view class="hp-days">
+            <view wx:for="{{vm.availableDays}}" wx:key="date" class="hp-day">
+              <text class="hp-day-label">{{item.label}}</text>
+              <text class="hp-day-hours {{item.hours > 0 ? 'is-ok' : ''}}">{{item.hoursText}}</text>
+            </view>
+          </view>
+          <view class="hp-time-btn" bindtap="goTimeRules">去时间设置 ›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{vm}}" class="hp-bottom">
+    <view class="hp-bottom-share" bindtap="openShareSheet">分享</view>
+    <view class="hp-bottom-cover" bindtap="openCoverSheet">{{uploading ? '上传中…' : '修改封面'}}</view>
+  </view>
+
+  <view wx:if="{{showCoverSheet}}" class="hp-mask" bindtap="closeCoverSheet">
+    <view class="hp-sheet-panel" catchtap="noop">
+      <view class="hp-sheet-group">
+        <view class="hp-sheet-item" data-source="camera" bindtap="chooseCover">拍照</view>
+        <view class="hp-sheet-divider"></view>
+        <view class="hp-sheet-item" data-source="album" bindtap="chooseCover">从相册获取</view>
+      </view>
+      <view class="hp-sheet-cancel" bindtap="closeCoverSheet">取消</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showShareSheet}}" class="hp-mask" bindtap="closeShareSheet">
+    <view class="hp-share-panel" catchtap="noop">
+      <text class="hp-share-title">分享到</text>
+      <view class="hp-share-row">
+        <view class="hp-share-opt" data-type="wechat" bindtap="onShareTap">
+          <view class="hp-share-circle is-wechat">微</view>
+          <text class="hp-share-label">微信</text>
+        </view>
+        <view class="hp-share-opt" data-type="moments" bindtap="onShareTap">
+          <view class="hp-share-circle is-moments">圈</view>
+          <text class="hp-share-label">朋友圈</text>
+        </view>
+        <view class="hp-share-opt" data-type="qq" bindtap="onShareTap">
+          <view class="hp-share-circle is-qq">Q</view>
+          <text class="hp-share-label">QQ</text>
+        </view>
+        <view class="hp-share-opt" data-type="weibo" bindtap="onShareTap">
+          <view class="hp-share-circle is-weibo">博</view>
+          <text class="hp-share-label">微博</text>
+        </view>
+      </view>
+      <view class="hp-share-cancel" bindtap="closeShareSheet">取消</view>
+    </view>
+  </view>
+</view>

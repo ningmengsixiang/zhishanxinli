@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "zs-state-view": "/components/zs-state-view/zs-state-view"
+  }
+}

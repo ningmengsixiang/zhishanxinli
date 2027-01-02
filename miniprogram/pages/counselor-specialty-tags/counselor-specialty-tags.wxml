@@ -1,0 +1,48 @@
+<view class="tg-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="tg-nav">
+    <view class="tg-back" bindtap="onBack"><text class="tg-back-icon">‹</text></view>
+    <text class="tg-nav-title">{{title}}</text>
+    <view class="tg-nav-ph"></view>
+  </view>
+
+  <view class="tg-search">
+    <view class="tg-search-icon"></view>
+    <input class="tg-search-input" value="{{keyword}}" placeholder="{{searchPh}}" placeholder-class="tg-search-ph" maxlength="20" bindinput="onSearchInput" />
+    <view wx:if="{{keyword}}" class="tg-search-clear" bindtap="clearSearch">×</view>
+  </view>
+
+  <zs-state-view wx:if="{{loading}}" kind="loading"></zs-state-view>
+  <zs-state-view wx:elif="{{error}}" kind="error" title="加载失败" message="{{error}}" actionText="重新加载" bind:action="load"></zs-state-view>
+
+  <view wx:else class="tg-body {{isDirection ? 'is-dir' : ''}}">
+    <scroll-view wx:if="{{isDirection}}" scroll-y class="tg-side">
+      <view wx:for="{{groups}}" wx:key="name" class="tg-side-item {{activeGroup === item.name && !keyword ? 'is-on' : ''}}" data-name="{{item.name}}" bindtap="onGroupTap">{{item.name}}</view>
+    </scroll-view>
+
+    <scroll-view scroll-y class="tg-main">
+      <view class="tg-selected-box">
+        <text class="tg-selected-count">已选({{selected.length}}/12)</text>
+        <view class="tg-selected-list">
+          <view wx:for="{{selected}}" wx:key="*this" class="tg-selected-pill">
+            <text>{{item}}</text>
+            <text class="tg-pill-x" data-tag="{{item}}" catchtap="removeSelected">×</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="tg-groups">
+        <view wx:for="{{visibleGroups}}" wx:key="name" wx:for-item="grp" class="tg-group">
+          <view wx:if="{{grp.name}}" class="tg-group-title">{{grp.name}}</view>
+          <view class="tg-tags">
+            <view wx:for="{{grp.tags}}" wx:key="tag" wx:for-item="t" class="tg-tag {{t.selected ? 'is-sel' : ''}}" data-tag="{{t.tag}}" bindtap="toggleTag">{{t.tag}}</view>
+          </view>
+        </view>
+        <view wx:if="{{!visibleGroups.length}}" class="tg-empty">未找到相关标签</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{!loading && !error}}" class="tg-footer">
+    <view class="tg-save {{saving ? 'is-loading' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+  </view>
+</view>

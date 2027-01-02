@@ -691,3 +691,17 @@ changelog:
 | 状态 | **已实施**（2027-01-02）；待猛爷在微信开发者工具逐页验收 |
 | 负责人 | 技术负责人 |
 | 结论 | JS 语法 PASS；token diff=0；设计系统 517 项 PASS；文档门禁 PASS；50 页静态审计 0 缺失、0 占位；后端定向测试 PASS；6 个核心查询接口 HTTP 200；未做模拟器截图、未跑 CONSULT 真数据闭环。 |
+
+## DCF-045 · 咨询师端独立二级子页还原（专业信息 6 维 / 执业档案 5 子页 / 相册交互）（2027-01-02，按猛爷指令实施）
+
+| 字段 | 内容 |
+| --- | --- |
+| dcf_id | DCF-045 |
+| 日期 | 2027-01-02 |
+| 类型 | miniprogram + backend + design-restore |
+| 发现 | EVD-191 后专业信息 6 个擅长维度仍挤在单页行内不可编辑；执业档案 5 个子项无独立编辑页；相册缺少设计稿中的上传弹层、分享弹层，预览走 `previewImage` 而非个人主页预览；`counselor-archive` 更换头像只 PATCH `avatar` 会覆盖 `PRACTICE_INTRO` 同条目其他字段；后端 `PRACTICE_INTRO` 空值回退旧 `bio` 导致「清空个人介绍」无效。 |
+| 建议 | ① 新建 `counselor-specialty-tags` 一页复用 6 维（specialties 双栏分类 + 其余搜索/已选/标签组/保存），读取并合并 `SPECIALTY` payload；② 新建 `counselor-archive-intro?type=intro\|message`、`counselor-archive-basic`、`counselor-archive-titles`、`counselor-archive-venue` 四个独立页，均先读旧 payload 合并再 PATCH；③ 新建 `counselor-homepage-preview`（个人主页预览 5 Tab + 分享/修改封面底部弹层 + 调 albums add/setCover）；④ `counselor-album` 补上传/分享弹层、预览改跳个人主页预览；⑤ `counselor-archive` 头像 PATCH 合并缓存 payload；⑥ 后端 `PRACTICE_INTRO` 在 payload 含 `intro` 时允许写空串清空 `counselor.bio`。 |
+| 影响 | 小程序：`app.json`（56 页 / counselor 36 页）、6 个新页面目录、`counselor-profile-info`、`counselor-archive`、`counselor-album`；后端：`CounselorProfileService.java`；`EVD-192`、本任务卡。 |
+| 状态 | **已实施**（2027-01-02）；待猛爷在微信开发者工具验收 |
+| 负责人 | 技术负责人 |
+| 结论 | 56 页静态审计 0 缺失、0 未定义 token、0 路由缺失；token diff=0；设计系统 517 项 PASS；文档门禁 PASS；定向单测 11/11 PASS；6 类 profile PATCH 接口实测 HTTP 200，测试数据已清理；未做模拟器截图与修改封面全链路实操。 |

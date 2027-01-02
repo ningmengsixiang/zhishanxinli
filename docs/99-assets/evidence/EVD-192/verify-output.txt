@@ -1,0 +1,38 @@
+== 2027-01-02 19:52:49 CST EVD-192 ==
+[miniprogram static audit]
+PAGES 56 COUNSELOR_PAGES 36
+MISSING_FILES 0 MISSING_HANDLERS 0 MISSING_ASSETS 0
+UNDEFINED_TOKENS 0 ROUTES_NOT_IN_APP 0 JS_ERRORS 0 BARE_HEX_NEW_PAGES 0
+JS_SYNTAX_FAIL 0
+[verify-tokens]
+TOKEN_CONSISTENCY_PASS: diff=0 platforms=iOS-UIKit,Android-View,HarmonyOS-ArkUI,MiniProgram-Native,WebCSS
+[verify-design-system]
+DESIGN_SYSTEM_VERIFY_PASS: checks=517 docs=6 logos=3 icons=16 mini_components=26
+[verify_docs]
+exit=0 (json chars      246)
+[verify_selfdev]
+exit=0 (json chars      365)
+[check_matrix]
+
+通过：332 行，0 个警告
+[backend tests]
+CounselorProfileServiceTest: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+CounselorWorkbenchServiceTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[backend jar built]
+101224561 Jan 2 19:51
+[backend 8080]
+java 31012 *:8080
+[api smoke counselor 21]
+GET /api/v1/app/counselor/profile -> 200
+GET /api/v1/app/counselors/21/evaluations?pageSize=10 -> 200
+GET /api/v1/app/counselors/21/products -> 200
+GET /api/v1/app/counselor/albums -> 200
+GET /api/v1/app/counselor/schedule -> 200
+[profile patch lifecycle]
+PATCH SPECIALTY 200 0 ok
+PATCH SPECIALTY 200 0 ok
+PATCH PRACTICE_INTRO 200 0 ok
+PATCH PRACTICE_INTRO 200 0 ok
+PATCH PRACTICE_BASIC 200 0 ok
+PATCH PRACTICE_TITLES 200 0 ok
+GET profile 200 bio= '' specialty= ['情绪压力', '人际关系']

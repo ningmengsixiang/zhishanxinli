@@ -513,3 +513,13 @@ python3 docs/03-quality/tools/check_matrix.py docs/03-quality/MATRIX.csv --docs 
 - 校验：全量小程序 JS `node --check` PASS；token diff=0；设计系统 517 项 PASS；`verify_docs`/`verify_selfdev`/`check_matrix` PASS；50 页静态审计 0 缺失文件/素材/事件/未定义 token，全仓路由 0 缺失；后端定向单测 PASS；profile/visitors/albums/chat-settings/schedule/orders 实测 HTTP 200。证据 `docs/99-assets/evidence/EVD-191/`。
 - 未验证/遗留：微信开发者工具 CLI 未登录，未做模拟器截图走查；未用真实 CONSULT 订单跑「接单→记录→结束→评价」；设计稿拆分出的独立二级子页以通用动态页+页内交互覆盖，未逐张单独建页；12 个定向测试类外的后端全量测试未跑。
 - 下一步：猛爷在微信开发者工具重新编译后按咨询师端完整路径走查；下一步补独立二级子页逐张还原与 CONSULT 真数据闭环。
+
+## 2027-01-02 最新：咨询师端独立二级子页还原（EVD-192 / DCF-045）
+
+- 触发：猛爷 EVD-191 后「继续」。
+- 小程序新增 6 个原生页面：`counselor-specialty-tags`（6 个擅长维度一页复用：specialties 左分类+右标签，其余搜索/已选胶囊/标签组/保存）、`counselor-archive-intro`（个人介绍/咨询师寄语 textarea + 示例 + 清空/保存）、`counselor-archive-basic`（基本信息表单 + 实名认证状态 + picker）、`counselor-archive-titles`（头衔标签 1–3 个）、`counselor-archive-venue`（场地/地区/地址）、`counselor-homepage-preview`（个人主页预览 5 Tab + 分享/修改封面弹层 + 相册 setCover）。`app.json` 共 56 页（counselor 36 页）。
+- 接线：`counselor-profile-info` 6 行维度直达对应标签页；`counselor-archive` 5 个入口改跳独立页，头像 PATCH 合并缓存 payload 修复覆盖；`counselor-album` 补上传/分享底部弹层、预览改跳个人主页预览。
+- 后端：`CounselorProfileService` `PRACTICE_INTRO` 在 payload 含 `intro` 时允许写空串清空 `counselor.bio`；`CounselorProfileServiceTest` 7/7、`CounselorWorkbenchServiceTest` 4/4 PASS；重建 jar 并重启 8080（PID 31012）。
+- 校验：56 页静态审计 0 缺失/0 未定义 token/0 路由缺失/0 裸 hex（改动页）；token diff=0；设计系统 517 项 PASS；`verify_docs`/`verify_selfdev`/`check_matrix` PASS；profile/evaluations/products/albums/schedule 均 HTTP 200，SPECIALTY/PRACTICE_INTRO（含清空）/PRACTICE_BASIC/PRACTICE_TITLES PATCH 全部 200；测试后已清理 item 19/20/21 与 review_task 49/50，恢复 counselor 21 原数据。证据 `docs/99-assets/evidence/EVD-192/`。
+- 未验证/遗留：微信开发者工具 CLI 未登录，未做模拟器截图走查；个人主页预览修改封面全链路未在模拟器实操；专业信息 9 类经历条目仍用通用 `counselor-profile-edit`；个人主页咨询须知/数据卡详情/私聊-2/来访主页分版等未逐张独立建页。
+- 下一步：猛爷在微信开发者工具重新编译走查 6 个新页与相册弹层；继续补专业信息 9 类独立表单页与个人主页/数据卡详情页，并用真实 CONSULT 订单跑通接单→记录→结束→评价。

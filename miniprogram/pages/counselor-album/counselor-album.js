@@ -15,7 +15,9 @@ Page({
     allSelected: false,
     showTitleModal: false,
     titleDraft: '',
-    titleTargetId: null
+    titleTargetId: null,
+    showUploadSheet: false,
+    showShareSheet: false
   },
 
   onLoad() {
@@ -161,9 +163,7 @@ Page({
   },
 
   onPreview() {
-    const items = this.data.items;
-    if (!items.length) { wx.showToast({ title: '相册暂无图片', icon: 'none' }); return; }
-    wx.previewImage({ current: items[0].imageUrl, urls: items.map((x) => x.imageUrl) });
+    wx.navigateTo({ url: '/pages/counselor-homepage-preview/counselor-homepage-preview' });
   },
 
   onSort() {
@@ -205,24 +205,48 @@ Page({
   },
 
   onShare() {
+    this.setData({ showShareSheet: true });
+  },
+  closeShareSheet() { this.setData({ showShareSheet: false }); },
+  onShareTap(e) {
+    const type = e.currentTarget.dataset.type;
+    this.setData({ showShareSheet: false });
     const items = this.data.items;
-    if (!items.length) { wx.showToast({ title: '相册暂无图片', icon: 'none' }); return; }
     const text = `我的咨询师相册（${items.length} 张）：${items.map((x) => x.title || '我的相册').slice(0, 3).join('、')}`;
-    wx.setClipboardData({
-      data: text,
-      success: () => wx.showToast({ title: '相册简介已复制，可粘贴分享', icon: 'none' })
-    });
+    if (type === 'wechat') {
+      wx.showToast({ title: '请点击右上角「···」转发给好友', icon: 'none' });
+    } else {
+      wx.setClipboardData({
+        data: text,
+        success: () => wx.showToast({ title: type === 'moments' ? '已复制相册简介，可粘贴到朋友圈' : '已复制相册简介，可粘贴分享', icon: 'none' })
+      });
+    }
+  },
+  onShareAppMessage() {
+    return { title: '我的咨询师相册｜智善心理在线', path: '/pages/counselor-homepage-preview/counselor-homepage-preview' };
   },
 
-  onAddTap() {
+  openUploadSheet() {
     if (this.data.uploading) return;
     const remain = MAX - this.data.items.length;
     if (remain <= 0) { wx.showToast({ title: '相册最多保存 100 张图片', icon: 'none' }); return; }
+    this.setData({ showUploadSheet: true });
+  },
+  closeUploadSheet() { if (!this.data.uploading) this.setData({ showUploadSheet: false }); },
+
+  onAddTap() { this.openUploadSheet(); },
+
+  chooseUpload(e) {
+    const source = e.currentTarget.dataset.source;
+    const sourceType = source === 'camera' ? ['camera'] : ['album'];
+    const remain = MAX - this.data.items.length;
+    if (remain <= 0) { wx.showToast({ title: '相册最多保存 100 张图片', icon: 'none' }); this.setData({ showUploadSheet: false }); return; }
+    this.setData({ showUploadSheet: false });
     wx.chooseMedia({
       count: Math.min(9, remain),
       mediaType: ['image'],
       sizeType: ['compressed'],
-      sourceType: ['album', 'camera'],
+      sourceType,
       success: async (res) => {
         const files = (res.tempFiles || []).map((f) => f.tempFilePath).filter(Boolean);
         if (!files.length) return;

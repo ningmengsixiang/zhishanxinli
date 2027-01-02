@@ -31,6 +31,8 @@ Page({
       const gender = genderText(basic.gender || c.gender);
       const basicText = [basic.realName || '', gender, basic.location || ''].filter(Boolean).join(' ') || '待完善';
       const titles = (c.titleTags && c.titleTags.length ? c.titleTags : (hp.titleTags || []));
+      const introRow = (((sections.PRACTICE_INTRO || {}).items || [])[0]) || null;
+      this._introPayload = Object.assign({}, (introRow && introRow.payload) || {});
       const venue = hp.venue || {};
       const venueText = [venue.venueRegion || '', venue.venueAddress || ''].filter(Boolean).join(' ') || '待完善';
       const vm = {
@@ -57,11 +59,11 @@ Page({
     wx.navigateTo({ url: `/pages/counselor-profile-edit/counselor-profile-edit?category=${category}` });
   },
 
-  onIntroTap() { this.goEdit('PRACTICE_INTRO'); },
-  onMessageTap() { this.goEdit('PRACTICE_INTRO'); },
-  onVenueTap() { this.goEdit('PRACTICE_INTRO'); },
-  onBasicTap() { this.goEdit('PRACTICE_BASIC'); },
-  onTitleTap() { this.goEdit('PRACTICE_TITLES'); },
+  onIntroTap() { wx.navigateTo({ url: '/pages/counselor-archive-intro/counselor-archive-intro?type=intro' }); },
+  onMessageTap() { wx.navigateTo({ url: '/pages/counselor-archive-intro/counselor-archive-intro?type=message' }); },
+  onVenueTap() { wx.navigateTo({ url: '/pages/counselor-archive-venue/counselor-archive-venue' }); },
+  onBasicTap() { wx.navigateTo({ url: '/pages/counselor-archive-basic/counselor-archive-basic' }); },
+  onTitleTap() { wx.navigateTo({ url: '/pages/counselor-archive-titles/counselor-archive-titles' }); },
   onProfileTap() { wx.navigateTo({ url: '/pages/counselor-profile-info/counselor-profile-info' }); },
 
   onChangeAvatar() {
@@ -78,7 +80,9 @@ Page({
         try {
           const out = await upload('/api/v1/app/files', file.tempFilePath);
           if (!out || !out.url) throw new Error('上传失败');
-          await patch('/api/v1/app/counselor/profile', { category: 'PRACTICE_INTRO', payload: { avatar: out.url } });
+          const payload = Object.assign({}, this._introPayload || {}, { avatar: out.url });
+          await patch('/api/v1/app/counselor/profile', { category: 'PRACTICE_INTRO', payload });
+          this._introPayload = payload;
           wx.showToast({ title: '头像已更新', icon: 'success' });
           this.setData({ uploading: false });
           this.load();
